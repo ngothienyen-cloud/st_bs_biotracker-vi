@@ -1,217 +1,217 @@
-# 代謝與角色附屬系統
+# Trao đổi chất và các hệ thống phụ thuộc của nhân vật
 
-[返回機制索引](README.md)
+[Về mục lục cơ chế](README.md)
 
-服裝四維數值、孕期合身、技能升級與胎兒天賦轉移另見[服裝與技能機制](wardrobe-and-skills.md)；所有工具的參數與拒絕條件見[全部工具參考](tool-reference.md)。
+Bốn chỉ số trang phục, độ vừa trong thai kỳ, lên cấp kỹ năng và chuyển thiên phú cho thai nhi xem riêng ở [cơ chế trang phục và kỹ năng](wardrobe-and-skills.md); tham số và điều kiện từ chối của mọi công cụ xem [tham khảo toàn bộ công cụ](tool-reference.md).
 
-## 需求累積與處理
+## Tích lũy và xử lý nhu cầu
 
-`metabolism` 包含泄意（尿、便）、食意（餓、渴）、睡眠、泌乳、氣味、陪伴與衍生類型的 `flux`。每一項的上限都是 150；種族衍生類型還可能免除個別需求。`immune.metabolism` 會阻止需求累積和 `bsAdjustMetabolism` 的增減。[需求容量與免除](../../scripts/tools.js)。
+`metabolism` gồm nhu cầu bài tiết (tiểu, đại tiện), thèm ăn (đói, khát), ngủ, tiết sữa, mùi cơ thể, bầu bạn và `flux` của loại phái sinh. Giới hạn mỗi mục đều là 150; loại phái sinh của chủng tộc còn có thể miễn từng nhu cầu. `immune.metabolism` ngăn nhu cầu tích lũy và việc tăng giảm của `bsAdjustMetabolism`. [Dung lượng và miễn trừ nhu cầu](../../scripts/tools.js).
 
-每種衍生類型體質上豁免兩項普通需求，13 種的組合兩兩不重複；其餘四項照常累積，加上 `flux` 共五項。`flux` 是獨立的波動值，不頂替任何普通需求。追蹤面板中，衍生角色的 `flux` 居中占上下兩排，四項需求分列兩側。[豁免表](../../scripts/race_config.js)。
+Mỗi loại phái sinh về thể chất được miễn hai nhu cầu thường, tổ hợp của 13 loại không trùng nhau đôi một; bốn mục còn lại vẫn tích lũy, cộng `flux` là năm mục. `flux` là giá trị dao động độc lập, không thay thế nhu cầu thường nào. Trong bảng theo dõi, `flux` của nhân vật phái sinh nằm giữa, chiếm cả hai hàng trên dưới, bốn nhu cầu chia ở hai bên. [Bảng miễn trừ](../../scripts/race_config.js).
 
-| 衍生 | 豁免 | 衍生 | 豁免 |
+| Phái sinh | Miễn | Phái sinh | Miễn |
 |---|---|---|---|
-| 修煉 | 食意、陪伴 | 機械 | 食意、泌乳 |
-| 魔導 | 睡眠、氣味 | 器靈 | 食意、睡眠 |
-| 妖怪 | 食意、氣味 | 變異 | 泌乳、氣味 |
-| 神祇 | 排泄、睡眠 | 序列 | 氣味、陪伴 |
-| 不死 | 睡眠、泌乳 | 獸化 | 排泄、氣味 |
-| 血族 | 食意、排泄 | 咒縛 | 泌乳、陪伴 |
-| 星際 | 睡眠、陪伴 | | |
+| Tu Luyện | Thèm ăn, bầu bạn | Cơ Giới | Thèm ăn, tiết sữa |
+| Ma Đạo | Ngủ, mùi cơ thể | Khí Linh | Thèm ăn, ngủ |
+| Yêu Quái | Thèm ăn, mùi cơ thể | Biến Dị | Tiết sữa, mùi cơ thể |
+| Thần Kỳ | Bài tiết, ngủ | Tự Liệt | Mùi cơ thể, bầu bạn |
+| Bất Tử | Ngủ, tiết sữa | Thú Hóa | Bài tiết, mùi cơ thể |
+| Huyết Tộc | Thèm ăn, bài tiết | Chú Phược | Tiết sữa, bầu bạn |
+| Tinh Tế | Ngủ, bầu bạn | | |
 
-在場角色的需求隨時間累積（1.5.4）：從零到「滿」（100）大約是尿 8 小時、渴 12 小時、餓 16 小時、困 18 小時、便一天半、臭 4 天、伴 7 天；乳意照周期與泌乳另算。孕期每整小時另有額外負擔，細節見[妊娠機制](pregnancy-and-labor.md#胎兒健康與胎重)；快積症狀讓對應的項目累積得更快。[被動累積](../../scripts/tools.js)。
+Nhu cầu của nhân vật có mặt tích lũy theo thời gian (1.5.4): từ không tới “đầy” (100) thì tiểu khoảng 8 giờ, khát khoảng 12 giờ, đói khoảng 16 giờ, buồn ngủ khoảng 18 giờ, đại tiện một ngày rưỡi, mùi 4 ngày, bầu bạn 7 ngày; căng sữa tính riêng theo chu kỳ và tiết sữa. Trong thai kỳ mỗi giờ trọn có thêm gánh nặng, chi tiết xem [cơ chế thai kỳ](pregnancy-and-labor.md#sức-khỏe-thai-nhi-và-cân-nặng-thai); triệu chứng tích nhanh làm mục tương ứng tích lũy nhanh hơn. [Tích lũy bị động](../../scripts/tools.js).
 
-衍生種族的極性需求（`flux`）也隨時間累積：沒解放就沿目前的方向偏（正往更正、負往更負，0 時往正），約 48 小時從 0 到滿，心理壓力與快積照樣加速；照常生活約一天解放一次，原本每天自動回落 14 拿掉。孕期每小時另以 `2 × (1 + fetalEnergyDrain)` 為基值，套用情壓、累積方向與快積倍率。[胎兒負擔公式](pregnancy-and-labor.md#胎兒負擔)、[HOURLY_FLUX_RATE](../../scripts/tools.js)。
+Nhu cầu cực tính của chủng tộc phái sinh (`flux`) cũng tích lũy theo thời gian: chưa giải phóng thì lệch theo hướng hiện tại (dương thì dương thêm, âm thì âm thêm, 0 thì về phía dương), khoảng 48 giờ từ 0 tới đầy, áp lực tinh thần và tích nhanh vẫn tăng tốc; sinh hoạt bình thường khoảng một ngày giải phóng một lần, phần tự lui 14 mỗi ngày trước đây đã bỏ. Trong thai kỳ mỗi giờ còn lấy `2 × (1 + fetalEnergyDrain)` làm giá trị nền, áp hệ số áp lực tinh thần, hướng tích lũy và tích nhanh. [Công thức gánh nặng thai nhi](pregnancy-and-labor.md#gánh-nặng-thai-nhi), [HOURLY_FLUX_RATE](../../scripts/tools.js).
 
-胎兒敲胎盤或不定型供養器官時，仍需飲食的母體會同時增加餓與渴。血族、修煉、妖怪、機械、器靈抵免食意，這次增量改推 `flux`，沿既有方向並套用情壓與快積倍率。這個分流也適用於鏡頭外的自動敲擊。[敲器官與母體需求](pregnancy-and-labor.md#手足搶食與敲器官)、[衍生抵免表](../../scripts/race_config.js)。
+Khi thai nhi gõ nhau thai hoặc cơ quan nuôi dưỡng bất định hình, người mẹ còn cần ăn uống sẽ tăng cả đói lẫn khát. Huyết Tộc, Tu Luyện, Yêu Quái, Cơ Giới, Khí Linh miễn thèm ăn, lượng tăng này đổi sang đẩy `flux`, theo hướng sẵn có và áp hệ số áp lực tinh thần cùng tích nhanh. Việc rẽ dòng này cũng áp dụng cho việc tự gõ ngoài ống kính. [Gõ cơ quan và nhu cầu của mẹ](pregnancy-and-labor.md#anh-em-giành-ăn-và-gõ-cơ-quan), [bảng miễn của phái sinh](../../scripts/race_config.js).
 
-**乳意**（1.5.4 與承載耐受脫鉤）：每小時累積量＝階段負荷 × 胚型泌乳量 × 胸部增長傾向 × 母體傾向。
+**Căng sữa** (1.5.4 tách khỏi sức chịu tải): lượng tích lũy mỗi giờ = phụ tải giai đoạn × lượng tiết sữa của phôi hình × khuynh hướng tăng ngực × khuynh hướng về mẹ.
 
-- **基本速度**：負荷 1（產後單胎）每小時 100/6，約 6 小時從 0 到滿。
-- **階段負荷**（相對產後）：懷孕時（0.025＋0.1 × 孕程進度）× 胎數^0.8，孕早期約一週、足月約兩天才滿；產後 1 × 這次生下幾個^0.8，流產或墮胎後再乘孕程比例（有效孕日 ÷ 280，最多 1），越早流掉奶越少；假孕約四天滿。看胎數不看胎量：乳量跟著吃奶的嘴，伴生卵不算，套在宿主裡的內胎跟著宿主。性慾波動帶來的乳意也乘同一個倍率。
-- **照常生活**：會產奶時，一次推進 12 小時以上換成「上次擠或餵後過了多久」，約三小時一次，最多停在「中」。
-- **胚型泌乳量**：胎生 1、卵胎生 0.6、不定型 0.5、胎轉卵生 0.4、卵生 0.3，混血按血統加權。只看胚型，不是種族欄位，不進百科也不進提示詞。
-- **胸部增長傾向**（`bustGain`，荷爾蒙體質）：÷1.5，夾在 0.5～2。牛娘這類高產不靠種族欄位，卡上寫一懷孕胸就漲得誇張的，註冊時這項本來就高；非人形的增長傾向是 0，仍保留 0.5。
-- **母體傾向**：1 − 0.4 × 母體傾向。偏養母（−1）把養分存在自己身上，產後化成乳汁，1.4 倍；偏養寶（＋1）0.6 倍。
-- **產乳體質**（作弊，`immune.lactating`，快捷調試的開關）：不懷孕也產乳（負荷 0.6，約十小時滿），懷孕與產後再疊一份；送給追蹤模型的狀態帶著這個旗標。[getMilkGainMultiplier](../../scripts/tools.js)。
+- **Tốc độ cơ bản**: phụ tải 1 (sau sinh một con) mỗi giờ 100/6, khoảng 6 giờ từ 0 tới đầy.
+- **Phụ tải giai đoạn** (so với sau sinh): khi mang thai (0.025 + 0.1 × tiến độ thai) × số thai^0.8, thai kỳ đầu khoảng một tuần, đủ tháng khoảng hai ngày mới đầy; sau sinh 1 × số con sinh lần này^0.8, sau sẩy thai hoặc phá thai thì nhân thêm tỷ lệ tiến trình thai (ngày thai hữu hiệu ÷ 280, tối đa 1), mất càng sớm sữa càng ít; thai giả khoảng bốn ngày thì đầy. Xét số thai chứ không xét lượng thai: lượng sữa đi theo số miệng bú, noãn kèm không tính, thai trong lồng trong vật chủ thì theo vật chủ. Căng sữa do ham muốn dao động cũng nhân cùng hệ số này.
+- **Sinh hoạt bình thường**: khi có sữa, một lần đẩy từ 12 giờ thì đổi thành “đã qua bao lâu kể từ lần vắt hoặc cho bú trước”, khoảng ba giờ một lần, dừng nhiều nhất ở “vừa”.
+- **Lượng tiết sữa của phôi hình**: thai sinh 1, noãn thai sinh 0.6, bất định hình 0.5, thai chuyển noãn sinh 0.4, noãn sinh 0.3, lai thì lấy trọng số huyết thống. Chỉ xét phôi hình, không phải trường chủng tộc, không vào Bách khoa cũng không vào prompt.
+- **Khuynh hướng tăng ngực** (`bustGain`, thể chất hormone): ÷1.5, kẹp trong 0.5～2. Loại nhiều sữa như thiếu nữ bò không dựa vào trường chủng tộc, thẻ viết hễ mang thai là ngực căng quá mức thì lúc đăng ký mục này vốn đã cao; khuynh hướng tăng của phi nhân hình là 0, vẫn giữ 0.5.
+- **Khuynh hướng về mẹ**: 1 − 0.4 × khuynh hướng về mẹ. Thiên dưỡng mẫu (−1) giữ dưỡng chất ở thân mình, sau sinh hóa thành sữa, 1.4 lần; thiên dưỡng thai (+1) 0.6 lần.
+- **Thể chất tạo sữa** (gian lận, `immune.lactating`, công tắc ở gỡ lỗi nhanh): không mang thai cũng có sữa (phụ tải 0.6, khoảng mười giờ thì đầy), mang thai và sau sinh thì chồng thêm một phần; trạng thái gửi cho mô hình theo dõi có mang cờ này. [getMilkGainMultiplier](../../scripts/tools.js).
 
-睡著時代謝變慢：`bsPassedTime` 是全域的，不知道誰在睡；模型替她降睏時，最近一次推進裡累積的餓、渴、尿、便、乳退回一部分（`severe_decrease` 退一半、`significant_decrease` 退四分之一、`slight` 不退）。先降睏、後推進也認，記下來給接著從同一刻開始的那次推進。紀錄放在角色的 `runtime`，樓層快照不帶，所以只在同一輪追蹤裡成立；一次推進 12 小時以上已經是照常生活，不退。
+Khi ngủ thì trao đổi chất chậm lại: `bsPassedTime` là toàn cục, không biết ai đang ngủ; khi mô hình giảm buồn ngủ cho nhân vật, đói, khát, tiểu, đại tiện, sữa tích lũy trong lần đẩy gần nhất được trả lại một phần (`severe_decrease` trả một nửa, `significant_decrease` trả một phần tư, `slight` không trả). Giảm buồn ngủ trước, đẩy sau cũng nhận, ghi lại để dành cho lần đẩy tiếp theo bắt đầu từ cùng thời điểm. Ghi chép đặt ở `runtime` của nhân vật, bản chụp tầng không mang theo, nên chỉ đúng trong cùng một lượt theo dõi; một lần đẩy từ 12 giờ đã là sinh hoạt bình thường, không trả lại.
 
-一次推進 12 小時以上時，沒寫到的時段當作照常生活：尿、便、餓、渴、睏、臭、伴換成「上次處理之後又過了多久」。每項有日常處理間隔（尿 4 小時、渴 3 小時、餓 5 小時、便 1 天、醒著 16 小時、洗澡 1 天、見人 3 天，種族步調慢的照比例拉長），跳過的總時數除以間隔，餘數乘累積速度；跳不同長度落點就不同，同樣的跳躍結果相同（不用亂數），最後壓在「中」（容量的 40%）以下。角色不在場時不累積，離開 12 小時以上同樣照常生活。要寫她一直沒能處理（被關著、昏迷），就分段推進、每段不到 12 小時，需求才會一路漲上去，胎兒健康的「停在爆每 24 小時扣一次」也才會成立。1.5.4 以前的「每天自動扣泄、餓、困」與「每週清臭意、扣伴意」都拿掉了。[照常生活](../../scripts/tools.js)。
+Khi một lần đẩy từ 12 giờ, quãng thời gian không được viết tới coi như sinh hoạt bình thường: tiểu, đại tiện, đói, khát, buồn ngủ, mùi, bầu bạn đổi thành “đã qua bao lâu sau lần xử lý trước”. Mỗi mục có khoảng cách xử lý hằng ngày (tiểu 4 giờ, khát 3 giờ, đói 5 giờ, đại tiện 1 ngày, thức 16 giờ, tắm 1 ngày, gặp người 3 ngày, chủng tộc nhịp chậm thì kéo dài theo tỷ lệ), tổng số giờ bỏ qua chia cho khoảng cách, phần dư nhân tốc độ tích lũy; nhảy độ dài khác nhau thì điểm rơi khác nhau, cùng một cú nhảy thì kết quả như nhau (không dùng số ngẫu nhiên), cuối cùng ép xuống dưới “vừa” (40% dung lượng). Nhân vật không có mặt thì không tích lũy, rời đi từ 12 giờ cũng tính sinh hoạt bình thường. Muốn viết nhân vật mãi không xử lý được (bị nhốt, hôn mê) thì đẩy từng đoạn, mỗi đoạn dưới 12 giờ, nhu cầu mới tăng mãi lên, quy tắc “dừng ở bùng thì mỗi 24 giờ trừ một lần” của sức khỏe thai nhi cũng mới có hiệu lực. “Mỗi ngày tự trừ bài tiết, đói, buồn ngủ” và “mỗi tuần xóa mùi, trừ nhu cầu bầu bạn” của trước 1.5.4 đều đã bỏ. [Sinh hoạt bình thường](../../scripts/tools.js).
 
-**種族的代謝步調**（1.5.4）：上面的速度是人類（恆溫）。每族歸一個代謝型，倍率乘在吃、喝、尿、便、睏上；體型另乘係數，水棲、獨居兩個標籤再調渴與伴。種族不能豁免需求，豁免只屬於衍生類型。[代謝步調](../../scripts/race_config.js)、[getNeedPace](../../scripts/tools.js)。
+**Nhịp trao đổi chất của chủng tộc** (1.5.4): tốc độ ở trên là của Nhân tộc (hằng nhiệt). Mỗi tộc thuộc một loại trao đổi chất, hệ số nhân vào ăn, uống, tiểu, đại tiện, buồn ngủ; thể hình nhân hệ số riêng, hai nhãn sống dưới nước, sống đơn độc còn chỉnh khát và bầu bạn. Chủng tộc không thể miễn nhu cầu, miễn chỉ thuộc loại phái sinh. [Nhịp trao đổi chất](../../scripts/race_config.js), [getNeedPace](../../scripts/tools.js).
 
-| 代謝型 | 餓 | 渴 | 尿 | 便 | 睏 | 例子 |
+| Loại trao đổi chất | Đói | Khát | Tiểu | Đại tiện | Buồn ngủ | Ví dụ |
 |---|---|---|---|---|---|---|
-| 恆溫 | ×1 | ×1 | ×1 | ×1 | ×1 | 人類、精靈、獸耳族、巨人、空鯨（42 族） |
-| 高代謝 | ×1.5 | ×1.5 | ×1.3 | ×1.3 | ×1 | 鳥族、狗頭人、鼠人、月兔、半身人、天狗（13 族） |
-| 冷血 | ×0.15 | ×0.5 | ×0.5 | ×0.15 | ×1.2 | 蛇人、蜥蜴人、人魚、蟲人、阿拉克涅（28 族） |
-| 光合／吸收 | ×0.2 | ×1 | ×0.8 | ×0.1 | ×0.8 | 怪植類、愛那溫、妖精、史萊姆、水母族（13 族） |
-| 靈養 | ×0.3 | ×0.5 | ×0.5 | ×0.3 | ×0.7 | 西方龍、東方龍、麒麟、仙鶴、天使、惡魔、媚魔（20 族） |
-| 非生物 | ×0.1 | ×0.1 | ×0.1 | ×0.05 | ×0.5 | 魔像、人偶、元素靈、影魔、電子幽靈（13 族）；需求理解成補給、排廢、休眠 |
+| Hằng nhiệt | ×1 | ×1 | ×1 | ×1 | ×1 | Nhân tộc, Tinh Linh, Thú Nhĩ tộc, Cự Nhân, Không Kình (42 tộc) |
+| Chuyển hóa cao | ×1.5 | ×1.5 | ×1.3 | ×1.3 | ×1 | Điểu tộc, Cẩu Đầu Nhân, Thử Nhân (người chuột), Nguyệt Thố, Bán Thân Nhân, Thiên Cẩu (13 tộc) |
+| Máu lạnh | ×0.15 | ×0.5 | ×0.5 | ×0.15 | ×1.2 | Xà Nhân, Tích Dịch Nhân, Nhân Ngư, Trùng Nhân, Arachne (28 tộc) |
+| Quang hợp / hấp thu | ×0.2 | ×1 | ×0.8 | ×0.1 | ×0.8 | Quái Thực loại, Alraune, Yêu Tinh, Slime, Thủy Mẫu tộc (13 tộc) |
+| Linh dưỡng | ×0.3 | ×0.5 | ×0.5 | ×0.3 | ×0.7 | Tây Phương Long, Đông Phương Long, Kỳ Lân, Tiên Hạc, Thiên Sứ, Ác Ma, Mị Ma (20 tộc) |
+| Phi sinh vật | ×0.1 | ×0.1 | ×0.1 | ×0.05 | ×0.5 | Ma Tượng, Nhân Ngẫu, Nguyên Tố Linh, Ảnh Ma, U Linh Điện Tử (13 tộc); nhu cầu hiểu là tiếp tế, thải cặn, ngủ đông |
 
-- **體型係數**：體型每級體積翻倍，愈大每單位體重代謝愈慢，係數＝2^(−(體型−4)/4)，掌上 1.68、人類 1、巨獸 0.59；只乘吃、喝、尿、便。用角色自己的體型（常態，不看變化態，因為存檔沒有記她現在是哪一態）。
-- **水棲**（16 族）渴 ×0.3；**獨居**（35 族）伴 ×0.3，約 23 天才滿。標籤是固定的天性，系統不知道她在哪、身邊有誰：水棲角色離水太久由模型用 `bsAdjustMetabolism` 加渴、泡回水裡再降；獨居角色被迫長時間待在人群裡由模型加心理壓力，不動伴意。
-- **混血**：五項倍率按血統加權；水棲、獨居不加權，取血統占比最大的那一族，平手照[混血平手規則](cycles-and-conception.md#種族和遺傳)（平常隨母，萬族相容受孕的隨父）。
-- **孕期的額外負擔**：每小時多出「基本速度 × 胎兒步調 × 0.3 × 胎兒的胃口」。胃口以 `fetalEnergyDrain` 乘回母體當下的承載耐受，等於各胎「負荷 × 索取」的總和再乘母體傾向倍率。每胎負荷包含胎重、種族份量倍率，以及成長速度和已長成份量取大者的孕齡項。症狀與行動拖累則使用保留承載耐受折減的 `fetalEnergyDrain`。[胎兒負擔公式](pregnancy-and-labor.md#胎兒負擔)、[getPregnancyAppetite](../../scripts/tools.js)。
-- **孕期負擔照胎兒的代謝型**：多出來的那一份是胎兒在吃，每一胎照自己種族的步調（混血按血統），以各已著床胎兒的負擔加權，總負擔為 0 時各胎平均；吃、喝、尿、便再乘母親的體型係數。懷鳥族胎（高代謝）孕期餓得勤，懷龍胎（靈養）、魔像胎（非生物）幾乎不多吃；冷血母親懷人類胎，孕期多出來的餓照人類胎兒的速度，比她平時明顯勤。[getPregnancyLoadPace](../../scripts/tools.js)。
-- 有角色在場時，物種生理說明附一行「代謝步調」（恆溫又沒有標籤的省掉），讓模型寫劇情時知道龍不會頓頓吃飯。
+- **Hệ số thể hình**: mỗi cấp thể hình thì thể tích gấp đôi, càng lớn thì trao đổi chất trên mỗi đơn vị thể trọng càng chậm, hệ số = 2^(−(thể hình−4)/4), cỡ lòng bàn tay 1.68, người 1, cự thú 0.59; chỉ nhân vào ăn, uống, tiểu, đại tiện. Dùng thể hình của chính nhân vật (trạng thái thường, không xét trạng thái biến hóa, vì bản lưu không ghi hiện ở trạng thái nào).
+- **Sống dưới nước** (16 tộc) khát ×0.3; **sống đơn độc** (35 tộc) bầu bạn ×0.3, khoảng 23 ngày mới đầy. Nhãn là thiên tính cố định, hệ thống không biết nhân vật ở đâu, bên cạnh có ai: nhân vật sống dưới nước rời nước quá lâu thì mô hình dùng `bsAdjustMetabolism` cộng khát, ngâm lại vào nước thì giảm; nhân vật sống đơn độc bị ép ở lâu trong đám đông thì mô hình cộng áp lực tinh thần, không động nhu cầu bầu bạn.
+- **Lai**: năm hệ số lấy trọng số huyết thống; sống dưới nước, sống đơn độc không lấy trọng số, lấy tộc chiếm tỷ lệ huyết thống lớn nhất, bằng nhau thì theo [quy tắc bằng nhau của con lai](cycles-and-conception.md#chủng-tộc-và-di-truyền) (bình thường theo mẹ, thụ thai nhờ vạn tộc tương dung thì theo cha).
+- **Gánh nặng thêm trong thai kỳ**: mỗi giờ thêm “tốc độ cơ bản × nhịp của thai × 0.3 × khẩu vị của thai”. Khẩu vị lấy `fetalEnergyDrain` nhân lại với sức chịu tải hiện thời của mẹ, bằng tổng “phụ tải × đòi hỏi” của các thai rồi nhân hệ số khuynh hướng về mẹ. Phụ tải mỗi thai gồm cân nặng thai, hệ số phần của chủng tộc, cùng mục tuổi thai lấy số lớn hơn giữa tốc độ lớn và phần đã lớn. Triệu chứng và gánh nặng di chuyển thì dùng `fetalEnergyDrain` còn giữ chiết giảm của sức chịu tải. [Công thức gánh nặng thai nhi](pregnancy-and-labor.md#gánh-nặng-thai-nhi), [getPregnancyAppetite](../../scripts/tools.js).
+- **Gánh nặng thai kỳ theo loại trao đổi chất của thai**: phần thêm ra là thai đang ăn, mỗi thai theo nhịp của chủng tộc mình (lai thì theo huyết thống), lấy gánh nặng của từng thai đã làm tổ làm trọng số, tổng gánh nặng là 0 thì các thai chia đều; ăn, uống, tiểu, đại tiện còn nhân hệ số thể hình của mẹ. Mang thai Điểu tộc (chuyển hóa cao) thì trong thai kỳ đói thường xuyên, mang thai rồng (linh dưỡng), thai Ma Tượng (phi sinh vật) thì hầu như không ăn thêm; mẹ máu lạnh mang thai Nhân tộc thì phần đói thêm theo tốc độ thai Nhân tộc, rõ ràng thường xuyên hơn lúc bình thường. [getPregnancyLoadPace](../../scripts/tools.js).
+- Khi có nhân vật có mặt, phần giải thích sinh lý chủng tộc kèm một dòng “nhịp trao đổi chất” (hằng nhiệt mà không có nhãn thì lược), để mô hình viết truyện biết rồng không ăn cơm đủ bữa.
 
-需求提醒（`notify.thirdly`）照描寫密度（見下方[敘事導演](#敘事導演)）：「平衡」「劇情優先」只提正在忍著的需求（到「高」以上，附原因）與到「爆」的需求，不再寫「應優先處理」；「沉浸」維持舊寫法，每項到「高」都提，寫成工具建議（「應優先使用 `bsAdjustMetabolism`」）。通知欄只給追蹤模型，1.6.7 起主線狀態整欄拿掉；主線要知道的需求、事件與禁令改由[敘事導演](#敘事導演)給。
+Nhắc nhu cầu (`notify.thirdly`) theo mật độ miêu tả (xem [đạo diễn trần thuật](#đạo-diễn-trần-thuật) bên dưới): “Cân bằng”, “Ưu tiên cốt truyện” chỉ nhắc nhu cầu đang nhịn (từ “cao”, kèm nguyên nhân) và nhu cầu đã “bùng”, không viết “nên ưu tiên xử lý” nữa; “Nhập tâm” giữ cách viết cũ, mục nào tới “cao” cũng nhắc, viết thành gợi ý công cụ (“nên ưu tiên dùng `bsAdjustMetabolism`”). Trường thông báo chỉ dành cho mô hình theo dõi, từ 1.6.7 trạng thái tuyến chính bỏ cả trường; nhu cầu, sự kiện và lệnh cấm mà tuyến chính cần biết đổi sang do [đạo diễn trần thuật](#đạo-diễn-trần-thuật) đưa.
 
-`bsAdjustMetabolism` 增減八意，加減同一種寫法（1.5.4）：每一項給 `slight`／`significant`／`severe` 加 `_increase` 或 `_decrease`，幅度是那一項容量（150）的 15%／40%／80%，另寫一句 `reason` 記進操作紀錄。降的時候堵塞照樣打折，伴意的緩解看解完臭意後還剩多少；升的時候直接加，不乘快積。連鎖由系統算：降渴加尿、降餓加便與少量睏意、降睏加少量餓與渴、排泄與產乳加臭意；連鎖照原量，不乘快積症狀（頻尿只讓尿隨時間漲得快，不讓喝下去的水多變成尿）。快積症狀讓剛降的項目回彈。衍生類型以 `options.flux`（數值）解放。`options.hold` 標忍著（1.6.2），見[敘事導演](#敘事導演)。
+`bsAdjustMetabolism` tăng giảm tám nhu cầu, tăng và giảm viết cùng một cách (1.5.4): mỗi mục cho `slight` / `significant` / `severe` thêm `_increase` hoặc `_decrease`, biên độ là 15% / 40% / 80% dung lượng của mục đó (150), viết thêm một câu `reason` ghi vào bản ghi thao tác. Khi giảm thì tắc nghẽn vẫn chiết khấu, phần dịu của nhu cầu bầu bạn xem sau khi giải mùi còn bao nhiêu; khi tăng thì cộng thẳng, không nhân tích nhanh. Dây chuyền do hệ thống tính: giảm khát cộng tiểu, giảm đói cộng đại tiện và một ít buồn ngủ, giảm buồn ngủ cộng một ít đói và khát, bài tiết và ra sữa cộng mùi; dây chuyền theo lượng gốc, không nhân triệu chứng tích nhanh (tiểu nhiều lần chỉ làm tiểu tăng nhanh theo thời gian, không làm nước uống vào hóa thành nhiều nước tiểu hơn). Triệu chứng tích nhanh làm mục vừa giảm bật lại. Loại phái sinh giải phóng bằng `options.flux` (trị số). `options.hold` đánh dấu đang nhịn (1.6.2), xem [đạo diễn trần thuật](#đạo-diễn-trần-thuật).
 
-舊名 `bsExcreteMetabolism` 與舊的數字寫法照樣認得：`options` 給 `excretion`、`hunger`、`sleep`… 的減量，`excretionKind`／`hungerKind` 指明子項；不帶 `options` 時普通角色預設減少泄意 30、食意 40、睡眠 40、泌乳 30，衍生類型預設釋放 `flux`。[工具實作](../../scripts/tools.js)。
+Tên cũ `bsExcreteMetabolism` và cách viết bằng số cũ vẫn nhận: `options` cho lượng giảm của `excretion`, `hunger`, `sleep`…, `excretionKind` / `hungerKind` chỉ rõ mục con; không kèm `options` thì nhân vật thường mặc định giảm nhu cầu bài tiết 30, thèm ăn 40, ngủ 40, tiết sữa 30, loại phái sinh mặc định giải phóng `flux`. [Phần cài đặt công cụ](../../scripts/tools.js).
 
-孕期症狀分堵塞、加速與增益。堵塞影響處理效率，加速影響累積或反彈；選取有階段機率及可用項目限制，同輪避免撞到同一需求鍵。[症狀抽取](../../scripts/tools.js)、[刷新](../../scripts/tools.js)。增益是好的變化，見[妊娠增益](#妊娠增益)。
+Triệu chứng thai kỳ chia tắc nghẽn, tăng tốc và tăng ích. Tắc nghẽn ảnh hưởng hiệu suất xử lý, tăng tốc ảnh hưởng tích lũy hoặc bật lại; việc rút có xác suất theo giai đoạn và giới hạn mục dùng được, cùng lượt thì tránh đụng cùng khóa nhu cầu. [Rút triệu chứng](../../scripts/tools.js), [làm mới](../../scripts/tools.js). Tăng ích là thay đổi tốt, xem [tăng ích thai kỳ](#tăng-ích-thai-kỳ).
 
-**經前症狀**（1.6.7）：黃體期最後 3 天到月經期第 2 天是經前窗口。進窗口那一刻擲一次（每個週期一次，沒中也記下，不再每天重擲），六成會有一項，其中兩成五再多一項，存在 `base.pms.keys`，離開窗口清掉。效果沿用需求池：乳房脹痛讓週期乳意累積 ×1.5、嘴饞讓食意快積 ×1.3、疲倦嗜睡讓困意快積 ×1.3、腹脹水腫讓便意輕度阻塞（解除打八折）、煩躁易怒在進窗口時加 10 情壓。豁免代謝的角色不擲；豁免某項需求的，那一項不生效。送模型時 `base.pms` 換成文字。
+**Triệu chứng tiền kinh** (1.6.7): 3 ngày cuối giai đoạn hoàng thể tới ngày 2 kỳ kinh nguyệt là cửa sổ tiền kinh. Lúc vào cửa sổ gieo một lần (mỗi chu kỳ một lần, không trúng cũng ghi lại, không gieo lại mỗi ngày nữa), sáu phần mười sẽ có một mục, trong đó 25% có thêm một mục, lưu ở `base.pms.keys`, rời cửa sổ thì xóa. Hiệu quả dùng lại bể nhu cầu: ngực căng đau làm căng sữa theo chu kỳ tích lũy ×1.5, thèm ăn làm thèm ăn tích nhanh ×1.3, mệt mỏi buồn ngủ làm buồn ngủ tích nhanh ×1.3, trướng bụng phù nề làm buồn đại tiện tắc nghẽn nhẹ (giải tỏa còn tám phần mười), bực bội dễ giận cộng 10 áp lực tinh thần khi vào cửa sổ. Nhân vật miễn trao đổi chất thì không gieo; miễn một nhu cầu thì mục đó không có hiệu lực. Khi gửi mô hình thì `base.pms` đổi thành chữ.
 
-**症狀風味**（1.6.7）：系統決定症狀做什麼，模型決定長什麼樣。角色身上剛出現、還沒命名的孕期症狀與經前症狀，敘事導演先把那一行（連同同一輪的其他身材變化）壓著；追蹤結束、記下樓層快照之前另發一次[命名請求](../../scripts/symptom_flavor.js)，送她的種族、種族短敘述、衍生類型與介紹、她本人的外貌設定、世界基準（截到 1500 字）、有孕期症狀時這一胎的種族與短敘述、已經有的命名與待命名的症狀（`symptom` 是編號，如 `blockage:food`、`boon:sleep`、`pms:cravings`；`plain` 是原文），[規則](../../scripts/prompts/rules.js)要模型寫一句，最多 40 字、不改作用：非人類從這一族最有辨識度的特點（魔力、元素、特殊器官等）寫；人類先看世界基準與她的設定有沒有魔力、信仰、改造之類，有就照它寫，沒有就寫成她這個人的習慣與口味；胎兒是別的種族時，孕期症狀寫成那一族的胎在她身上造成的反應，經前症狀只看她自己。回來的文字去掉換行與閉合標籤，存在 `profile.symptomFlavors`，跟著角色走，跨孕期、跨週期沿用；之後主線狀態、追蹤狀態與敘事導演都寫成「風味（原文）」，壓著的那一行接著補進這一樓的提示。命名失敗或沒回，照原文補；聊天或樓層已經換了就不補，下一輪導演照原文給，最多只等一輪。寫實世界不發請求，照原文補。名字是照當時的身體取的：系統記下她的種族、衍生類型與有沒有陰莖（`profile.symptomFlavorIdentity`），任一樣變了（衍生轉化、重新註冊、在精方頁建檔或身體轉化變扶他、失去陰莖），追蹤結算或主線注入前就清掉舊名字；原本有名字的，正在生效的孕期症狀與這一輪的經前症狀當作新出現，導演照新身份重新命名、重新提一次。孕期症狀另外記這次懷的胎兒種族（`profile.symptomFlavorFetalRaces`）：再懷同一族照舊沿用，懷了另一族的胎（或同一胎期多了別族的胎）就只清孕期那幾項重新命名，經前症狀不動；沒懷孕時不比對。
+**Phong vị triệu chứng** (1.6.7): hệ thống quyết định triệu chứng làm gì, mô hình quyết định nó trông ra sao. Triệu chứng thai kỳ và tiền kinh vừa xuất hiện trên nhân vật mà chưa đặt tên, đạo diễn trần thuật giữ lại dòng đó trước (cùng các thay đổi vóc dáng khác trong lượt); theo dõi xong, trước khi ghi bản chụp tầng thì gửi riêng một [yêu cầu đặt tên](../../scripts/symptom_flavor.js), gửi chủng tộc, câu kể ngắn về chủng tộc, loại phái sinh và giới thiệu, thiết lập ngoại hình của nhân vật, chuẩn thế giới (cắt tới 1500 chữ), khi có triệu chứng thai kỳ thì gửi chủng tộc của thai này và câu kể ngắn, các tên đã có và triệu chứng chờ đặt tên (`symptom` là số hiệu, như `blockage:food`, `boon:sleep`, `pms:cravings`; `plain` là nguyên văn), [quy tắc](../../scripts/prompts/rules.js) yêu cầu mô hình viết một câu, tối đa 40 chữ, không đổi tác dụng: phi nhân loại thì viết từ đặc điểm dễ nhận nhất của tộc (ma lực, nguyên tố, cơ quan đặc biệt v.v.); Nhân tộc thì trước hết xem chuẩn thế giới và thiết lập nhân vật có ma lực, tín ngưỡng, cải tạo gì không, có thì viết theo, không thì viết thành thói quen và khẩu vị của chính người này; khi thai thuộc chủng tộc khác, triệu chứng thai kỳ viết thành phản ứng mà thai tộc đó gây ra trên thân mẹ, triệu chứng tiền kinh chỉ xét chính người mẹ. Chữ trả về được bỏ xuống dòng và thẻ đóng, lưu ở `profile.symptomFlavors`, đi theo nhân vật, dùng tiếp qua các thai kỳ, chu kỳ; sau đó trạng thái tuyến chính, trạng thái theo dõi và đạo diễn trần thuật đều viết thành “phong vị (nguyên văn)”, dòng bị giữ được bù ngay vào gợi ý của tầng này. Đặt tên thất bại hoặc không trả về thì bù theo nguyên văn; trò chuyện hoặc tầng đã đổi thì không bù, lượt sau đạo diễn đưa theo nguyên văn, nhiều nhất chỉ đợi một lượt. Thế giới tả thực không gửi yêu cầu, bù theo nguyên văn. Tên được đặt theo cơ thể lúc đó: hệ thống ghi chủng tộc, loại phái sinh và có dương vật hay không (`profile.symptomFlavorIdentity`), một thứ thay đổi (chuyển hóa phái sinh, đăng ký lại, lập hồ sơ ở trang Tinh phương hoặc chuyển hóa cơ thể thành futanari, mất dương vật) thì trước khi kết toán theo dõi hoặc chèn vào tuyến chính sẽ xóa tên cũ; vốn đã có tên thì triệu chứng thai kỳ đang có hiệu lực và triệu chứng tiền kinh của vòng này coi như mới xuất hiện, đạo diễn đặt tên lại theo thân phận mới và nhắc lại một lần. Triệu chứng thai kỳ còn ghi chủng tộc thai lần này (`profile.symptomFlavorFetalRaces`): lại mang thai cùng tộc thì dùng tiếp, mang thai tộc khác (hoặc trong cùng thai kỳ có thêm thai tộc khác) thì chỉ xóa mấy mục thai kỳ để đặt lại, triệu chứng tiền kinh không động; không mang thai thì không so.
 
-### 泄意與食意的兩池
+### Hai bể của nhu cầu bài tiết và thèm ăn
 
-泄意、食意在畫面與提示詞裡各是一條，底下各分兩池（1.5.4）：泄意＝尿池（`urine`）與便池（`stool`），食意（1.5.4 以前叫「餓意」）＝餓池（`food`）與渴池（`thirst`）。顯示的值是兩池裡比較急（占各自容量比例高）的那一池，容量也跟著那一池；兩池差 20 以上才標出主導的是哪一池（「便意」「渴意」），差不多時寫「泄意」「食意」，免得每輪跳來跳去。單孔種族一樣是兩池。[syncNeedTotals](../../scripts/tools.js)。
+Nhu cầu bài tiết, thèm ăn trên màn hình và trong prompt mỗi thứ một thanh, bên dưới mỗi thứ chia hai bể (1.5.4): nhu cầu bài tiết = bể tiểu (`urine`) và bể đại tiện (`stool`), thèm ăn (trước 1.5.4 gọi là “cơn đói”) = bể đói (`food`) và bể khát (`thirst`). Giá trị hiển thị là của bể gấp hơn (tỷ lệ chiếm dung lượng riêng cao hơn), dung lượng cũng theo bể đó; hai bể chênh từ 20 mới ghi rõ bể nào chủ đạo (“buồn đại tiện”, “cơn khát”), xấp xỉ thì viết “nhu cầu bài tiết”, “thèm ăn”, khỏi nhảy qua nhảy lại mỗi lượt. Chủng tộc một lỗ cũng có hai bể. [syncNeedTotals](../../scripts/tools.js).
 
-- **累積**：照上面的時間速度，尿最快、便最慢，所以幾天沒上大號才會急起來；補活力另加尿與便，耗活力另加渴、餓與睏。
-- **2×2 流向**：喝水降渴、加尿意；吃東西降餓、加便意。湯、粥這種帶料的算吃也算喝，兩項都降。
-- **增減**：`bsAdjustMetabolism` 直接寫子項（`urine`、`stool`、`food`、`thirst`）；舊的 `bsExcreteMetabolism` 用 `excretionKind`（`pee`／`poop`）與 `hungerKind`（`eat`／`drink`）指明，沒給就解比較急的那一池。
-- **孕期不壓縮容量**（1.6.2）：1.5.4～1.6.1 尿池容量隨宮壓縮小（滿宮壓剩六成），1.6.2 拿掉；孕期改成「撐到極限更快」，見[敘事導演](#敘事導演)。
-- **提示詞**：追蹤模型看合計與兩池的數值；主線只看合計的分級，括號裡是主導的那一池（「滿（便意）」），提醒也寫「便意:滿」。
-- **畫面**：需求格的名稱跟著主導的池，滑鼠停著看兩池；孕體特寫泄意爆表只扭動，不畫濕痕（漏尿看外陰圖）。
-- **豁免與舊存檔**：豁免泄意或食意的衍生類型兩池一起豁免；舊存檔只有一池時，整個值放進尿池、餓池，便池、渴池從 0 開始。
+- **Tích lũy**: theo tốc độ thời gian ở trên, tiểu nhanh nhất, đại tiện chậm nhất, nên vài ngày chưa đi nặng mới gấp lên; bù sinh lực thì cộng thêm tiểu và đại tiện, tốn sinh lực thì cộng thêm khát, đói và buồn ngủ.
+- **Dòng chảy 2×2**: uống nước giảm khát, cộng buồn tiểu; ăn giảm đói, cộng buồn đại tiện. Loại có cái như canh, cháo tính cả ăn lẫn uống, hai mục đều giảm.
+- **Tăng giảm**: `bsAdjustMetabolism` viết thẳng mục con (`urine`, `stool`, `food`, `thirst`); `bsExcreteMetabolism` cũ chỉ rõ bằng `excretionKind` (`pee` / `poop`) và `hungerKind` (`eat` / `drink`), không cho thì giải bể gấp hơn.
+- **Thai kỳ không nén dung lượng** (1.6.2): 1.5.4～1.6.1 dung lượng bể tiểu co theo áp lực tử cung (áp lực đầy còn sáu phần mười), 1.6.2 đã bỏ; thai kỳ đổi thành “chịu tới cực hạn nhanh hơn”, xem [đạo diễn trần thuật](#đạo-diễn-trần-thuật).
+- **Prompt**: mô hình theo dõi thấy trị số của tổng và hai bể; tuyến chính chỉ thấy phân cấp của tổng, trong ngoặc là bể chủ đạo (“đầy (buồn đại tiện)”), lời nhắc cũng viết “buồn đại tiện: đầy”.
+- **Màn hình**: tên ô nhu cầu đi theo bể chủ đạo, dừng chuột để xem hai bể; cận cảnh thân thể mang thai khi nhu cầu bài tiết quá tải chỉ vặn vẹo, không vẽ vệt ướt (rỉ tiểu xem hình âm hộ).
+- **Miễn trừ và bản lưu cũ**: loại phái sinh miễn nhu cầu bài tiết hoặc thèm ăn thì miễn cả hai bể; bản lưu cũ chỉ có một bể thì đặt cả giá trị vào bể tiểu, bể đói, bể đại tiện, bể khát bắt đầu từ 0.
 
-孕期症狀直接挑子池，每種症狀只落在合理的池：
+Triệu chứng thai kỳ chọn thẳng bể con, mỗi triệu chứng chỉ rơi vào bể hợp lý:
 
-| 症狀 | 尿 | 便 | 餓 | 渴 |
+| Triệu chứng | Tiểu | Đại tiện | Đói | Khát |
 |---|---|---|---|---|
-| 阻塞（解除打折） | 尿不乾淨、殘尿感 | 便秘 | 孕吐、消化不良 | — |
-| 快積（累積加快） | 頻尿 | — | 容易餓 | 口渴、一直想喝水 |
+| Tắc nghẽn (giải tỏa bị chiết khấu) | Tiểu không hết, cảm giác còn sót | Táo bón | Ốm nghén, khó tiêu | — |
+| Tích nhanh (tích lũy nhanh hơn) | Tiểu nhiều lần | — | Dễ đói | Khát, cứ muốn uống nước |
 
-階段權重照現實：胚前期（5 週內）完全沒有症狀；孕早期孕吐、頻尿；孕中期便秘、口渴；孕晚期起頻尿最重；產後便秘、哺乳口渴。症狀送給模型的是文字（`pregnant.symptoms`），不再是 `{key, severity}`。怪口味、想喝怪飲、脹氣自 1.7.6 起是軀體症狀，只有體感、不帶數值；異種照她這一族的樣子寫。舊存檔落在整個泄意／食意（當時叫餓意）上的症狀，照種類換成對應的池（泄意阻塞→便秘、泄意快積→頻尿）。
+Trọng số giai đoạn theo thực tế: tiền phôi kỳ (trong 5 tuần) hoàn toàn không triệu chứng; thai kỳ đầu ốm nghén, tiểu nhiều lần; thai kỳ giữa táo bón, khát; từ thai kỳ cuối tiểu nhiều lần nặng nhất; sau sinh táo bón, khát do cho bú. Triệu chứng gửi mô hình là chữ (`pregnant.symptoms`), không còn là `{key, severity}`. Khẩu vị lạ, thèm đồ uống lạ, đầy hơi từ 1.7.6 là triệu chứng cơ thể, chỉ có cảm giác, không mang trị số; dị chủng thì viết theo dáng vẻ của tộc mình. Triệu chứng của bản lưu cũ rơi vào cả nhu cầu bài tiết / thèm ăn (khi đó gọi là cơn đói) thì đổi theo loại sang bể tương ứng (bài tiết tắc nghẽn → táo bón, bài tiết tích nhanh → tiểu nhiều lần).
 
-### 妊娠增益
+### Tăng ích thai kỳ
 
-1.7.6 起取代「擴容」。每一項需求的容量一律是 150，不再升到 200。[數值與光環對象](../../scripts/pregnancy_boons.js)、[觸發與結束](../../scripts/tools.js)。
+Từ 1.7.6 thay cho “mở rộng dung lượng”. Dung lượng mọi nhu cầu luôn là 150, không lên 200 nữa. [Trị số và đối tượng của hào quang](../../scripts/pregnancy_boons.js), [kích phát và kết thúc](../../scripts/tools.js).
 
-| 類型 | 增益 | 效果 |
+| Loại | Tăng ích | Hiệu quả |
 |---|---|---|
-| 需求慢積 | 精力旺盛（睏）、孕期體香（臭）、胎伴（伴）、極性安定（衍生 flux）、乳房舒緩（乳） | 那一項隨時間的累積 ×0.7 |
-| 痛感 | 耐痛 | 胎動（含胎兒互踢）、假宮縮的痛 ×0.8 |
-| 關係 | 孕期光環 | 與她認定的父親交合，契合累積 ×1.25；內射的扣分不放大 |
+| Nhu cầu tích chậm | Tinh lực dồi dào (buồn ngủ), hương thai kỳ (mùi), bạn thai (bầu bạn), cực tính ổn định (flux phái sinh), ngực dễ chịu (sữa) | Tích lũy theo thời gian của mục đó ×0.7 |
+| Cảm giác đau | Chịu đau | Đau do thai máy (gồm thai đá nhau), cơn gò giả ×0.8 |
+| Quan hệ | Hào quang thai kỳ | Giao hợp với người cha được nhận định, tích lũy tương hợp ×1.25; điểm trừ khi xuất tinh bên trong không phóng đại |
 
-- **獲得**：每個故事日擲一次，需求與痛感合抽一項，光環另計一項，同時最多兩項。機率：孕早期 12%、孕中期 30%、孕晚期 16%、臨產期 10%、逾期與延產期 6%。胚前期、產兆前驅、產程、產後與離場時不觸發，進產兆前驅就結束。
-- **照顧得好**：沒有需求在「滿」以上，而且這一天有照料分滿 1 分，或產前護理是「用心」「悉心安胎」。一次跳過 12 小時以上，或代謝免疫的角色，產前護理要在「一般」以上。
-- **持續與提早結束**：持續 3～5 天。需求到「爆」，或產前護理是「疏忽」「虐孕」，需求與痛感增益就提早結束；光環不受照料影響。
-- **不抽的項目**：尿、便、餓、渴；被衍生類型抵免的需求；產乳體質的乳意；感覺不到胎動時的耐痛；已經有阻塞或快積的那一項。
-- **慢積怎麼算**：種族步調、體型係數、快積與慢積各自相乘。只管隨時間的累積，模型加減、連鎖、活力與性慾帶來的變化照原量。途中到期時，只有生效的那一段打折。
-- **照料補償**：慢積讓處理機會變少，那一項的加分除以 0.7；不補種族步調造成的差異。
-- **光環的對象**：看各胎的 `selectedFather`。從沒認定過的那一胎，只有她知道懷孕、只和一人有交合紀錄、而且他就是生父，才預設給他。對象同在一處滿一小時或當天與她交合，才擲光環（孕早期 25%、孕中期 50%、孕晚期 35%、臨產期 25%、逾期與延產期 15%）。改認別人，光環就結束。
-- **隱私**：光環的文字不寫對象是誰，也不寫為什麼是他；工具回傳與命名請求也一樣。
-- 活力、情壓、性慾、宮壓只讀不寫。調試頁可以手動設定兩格。
+- **Có được**: mỗi ngày truyện gieo một lần, nhu cầu và cảm giác đau gộp lại rút một mục, hào quang tính riêng một mục, cùng lúc nhiều nhất hai mục. Xác suất: thai kỳ đầu 12%, thai kỳ giữa 30%, thai kỳ cuối 16%, lâm bồn kỳ 10%, quá hạn và diên sản 6%. Tiền phôi kỳ, tiền triệu chuyển dạ, chuyển dạ, sau sinh và khi rời cảnh thì không kích phát, vào tiền triệu là kết thúc.
+- **Được chăm tốt**: không nhu cầu nào từ “đầy”, và trong ngày điểm chăm sóc đủ 1, hoặc chăm sóc trước sinh ở mức “chu đáo”, “tận tâm an thai”. Một lần nhảy từ 12 giờ, hoặc nhân vật miễn trao đổi chất, thì chăm sóc trước sinh phải từ “bình thường”.
+- **Kéo dài và kết thúc sớm**: kéo dài 3～5 ngày. Nhu cầu tới “bùng”, hoặc chăm sóc trước sinh là “bỏ bê”, “hành hạ thai”, thì tăng ích nhu cầu và cảm giác đau kết thúc sớm; hào quang không chịu ảnh hưởng của chăm sóc.
+- **Mục không rút**: tiểu, đại tiện, đói, khát; nhu cầu được loại phái sinh miễn; căng sữa của thể chất tạo sữa; chịu đau khi chưa cảm nhận được thai máy; mục đã có tắc nghẽn hoặc tích nhanh.
+- **Tích chậm tính thế nào**: nhịp chủng tộc, hệ số thể hình, tích nhanh và tích chậm nhân với nhau. Chỉ quản tích lũy theo thời gian, mô hình tăng giảm, dây chuyền, thay đổi do sinh lực và ham muốn thì theo lượng gốc. Hết hạn giữa chừng thì chỉ đoạn còn hiệu lực được giảm.
+- **Bù chăm sóc**: tích chậm làm cơ hội xử lý ít đi, điểm cộng của mục đó chia cho 0.7; không bù chênh lệch do nhịp chủng tộc.
+- **Đối tượng của hào quang**: xem `selectedFather` của từng thai. Thai chưa từng nhận định, chỉ khi người mẹ biết mình mang thai, chỉ có ghi chép giao hợp với một người, và người đó chính là cha ruột, thì mặc định mới cho người đó. Đối tượng ở cùng chỗ đủ một giờ hoặc hôm đó có giao hợp, mới gieo hào quang (thai kỳ đầu 25%, thai kỳ giữa 50%, thai kỳ cuối 35%, lâm bồn kỳ 25%, quá hạn và diên sản 15%). Đổi nhận định sang người khác thì hào quang kết thúc.
+- **Riêng tư**: chữ của hào quang không viết đối tượng là ai, cũng không viết vì sao là người đó; kết quả công cụ trả về và yêu cầu đặt tên cũng vậy.
+- Sinh lực, áp lực tinh thần, ham muốn, áp lực tử cung chỉ đọc không ghi. Trang gỡ lỗi đặt tay được hai ô.
 
-### 伴孕反應
+### Phản ứng bạn thai
 
-1.7.6 起，伴侶可能跟著懷孕的人出現反胃、腰痠、產程共感痛這類反應。純敘事：不動四值、八意、健康與負荷，也不給伴侶任何數值。[判定與導演](../../scripts/couvade.js)。
+Từ 1.7.6, bạn đời có thể theo người mang thai mà có các phản ứng như buồn nôn, mỏi lưng, đau đồng cảm khi chuyển dạ. Thuần lời kể: không động bốn chỉ số, tám nhu cầu, sức khỏe và phụ tải, cũng không cho bạn đời trị số nào. [Phán định và đạo diễn](../../scripts/couvade.js).
 
-- **誰會有**：已註冊的伴侶，不限精方、卵方或扶她，自己懷著孕也可以。兩人都懷孕時，兩個方向各算各的。
-- **條件**：對方是真實、已著床的懷孕（假孕不算）；兩人有交往或婚姻紀錄，任一方的紀錄還在就算；而且劇情明寫伴侶知道這次懷孕。孕者自己知情、伴侶是生父、兩人同場，都不能代替。
-- **紀錄方式**：追蹤模型用 [`bsRecordExperience` 的 `companion`](tool-reference.md#代謝心理與記錄) 記知情、共同生活、積極照護與共感契約。知情與照護只算這次懷孕，同住與契約跨妊娠保留。
-- **會不會觸發**：每個方向的組合，每次懷孕只有一個固定抽值。基準 15%，共同生活加 15 個百分點，積極照護再加 15 個百分點，最高 45%。之後資格提升是拿原值重比，不重抽；觸發後到這次懷孕結束都有效。共感契約直接觸發，仍要有關係與知情。
+- **Ai có thể có**: bạn đời đã đăng ký, không giới hạn Tinh phương, Noãn phương hay futanari, bản thân đang mang thai cũng được. Hai người cùng mang thai thì hai hướng tính riêng.
+- **Điều kiện**: đối phương mang thai thật, đã làm tổ (thai giả không tính); hai người có ghi chép hẹn hò hoặc hôn nhân, ghi chép của một bên còn là tính; và truyện viết rõ bạn đời biết lần mang thai này. Người mang thai tự biết, bạn đời là cha ruột, hai người cùng cảnh, đều không thay được.
+- **Cách ghi**: mô hình theo dõi dùng [`companion` của `bsRecordExperience`](tool-reference.md#trao-đổi-chất-tâm-lý-và-ghi-chép) ghi việc biết chuyện, sống chung, tích cực chăm sóc và khế ước cộng cảm. Biết chuyện và chăm sóc chỉ tính cho lần mang thai này, sống chung và khế ước giữ qua các thai kỳ.
+- **Có kích phát không**: tổ hợp mỗi hướng, mỗi lần mang thai chỉ có một giá trị rút cố định. Chuẩn 15%, sống chung cộng 15 điểm phần trăm, tích cực chăm sóc cộng thêm 15 điểm phần trăm, cao nhất 45%. Về sau tư cách tăng lên thì lấy giá trị cũ so lại, không rút lại; kích phát rồi thì có hiệu lực tới khi hết lần mang thai này. Khế ước cộng cảm kích phát trực tiếp, vẫn phải có quan hệ và biết chuyện.
 
-| 孕者的階段 | 機率 | 項數 | 階段池 |
+| Giai đoạn của người mang thai | Xác suất | Số mục | Bể theo giai đoạn |
 |---|---|---|---|
-| 胚前期 | 不出現 | | |
-| 孕早期 | 每日 35% | 1～2 | 反胃、嗜睡、嗅覺敏感、偏食 |
-| 孕中期 | 每日 15% | 1 | 食慾變大、腹脹、腰痠 |
-| 孕晚期 | 每日 30% | 1～2 | 腰痠、腿抽筋、睡不好、頻尿感 |
-| 臨產期、逾期、延產期 | 每日 40% | 1～2 | 焦躁、睡不好、疲憊 |
-| 產兆前驅 | 該階段一次 60% | 1～2 | 冒汗、緊張、腹部緊繃 |
-| 三個產程 | 每階段一次 75% | 1～3 | 擬娩、共感痛、脫力 |
+| Tiền phôi kỳ | Không xuất hiện | | |
+| Thai kỳ đầu | Mỗi ngày 35% | 1～2 | Buồn nôn, ham ngủ, nhạy mùi, kén ăn |
+| Thai kỳ giữa | Mỗi ngày 15% | 1 | Ăn khỏe hơn, trướng bụng, mỏi lưng |
+| Thai kỳ cuối | Mỗi ngày 30% | 1～2 | Mỏi lưng, chuột rút chân, ngủ không ngon, mót tiểu nhiều |
+| Lâm bồn kỳ, quá hạn, diên sản | Mỗi ngày 40% | 1～2 | Bồn chồn, ngủ không ngon, mệt mỏi |
+| Tiền triệu chuyển dạ | Một lần trong giai đoạn 60% | 1～2 | Đổ mồ hôi, căng thẳng, căng cứng bụng |
+| Ba giai đoạn chuyển dạ | Mỗi giai đoạn một lần 75% | 1～3 | Phỏng sinh, đau đồng cảm, kiệt lực |
 
-- **內容**：每一項有一半機會取自孕者身上可共感的真實症狀，另一半取自階段池；孕者沒有可共感的就用階段池。增益、分泌物、社交與極性不共感；孕者自己的伴孕反應不會再傳出去。
-- **持續**：1～3 個故事日，前驅與產程的反應隨該階段結束。懷孕結束或關係完全解除後不再新增，還在的自然消退。
-- **快轉**：跨過的每個日界各判一次；整段走完卻沒碰到日界的階段，離開時補判一次。抽取由這次妊娠、方向與日子推出來，所以重載、重新追蹤或把時間拆段都得到同樣結果。
-- **去重**：同一項有多個來源時只列一次，寫出所有來源；自己已有同類症狀（含經前）就併進去，不另外列。
-- **顯示**：卵方在概覽的症狀列，精方在單頁，虛線框小標；點開看得到受誰影響。
-- **導演**：新反應出現時給一行「伴孕：」，每樓最多一行，兩行至少隔 3 樓（產程不等）。伴侶離場先留著，回場還沒消退才提。劇情優先不給。孕者自己還不知道時，提示會要求不要點破。非寫實世界會先照伴侶自己的種族命名，請求裡不寫懷孕的是誰。
-- **比本人還嚴重**：來自同一孕者的反應數，多過她自己實際的妊娠不適時，導演偶爾提一句反差；至少隔 12 樓且 3 個故事日。增益、經前與她自己的伴孕反應不算進她的不適；產兆前驅與產程的宮縮算一項。
-- **存放**：`chatState.couvade`，跟著樓層快照走，不進角色與精方檔案。追蹤模型只看得到劇情寫明的知情與陪伴；主線在全知 GM 視角可另收有向伴侶知情範圍（限定主體、不得推論胎數與胎父），角色視角只保留伴侶本人可感知體感、不點名離場或未公開來源。1.7.6 起伴侶相信對方懷孕的假孕亦可觸發伴孕反應，伴侶得知假孕後停止新增、舊症狀自然消退。
+- **Nội dung**: mỗi mục có một nửa cơ hội lấy từ triệu chứng thật có thể cộng cảm trên người mang thai, nửa kia lấy từ bể theo giai đoạn; người mang thai không có gì cộng cảm được thì dùng bể theo giai đoạn. Tăng ích, chất tiết, xã giao và cực tính không cộng cảm; phản ứng bạn thai của chính người mang thai không truyền ra tiếp.
+- **Kéo dài**: 1～3 ngày truyện, phản ứng của tiền triệu và chuyển dạ hết cùng giai đoạn đó. Hết mang thai hoặc quan hệ chấm dứt hoàn toàn thì không thêm mới, cái còn lại tự tan.
+- **Tua nhanh**: mỗi mốc ngày vượt qua phán một lần; giai đoạn đi hết mà không gặp mốc ngày thì khi rời đi phán bù một lần. Việc rút suy ra từ thai kỳ này, hướng và ngày, nên nạp lại, theo dõi lại hay tách đoạn thời gian đều cho cùng kết quả.
+- **Loại trùng**: cùng một mục có nhiều nguồn thì chỉ liệt kê một lần, viết ra mọi nguồn; bản thân đã có triệu chứng cùng loại (gồm tiền kinh) thì gộp vào, không liệt kê riêng.
+- **Hiển thị**: Noãn phương ở hàng triệu chứng của phần tổng quan, Tinh phương ở trang riêng, nhãn nhỏ viền nét đứt; bấm mở thì thấy bị ai ảnh hưởng.
+- **Đạo diễn**: khi có phản ứng mới thì cho một dòng “Bạn thai:”, mỗi tầng tối đa một dòng, hai dòng cách nhau ít nhất 3 tầng (chuyển dạ thì không đợi). Bạn đời rời cảnh thì giữ lại, trở lại mà chưa tan mới nhắc. Chế độ ưu tiên cốt truyện thì không cho. Người mang thai chưa tự biết thì gợi ý yêu cầu đừng nói toạc. Thế giới không tả thực thì đặt tên theo chủng tộc của chính bạn đời trước, trong yêu cầu không viết người mang thai là ai.
+- **Nặng hơn cả đương sự**: khi số phản ứng đến từ cùng một người mang thai nhiều hơn số khó chịu thai kỳ thực của người đó, đạo diễn thỉnh thoảng nhắc một câu tương phản; cách nhau ít nhất 12 tầng và 3 ngày truyện. Tăng ích, tiền kinh và phản ứng bạn thai của chính người mang thai không tính vào khó chịu của người đó; cơn co của tiền triệu và chuyển dạ tính một mục.
+- **Nơi lưu**: `chatState.couvade`, đi theo bản chụp tầng, không vào hồ sơ nhân vật và Tinh phương. Mô hình theo dõi chỉ thấy việc biết chuyện và bầu bạn mà truyện viết rõ; tuyến chính ở góc nhìn GM toàn tri có thể nhận thêm phạm vi biết chuyện có hướng của bạn đời (giới hạn chủ thể, không được suy ra số thai và cha của thai), góc nhìn nhân vật chỉ giữ cảm giác cơ thể mà chính bạn đời nhận biết được, không điểm tên nguồn rời cảnh hoặc chưa công khai. Từ 1.7.6 thai giả mà bạn đời tin là đối phương mang thai cũng kích phát được phản ứng bạn thai, bạn đời biết là thai giả thì dừng thêm mới, triệu chứng cũ tự tan.
 
-開關在系統頁，見[功能開關](settings-and-encyclopedia.md#功能開關)。
+Công tắc ở trang Hệ thống, xem [công tắc chức năng](settings-and-encyclopedia.md#công-tắc-chức-năng).
 
-### 需求變速
+### Biến tốc nhu cầu
 
-1.7.6 起，隨時間的累積再乘角色的需求倍率（個體倍率 × 具名狀態，0～10），與種族步調、體型、快積、慢積各自相乘。陪伴與忍耐時限維持原速，照料補償只對慢積生效。規則見[身體變速](pregnancy-and-labor.md#身體變速)。速度有變動時，敘事導演在本樓生理提示給一行「步调：」，同樣的狀態不重複；離場的人回場再給。
+Từ 1.7.6, tích lũy theo thời gian còn nhân hệ số nhu cầu của nhân vật (hệ số cá thể × trạng thái có tên, 0～10), nhân với nhịp chủng tộc, thể hình, tích nhanh, tích chậm. Bầu bạn và thời hạn nhịn giữ tốc độ gốc, bù chăm sóc chỉ có hiệu lực với tích chậm. Quy tắc xem [biến tốc cơ thể](pregnancy-and-labor.md#biến-tốc-cơ-thể). Khi tốc độ thay đổi, đạo diễn trần thuật cho một dòng “Nhịp độ:” trong gợi ý sinh lý của tầng này, trạng thái giống nhau thì không lặp; người rời cảnh thì khi trở lại mới cho.
 
-### 敘事導演
+### Đạo diễn trần thuật
 
-1.6.2 起，生理模擬照舊精細，**寫不寫進劇情另外決定**：日常吃喝拉撒由角色自己在鏡頭外處理，正文只寫她正忍著（有需求卻不能或不准處理）或已到極限的需求。起因是 80 樓觸發 8 次如廁、多角色時劇情一直在處理生理。[實作](../../scripts/tools.js)。
+Từ 1.6.2, mô phỏng sinh lý vẫn tinh tế như cũ, **có viết vào truyện hay không thì quyết định riêng**: ăn uống bài tiết hằng ngày do nhân vật tự xử lý ngoài ống kính, chính văn chỉ viết nhu cầu đang nhịn (có nhu cầu mà không thể hoặc không được phép xử lý) hoặc đã tới cực hạn. Nguyên do là 80 tầng kích phát 8 lần đi vệ sinh, khi nhiều nhân vật thì truyện cứ mãi xử lý sinh lý. [Phần cài đặt](../../scripts/tools.js).
 
-- **描寫密度**（系統頁「生理描写密度」，預設平衡）：
-  | 模式 | 鏡頭外自理 | 主模型看到的需求 |
+- **Mật độ miêu tả** (“Mật độ miêu tả sinh lý” ở trang Hệ thống, mặc định cân bằng):
+  | Chế độ | Tự chăm sóc ngoài ống kính | Nhu cầu mô hình chính thấy |
   |---|---|---|
-  | 劇情優先 | 有 | 只有忍著的與到「爆」的 |
-  | 平衡 | 有 | 同上，另外每 15 樓最多一則日常提示（全對話共用，在場的人同類合成一則，挑最急的） |
-  | 沉浸 | 沒有 | 在場的人每樓一行，列出到「高」以上的需求與程度（「需求：甲想上厕所（快到极限）、饿了（很难受了）」） |
-  只調寫不寫，不改累積速度。產兆、破水、分娩、見底警告等禁令與警告不受影響。
-- **自理檔位**（`base.selfCareLevel`）：鏡頭外拖到哪一級才處理。勤快到「中」、一般（預設）到「高」、拖延到「滿」、忍耐撐到「爆」才去（途中照忍著的方式出提示，撐久一點 ×1.5）。註冊時模型照角色卡的個性判斷，之後在完整變數頁可改，不鎖住。
-- **鏡頭外自理**：尿、便、餓、渴與衍生極性。推進時間不到 12 小時時逐小時累積，每小時結束看哪一組到了門檻：一趟廁所尿便一起解、一頓飯吃喝一起解，都是 `severe_decrease`，走解除的共用流程（連鎖、阻塞、回彈、照料分照算）；衍生極性照預設量解放、不越過 0。睏、乳、臭、伴不自理（睡覺綁著晝夜、泌乳有劇情價值、臭與伴累積很慢）。12 小時以上照舊算照常生活。自理次數記在 `metabolism.selfCareCount`，提示詞不送。
-- **照料分**：在「爆」之前處理掉都算——處理前在「高」一份、在「中」半份（1.6.1 以前只有「高」算），劇情裡處理與鏡頭外自理同一條規則。
-- **忍著**（`metabolism.holding`，每項一筆 `{ reason, source, since }`）：被綁、找不到廁所、被命令不准去、考試中想睡、齋戒、被封印……八意與衍生極性都能忍。三種來源：追蹤模型照劇情用 `bsAdjustMetabolism` 的 `options.hold`（`needs` 省略＝尿、便、餓、渴；`reason` 一句原因；`release: true` 放開）、模型漏判時玩家在變量頁調試分頁的「忍着」手動勾選、天性「忍耐」。忍著的需求不自理、照常累積；劇情真的處理了那一項（`significant` 或 `severe` 的降，衍生極性解放 40 以上）自動放開，偷偷釋放一點（`slight`，例如偷擠一點奶）不放開。追蹤模型標的忍著要每輪續：她仍在忍，模型每輪再給一次 `hold`；推進了時間的那一輪沒再給，就當阻礙已經解除、自動放開（沒推進時間的那一輪照舊留著）。玩家手動勾的不受這條影響。離場不放開，幕外忍著的照常累積（沒忍著的離場角色照舊不累積）。豁免的需求不能忍。便秘不是忍著：她去了只是解不乾淨，照孕期症狀的阻塞處理（鏡頭外自理也照樣打折），而且讓便意撐得比較久。
-- **撐到極限的系統事件**：忍著的需求停在「爆」超過時限，系統自己判定發生，寫成不由自主的身體反應（不分玩家主控的角色與 NPC）：尿——失禁，尿意降八成、臭意 +20；便——失禁，便意降八成、臭意 +40；睏——睡著，睏意降一半；餓、渴——頭暈虛弱，情壓 +10；乳——溢出，乳意降一半、臭意 +10；衍生極性——強制解放（正極暴走、負極枯竭），極性降到 5 以內、不翻轉，情壓 +10；臭、伴只出提示。事件寫進 `notify.secondly`。尿、便、睏、乳、衍生極性撐不住後自動放開忍著（身體已經自己處理了）；餓、渴頭暈不會解餓解渴，照舊忍著，還停在爆就從那一刻重新計時。追蹤規則另寫明這類事件已經發生，不要再加那一項、也不要再標忍著。孕期撐到爆照舊扣胎兒健康。
-- **撐多久**：基準（人類、未孕）尿 1 小時、便 3、睏 4、餓渴 12、乳 3、衍生極性 6，× 活力（等級 1～7 對 0.7～1.3）÷ 種族步調（衍生極性改除情壓係數）× 忍耐 1.5 × 妊娠係數（真妊娠到產程 1 − 0.4 × 宮壓比例，宮壓滿剩六成；產兆前驅與產程再 ×0.5）× 宮脫（尿，II 度起每級少一成）÷ 該項快積倍率 × 便秘（便，1 ＋ 嚴重度）× 抖動 ±20%（角色種子，推進怎麼切都一樣），最少 15 分鐘。撐到極限照確切的分鐘數檢查：每小時一次，推進結束時（含不到一小時的推進）再查一次。[getHoldMinutes](../../scripts/tools.js)。
-- **本樓生理提示與敘事視角**：每輪追蹤結束算好，主線每次生成都送（`[本楼生理提示]`）。忍著的需求每升一級（高、滿、爆）給一則（「A正忍着尿意（考试中），很难受了」），同一級不重複，降回高以下重來；同一人、同一個原因的幾項合成一則（「A正忍着尿意、饿意、渴意（习惯忍着），很难受了」）；離場不提示，回到場上那一輪補一則。撐到極限的系統事件也進這一段，開頭寫「刚刚发生：」（例如「刚刚发生：小兔憋不住，尿了出来」），提示詞要求這一輪正文必須寫到、寫成不由自主的身體反應，不能當作沒發生或改成她還在忍；只給一次，離場的角色不要求這一幕寫（`notify.secondly` 仍留給追蹤模型）。平衡模式另照上表給日常提示。本樓生理提示單獨注入在最近一則訊息之前（深度 1），狀態照舊放在較深處；1.7.6 起 [buildMainFlowCueBlock](../../scripts/prompts/rules.js) 支援依 `narrativePerspective` 收束導演提示，角色視角下過濾隱藏胎序、真假孕定性與離場伴孕點名。主模型寫不寫到仍看預設，有些預設禁止替 user 決定行動，碰到玩家扮演的角色可能避開。本樓生理提示與冷卻跟著樓層快照走，刪樓、重骰會還原成那一樓的。主線狀態不帶 notify（1.6.7），需求提醒、系統事件與禁令都由它給。
-- **胎動提示**（1.6.7）：感覺得到胎動、人在場時，本樓生理提示會要求這一輪正文帶一筆胎動（單胎「胎动：甲腹中的孩子今天格外好动，常往右侧踢（这一轮正文带一笔胎动，一句即可）」，多胎「胎动：甲腹中，老大今天格外好动……」）。劇情優先不給；平衡只在有好動以上的胎兒時給，每人每個故事日最多一次；沉浸只要不是整天安靜就給，每人至少隔六個故事小時，而且全體至少隔 5 樓，劇情跳時間也不會每樓都推。多人時同一樓最多一行：最好動的先，一樣好動就給最久沒提過的，其他人留到後面的樓層。她還不知道自己懷孕（還沒有產前護理檔位）時，提示裡註明照她的理解寫成脹氣、腸胃蠕動。本段開頭的說明只說需求不要求本輪處理，胎動那一行照它寫。上次給的時間記在 `base.movementCueAt`（不送模型），沉浸的樓層冷卻記在敘事導演裡。
-- **系統結算的事**（1.6.7）：時間推進裡系統自己結算、劇情還沒寫到的事，也走「刚刚发生：」，只給一次，在場才給（離場的直接丟掉，回場不補），不看描寫密度。包括：自然破水、產程裡生下一胎（含產程突然加速）、健康衰竭的流產與吸收、出現分娩前兆（含早產）、產兆前驅走完正式進入分娩、照週期來的月經；產程卡住（同一種卡法給一次，記在 `base.obstructionCued`）、真實分娩宮縮變弱停住（停一段給一次，記在 `base.laborStallCued`）、胎盤娩出、宮壓過高（每一波一次，只寫發緊、墜脹的身體感受）、墮胎藥與催產藥的結果（沒流掉卻像流掉了的，註明她不知道）、時間到了才完成的衍生或身體轉化。提示不點名胎父。她還不知道懷孕時照她的理解寫：胚前期流產寫成「月經來了，比平常晚，量也多一些」，分娩前兆寫成「肚子一陣陣發緊、往下墜，她不明白是怎麼回事」。劇情先寫、追蹤再記的（`bsChildbirth`、`bsAbortion`、助產破水）不給，免得主模型重寫一次；調試與場外發動也不給。排隊的事件存在 `base.narrativeEvents`（不送模型）。
-- **限制**（1.6.7）：系統還沒結算的事，正文不能搶先寫成已經發生。人在場就每樓給一行「限制：」，不看描寫密度：臨產期到第二產程還沒破水的「还没破水：不要写破水、羊水流出」；臨產期、逾期、產兆前驅、第一產程「还没到第二产程：不要写孩子经产道生下来（剖腹等手术产照剧情写）」；延產期「不会破水，也不会发动分娩」。原本寫在通知欄，追蹤模型那邊照舊附工具指引。
-- **宮縮提示**（1.6.7）：產兆前驅與產程中，人在場時給一行「宫缩：」，寫節奏與間歇，不只寫痛（例如潛伏期「宫缩开始规律，五到十分钟一阵，每阵三四十秒，腰酸、下腹发紧；间歇时能说话、走动、做手边的事」），結尾要求一筆即可、別整段只寫痛。各階段換用不同感受（發緊、下墜、腰痠、想用力、被撐開的灼熱感）；標了痛即為爽的註明她把痛感受為快感；還不知道懷孕的產兆前驅寫成肚子發緊、她不明白怎麼回事。階段一換就給（三種密度都給）；平衡每 4 樓、沉浸每 2 樓再給一次，劇情優先只在換階段時給。同一樓已經有「刚刚发生」的就不疊。冷卻記在 `base.laborCueKey`、`base.laborCueFloor`（不送模型）。
-- **身體變化提示**（1.6.7）：主模型只看得到當下的身材與孕肚，看不出「變了」。懷孕期間（胚前期到延產期、假孕期）人在場時，和上一樓比，跨一級才給一行「身体变化：」：孕肚大一級、罩杯大一級、臀部或體重的文字升一級、衣服四維（遮蔽、承托、容身、方便）某一維剛被孕肚壓過、新冒出的孕期症狀（孕吐、頻尿、便秘、儲奶量變大之類）。只給變大、變緊的方向；衣服換過、回到有餘裕後再被壓過會再給。結尾要求這一輪讓她察覺到一處即可；她還不知道懷孕時寫成發胖、衣服縮水、腸胃不好。第一次只記不給（剛懷上、剛升級不會一口氣冒一串）；平衡、沉浸才給，劇情優先不給；離場不比，回場再比。上一份快照記在 `base.bodyCueSnapshot`（不送模型）。
-- **玩家扮演的角色與 NPC 規則相同**：玩家主控的角色也會自理、忍著、撐不住；玩家在劇情裡硬撐只會讓追蹤模型每輪續標忍著，不會延長撐得住的時間，到時限照樣撐不住（像產程一樣，劇情可以拖，系統到時候照樣結算）。註冊的名字要和酒館的人設名字一樣，否則主模型會把人設與註冊的角色當成兩個人。
+  | Ưu tiên cốt truyện | Có | Chỉ cái đang nhịn và cái đã “bùng” |
+  | Cân bằng | Có | Như trên, thêm mỗi 15 tầng tối đa một gợi ý thường ngày (dùng chung cả cuộc trò chuyện, người có mặt cùng loại thì gộp một mục, chọn cái gấp nhất) |
+  | Nhập tâm | Không | Mỗi tầng mỗi người có mặt một dòng, liệt kê nhu cầu từ “cao” và mức độ (“Nhu cầu: Giáp muốn đi vệ sinh (sắp tới cực hạn), đói (rất khó chịu)”) |
+  Chỉ chỉnh viết hay không, không đổi tốc độ tích lũy. Lệnh cấm và cảnh báo như điềm báo sinh, vỡ ối, sinh nở, cảnh báo cạn đáy không bị ảnh hưởng.
+- **Mức tự chăm sóc** (`base.selfCareLevel`): ngoài ống kính kéo tới cấp nào mới xử lý. Chăm chỉ tới “vừa”, bình thường (mặc định) tới “cao”, trì hoãn tới “đầy”, nhẫn nhịn chịu tới “bùng” mới đi (giữa chừng ra gợi ý theo cách đang nhịn, chịu lâu hơn một chút ×1.5). Khi đăng ký thì mô hình phán theo tính cách trong thẻ, về sau sửa được ở trang biến đầy đủ, không khóa.
+- **Tự chăm sóc ngoài ống kính**: tiểu, đại tiện, đói, khát và cực tính phái sinh. Đẩy thời gian dưới 12 giờ thì tích lũy từng giờ, hết mỗi giờ xem nhóm nào tới ngưỡng: một lần đi vệ sinh giải cả tiểu lẫn đại tiện, một bữa cơm giải cả ăn lẫn uống, đều là `severe_decrease`, đi theo quy trình giải tỏa chung (dây chuyền, tắc nghẽn, bật lại, điểm chăm sóc vẫn tính); cực tính phái sinh giải phóng theo lượng mặc định, không vượt qua 0. Buồn ngủ, sữa, mùi, bầu bạn thì không tự chăm sóc (ngủ gắn với ngày đêm, tiết sữa có giá trị truyện, mùi và bầu bạn tích rất chậm). Từ 12 giờ vẫn tính là sinh hoạt bình thường. Số lần tự chăm sóc ghi ở `metabolism.selfCareCount`, prompt không gửi.
+- **Điểm chăm sóc**: xử lý trước khi “bùng” đều tính — trước xử lý ở “cao” là một phần, ở “vừa” là nửa phần (trước 1.6.1 chỉ “cao” mới tính), xử lý trong truyện và tự chăm sóc ngoài ống kính cùng một quy tắc.
+- **Đang nhịn** (`metabolism.holding`, mỗi mục một bản ghi `{ reason, source, since }`): bị trói, không tìm được nhà vệ sinh, bị ra lệnh không cho đi, buồn ngủ khi đang thi, trai giới, bị phong ấn… Tám nhu cầu và cực tính phái sinh đều nhịn được. Ba nguồn: mô hình theo dõi theo truyện dùng `options.hold` của `bsAdjustMetabolism` (`needs` bỏ trống = tiểu, đại tiện, đói, khát; `reason` một câu nguyên nhân; `release: true` là thả ra), khi mô hình phán sót thì người chơi đánh dấu tay ở “Đang nhịn” trong thẻ gỡ lỗi của trang Biến, thiên tính “nhẫn nhịn”. Nhu cầu đang nhịn thì không tự chăm sóc, vẫn tích lũy; truyện thực sự xử lý mục đó (giảm `significant` hoặc `severe`, cực tính phái sinh giải phóng từ 40) thì tự thả, lén giải tỏa một chút (`slight`, ví dụ lén vắt ít sữa) thì không thả. Việc nhịn do mô hình theo dõi đánh dấu phải gia hạn mỗi lượt: nhân vật vẫn đang nhịn thì mỗi lượt mô hình lại cho `hold`; lượt có đẩy thời gian mà không cho nữa thì coi như trở ngại đã hết, tự thả (lượt không đẩy thời gian thì vẫn giữ). Người chơi đánh dấu tay thì không chịu điều này. Rời cảnh không thả, đang nhịn ở hậu trường thì vẫn tích lũy (nhân vật rời cảnh không nhịn thì vẫn không tích lũy). Nhu cầu được miễn thì không nhịn được. Táo bón không phải đang nhịn: nhân vật có đi nhưng giải không sạch, xử lý theo tắc nghẽn của triệu chứng thai kỳ (tự chăm sóc ngoài ống kính cũng chiết khấu như vậy), và làm buồn đại tiện chịu được lâu hơn.
+- **Sự kiện hệ thống khi chịu tới cực hạn**: nhu cầu đang nhịn dừng ở “bùng” quá thời hạn thì hệ thống tự phán là xảy ra, viết thành phản ứng cơ thể không tự chủ (không phân biệt nhân vật do người chơi điều khiển và NPC): tiểu — mất kiểm soát, buồn tiểu giảm tám phần mười, mùi +20; đại tiện — mất kiểm soát, buồn đại tiện giảm tám phần mười, mùi +40; buồn ngủ — ngủ thiếp, buồn ngủ giảm một nửa; đói, khát — chóng mặt yếu sức, áp lực tinh thần +10; sữa — tràn ra, căng sữa giảm một nửa, mùi +10; cực tính phái sinh — cưỡng ép giải phóng (cực dương bạo tẩu, cực âm khô kiệt), cực tính giảm về trong 5, không đảo chiều, áp lực tinh thần +10; mùi, bầu bạn chỉ ra gợi ý. Sự kiện ghi vào `notify.secondly`. Tiểu, đại tiện, buồn ngủ, sữa, cực tính phái sinh sau khi không chịu nổi thì tự thả việc nhịn (cơ thể đã tự xử lý); chóng mặt vì đói, khát thì không giải đói giải khát, vẫn đang nhịn, còn dừng ở bùng thì tính giờ lại từ lúc đó. Quy tắc theo dõi viết rõ loại sự kiện này đã xảy ra, đừng cộng mục đó nữa, cũng đừng đánh dấu đang nhịn nữa. Trong thai kỳ mà chịu tới bùng thì vẫn trừ sức khỏe thai nhi.
+- **Chịu được bao lâu**: chuẩn (Nhân tộc, chưa mang thai) tiểu 1 giờ, đại tiện 3, buồn ngủ 4, đói khát 12, sữa 3, cực tính phái sinh 6, × sinh lực (cấp 1～7 ứng 0.7～1.3) ÷ nhịp chủng tộc (cực tính phái sinh đổi thành chia hệ số áp lực tinh thần) × nhẫn nhịn 1.5 × hệ số thai kỳ (thai thật tới chuyển dạ 1 − 0.4 × tỷ lệ áp lực tử cung, áp lực đầy còn sáu phần mười; tiền triệu và chuyển dạ thêm ×0.5) × sa tử cung (tiểu, từ độ II mỗi cấp bớt một phần mười) ÷ hệ số tích nhanh của mục đó × táo bón (đại tiện, 1 + độ nặng) × dao động ±20% (hạt giống nhân vật, cắt lần đẩy thế nào cũng như nhau), ít nhất 15 phút. Chịu tới cực hạn được kiểm tra theo đúng số phút: mỗi giờ một lần, khi đẩy xong (gồm lần đẩy chưa tới một giờ) kiểm tra thêm một lần. [getHoldMinutes](../../scripts/tools.js).
+- **Gợi ý sinh lý của tầng này và góc nhìn trần thuật**: mỗi lượt theo dõi xong thì tính sẵn, tuyến chính mỗi lần sinh đều gửi (`[本楼生理提示]`, nhãn “gợi ý sinh lý của tầng này”). Nhu cầu đang nhịn cứ lên một cấp (cao, đầy, bùng) thì cho một mục (“A đang nhịn tiểu (đang thi), rất khó chịu”), cùng cấp thì không lặp, giảm xuống dưới cao thì làm lại từ đầu; mấy mục của cùng một người, cùng một nguyên nhân thì gộp thành một (“A đang nhịn buồn tiểu, cơn đói, cơn khát (quen nhịn), rất khó chịu”); rời cảnh không nhắc, lượt trở lại thì bù một mục. Sự kiện hệ thống khi chịu tới cực hạn cũng vào đoạn này, mở đầu bằng “Vừa xảy ra:” (ví dụ “Vừa xảy ra: Tiểu Thố nhịn không nổi, tiểu ra”), prompt yêu cầu chính văn lượt này phải viết tới, viết thành phản ứng cơ thể không tự chủ, không được coi như chưa xảy ra hoặc đổi thành vẫn còn nhịn; chỉ cho một lần, nhân vật rời cảnh thì không đòi viết trong màn này (`notify.secondly` vẫn để cho mô hình theo dõi). Chế độ cân bằng cho thêm gợi ý thường ngày theo bảng trên. Gợi ý sinh lý của tầng này được chèn riêng trước tin nhắn gần nhất (độ sâu 1), trạng thái vẫn đặt ở chỗ sâu hơn; từ 1.7.6 [buildMainFlowCueBlock](../../scripts/prompts/rules.js) hỗ trợ thu gọn gợi ý đạo diễn theo `narrativePerspective`, ở góc nhìn nhân vật thì lọc thứ tự thai ẩn, việc định tính thai thật giả và điểm tên bạn thai rời cảnh. Mô hình chính có viết hay không vẫn tùy preset, có preset cấm quyết định hành động thay user, gặp nhân vật do người chơi đóng thì có thể tránh. Gợi ý sinh lý của tầng này và thời gian hồi đi theo bản chụp tầng, xóa tầng, sinh lại thì khôi phục về tầng đó. Trạng thái tuyến chính không mang notify (1.6.7), nhắc nhu cầu, sự kiện hệ thống và lệnh cấm đều do nó đưa.
+- **Gợi ý thai máy** (1.6.7): khi cảm nhận được thai máy và có mặt, gợi ý sinh lý của tầng này yêu cầu chính văn lượt này mang một nét thai máy (đơn thai “Thai máy: đứa bé trong bụng Giáp hôm nay hiếu động lạ thường, hay đá về bên phải (chính văn lượt này mang một nét thai máy, một câu là đủ)”, đa thai “Thai máy: trong bụng Giáp, thai cả hôm nay hiếu động lạ thường…”). Ưu tiên cốt truyện không cho; cân bằng chỉ cho khi có thai từ mức hiếu động, mỗi người mỗi ngày truyện tối đa một lần; nhập tâm thì chỉ cần không im lặng cả ngày là cho, mỗi người cách nhau ít nhất sáu giờ truyện, và toàn bộ cách nhau ít nhất 5 tầng, truyện nhảy thời gian cũng không đẩy ở mọi tầng. Nhiều người thì cùng tầng tối đa một dòng: người hiếu động nhất trước, bằng nhau thì cho người lâu nhất chưa nhắc, người khác để tầng sau. Người mẹ chưa biết mình mang thai (chưa có mức chăm sóc trước sinh) thì gợi ý ghi chú là viết theo cách hiểu của người đó thành đầy hơi, nhu động ruột. Phần giải thích đầu đoạn chỉ nói nhu cầu thì không đòi xử lý trong lượt này, dòng thai máy thì viết theo nó. Thời gian lần cho trước ghi ở `base.movementCueAt` (không gửi mô hình), thời gian hồi theo tầng của nhập tâm ghi trong đạo diễn trần thuật.
+- **Việc hệ thống đã kết toán** (1.6.7): những việc hệ thống tự kết toán khi đẩy thời gian mà truyện chưa viết tới cũng đi theo “Vừa xảy ra:”, chỉ cho một lần, có mặt mới cho (rời cảnh thì bỏ luôn, trở lại không bù), không xét mật độ miêu tả. Gồm: vỡ ối tự nhiên, sinh ra một thai trong chuyển dạ (gồm chuyển dạ bỗng tăng tốc), sẩy thai và tiêu biến do sức khỏe suy kiệt, xuất hiện dấu hiệu báo sinh (gồm sinh non), đi hết tiền triệu và chính thức vào sinh nở, kinh nguyệt tới theo chu kỳ; chuyển dạ bị kẹt (cùng một kiểu kẹt cho một lần, ghi ở `base.obstructionCued`), cơn co yếu đi rồi dừng trong sinh nở chân thực (dừng một đoạn cho một lần, ghi ở `base.laborStallCued`), nhau thai bong ra, áp lực tử cung quá cao (mỗi đợt một lần, chỉ viết cảm giác cơ thể co thắt, trĩu nặng), kết quả của thuốc phá thai và thuốc giục sinh (chưa sẩy mà giống đã sẩy thì ghi rõ nhân vật không biết), chuyển hóa phái sinh hoặc cơ thể tới giờ mới hoàn tất. Gợi ý không điểm tên cha của thai. Người mẹ chưa biết mình mang thai thì viết theo cách hiểu của người đó: sẩy thai ở tiền phôi kỳ viết thành “có kinh, muộn hơn bình thường, lượng cũng nhiều hơn một chút”, dấu hiệu báo sinh viết thành “bụng từng cơn co thắt, trĩu xuống, không hiểu chuyện gì xảy ra”. Việc truyện viết trước, theo dõi ghi sau (`bsChildbirth`, `bsAbortion`, vỡ ối do trợ sản) thì không cho, khỏi để mô hình chính viết lại lần nữa; gỡ lỗi và khởi phát ngoài sân khấu cũng không cho. Sự kiện xếp hàng lưu ở `base.narrativeEvents` (không gửi mô hình).
+- **Giới hạn** (1.6.7): việc hệ thống chưa kết toán thì chính văn không được viết trước thành đã xảy ra. Có mặt thì mỗi tầng cho một dòng “Giới hạn:”, không xét mật độ miêu tả: từ lâm bồn kỳ tới giai đoạn chuyển dạ 2 mà chưa vỡ ối thì “chưa vỡ ối: đừng viết vỡ ối, nước ối chảy ra”; lâm bồn kỳ, quá hạn, tiền triệu, giai đoạn chuyển dạ 1 thì “chưa tới giai đoạn chuyển dạ 2: đừng viết con ra qua đường sinh (sinh phẫu thuật như mổ bụng thì viết theo truyện)”; kỳ diên sản thì “sẽ không vỡ ối, cũng không khởi phát sinh nở”. Vốn viết ở trường thông báo, bên mô hình theo dõi vẫn kèm chỉ dẫn công cụ.
+- **Gợi ý cơn co** (1.6.7): trong tiền triệu và chuyển dạ, khi có mặt thì cho một dòng “Cơn co:”, viết nhịp và khoảng nghỉ, không chỉ viết đau (ví dụ pha tiềm tàng “cơn co bắt đầu đều, năm tới mười phút một cơn, mỗi cơn ba bốn mươi giây, mỏi lưng, bụng dưới co thắt; lúc nghỉ nói chuyện, đi lại, làm việc trong tay được”), cuối câu yêu cầu một nét là đủ, đừng viết đau cả đoạn. Mỗi giai đoạn đổi cảm giác khác nhau (co thắt, trĩu xuống, mỏi lưng, muốn rặn, cảm giác bỏng rát như bị nong ra); có đánh dấu đau thành khoái cảm thì ghi rõ nhân vật cảm nhận đau thành khoái cảm; tiền triệu mà chưa biết mình mang thai thì viết thành bụng co thắt, không hiểu chuyện gì. Hễ đổi giai đoạn là cho (cả ba mật độ đều cho); cân bằng mỗi 4 tầng, nhập tâm mỗi 2 tầng cho thêm một lần, ưu tiên cốt truyện chỉ cho khi đổi giai đoạn. Cùng tầng đã có “Vừa xảy ra” thì không chồng. Thời gian hồi ghi ở `base.laborCueKey`, `base.laborCueFloor` (không gửi mô hình).
+- **Gợi ý thay đổi cơ thể** (1.6.7): mô hình chính chỉ thấy vóc dáng và bụng bầu lúc này, không thấy là “đã đổi”. Trong thời gian mang thai (tiền phôi kỳ tới diên sản, kỳ thai giả) khi có mặt, so với tầng trước, vượt một cấp mới cho một dòng “Thay đổi cơ thể:”: bụng bầu lớn một cấp, cúp lớn một cấp, chữ của mông hoặc cân nặng lên một cấp, một trong bốn chỉ số của quần áo (che chắn, nâng đỡ, độ rộng, thuận tiện) vừa bị bụng bầu lấn át, triệu chứng thai kỳ mới xuất hiện (ốm nghén, tiểu nhiều lần, táo bón, lượng trữ sữa tăng v.v.). Chỉ cho hướng lớn lên, chật đi; đã thay quần áo, về mức còn dư rồi lại bị lấn át thì cho lại. Lần đầu chỉ ghi không cho (vừa mang thai, vừa nâng cấp thì không tuôn ra cả chuỗi); cân bằng, nhập tâm mới cho, ưu tiên cốt truyện không cho; rời cảnh không so, trở lại mới so. Cuối câu yêu cầu lượt này để nhân vật nhận ra một chỗ là đủ; chưa biết mình mang thai thì viết thành béo lên, quần áo co lại, bụng dạ không tốt. Bản chụp lần trước ghi ở `base.bodyCueSnapshot` (không gửi mô hình).
+- **Nhân vật do người chơi đóng theo cùng quy tắc với NPC**: nhân vật do người chơi điều khiển cũng tự chăm sóc, đang nhịn, không chịu nổi; người chơi cố chịu trong truyện chỉ khiến mô hình theo dõi gia hạn đang nhịn mỗi lượt, không kéo dài thời gian chịu được, tới hạn vẫn không chịu nổi (giống chuyển dạ, truyện có thể kéo, tới lúc thì hệ thống vẫn kết toán). Tên đăng ký phải giống tên persona của SillyTavern, nếu không mô hình chính sẽ coi persona và nhân vật đã đăng ký là hai người.
 
-## 心理、互動和經歷
+## Tâm lý, tương tác và trải nghiệm
 
-心理只在使用者啟用推演後存在。月經側為掌控／欲望／自主，妊娠側為母職信心／接受度／社會展現；四個旧旗標及认知數值軸已撤除。只初始化当前侧三軸与六階段角色解释，转侧重新推演，產後恢復暫停；未知值為 null，不補成 0 或接受變化。1.3.0 起沒有獨立的心理工具：心理變化掛在認知紀錄上，`bsRecordExperience` 的 `cognition` 附 `psychology`，每軸給程度（輕微 2、明顯 5、嚴重 10 點，方向看 increase／decrease），只能動當前這一側的三軸，同一軸同一個故事日只算一次；效果記在那一條認知上，追蹤頁的認知卡片顯示「心理：接受 +5」。接受度（`acceptance`）只看她想不想要這次懷孕，從抗拒、猶豫到接受、期待；她和胎兒之間的親近疏離是胎兒親和度，由 `bsFetalEvent` 記，兩者分開。改變一定附帶原因，也不再每輪隨手微調。[套用](../../scripts/tools.js)。[欄位定義](../../scripts/registry_psy_config.js)、[生命週期与紀錄](reproductive-tracking.md)。
+Tâm lý chỉ tồn tại sau khi người dùng bật suy diễn. Phía kinh nguyệt là kiểm soát / dục vọng / tự chủ, phía thai kỳ là lòng tin làm mẹ / độ chấp nhận / thể hiện xã hội; bốn cờ cũ và trục trị số nhận thức đã bỏ. Chỉ khởi tạo ba trục của phía hiện tại và giải thích của nhân vật cho sáu giai đoạn, đổi phía thì suy diễn lại, hồi phục hậu sản thì tạm dừng; giá trị chưa rõ là null, không bù thành 0 hay nhận thay đổi. Từ 1.3.0 không có công cụ tâm lý riêng: thay đổi tâm lý gắn trên ghi chép nhận thức, `cognition` của `bsRecordExperience` kèm `psychology`, mỗi trục cho mức độ (nhẹ 2, rõ 5, nặng 10 điểm, hướng xem increase / decrease), chỉ động được ba trục của phía hiện tại, cùng trục cùng ngày truyện chỉ tính một lần; hiệu quả ghi trên mục nhận thức đó, thẻ nhận thức ở trang Theo dõi hiển thị “Tâm lý: chấp nhận +5”. Độ chấp nhận (`acceptance`) chỉ xét nhân vật có muốn lần mang thai này không, từ kháng cự, do dự tới chấp nhận, mong đợi; gần gũi xa cách giữa mẹ và thai là độ thân thiết của thai, do `bsFetalEvent` ghi, hai thứ tách nhau. Thay đổi nhất định kèm nguyên nhân, cũng không tiện tay tinh chỉnh mỗi lượt nữa. [Áp dụng](../../scripts/tools.js). [Định nghĩa trường](../../scripts/registry_psy_config.js), [vòng đời và ghi chép](reproductive-tracking.md).
 
-`bsFetalEvent` 記母胎親近、疏離（改親近度，限制在 -50 至 50），以及傷害與照料（改胎兒健康），以故事日防刷，見[胎兒事件](pregnancy-and-labor.md#胎兒事件)。畫面上的親近詞取自母胎親近度。[事件實作](../../scripts/tools.js)、[呈現函式](../../scripts/uterus_render.js)。
+`bsFetalEvent` ghi mẹ thai gần gũi, xa cách (đổi độ thân thiết, giới hạn từ -50 tới 50), cùng tổn hại và chăm sóc (đổi sức khỏe thai nhi), chống lặp theo ngày truyện, xem [sự kiện thai nhi](pregnancy-and-labor.md#sự-kiện-thai-nhi). Từ chỉ sự thân gần trên màn hình lấy từ độ thân thiết mẹ - thai. [Phần cài đặt sự kiện](../../scripts/tools.js), [hàm trình bày](../../scripts/uterus_render.js).
 
-多胎之間的互踢、推擠、依偎由 `bsAssistFetalPosition` 的 `action=sibling` 處理，每個角色每故事小時可用一次。踢可讓對方偏轉，推擠可讓能自由活動的相鄰胎兒換位。1.7.1 起，產兆前驅前共用器官的胎兒還可能藉踢或推擠搶份額，依偎會拉近份額。各有器官時，相鄰推擠可壓住對方器官；推回去或依偎可解壓。手足互動另可留下胎兒記憶。鏡頭外取樣跟隨 `routine` 開關。[手足搶食與敲器官](pregnancy-and-labor.md#手足搶食與敲器官)、[胎兒記憶](pregnancy-and-labor.md#胎兒記憶)、[兩胎互動](../../scripts/tools.js)。
+Việc đá nhau, chen đẩy, nép vào nhau khi đa thai do `action=sibling` của `bsAssistFetalPosition` xử lý, mỗi nhân vật mỗi giờ truyện dùng được một lần. Đá có thể làm đối phương lệch, chen đẩy có thể làm thai liền kề còn cử động tự do đổi chỗ. Từ 1.7.1, trước tiền triệu chuyển dạ các thai dùng chung cơ quan còn có thể giành phần bằng đá hoặc chen đẩy, nép vào nhau sẽ kéo gần phần chia. Khi mỗi thai có cơ quan riêng, chen đẩy liền kề có thể đè cơ quan đối phương; đẩy lại hoặc nép vào nhau thì giải ép. Tương tác anh em còn có thể để lại ký ức thai nhi. Lấy mẫu ngoài ống kính đi theo công tắc `routine`. [Anh em giành ăn và gõ cơ quan](pregnancy-and-labor.md#anh-em-giành-ăn-và-gõ-cơ-quan), [ký ức thai nhi](pregnancy-and-labor.md#ký-ức-thai-nhi), [tương tác hai thai](../../scripts/tools.js).
 
-`experience` 保存初次／近期性伴、獨立的交往与婚姻名單及後臺懷孕／生產／損失次數。`bsRecordExperience` 以必填 `female/action/time` 定位角色與分支：1.7.6 起移除新模型的 `prenatalCare`、`transform`、`physiology`（改由 `bsReproductiveCare target=policy` 與 `bsPhysiology` 承接），保留 `cognition`（含 `belief` 局部更新與 `psychology` 變化）、關係、`child`、`claim` 與 `companion`。純檢查另走 `bsReproductiveExam`（寫入 `profile.lastExam` 的 `checkup` 與 GM 對照 `truth`，不擲骰、不自動改認知、無健康增益）。胎兒與子女的 `selectedFather` 是角色自己心裡認定的父親，對外說法寫在白描紀錄裡（`action=claim` 記錄並追加），`fathers` 仍是實際遺傳來源。[工具參考](tool-reference.md)、[詳細機制](reproductive-tracking.md)。
+`experience` lưu bạn tình lần đầu / gần đây, danh sách hẹn hò và hôn nhân độc lập cùng số lần mang thai / sinh / tổn thất ở hậu trường. `bsRecordExperience` dùng `female/action/time` bắt buộc để định vị nhân vật và nhánh: từ 1.7.6 gỡ `prenatalCare`, `transform`, `physiology` khỏi mô hình mới (đổi sang `bsReproductiveCare target=policy` và `bsPhysiology` tiếp nhận), giữ `cognition` (gồm cập nhật từng phần `belief` và thay đổi `psychology`), quan hệ, `child`, `claim` và `companion`. Kiểm tra thuần túy đi riêng `bsReproductiveExam` (ghi `checkup` và `truth` đối chiếu GM vào `profile.lastExam`, không gieo xúc xắc, không tự đổi nhận thức, không tăng sức khỏe). `selectedFather` của thai và con là người cha nhân vật nhận định trong lòng, lời nói ra ngoài viết trong ghi chép bạch miêu (`action=claim` ghi và thêm), `fathers` vẫn là nguồn di truyền thực. [Tham khảo công cụ](tool-reference.md), [cơ chế chi tiết](reproductive-tracking.md).
 
-1.7.6 心情頁將認知區塊清楚分為四段（[cognition_view.js](../../scripts/cognition_view.js)）：**本人認知現況**（呈現 `profile.belief` 的懷孕確信度、陳舊標記 `stale`、主觀數值／文字與主觀胎兒清單，並標出已關聯／未關聯與假孕 GM 階段提示）、**最新產檢（GM 對照）**（分列 `checkup` 診察經過與 `truth` GM 客觀對照，標明不代表任何人知情）、**本人認知滾動歷史**（跨週期永久滾動的 `cognitionRecords` 時間軸與 `cognitionEarlier` 摘要，摘要僅由同角色 `cognition` 原文整理，不從胎兒事件、出生紀錄或 GM 旁白補寫），以及**跨人懷孕認知（只讀）**（直接讀取完整保存的 `chatState.pregnancyViews`，分為「對別人的看法」與「別人對她的看法」，每方向附可折疊的方向歷史與更早摘要；嚴格按姓名精確比對避免同名片段串號，不受提示詞 20 筆截斷，離場參與者與純精方均附徽章完整保留）。純精方單頁亦唯讀呈現「對他人的懷孕看法（只讀）」（扶她改於卵方心情頁檢視）。認知時間軸每筆標題預設折疊，點擊展開內容；刷新與切頁保留手動開合狀態，新追加紀錄預設折疊。
+Trang Tâm trạng của 1.7.6 chia rõ khối nhận thức thành bốn đoạn ([cognition_view.js](../../scripts/cognition_view.js)): **hiện trạng nhận thức của bản thân** (trình bày độ tin chắc về việc mang thai trong `profile.belief`, dấu lỗi thời `stale`, trị số / chữ chủ quan và danh sách thai chủ quan, đồng thời ghi đã liên kết / chưa liên kết và gợi ý giai đoạn thai giả cho GM), **khám thai mới nhất (đối chiếu GM)** (tách riêng `checkup` diễn biến thăm khám và `truth` đối chiếu khách quan của GM, ghi rõ không có nghĩa là ai biết), **lịch sử cuộn nhận thức của bản thân** (trục thời gian `cognitionRecords` cuộn vĩnh viễn qua các chu kỳ và tóm tắt `cognitionEarlier`, tóm tắt chỉ chỉnh lý từ nguyên văn `cognition` của cùng nhân vật, không viết bù từ sự kiện thai nhi, hồ sơ sinh hay lời dẫn GM), và **nhận thức chéo về thai kỳ (chỉ đọc)** (đọc thẳng `chatState.pregnancyViews` lưu đầy đủ, chia “suy nghĩ về người khác” và “người khác nghĩ về nhân vật này”, mỗi hướng kèm lịch sử hướng gấp lại được và tóm tắt sớm hơn; so khớp nghiêm ngặt theo đúng tên để tránh lẫn mảnh tên trùng, không bị cắt ở 20 mục của prompt, người rời cảnh và thuần Tinh phương đều kèm huy hiệu và giữ đầy đủ). Trang riêng của thuần Tinh phương cũng trình bày chỉ đọc “Nhận định về thai kỳ của người khác (chỉ đọc)” (futanari thì xem ở trang Tâm trạng của Noãn phương). Tiêu đề từng mục trên trục thời gian nhận thức mặc định gấp, bấm để mở nội dung; làm mới và chuyển trang giữ trạng thái đóng mở tay, ghi chép mới thêm mặc định gấp.
 
-`bsWriteDiary` 追加角色主觀日記；工具定義要求同一角色每故事日最多一篇，日期標題需是故事日期而非時刻。日記是模型產生的敘述記錄，不參與時間或生理公式。[定義](../../scripts/prompts/tool_definitions.js)、[實作](../../scripts/tools.js)。
+`bsWriteDiary` thêm nhật ký chủ quan của nhân vật; định nghĩa công cụ yêu cầu cùng nhân vật mỗi ngày truyện tối đa một bài, tiêu đề ngày phải là ngày truyện chứ không phải giờ. Nhật ký là ghi chép trần thuật do mô hình sinh, không tham gia công thức thời gian hay sinh lý. [Định nghĩa](../../scripts/prompts/tool_definitions.js), [phần cài đặt](../../scripts/tools.js).
 
-## 技能與天賦
+## Kỹ năng và thiên phú
 
-技能目錄是聊天共用的定義，角色各自保存技能、天賦與歷史。技能最高 10 級、天賦最高 5 級，歷史最多保留 100 筆；技能經驗門檻及升級由 [skill_config.js](../../scripts/skill_config.js)計算。`bsTrainSkill` 的 `define` 建立新定義（同名重用）；`bsTrainSkill` 須有原因和整數技能經驗，尚未覺醒的技能還須 `awaken=true`。LLM 工具不能直接修改角色天賦。孕中期至部分產程階段，訓練可依隨機選中的已著床胎兒親近度，將正或負的經驗傳至其天賦。[定義工具](../../scripts/tools.js)、[訓練工具](../../scripts/tools.js)。初始化時也可由角色卡推論初始技能與天賦，[註冊子流程](../../scripts/registry.js)。
+Danh mục kỹ năng là định nghĩa dùng chung trong cuộc trò chuyện, mỗi nhân vật lưu riêng kỹ năng, thiên phú và lịch sử. Kỹ năng cao nhất cấp 10, thiên phú cao nhất cấp 5, lịch sử giữ tối đa 100 mục; ngưỡng kinh nghiệm và lên cấp do [skill_config.js](../../scripts/skill_config.js) tính. `define` của `bsTrainSkill` lập định nghĩa mới (trùng tên thì dùng lại); `bsTrainSkill` phải có nguyên nhân và kinh nghiệm kỹ năng nguyên, kỹ năng chưa thức tỉnh còn phải `awaken=true`. Công cụ LLM không thể sửa trực tiếp thiên phú nhân vật. Từ thai kỳ giữa tới một phần giai đoạn chuyển dạ, huấn luyện có thể truyền kinh nghiệm dương hoặc âm vào thiên phú của một thai đã làm tổ được chọn ngẫu nhiên, tùy độ thân thiết của thai đó. [Công cụ định nghĩa](../../scripts/tools.js), [công cụ huấn luyện](../../scripts/tools.js). Khi khởi tạo cũng suy luận được kỹ năng và thiên phú ban đầu từ thẻ nhân vật, [quy trình con của đăng ký](../../scripts/registry.js).
 
-## 身材與體重藥
+## Vóc dáng và thuốc cân nặng
 
-劇情寫到服用增重藥或減重藥時，用 `bsReproductiveIntervention` 記用藥，對應效果為 `gain`、`lose`。推進時間會自動結算，無須再用 `bsGrowBody` 重記身材變化。角色尚未察覺懷孕、但劇情已服用減重藥時，也照常記用藥，胎兒那一份由系統判定。只有精方檔案的角色服用沒有作用。[工具與提示](../../scripts/prompts/tool_definitions.js)、[身材提示](../../scripts/prompts/rules.js)。
+Khi truyện viết uống thuốc tăng cân hoặc giảm cân, dùng `bsReproductiveIntervention` ghi việc dùng thuốc, hiệu ứng tương ứng là `gain`, `lose`. Đẩy thời gian sẽ tự kết toán, không cần dùng `bsGrowBody` ghi lại thay đổi vóc dáng. Nhân vật chưa nhận ra mình mang thai nhưng truyện đã uống thuốc giảm cân thì vẫn ghi dùng thuốc như thường, phần của thai do hệ thống phán. Nhân vật chỉ có hồ sơ Tinh phương uống thì không tác dụng. [Công cụ và gợi ý](../../scripts/prompts/tool_definitions.js), [gợi ý vóc dáng](../../scripts/prompts/rules.js).
 
-`applyBodyWeightDrugs` 在每段時間推進尾端、清除到期藥效前呼叫。它透過 `bodyWeightDrugDose` 計算藥效與本段經過時間重疊的部分，按故事日換算。相同效果的藥效有重疊時，每一刻只取最強的一筆。增重與減重分別計量，再依方向加減。[劑量常數與重疊計算](../../scripts/repro_effects.js)、[時間結算](../../scripts/tools.js)。
+`applyBodyWeightDrugs` được gọi ở cuối mỗi đoạn đẩy thời gian, trước khi dọn thuốc hết hạn. Nó dùng `bodyWeightDrugDose` tính phần hiệu lực thuốc trùng với thời gian đã qua của đoạn này, quy đổi theo ngày truyện. Khi thuốc cùng hiệu ứng trùng nhau thì mỗi thời điểm chỉ lấy một liều mạnh nhất. Tăng cân và giảm cân đo riêng, rồi cộng trừ theo hướng. [Hằng số liều và tính phần trùng](../../scripts/repro_effects.js), [kết toán thời gian](../../scripts/tools.js).
 
-| 每故事日的全額效果 | 輕 | 一般 | 強 |
+| Hiệu quả toàn phần mỗi ngày truyện | Nhẹ | Thường | Mạnh |
 |---|---:|---:|---:|
-| 母體的 `base.build` 變化量 | ±0.1 | ±0.2 | ±0.4 |
-| 胎重乘數 | `e^(±0.004)` | `e^(±0.008)` | `e^(±0.015)` |
+| Lượng thay đổi `base.build` của mẹ | ±0.1 | ±0.2 | ±0.4 |
+| Số nhân cân nặng thai | `e^(±0.004)` | `e^(±0.008)` | `e^(±0.015)` |
 
-增重取正號，減重取負號。`base.build` 是 0～100 的體重基準量表，整個孕期的自然增重基準約 8 點。藥效對胎重的變化乘入每一胎的 `weight`，結果夾在 0.33～3。
+Tăng cân lấy dấu dương, giảm cân lấy dấu âm. `base.build` là thang chuẩn cân nặng 0～100, chuẩn tăng cân tự nhiên của cả thai kỳ khoảng 8 điểm. Thay đổi của thuốc lên cân nặng thai được nhân vào `weight` của từng thai, kết quả kẹp trong 0.33～3.
 
-未孕、假孕、尚未著床或產後，藥效全給母體。真妊娠、產兆前驅與產程中有已著床胎兒時，依[本胎 α](pregnancy-and-labor.md#母體傾向與本胎-α) 分配。令 `h = getMaternalShare(α) ÷ 2`，母體的份額乘體重變化量，每個已著床胎兒則以胎兒份額乘指數中的變化量。
+Chưa mang thai, thai giả, chưa làm tổ hoặc sau sinh thì thuốc dồn hết cho mẹ. Trong thai kỳ thật, tiền triệu và chuyển dạ mà có thai đã làm tổ thì phân bổ theo [α của thai này](pregnancy-and-labor.md#khuynh-hướng-về-mẹ-và-α-của-thai-này). Đặt `h = getMaternalShare(α) ÷ 2`, phần của mẹ nhân vào lượng thay đổi cân nặng, mỗi thai đã làm tổ thì lấy phần của thai nhân vào lượng thay đổi trong số mũ.
 
-| 效果 | 母體份額 | 每胎套用的份額 |
+| Hiệu ứng | Phần của mẹ | Phần áp cho mỗi thai |
 |---|---:|---:|
-| 增重 | `h` | `1 − h` |
-| 減重 | `1 − h` | `h` |
+| Tăng cân | `h` | `1 − h` |
+| Giảm cân | `1 − h` | `h` |
 
-平衡時兩邊各半。極度偏養母時，母體拿 87.5% 的增重藥效和 12.5% 的減重藥效；極度偏養寶時反過來。[母體份額](../../scripts/maternal_body.js)、[體重藥結算](../../scripts/tools.js)。
+Cân bằng thì mỗi bên một nửa. Thiên dưỡng mẫu cực độ thì mẹ nhận 87.5% hiệu lực thuốc tăng cân và 12.5% hiệu lực thuốc giảm cân; thiên dưỡng thai cực độ thì ngược lại. [Phần của mẹ](../../scripts/maternal_body.js), [kết toán thuốc cân nặng](../../scripts/tools.js).
 
-## 衣櫃、服裝和描述
+## Tủ đồ, trang phục và mô tả
 
-衣櫃保存長期物件；`outfit` 保存目前主服、配件、臨時衣物及穿著狀態。衣物有遮蔽、支撐、容納、方便四維度，主服與配件另有各自的欄位規則。[欄位及正規化](../../scripts/wardrobe_config.js)。`bsAddWardrobeItem`、`bsChangeOutfit`（含 `discardItemIds` 刪衣物）改變資料；懷孕和產後穿著壓力依身體狀態與衣物尺寸計算，供 PDA 顯示。[衣物工具](../../scripts/tools.js)、[穿著壓力](../../scripts/tools.js)。
+Tủ đồ lưu vật phẩm lâu dài; `outfit` lưu đồ chính, phụ kiện hiện tại, quần áo tạm thời và trạng thái mặc. Quần áo có bốn chiều che chắn, nâng đỡ, độ rộng, thuận tiện, đồ chính và phụ kiện có quy tắc trường riêng. [Trường và chuẩn hóa](../../scripts/wardrobe_config.js). `bsAddWardrobeItem`, `bsChangeOutfit` (gồm `discardItemIds` xóa quần áo) đổi dữ liệu; áp lực mặc đồ khi mang thai và sau sinh tính theo trạng thái cơ thể và cỡ quần áo, để PDA hiển thị. [Công cụ quần áo](../../scripts/tools.js), [áp lực mặc đồ](../../scripts/tools.js).
 
-`descriptions.normalDescription` 與 `pregnantDescription` 是角色狀態文字，各自存成有序陣列 `[{ name, value, updatedAt }]`：陣列順序即欄位順序，`updatedAt` 是該欄最後更新或確認時的系統時鐘（`minutesPassed`）。送給模型時轉成以欄位名為鍵的物件 `{ "欄位名": "內容" }`，不帶時間戳；超過一天（遊戲時間）沒更新的欄位另列在 `staleDescriptionFields`，追蹤提示的「descriptions 待確認」段逐人點名，主線看不到這份點名。描述規則裡欄位名前加 `*` 的是即時狀態（預設卵方「状态」「表情」「行动」，孕態「动作」「反应」，精方「行动」）：每輪追蹤提示的「即时字段」段列出在場角色各自有的 `*` 欄位，提醒新訊息裡有變化就更新、沒變不必照抄；給註冊模型看的規則會拿掉 `*`。1.2.0 以前沒改過的卵方預設規則會自動換成帶 `*` 的新預設，改過的不動。追蹤頁滑鼠停在描述欄位上會顯示該欄多久前（遊戲時間）更新，超過一天的另註明會被點名。描述本身不是生理數值的計算來源。[合併與過期](../../scripts/descriptions.js)、[追蹤狀態投影](../../scripts/tracker.js)。1.1.4 以前的「欄名|內容;;」字串在載入時遷移成陣列，切不出欄位名的段落整段收進「未分類」，時間戳記為遷移當下，不會一升級就全部被點名。[存檔遷移](../../scripts/state_migration.js)。
+`descriptions.normalDescription` và `pregnantDescription` là chữ mô tả trạng thái nhân vật, mỗi cái lưu thành mảng có thứ tự `[{ name, value, updatedAt }]`: thứ tự mảng là thứ tự trường, `updatedAt` là đồng hồ hệ thống (`minutesPassed`) khi trường đó cập nhật hoặc xác nhận lần cuối. Khi gửi mô hình thì chuyển thành đối tượng lấy tên trường làm khóa `{ "tên trường": "nội dung" }`, không mang dấu thời gian; trường quá một ngày (thời gian trò chơi) chưa cập nhật được liệt kê riêng ở `staleDescriptionFields`, đoạn “descriptions chờ xác nhận” trong prompt theo dõi điểm danh từng người, tuyến chính không thấy phần điểm danh này. Trong quy tắc mô tả, trước tên trường có `*` là trạng thái tức thời (mặc định Noãn phương “trạng thái”, “biểu cảm”, “hành động”, thai thái “động tác”, “phản ứng”, Tinh phương “hành động”): mỗi lượt đoạn “trường tức thời” trong prompt theo dõi liệt kê các trường `*` mà từng nhân vật có mặt sở hữu, nhắc rằng tin nhắn mới có thay đổi thì cập nhật, không đổi thì khỏi chép lại; quy tắc cho mô hình đăng ký xem thì bỏ `*`. Quy tắc mặc định của Noãn phương trước 1.2.0 chưa sửa thì tự đổi sang mặc định mới có `*`, đã sửa thì không động. Ở trang Theo dõi, dừng chuột trên trường mô tả sẽ hiện trường đó cập nhật cách đây bao lâu (thời gian trò chơi), quá một ngày thì ghi thêm là sẽ bị điểm danh. Bản thân mô tả không phải nguồn tính trị số sinh lý. [Gộp và quá hạn](../../scripts/descriptions.js), [bản chiếu trạng thái theo dõi](../../scripts/tracker.js). Chuỗi “tên trường|nội dung;;” trước 1.1.4 được chuyển thành mảng khi nạp, đoạn không tách được tên trường thì thu cả đoạn vào “chưa phân loại”, dấu thời gian ghi là lúc chuyển đổi, không để vừa nâng cấp đã bị điểm danh hết. [Chuyển đổi bản lưu](../../scripts/state_migration.js).

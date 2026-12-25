@@ -1,640 +1,638 @@
-# 妊娠、供養與分娩
+# Thai kỳ, nuôi dưỡng và sinh nở
 
-[返回機制索引](README.md)
+[Về mục lục cơ chế](README.md)
 
-## 有效孕日與生理負擔
+## Ngày thai hữu hiệu và gánh nặng sinh lý
 
-孕期的實際天數 `pregnantDays` 每次加 `deltaDays`，`effectivePregnantDays` 則加 `deltaDays × gestationEffectiveSpeed`。有效速度是種族速度 × 個體倍率 × 狀態倍率，最高 280（一天懷滿）；也可以直接指定目標孕期天數。倍率 0 代表凍結，不推進，見[身體變速](#身體變速)。階段按有效孕日（產科孕日，從末次月經起算，著床時已約 20 日）劃分，基準長度依《婦產科學》第 9 版，依序為胚前期 35（未滿 5 週，1.6.6 從孕早期切出，與臨產期對稱）、孕早期 63（5～14 週）、孕中期 98（14～27 週 6 天）、孕晚期 63（到 37 週足月）、臨產期 35 日（37～42 週，40 週預產期落在其中），滿 42 週才進逾期。胎兒成長、胎量與孕肚大小的「足月＝1」以 280 日預產期為準，不隨臨產期長度變動。[階段常數](../../scripts/stage_config.js)、[時間分支](../../scripts/tools.js)、[速度計算](../../scripts/state.js)。因有產科孕日偏移和速度修飾，畫面上的實際孕日不能直接當成階段門檻。
+Số ngày thực tế của thai kỳ `pregnantDays` mỗi lần cộng `deltaDays`, còn `effectivePregnantDays` thì cộng `deltaDays × gestationEffectiveSpeed`. Tốc độ hữu hiệu là tốc độ chủng tộc × bội số cá thể × bội số trạng thái, cao nhất 280 (một ngày mang đủ tháng); cũng có thể chỉ định thẳng số ngày thai kỳ mục tiêu. Bội số 0 là đóng băng, không tiến, xem [biến tốc cơ thể](#biến-tốc-cơ-thể). Giai đoạn chia theo ngày thai hữu hiệu (ngày thai sản khoa, tính từ kỳ kinh cuối, lúc làm tổ đã khoảng ngày 20), độ dài chuẩn theo “Phụ sản khoa học” bản 9, lần lượt là tiền phôi kỳ 35 (chưa đủ 5 tuần, 1.6.6 cắt ra từ thai kỳ đầu, đối xứng với lâm bồn kỳ), thai kỳ đầu 63 (5～14 tuần), thai kỳ giữa 98 (14～27 tuần 6 ngày), thai kỳ cuối 63 (tới 37 tuần đủ tháng), lâm bồn kỳ 35 ngày (37～42 tuần, ngày dự sinh 40 tuần nằm trong đó), đủ 42 tuần mới vào quá hạn. “Đủ tháng = 1” của việc thai lớn lên, lượng thai và độ lớn bụng bầu lấy ngày dự sinh 280 ngày làm chuẩn, không đổi theo độ dài lâm bồn kỳ. [Hằng số giai đoạn](../../scripts/stage_config.js), [nhánh thời gian](../../scripts/tools.js), [phép tính tốc độ](../../scripts/state.js). Vì có độ lệch của ngày thai sản khoa và chỉnh tốc độ, ngày thai thực tế trên màn hình không thể coi thẳng là ngưỡng giai đoạn.
 
-孕期會保存承載者原本的部分 `bio` 數值，再依胎兒種族、胎數、胎重與修飾器計算臨時生理值。`breedTolerance` 的孕期值取**承載者原值 × 胎數修正**，結果夾在 0.1～100。胎數修正為 `max(0.6, 1 − max(0, 胎數 − 正常窩數) × 0.04)`，正常窩數用承載者種族與血統的 `getNormalLitterSize`，四捨五入且至少為 1。人類從第 2 胎起折減，多產物種只在超過自己的正常窩數時折減。胎兒種族決定孕速與生產難度：混血多胎時孕速取**最慢那一胎**（母體要懷到最慢的胎兒長好，快的胎兒只是多待；胎兒大小按孕程進度計，不會因此異常長大），分娩難度取各胎平均 × 胎數修正（每多一胎 +8%）。妊娠結束後還原原值。[套用／還原孕期生理](../../scripts/tools.js)。調整後的 `bio.breedTolerance` 也用於[胎兒負擔](#胎兒負擔)與[外力承受](#外力的三層結算)，症狀透過胎兒負擔讀到折減後的效果。[正常窩數](../../scripts/race_config.js)。
+Trong thai kỳ, một phần trị số `bio` vốn có của người mang được lưu lại, rồi tính giá trị sinh lý tạm thời theo chủng tộc thai, số thai, cân nặng thai và các hệ số chỉnh. Giá trị thai kỳ của `breedTolerance` lấy **giá trị gốc của người mang × chỉnh theo số thai**, kết quả kẹp trong 0.1～100. Chỉnh theo số thai là `max(0.6, 1 − max(0, số thai − số lứa bình thường) × 0.04)`, số lứa bình thường dùng `getNormalLitterSize` của chủng tộc và huyết thống người mang, làm tròn và ít nhất là 1. Nhân tộc bị giảm từ thai thứ 2, chủng tộc đa sản chỉ giảm khi vượt số lứa bình thường của mình. Chủng tộc của thai quyết định tốc độ thai và độ khó sinh: đa thai lai thì tốc độ thai lấy **thai chậm nhất** (người mẹ phải mang tới khi thai chậm nhất lớn đủ, thai nhanh chỉ ở thêm; độ lớn của thai tính theo tiến độ thai kỳ, không vì vậy mà lớn bất thường), độ khó sinh lấy trung bình các thai × chỉnh theo số thai (thêm mỗi thai +8%). Hết thai kỳ thì trả giá trị gốc. [Áp dụng / hoàn nguyên sinh lý thai kỳ](../../scripts/tools.js). `bio.breedTolerance` sau khi chỉnh cũng dùng cho [gánh nặng thai nhi](#gánh-nặng-thai-nhi) và [chịu ngoại lực](#kết-toán-ba-tầng-của-ngoại-lực), triệu chứng đọc hiệu quả đã giảm qua gánh nặng thai nhi. [Số lứa bình thường](../../scripts/race_config.js).
 
-### 身體變速
+### Biến tốc cơ thể
 
-1.7.6 起，每個角色有三條互不影響的速度軸。種族設定不動，預設都是 1。[規則](../../scripts/speed_states.js)、[結算](../../scripts/tools.js)。
+Từ 1.7.6, mỗi nhân vật có ba trục tốc độ không ảnh hưởng nhau. Thiết lập chủng tộc không động tới, mặc định đều là 1. [Quy tắc](../../scripts/speed_states.js), [kết toán](../../scripts/tools.js).
 
-| 軸 | 影響 | 上限 | ×0 |
+| Trục | Ảnh hưởng | Giới hạn | ×0 |
 |---|---|---|---|
-| 妊娠 | 有效孕日與胎兒發育 | 有效孕速 280 倍 | 發育停住，實際孕日與著床等待照走 |
-| 分娩 | 產兆前驅、三個產程、產後恢復 | 24 | 三段都停住 |
-| 需求 | 餓、渴、尿、便、睏、臭、乳意、衍生極性的自然累積 | 10 | 不再累積，已有的留著 |
+| Thai kỳ | Ngày thai hữu hiệu và sự phát triển của thai | Tốc độ thai hữu hiệu 280 lần | Phát triển dừng, ngày thai thực tế và thời gian đợi làm tổ vẫn chạy |
+| Sinh nở | Tiền triệu chuyển dạ, ba giai đoạn chuyển dạ, hồi phục hậu sản | 24 | Cả ba đoạn đều dừng |
+| Nhu cầu | Tích lũy tự nhiên của đói, khát, tiểu, đại tiện, buồn ngủ, mùi, căng sữa, cực tính phái sinh | 10 | Không tích lũy nữa, phần đã có giữ lại |
 
-- **怎麼乘**：每一軸是「種族 × 個體倍率 × 所有狀態」，乘完才限幅。陪伴、忍耐時限、情壓等四項基礎值不受影響；手動處置與工具加減照原量。
-- **目標孕期天數**：直接寫整個孕期幾天，範圍 1～9333，速度 ＝ 280 ÷ 天數（1 天 280 倍、7 天 40 倍、三年六個月約 0.22 倍）。它取代「種族 × 個體倍率」，其他狀態的倍率照乘。有好幾筆時，玩家的優先，同一來源以最後指定的為準；解除後回到前一筆。只換算妊娠，不動分娩與需求。
-- **具名狀態** `profile.speedStates`：名稱、原因、三軸倍率或目標天數、來源（玩家／模型）與期限，最多 12 個，同名就是修改。期限有長期、本次妊娠（到產後恢復與回歸期結束）、限時（故事時數）、條件（寫明解除條件，由劇情確認，系統不自己解除）。
-- **到期**：一次推進中途到期時，系統在到期那一刻切段，前後各照當時的速度算。結束後不補算停住的那段。
-- **誰能改**：追蹤模型用 `bsPhysiology` 的 `state`，要有劇情、世界觀或設定的依據，只因懷孕、疲倦、需求高或入夜不算。玩家在追蹤頁概覽的「調適」設定個體倍率與狀態；玩家設的狀態模型不能改也不能解除。註冊頁的「身體變速」也能先填。
-- **提示詞**：只送整理過的 `physiology`（目前合計與逐條說明），內部欄位不送。敘事導演在速度變動時提一次。飛棍失磁、蜂鳥蟄伏的百科範例只給追蹤模型參考，不會自動觸發。
-- 舊檔與快照沒有這些欄位時等同 1。以前「種族 × 倍率」超過 30 被夾住的舊檔，現在會照實際倍率跑，比以前快。
+- **Nhân thế nào**: mỗi trục là “chủng tộc × bội số cá thể × mọi trạng thái”, nhân xong mới kẹp biên. Bầu bạn, thời hạn nhịn, bốn giá trị cơ bản như áp lực tinh thần không bị ảnh hưởng; xử lý tay và tăng giảm bằng công cụ theo lượng gốc.
+- **Số ngày thai kỳ mục tiêu**: viết thẳng cả thai kỳ bao nhiêu ngày, phạm vi 1～9333, tốc độ = 280 ÷ số ngày (1 ngày là 280 lần, 7 ngày 40 lần, ba năm sáu tháng khoảng 0.22 lần). Nó thay “chủng tộc × bội số cá thể”, bội số của trạng thái khác vẫn nhân. Có nhiều mục thì mục của người chơi được ưu tiên, cùng nguồn thì theo mục chỉ định sau cùng; gỡ bỏ thì về mục trước. Chỉ quy đổi thai kỳ, không động sinh nở và nhu cầu.
+- **Trạng thái có tên** `profile.speedStates`: tên, nguyên nhân, bội số ba trục hoặc số ngày mục tiêu, nguồn (người chơi / mô hình) và thời hạn, tối đa 12 mục, trùng tên là sửa. Thời hạn có lâu dài, thai kỳ này (tới khi hết hồi phục hậu sản và thời kỳ hồi quy), có hạn (số giờ truyện), điều kiện (ghi rõ điều kiện gỡ bỏ, do truyện xác nhận, hệ thống không tự gỡ).
+- **Hết hạn**: hết hạn giữa chừng một lần đẩy thì hệ thống cắt đoạn ở đúng lúc hết hạn, trước và sau tính theo tốc độ từng lúc. Kết thúc rồi thì không tính bù đoạn đã dừng.
+- **Ai sửa được**: mô hình theo dõi dùng `state` của `bsPhysiology`, phải có căn cứ từ truyện, thế giới quan hoặc thiết lập, chỉ vì mang thai, mệt mỏi, nhu cầu cao hay vào đêm thì không tính. Người chơi đặt bội số cá thể và trạng thái ở “Điều chỉnh nhịp” trong tổng quan của trang Theo dõi; trạng thái do người chơi đặt thì mô hình không sửa cũng không gỡ được. “Biến tốc cơ thể” ở trang Đăng ký cũng điền trước được.
+- **Prompt**: chỉ gửi `physiology` đã chỉnh lý (tổng hiện tại và giải thích từng mục), trường nội bộ không gửi. Đạo diễn trần thuật nhắc một lần khi tốc độ thay đổi. Ví dụ trong Bách khoa về Phi Côn mất từ, Phong Điểu ngủ lịm chỉ để mô hình theo dõi tham khảo, không tự kích hoạt.
+- Bản lưu cũ và bản chụp không có các trường này thì coi như 1. Bản lưu cũ có “chủng tộc × bội số” trước đây quá 30 bị kẹp lại thì nay chạy theo bội số thật, nhanh hơn trước.
 
-### 胎兒生長型
+### Kiểu sinh trưởng của thai
 
-1.4.1 起，胎量（肚子裝了多少）不再隨孕齡直線增加，而是照胎兒所屬族的**生長型**長。每一型足月（自身孕齡 280 天）都是 1，所以生長型本身只決定何時長得快。足月胎量仍會隨當時胎重與胎兒份量倍率調整。
+Từ 1.4.1, lượng thai (trong bụng chứa bao nhiêu) không còn tăng thẳng theo tuổi thai, mà lớn theo **kiểu sinh trưởng** của tộc mà thai thuộc về. Kiểu nào khi đủ tháng (tuổi thai của chính nó 280 ngày) cũng là 1, nên bản thân kiểu sinh trưởng chỉ quyết định lúc nào lớn nhanh. Lượng thai đủ tháng vẫn chỉnh theo cân nặng thai lúc đó và bội số phần của thai.
 
-| 生長型 | 長得快的時段 | 自身孕齡 t ＝ 0.25／0.5／0.75 時的份量 |
+| Kiểu sinh trưởng | Quãng lớn nhanh | Phần khi tuổi thai của chính nó t = 0.25 / 0.5 / 0.75 |
 |---|---|---|
-| 人類型 | 孕早幾乎不長、孕中加速、孕晚暴漲 | 0.03／0.2／0.55 |
-| 早熟型 | 一開始就快，越長越慢 | 0.4／0.7／0.9 |
-| 均勻型 | 等速 | 0.25／0.5／0.75 |
-| 晚成型 | 比人類更集中在最後 | 0.02／0.1／0.4 |
-| 中段型 | 集中在孕中段，前後兩端都慢 | 0.08／0.5／0.92 |
-| 兩段型 | 孕早、孕晚兩段長，孕中停滯 | 0.3／0.4／0.55 |
+| Kiểu Nhân tộc | Thai kỳ đầu gần như không lớn, giữa tăng tốc, cuối tăng vọt | 0.03 / 0.2 / 0.55 |
+| Kiểu chín sớm | Nhanh ngay từ đầu, càng lớn càng chậm | 0.4 / 0.7 / 0.9 |
+| Kiểu đều | Tốc độ đều | 0.25 / 0.5 / 0.75 |
+| Kiểu chín muộn | Dồn vào cuối hơn Nhân tộc | 0.02 / 0.1 / 0.4 |
+| Kiểu trung đoạn | Dồn vào đoạn giữa thai kỳ, hai đầu đều chậm | 0.08 / 0.5 / 0.92 |
+| Kiểu hai đoạn | Lớn ở hai đoạn đầu và cuối thai kỳ, giữa đình trệ | 0.3 / 0.4 / 0.55 |
 
-- 控制點之間用單調三次插值，份量只增不減。[曲線](../../scripts/fetal_growth.js)。
-- 胚前期（自身孕齡 35 天內）胎量一律 0；孕早期（35～98 天）原曲線乘一個平滑升到 1 的係數，14 週起與上表相同。胎量（孕肚）在孕早期把胚前期沒長的補回來，足月、胎動與校準都不變；成長速度只乘係數，補長的那一截不計入速度。1.7.1 的胎兒負擔同時讀取成長速度與已長成份量。
-- 逾期：成長速度從足月當下的斜率，以 28 天為時間常數平滑降到該斜率的 0.25；足月前衝得越猛的型，逾期也長得越多。
-- 沒寫的物種照胚型給預設：胎生人類型、卵生早熟型、卵胎生均勻型、胎轉卵生兩段型、不定型均勻型；有依據的物種另外指定（例如桃子雙 S 生長的華根蘊桃是兩段型、延遲著床的海豹與熊是晚成型）。百科可改。
-- 生長型屬於胎兒：看胎兒自己的族與血統，取佔比最大那一族的型；佔比相同隨母（並列的族裡母體血統佔比較高的那一族，都不在母體血統裡就用母體自己的型）。
-- 胎重與胎量：胎重是這一胎足月時比同族標準胎大多少（1.0 就是該族理想的足月大小，不跨族比較；混血與跨族受孕由體型差換算），受精時定下起始值，之後每週按健康與供給調整，也會受[體重藥](character-systems.md#身材與體重藥)影響；各族孕肚的差別看胎量；胎量是某一刻肚子裡裝了多少，等於生長型份量 × 胎重 × 胎兒份量倍率。[每胎胎量](../../scripts/tools.js)。
-- 讀胎量的地方：孕肚大小、孕期身體增量的胎量帶動、足月宮壓累積、多胎擁擠度、子宮圖胎兒圖塊大小、孕體特寫的胎動（從什麼時候開始、多用力）。
-- 感覺得到胎動：有一胎胎量達 0.16（人類型約孕 18–19 週；經產婦 ×0.75，約 16–17 週）。追蹤時送 `pregnant.fetalMovementFelt`，模型照它寫。
-- 今天的動靜（1.5.3）：每個故事日、每一胎擲一檔（安靜、一般、好動、激烈），同一天不變。健康好、孕中晚（有效孕日 140 天起）偏活躍，健康危急偏安靜（安靜本身就是警訊），母體情壓高偏好動。感覺得到胎動時，主線狀態附上 `pregnant.movementCue`（「老大今天格外好動，常往右側踢；老二很安靜」，踢的方向在胎背的另一側），只當參考。要不要求正文帶一筆胎動由[敘事導演](character-systems.md#敘事導演)決定（1.6.7），見那一節的胎動提示。孕體特寫的胎動頻率與力道讀同一檔：今天好動的那胎，特寫裡也踢得勤。[胎動提示](../../scripts/fetal_activity.js)。
-- 假宮縮（`tighten`）：整窩胎量合計達 0.2（人類型約孕 20 週）才有。
-- 逾期與延產期用同一段緩升曲線（只看自身孕齡）。
-- 需求照料的分配仍以成長速度為基礎，再乘共用器官份額權重。本胎 α 的平均索取按份量 × 胎重加權。
-- 生長型只管胎量；魔力、靈魂之類的成長寫在物種短敘述裡，由劇情發揮。
+- Giữa các điểm khống chế dùng nội suy bậc ba đơn điệu, phần chỉ tăng không giảm. [Đường cong](../../scripts/fetal_growth.js).
+- Tiền phôi kỳ (tuổi thai của chính nó trong 35 ngày) lượng thai luôn là 0; thai kỳ đầu (35～98 ngày) đường cong gốc nhân một hệ số tăng mượt lên 1, từ tuần 14 giống bảng trên. Lượng thai (bụng bầu) trong thai kỳ đầu bù lại phần tiền phôi kỳ chưa lớn, đủ tháng, thai máy và hiệu chuẩn đều không đổi; tốc độ lớn chỉ nhân hệ số, đoạn lớn bù không tính vào tốc độ. Gánh nặng thai nhi của 1.7.1 đọc cả tốc độ lớn lẫn phần đã lớn.
+- Quá hạn: tốc độ lớn từ độ dốc ngay lúc đủ tháng, giảm mượt tới 0.25 độ dốc đó với hằng số thời gian 28 ngày; kiểu nào trước đủ tháng vọt mạnh thì quá hạn cũng lớn thêm nhiều.
+- Chủng tộc không viết thì theo mặc định của phôi hình: thai sinh kiểu Nhân tộc, noãn sinh kiểu chín sớm, noãn thai sinh kiểu đều, thai chuyển noãn sinh kiểu hai đoạn, bất định hình kiểu đều; chủng tộc có căn cứ thì chỉ định riêng (ví dụ Hoa Căn Uẩn Đào có quả đào lớn theo hai đường chữ S là kiểu hai đoạn, hải cẩu và gấu làm tổ muộn là kiểu chín muộn). Bách khoa sửa được.
+- Kiểu sinh trưởng thuộc về thai: xét tộc và huyết thống của chính thai, lấy kiểu của tộc chiếm tỷ lệ lớn nhất; bằng nhau thì theo mẹ (trong các tộc ngang nhau lấy tộc chiếm tỷ lệ cao hơn trong huyết thống mẹ, đều không có trong huyết thống mẹ thì dùng kiểu của chính mẹ).
+- Cân nặng thai và lượng thai: cân nặng thai là thai này khi đủ tháng lớn hơn thai chuẩn cùng tộc bao nhiêu (1.0 là cỡ đủ tháng lý tưởng của tộc đó, không so giữa các tộc; lai và thụ thai khác tộc thì quy đổi bằng chênh lệch thể hình), lúc thụ tinh đã định giá trị khởi đầu, sau đó mỗi tuần chỉnh theo sức khỏe và cung cấp, cũng chịu ảnh hưởng của [thuốc cân nặng](character-systems.md#vóc-dáng-và-thuốc-cân-nặng); khác biệt bụng bầu giữa các tộc thì xét lượng thai; lượng thai là trong bụng chứa bao nhiêu ở một thời điểm, bằng phần theo kiểu sinh trưởng × cân nặng thai × bội số phần của thai. [Lượng thai mỗi thai](../../scripts/tools.js).
+- Nơi đọc lượng thai: độ lớn bụng bầu, phần lượng thai kéo theo trong lượng tăng cơ thể thai kỳ, áp lực tử cung tích lũy khi đủ tháng, độ chật khi đa thai, cỡ hình thai trong sơ đồ tử cung, thai máy trong cận cảnh thân thể mang thai (bắt đầu lúc nào, mạnh cỡ nào).
+- Cảm nhận được thai máy: có một thai đạt lượng thai 0.16 (kiểu Nhân tộc khoảng thai tuần 18–19; người đã từng sinh ×0.75, khoảng tuần 16–17). Khi theo dõi thì gửi `pregnant.fetalMovementFelt`, mô hình viết theo nó.
+- Động tĩnh hôm nay (1.5.3): mỗi ngày truyện, mỗi thai gieo một mức (yên tĩnh, bình thường, hiếu động, dữ dội), cùng một ngày thì không đổi. Sức khỏe tốt, thai kỳ giữa và cuối (từ ngày thai hữu hiệu 140) nghiêng về hoạt bát, sức khỏe nguy cấp nghiêng về yên tĩnh (bản thân yên tĩnh đã là cảnh báo), áp lực tinh thần của mẹ cao thì nghiêng về hiếu động. Khi cảm nhận được thai máy, trạng thái tuyến chính kèm `pregnant.movementCue` (“thai cả hôm nay hiếu động lạ thường, hay đá về bên phải; thai hai rất yên tĩnh”, hướng đá nằm ở phía đối diện lưng thai), chỉ để tham khảo. Có yêu cầu chính văn mang một nét thai máy hay không do [đạo diễn trần thuật](character-systems.md#đạo-diễn-trần-thuật) quyết định (1.6.7), xem gợi ý thai máy ở phần đó. Tần suất và lực thai máy trong cận cảnh thân thể mang thai đọc cùng một mức: thai nào hôm nay hiếu động thì trong cận cảnh cũng đá nhiều. [Gợi ý thai máy](../../scripts/fetal_activity.js).
+- Cơn gò giả (`tighten`): tổng lượng thai cả lứa đạt 0.2 (kiểu Nhân tộc khoảng thai tuần 20) mới có.
+- Quá hạn và kỳ diên sản dùng chung một đoạn đường cong tăng chậm (chỉ xét tuổi thai của chính nó).
+- Việc chia phần chăm sóc theo nhu cầu vẫn lấy tốc độ lớn làm nền, rồi nhân trọng số phần chia của cơ quan dùng chung. Đòi hỏi trung bình trong α của thai này lấy trọng số theo phần × cân nặng thai.
+- Kiểu sinh trưởng chỉ quản lượng thai; sự trưởng thành như ma lực, linh hồn viết trong câu kể ngắn của chủng tộc, do truyện phát huy.
 
-每次孕期時間推進會更新胎位與活動；跨過有效孕週時，依各胎健康及供給更新胎重。角色在場時還會增加孕期需求，並處理分娩時鐘的宮壓累積和壓力危機。[孕期分支](../../scripts/tools.js)。
+Mỗi lần đẩy thời gian thai kỳ sẽ cập nhật ngôi thai và hoạt động; vượt qua tuần thai hữu hiệu thì cập nhật cân nặng thai theo sức khỏe và cung cấp của từng thai. Khi nhân vật có mặt còn tăng nhu cầu thai kỳ, và xử lý áp lực tử cung tích lũy theo đồng hồ sinh nở cùng khủng hoảng áp lực. [Nhánh thai kỳ](../../scripts/tools.js).
 
-### 胎兒負擔
+### Gánh nặng thai nhi
 
-每胎按自己的有效孕齡取生長型的成長速度與已長成份量，異期胎從各自的受孕時點起算。已長成份量以該生長型在 280 天時的份量為 1。1.7.1 起的結算如下：
+Mỗi thai lấy tốc độ lớn và phần đã lớn của kiểu sinh trưởng theo tuổi thai hữu hiệu của mình, thai dị kỳ thì tính từ thời điểm thụ thai riêng. Phần đã lớn lấy phần của kiểu sinh trưởng đó lúc 280 ngày làm 1. Từ 1.7.1 kết toán như sau:
 
 ```text
-每胎負荷 = max(0.5 × 成長速度, 0.9 × 已長成份量) × 胎重 × 種族份量倍率
-每胎負擔 = 每胎負荷 × 每胎索取 ÷ 母體當下的承載耐受
-fetalEnergyDrain = Σ 每胎負擔 × (1 + 0.25 × 母體傾向)
+phụ tải mỗi thai = max(0.5 × tốc độ lớn, 0.9 × phần đã lớn) × cân nặng thai × bội số phần của chủng tộc
+gánh nặng mỗi thai = phụ tải mỗi thai × đòi hỏi mỗi thai ÷ sức chịu tải hiện thời của mẹ
+fetalEnergyDrain = Σ gánh nặng mỗi thai × (1 + 0.25 × khuynh hướng về mẹ)
 ```
 
-`getFetalBulkRatioByRace` 提供與孕肚計算相同的種族份量倍率。前段長得快的物種在足月時，已長成份量會讓負擔維持一定水準；人類的曲線變化很小。這個值用於妊娠症狀、需求累積、羊膜磨損與[孕期拖累](#孕期拖累)。[負擔公式](../../scripts/tools.js)、[生長曲線](../../scripts/fetal_growth.js)、[種族份量與正常窩數](../../scripts/race_config.js)。
+`getFetalBulkRatioByRace` cung cấp bội số phần của chủng tộc giống với phép tính bụng bầu. Chủng tộc lớn nhanh ở đoạn trước thì khi đủ tháng, phần đã lớn giữ gánh nặng ở một mức nhất định; đường cong của Nhân tộc thay đổi rất ít. Giá trị này dùng cho triệu chứng thai kỳ, tích lũy nhu cầu, hao mòn màng ối và [gánh nặng di chuyển thai kỳ](#gánh-nặng-di-chuyển-thai-kỳ). [Công thức gánh nặng](../../scripts/tools.js), [đường cong sinh trưởng](../../scripts/fetal_growth.js), [phần của chủng tộc và số lứa bình thường](../../scripts/race_config.js).
 
-<a id="足月自然發動"></a>
+### Đồng hồ sinh nở
 
-### 分娩時鐘
+Thai đã làm tổ và không nằm trong thai vật chủ thì tham gia kết toán tín hiệu đủ tháng. Tín hiệu nhau thai là hiệu suất × độ nguyên vẹn × căn bậc hai của số thai dùng chung, nhân cộng sinh kết toán theo [tín hiệu sinh nở của nhân cộng sinh](../../scripts/symbiotic_core.js). Noãn thai sinh, đã cạn noãn hoàng hoặc đã mất vỏ thì tính theo thai, trứng còn vỏ ngoài thì tính theo đơn vị sinh nở, cùng vỏ chỉ tính một phần. Bản lưu cũ thiếu cơ quan thì mỗi thai tính là 1. Tổng tín hiệu chia cho số lứa bình thường của chủng tộc mẹ, được `ratio`.
 
-已著床且未包在宿主胎內的胎兒參與足月訊號結算。胎盤訊號為效率 × 完整度 × 共用胎數的平方根，共生核依[共生核分娩訊號](../../scripts/symbiotic_core.js)結算。卵胎生、已耗盡卵黃或已失殼者按胎計，仍有外殼的蛋按分娩單位計，同殼只算一份。舊檔缺器官時每胎以 1 計。總訊號除以母體種族的正常窩數，得到 `ratio`。
+- Độ dời đồng hồ `shift = 280 × (ratio^(−k) − 1)`, ngày thai đồng hồ là ngày thai hữu hiệu trừ độ dời. Tỷ lệ tín hiệu lớn hơn 1 thì `k = 0.11`, còn lại là 0.05; toàn là thân trứng mà không có con non kết toán theo thai thì cố định dùng 0.05. Không có tín hiệu dương thì độ dời là 0. Tín hiệu mạnh thì đồng hồ tới sớm, yếu thì muộn.
+- Từ thai kỳ cuối thì kiểm tra đồng hồ, phần đồng hồ đủ 37 tuần mới tự tích lũy áp lực tử cung. Tính bằng ngày thai đồng hồ ở điểm giữa của đoạn đó, mỗi ngày hữu hiệu tăng `lượng thai cả lứa × thể chất khởi phát × (1 + số ngày đồng hồ vượt 37 tuần ÷ 14)`. Vào quá hạn hoặc điểm giữa của đồng hồ đã tới 42 tuần thì nhân thêm 2. Lượng thai và bụng bầu dùng cùng một bộ tính. Khi ngày thai hữu hiệu chưa đủ 42 tuần, dưỡng thai sẽ rút ngắn biên độ đồng hồ tới sớm, giảm lượng áp lực tử cung tích lũy, cũng hạ xác suất sinh non do áp lực tử cung quá cao. Đủ 42 tuần thì đồng hồ và áp lực tử cung tích lũy về bội số gốc.
+- Khi có mặt, áp lực tử cung đạt ngưỡng cảnh báo thì cảnh báo trước (thường là một nửa giới hạn), lần đẩy sau vẫn cao mới vào tiền triệu chuyển dạ. Đạt ngưỡng khởi phát (thường là 66%) thì có thể khởi phát ngay. Đồng hồ tới 37 tuần trước trong thai kỳ cuối cũng đi theo bộ quy tắc khởi phát này, tính là sinh non, miễn sẩy thai ngăn được. Nhân vật rời cảnh thì sau khi đồng hồ cho phép khởi phát, áp lực tử cung đạt ngưỡng cảnh báo là vào tiền triệu; ngày thai hữu hiệu đủ 308 ngày (44 tuần) còn có bảo hiểm khởi phát khi rời cảnh. Kỳ diên sản dùng quy tắc khởi phát riêng của nó.
+- Một lần đẩy nhiều ngày, chỉ cần còn nhân vật trong cửa sổ khởi phát từ thai kỳ cuối tới quá hạn thì cắt thành từng đoạn tối đa một ngày truyện. Khởi phát giữa chừng thì thời gian còn lại đẩy tiếp tiền triệu và chuyển dạ, thông báo được gộp.
 
-- 時鐘位移 `shift = 280 × (ratio^(−k) − 1)`，時鐘孕日為有效孕日減去位移。訊號比大於 1 時 `k = 0.11`，其餘為 0.05；全為蛋體且沒有按胎結算的幼體時固定用 0.05。沒有正訊號時位移為 0。訊號偏強會讓時鐘提前，偏弱則會延後。
-- 孕晚期起檢查時鐘，時鐘滿 37 週的部分才自行累積宮壓。用該段中點的時鐘孕日計算，每有效日增加 `整窩胎量 × 發動體質 × (1 + 時鐘超過 37 週的天數 ÷ 14)`。進入逾期或時鐘中點已到 42 週時再乘 2。胎量與孕肚使用同一套計算。有效孕日未滿 42 週時，保胎會縮短時鐘提前的幅度、降低宮壓累積量，也會壓低宮壓過高引起的早產機率。滿 42 週後，時鐘及宮壓累積恢復原倍率。
-- 在場時宮壓達預警門檻先示警（通常為上限一半），下次推進仍高才進入產兆前驅。達到發動門檻（通常為 66%）時可當下發動。時鐘在孕晚期先到 37 週時也走這套發動規則，算早產，流產免疫可阻止。離場角色在時鐘允許發動後，宮壓達預警門檻即進入前驅；有效孕日滿 308 天（44 週）另有離場發動保險。延產期沿用自己的發動規則。
-- 一次推進多天時，只要仍有角色處於孕晚期至逾期的發動窗口，就切成每段最多一個故事日。途中發動後，剩餘時間接著推進產兆與產程，通知會合併。
+Hiệu chuẩn khởi phát Nhân tộc của 1.7.1 khoảng đơn thai 39 tuần rưỡi, song thai 36 tuần, tam thai 34 tuần, tứ thai 32 tuần rưỡi. Đây là kết quả mô phỏng, khởi phát thực tế vẫn chịu ảnh hưởng của trạng thái cơ quan, lượng thai, thể chất khởi phát và áp lực tử cung trong truyện. [Hiệu chuẩn 1.7.1](../../Changelog.md#v171), [đồng hồ sinh nở và cắt đoạn thời gian](../../scripts/tools.js).
 
-1.7.1 的人類發動校準約為單胎 39 週半、雙胎 36 週、三胎 34 週、四胎 32 週半。這些是模擬結果，實際發動仍受器官狀態、胎量、發動體質與劇情宮壓影響。[1.7.1 校準](../../Changelog.md#v171)、[分娩時鐘與時間切段](../../scripts/tools.js)。
+Từ 1.7.2, noãn thai sinh mỗi thai tính 1 phần tín hiệu đủ tháng. Lượng tăng áp lực tử cung tự nhiên nhân thêm bội số bầy con non `0.75 × độ chín trung bình + 0.25 × độ chín cao nhất`, độ chín của cá thể trước ngày thai hữu hiệu 196 là 0, sau đó xét ngày thai, kiểu sinh trưởng, noãn hoàng còn lại và đã nở hay chưa; từ khi mẹ đủ 280 ngày thai hữu hiệu thì có mức sàn bù. Thai kỳ hỗn hợp thì lấy trọng số theo tỷ lệ của từng đường tín hiệu, trứng nguyên thì xét thêm độ chín của vỏ trứng, bội số áp lực tử cung tự nhiên của nhau thai và nhân cộng sinh là 1. [Độ chín của bầy con non](../../scripts/ovovivi.js), [kết toán áp lực tử cung](../../scripts/tools.js).
 
-1.7.2 起，卵胎生每胎各算 1 份足月訊號。自然宮壓的增量再乘幼體群倍率 `0.75 × 平均成熟度 + 0.25 × 最高成熟度`，個體在第 196 有效孕日前的成熟度為 0，之後看孕日、生長型、剩餘卵黃和是否孵出；母體滿 280 有效孕日起有補償下限。混合妊娠按各路訊號占比加權，整蛋另看蛋殼成熟度，胎盤與共生核的自然宮壓倍率為 1。[幼體群成熟度](../../scripts/ovovivi.js)、[宮壓結算](../../scripts/tools.js)。
+Thể chất khởi phát vẫn rút một lần mỗi thai kỳ, lưu ở `pregnant.termReadiness`. Rút mẫu cơ bản là phân bố log chuẩn có trung vị 2.3, độ lệch chuẩn log 0.5. Kết quả rút nhân chỉnh theo cấp sinh lực (cấp 1 ×1.6, cấp 2 ×1.3), chỉnh theo cấp áp lực tinh thần (cấp 6 ×1.25, cấp 7 ×1.5) và chỉnh theo kinh nghiệm sinh sản trước đây, cuối cùng kẹp trong 0.5～15. [Rút mẫu thể chất khởi phát](../../scripts/tools.js). Đã nhận ra mình mang thai chưa thì do [công thức phát hiện thai kỳ](reproductive-tracking.md#công-thức-phát-hiện-thai-kỳ--manh-mối-tự-nhiên) độc lập xử lý, sinh nở vẫn theo đồng hồ mà tiến.
 
-發動體質仍在每次妊娠抽一次，保存在 `pregnant.termReadiness`。基礎抽樣為中位數 2.3、對數標準差 0.5 的對數常態。抽樣結果乘活力等級修正（1 級 ×1.6、2 級 ×1.3）、情壓等級修正（6 級 ×1.25、7 級 ×1.5）及既往生殖經驗修正，最後夾在 0.5～15。[發動體質抽樣](../../scripts/tools.js)。是否已察覺懷孕由獨立的[妊娠發現公式](reproductive-tracking.md#妊娠發現自然線索公式)處理，分娩照時鐘推進。
+## Kỳ diên sản
 
-## 延產期
+Sau quá hạn, truyện có thể dùng cách đặc biệt (y thuật thần kỳ, phép thuật, khế ước v.v.) để thai kỳ kéo dài không sinh, đi qua `bsExtendPregnancy`. [Phần cài đặt công cụ](../../scripts/tools.js).
 
-逾期之後，劇情可用特殊手段（神奇醫療、法術、契約等）讓妊娠拖著不生，走 `bsExtendPregnancy`。[工具實作](../../scripts/tools.js)。
+- **Diên sản lần đầu**: dùng khi quá hạn (đủ 42 tuần), hoặc trong tiền triệu chuyển dạ khởi phát từ quá hạn.
+- **Mỗi lần đều kéo 28 ngày (4 tuần)**: hết kỳ diên sản sẽ vào tiền triệu chuyển dạ; dùng lại trong lần tiền triệu này thì về kỳ diên sản và kéo thêm 4 tuần, lặp mãi được. Trong tiền triệu mà không diên sản nữa thì vào giai đoạn chuyển dạ 1 như thường.
+- **Giục sinh**: `action=induce` là lối ra duy nhất của kỳ diên sản, vào tiền triệu chuyển dạ ngay. Trong lúc diên sản không thể mổ bụng (`bsChildbirth`) hoặc chấm dứt thai kỳ (`bsAbortion`).
+- Kỳ diên sản là giai đoạn thai kỳ “dính chặt”: có ngày hết hạn `pregnant.extensionUntilDays` thì luôn là kỳ diên sản, không suy ngược về quá hạn theo ngày thai hữu hiệu; số ngày giai đoạn tính từ 42 tuần, qua nhiều lần diên sản thì đếm liên tục. [Suy ra giai đoạn](../../scripts/state.js).
 
-- **第一次延產**：在逾期（滿 42 週），或由逾期發動的產兆前驅使用。
-- **每次都延 28 天（4 週）**：延產期滿會進入產兆前驅；在這次產兆前驅再用，回到延產期並再延 4 週，可一直重複。產兆前驅期間沒再延產，就照常進入第一產程。
-- **引產**：`action=induce` 是延產期唯一的出口，立即進入產兆前驅。延產期間不能剖腹（`bsChildbirth`）或終止妊娠（`bsAbortion`）。
-- 延產期是「黏住」的妊娠階段：有到期日 `pregnant.extensionUntilDays` 就一律是延產期，不按有效孕日推回逾期；階段天數從 42 週起算，跨多次延產連續計數。[階段推算](../../scripts/state.js)。
+Trong lúc diên sản:
 
-延產期間：
+- Áp lực tử cung không tự tích lũy; công cụ vẫn chỉnh cao thấp được, nhưng cao mấy cũng không gây sẩy thai, chuyển dạ hay cảnh báo. Mỗi lần diên sản thì áp lực tử cung về không. Việc cưỡng ép khởi phát khi rời cảnh đủ 44 tuần cũng không áp dụng.
+- Độ khép cổ tử cung mỗi lần diên sản thành công thì đầy lại 100, trong lúc diên sản thì đóng băng (1.7.6).
+- Màng ối mỗi lần diên sản thì đầy lại, sau đó mỗi ngày hồi 5 (tối đa 100); vẫn dùng mức sàn của thai kỳ, hao mòn không làm vỡ ối. Đã vỡ ối thì không diên sản được. [Hồi phục màng ối](../../scripts/tools.js).
+- Ngôi thai theo như quá hạn: góc không còn tự trôi. Dao động thân hòa của sự kiện thai nhi và giới hạn mỗi ngày gấp đôi (nhẹ ±1, rõ ±2, nặng ±4, mỗi ngày tối đa ±4).
+- Thai vẫn lớn lên như thường, nên diên sản càng lâu bụng càng to; đoạn quá hạn lớn theo tốc độ tăng chậm của từng kiểu sinh trưởng (xem [kiểu sinh trưởng của thai](#kiểu-sinh-trưởng-của-thai)).
+- Khi diên sản quay lại từ tiền triệu chuyển dạ, mọi trạng thái tạm của tiền triệu và chuyển dạ đều hủy, thai đã vào khung chậu lùi về vị trí thấp của tử cung.
 
-- 宮壓不自行累積；工具仍可調高或調低，但再高也不會引發流產、產程或警告。每次延產時宮壓歸零。離場滿 44 週的強制發動也不適用。
-- 宮頸封閉度每次成功延產時回滿 100，延產期間凍結（1.7.6）。
-- 羊膜每次延產時回滿，之後每天回復 5（最多 100）；沿用孕期的保底，磨損不會破水。已破水不能延產。[羊膜回復](../../scripts/tools.js)。
-- 胎位比照逾期：角度不再自然漂移。胎兒事件的親和波動與每日上限加倍（輕微 ±1、明顯 ±2、嚴重 ±4，每天最多 ±4）。
-- 胎兒照常長大，所以延產越久肚子越大；逾期段照各生長型的緩升速度長（見[胎兒生長型](#胎兒生長型)）。
-- 從產兆前驅延產回來時，產兆前驅與產程的暫態全部作廢，已入盆的胎兒退回子宮低位。
+Khi điểm cuối của diên sản vượt 52 tuần (ngày thai hữu hiệu 364), mỗi lần kéo thì **tử cung mất trương lực** `base.uterineAtony` cộng 1 cấp (trong 52 tuần không hại tử cung), tới khi hết hồi phục hậu sản mới về không. Mỗi cấp làm giới hạn áp lực tử cung và ham muốn trong thai kỳ co 10% (thấp nhất co về 50, 100 của lúc không mang thai), giai đoạn chuyển dạ 1, 2 tiến chậm 10% (thấp nhất còn một nửa), số ngày hồi phục hậu sản thêm 10%. [Giới hạn khi mất trương lực](../../scripts/tools.js), [chuyển dạ](../../scripts/tools.js).
 
-延產的終點超過 52 週（有效孕日 364）時，每延一次 **子宮乏力** `base.uterineAtony` 加 1 級（52 週以內不傷子宮），一直到產後恢復結束才清零。每級讓孕期的宮壓與性慾上限縮 10%（最低縮回非孕期的 50、100），第一、第二產程推進慢 10%（最低一半），產後恢復天數多 10%。[乏力上限](../../scripts/tools.js)、[產程](../../scripts/tools.js)。
+Trên sơ đồ tử cung, kỳ diên sản vẽ ở cổ tử cung một lớp bịt màu màng (giục sinh hoặc hết kỳ diên sản thì biến mất), tử cung mất trương lực vẽ vân mảnh xiên trên thành tử cung, cấp càng cao càng dày; cả hai đều không đổi màu thành tử cung, màu thành tử cung vẫn chỉ biểu thị áp lực tử cung.
 
-子宮圖上，延產期在宮頸畫一道膜色封口（引產或延產期滿就消失），子宮乏力在宮壁畫斜向細紋，級數越高越密；兩者都不改宮壁顏色，宮壁顏色仍只表示宮壓。
+## Sức khỏe thai nhi và cân nặng thai
 
-## 胎兒健康與胎重
+Tiểu, đại tiện, đói, khát, buồn ngủ trong thai kỳ tăng theo khẩu vị của thai và nhịp trao đổi chất. `flux` của loại phái sinh thì lấy mỗi giờ `2 × (1 + fetalEnergyDrain)` làm giá trị nền, rồi áp áp lực tinh thần, hướng tích lũy và bội số tích nhanh. Miễn trao đổi chất thì bỏ qua đoạn kết toán này. [Tích lũy và xử lý nhu cầu](character-systems.md#tích-lũy-và-xử-lý-nhu-cầu), [trao đổi chất thai kỳ](../../scripts/tools.js).
 
-孕期的尿、便、餓、渴、睏按胎兒胃口與代謝步調增加。衍生類型的 `flux` 另以每小時 `2 × (1 + fetalEnergyDrain)` 為基值，再套用情壓、累積方向和快積倍率。代謝免疫會略過這段結算。[需求累積與處理](character-systems.md#需求累積與處理)、[孕期代謝](../../scripts/tools.js)。
+### Thang sức khỏe
 
-### 健康量表
+Mỗi thai có một thanh sức khỏe thai nhi (từ 1.3.0 thay cho bể nuôi dưỡng về không mỗi tuần `fetus.nutrition`):
 
-每胎有一條胎兒健康（1.3.0 起取代每週歸零的供養池 `fetus.nutrition`）：
+- **Giới hạn** luôn là 100, các thai như nhau. Chăm sóc, sự kiện, hồi quy tuần, thang chữ và quy đổi cân nặng thai vốn đều tính theo tỷ lệ, giới hạn khác nhau chỉ đổi con số hiển thị, nên không còn đổi theo thai.
+- **Giá trị hiện tại** `health` lúc thụ tinh = 50 × (phẩm chất tinh trùng × phẩm chất trứng)^0.25 × biến dị bẩm sinh, kẹp trong 35～70. Phẩm chất tinh trùng lấy bản chụp ngay lúc xuất tinh, biến dị bẩm sinh là phân bố log chuẩn (độ lệch chuẩn 0.13, cắt ở ±3 độ lệch chuẩn). Noãn sinh và noãn thai sinh nhân thêm hệ số thời cơ thụ thai; hệ số thời cơ của nhau thai và cơ quan bất định hình thì vào hiệu suất cơ quan. Sau đó tăng giảm theo chăm sóc và sự kiện, kẹp trong 0～100, chênh lệch sức khỏe bẩm sinh nhạt dần theo hồi quy tuần. [Rút mẫu sức khỏe ban đầu](../../scripts/fetal_health.js), [thời cơ thụ thai và cơ quan](../../scripts/tools.js).
+- Phân tách cùng trứng thì sao chép giá trị hiện tại (sau phân tách thì dần khác nhau do ngôi thai, phân chia nhu cầu và sự kiện chỉ ghi cho một thai), thể khảm lấy trung bình hai bên.
+- Cân nặng thai ban đầu lấy giới tính, tỷ lệ thể hình mẹ - thai và phẩm chất trứng; khác biệt cân nặng trong thai kỳ còn chịu ảnh hưởng của sức khỏe và cung cấp của cơ quan. [Cân nặng thai lúc thụ thai](../../scripts/tools.js).
 
-- **上限**一律 100，各胎相同。照料、事件、週回歸、刻度與胎重換算本來就都按比例算，上限不同只會改變顯示的數字，所以不再隨胎變動。
-- **當前值** `health` 受精時＝ 50 × (精子品質 × 卵子品質)^0.25 × 天生變異，夾在 35～70。精子品質取射精當下的快照，天生變異是對數常態（標準差 0.13、截在 ±3 個標準差）。卵生與卵胎生另乘受孕時機係數；胎盤與不定型器官的時機係數進入器官效率。之後由照料與事件增減，夾在 0～100，先天健康差異會隨週回歸淡去。[初始健康抽樣](../../scripts/fetal_health.js)、[受孕時機與器官](../../scripts/tools.js)。
-- 同卵分裂複製當前值（分裂後因胎位、需求分配與只記其中一胎的事件慢慢分開），嵌合取兩邊平均。
-- 初始胎重取性別、母胎體型比例及卵子品質；孕期的胎重差異還會受健康與器官供給影響。[受孕時的胎重](../../scripts/tools.js)。
+Thang chữ: khỏe mạnh (≥ 75%), ổn định (40%～75%), suy nhược (10%～40%), nguy cấp (≤ 10%). Mô hình theo dõi và tuyến chính chỉ thấy thang chữ, không thấy số; thẻ thai ở trang Theo dõi vẽ thanh sức khỏe, dừng chuột thì hiện trị số.
 
-文字刻度：健壯（≥ 75%）、平穩（40%～75%）、虛弱（10%～40%）、危急（≤ 10%）。追蹤與主線模型只看到刻度，看不到數字；追蹤頁的胎兒卡畫健康條，滑鼠停留顯示數值。
+### Chăm sóc theo nhu cầu
 
-### 需求照料
+Nhu cầu từ “cao” một lần giảm về “không” mới cho điểm; số mục nhu cầu tính điểm được của các chủng tộc khác nhau thì quy đổi về chuẩn sáu mục trước, rồi chia cho `1 + khẩu vị của thai` (từ 1.5.4; khẩu vị = `fetalEnergyDrain` × sức chịu tải hiện thời của mẹ, bằng tổng “phụ tải × đòi hỏi” của các thai rồi nhân bội số khuynh hướng về mẹ. Lượng tăng thêm của nhu cầu và số chia khi chăm sóc đều đọc khẩu vị). Nhu cầu lần đầu vào “bùng” thì trừ điểm; giữ ở “bùng” thì mỗi 24 giờ trừ thêm một lần, nhưng một lần đẩy thời gian tối đa tính 7 ngày (nhảy qua lâu nghĩa là sinh hoạt bình thường ngoài ống kính, muốn viết thành lơ là chăm sóc thì đẩy từng đoạn). Lần đồng bộ đầu chỉ lập mốc, tránh trừ ngược nhu cầu vốn đã bùng. Miễn trao đổi chất, không mang thai hoặc không có thai nhi thì không tính điểm. [Cộng điểm và trừ điểm](../../scripts/tools.js).
 
-需求由「高」一次降到「無」才給分；不同種族可計分的需求項數先折算成六項基準，再除以 `1 + 胎兒胃口`（1.5.4 起；胃口＝`fetalEnergyDrain` × 母體當下的承載耐受，等於各胎「負荷 × 索取」加總後乘母體傾向倍率。需求的額外增量與照料除數都會讀取胃口）。需求首次進入「爆」會扣分；保持在「爆」時每 24 小時再扣一次，但單次時間推進最多算 7 天份（長時間跳過代表鏡頭外照常生活，要寫成疏於照料就分段推進）。第一回同步只建立基準，避免把原本就已爆的需求追溯扣分。代謝免疫、非孕期或沒有胎兒時不計分。[得分與扣分](../../scripts/tools.js)。
+Khi đổi điểm thành sức khỏe, điểm cộng × 0.18, điểm trừ × 0.9, rồi nhân chỉnh theo tốc độ thai và phân bổ mẹ - thai. Trọng số chia cho từng thai là **tốc độ lớn của chính nó × trọng số phần chia của cơ quan dùng chung** (cơ quan dùng chung không phải noãn hoàng thì lấy phần chia × số thai cùng cơ quan, còn lại là 1). Vị trí cao thấp, trái phải và cân nặng thai không tham gia chia, phôi chờ làm tổ không được chia. Sau khi chia, điểm cộng nhân bội số cung cấp của cơ quan, điểm trừ chia cho bội số cung cấp, điểm trừ còn nhân hệ số chịu đựng. [Quy đổi và phân chia](../../scripts/tools.js).
 
-點數換成健康時，加分 × 0.18、扣分 × 0.9，再乘孕速與母胎分配修正。各胎的分配權重為**自身成長速度 × 共用器官份額權重**（非卵黃的共用器官用份額 × 同器官胎數，其餘為 1）。胎兒高低位、左右位置與胎重不參與切分，待著床胚胎不分。切分之後，加分乘器官供給倍率，扣分除以供給倍率，扣分另乘耐受係數。[換算與分配](../../scripts/tools.js)。
+### Chịu đựng: thể chất, phẩm chất tinh trùng, tộc của thai và nhân hình
 
-### 耐受：體質、精子品質、胎兒族與核型
+Điểm trừ do lơ là và sự kiện tổn hại nhân thêm **hệ số chịu đựng** = thể chất của mẹ × độ kiên cường của thai, tổng kẹp trong 0.2～2.5, càng nhỏ càng chịu được; điểm cộng do chăm sóc thì không nhân, nên thai yếu hoặc phẩm chất kém chỉ cần chăm tốt thì vẫn nuôi lớn được. Độ kiên cường của thai = phẩm chất tinh trùng × tộc của thai × nhân hình. [Hệ số](../../scripts/fetal_health.js).
 
-疏忽扣分與傷害事件另乘**耐受係數** ＝ 母體體質 × 胎兒頑強度，總值夾在 0.2～2.5，越小越耐；照料加分不乘，所以體弱或品質差的胎兒只要照料得好，一樣養得大。胎兒頑強度 ＝ 精子品質 × 胎兒族 × 核型。[係數](../../scripts/fetal_health.js)。
+`bio.breedTolerance` của mẹ tham gia gánh nặng thai kỳ, phần giảm xác suất khó sinh do thể hình, và từ 1.7.1 dùng cho [hệ số chịu ngoại lực](#kết-toán-ba-tầng-của-ngoại-lực) của chấn thương bụng và lao lực. Sức chịu tải sinh sản của chủng tộc thai thì dùng cho độ kiên cường của thai. Cả hai đều ảnh hưởng tổn hại sức khỏe thai nhi do ngoại lực, phản ánh riêng sức chịu của mẹ và sức kháng của thai.
 
-母體的 `bio.breedTolerance` 參與孕期負擔、體型難產的機率減免，並自 1.7.1 起用於腹部外傷與過勞的[外力承受係數](#外力的三層結算)。胎兒種族的繁育耐受另用於胎兒頑強度。兩項都會影響外力造成的胎兒健康傷害，分別反映母體承受與胎兒抗性。
+- Thể chất của mẹ xét cấp sinh lực (1～7, không phải sinh lực lúc đó): cấp 1 ×1.5, cấp 2 ×1.3, cấp 3 ×1.15, cấp 4 ×1, cấp 5 ×0.85, cấp 6 ×0.7, cấp 7 ×0.5.
+- Phẩm chất tinh trùng xét bản chụp lúc thụ thai `fetus.spermQuality`: phẩm chất^−0.5, kẹp trong 0.5～1.5 (phẩm chất 4 ×0.5, phẩm chất 1 ×1, phẩm chất 0.25 ×1.5). Thai của mang thai hộ, đăng ký, bản lưu cũ không có bản chụp thì coi phẩm chất là 1. Thể khảm lấy trung bình, cùng trứng thì sao chép.
+- Tộc của thai xét sức chịu tải sinh sản của chủng tộc và huyết mạch chính thai: sức chịu tải^−0.3, kẹp trong 0.6～1.4. Nhân hình đã quyết định thai theo ai (phát triển Hùng hạch lấy tộc cha, Thư hạch lấy tộc mẹ), lai lấy trung bình, nên Nhân tộc × Minotaur (trung bình 3) ×0.72, Nhân tộc × Tinh Linh (trung bình 0.67) ×1.13, Đại Thú tộc kẹp tới ×1.4.
+- Nhân hình xét nhãn của thai: phát triển Hùng hạch (`androgenesis`, ví dụ nghiệt chủng mà Goblin, Cự Ma làm tộc khác thụ thai) ×0.75, khó phá hơn; phát triển Thư hạch (`gynogenesis`, ví dụ Nhân tộc thuần do Mộng Ma làm Nhân tộc thụ thai sinh ra) ×1.33, mong manh hơn; thai thể khảm có cả hai nhãn thì bù trừ, coi là ×1; còn lại ×1.
+- Hệ số ≤ 0.6 thì mô hình theo dõi và tuyến chính thấy thai đó `resilience: 顽强` (kiên cường; có thể viết người mẹ mang bụng bầu vẫn bôn ba, ma hoàn và nghiệt chủng phá không được), ≥ 1.3 thì thấy `脆弱` (mong manh); bình thường thì không gửi. Trị số và bốn phần con chỉ có trong gợi ý khi dừng chuột ở thanh sức khỏe nhỏ của trang Theo dõi.
+- Trong cơ chế cung cấp cũ, hoàn toàn không xử lý nhu cầu (mô phỏng mẹ Nhân tộc mang đơn thai Nhân tộc): cấp 7 × phẩm chất 4 (×0.25) không cạn đáy, dừng ở 25～30% trụ tới đủ tháng; cấp 7 × phẩm chất 1 (×0.5) khoảng tuần 10 sẩy thai; cấp 4 × phẩm chất 1 khoảng tuần 5; cấp 1 × phẩm chất 0.25 (×2.25) tuần 2 đã cạn đáy.
+- Phần này chỉ quản sức khỏe có cạn đáy không, không chặn `bsAbortion`; muốn hoàn toàn phá không được thì dùng miễn sẩy thai.
+- Chịu đựng là mức chịu giày vò tổng thể, không chia loại tổn hại. Thứ gì đó vô hại hoặc đặc biệt chí mạng với một chủng tộc (Ải Nhân uống rượu như thường, Ma tộc gặp nước thánh) thì mô hình dựa vào đặc tính chủng tộc và thiết lập thế giới mà quyết định có ghi không, ghi nặng cỡ nào: giải thích của `bsFetalEvent` yêu cầu nó đừng phán theo thường thức loài người, chất độc, thuốc, bệnh truyền qua mẹ sang thai thì phải xét chủng tộc của cả mẹ lẫn thai.
 
-- 母體體質看活力等級（1～7，不是當下的活力值）：1 級 ×1.5、2 級 ×1.3、3 級 ×1.15、4 級 ×1、5 級 ×0.85、6 級 ×0.7、7 級 ×0.5。
-- 精子品質看受孕時的快照 `fetus.spermQuality`：品質^−0.5，夾在 0.5～1.5（品質 4 ×0.5、品質 1 ×1、品質 0.25 ×1.5）。代孕、註冊、舊存檔的胎兒沒有快照，當品質 1。嵌合取平均，同卵複製。
-- 胎兒族看胎兒自己的種族與血脈的繁育耐受：耐受^−0.3，夾在 0.6～1.4。核型已決定胎兒隨誰（雄核發生取父族、雌核發生取母族），混血取平均，所以人類 × 米諾陶族（平均 3）×0.72、人類 × 精靈（平均 0.67）×1.13、袋獸族夾到 ×1.4。
-- 核型看胎兒標籤：雄核發生（`androgenesis`，例如哥布林、巨魔讓他族受孕的孽種）×0.75，較難打掉；雌核發生（`gynogenesis`，例如夢魔讓人類受孕生下的純人類）×1.33，較脆弱；嵌合胎兩種標籤都有時互相抵消，當 ×1；其餘 ×1。
-- 係數 ≤ 0.6 時追蹤與主線模型看到該胎 `resilience: 頑強`（可以寫母體挺著肚子照樣奔波、魔丸與孽種打不掉），≥ 1.3 看到 `脆弱`；一般不送。數值與四個分項只在追蹤頁健康小條的滑鼠提示裡。
-- 舊版供給機制下完全不處理需求（人類母體懷人類單胎的模擬）：7 級 × 品質 4（×0.25）不會見底，停在 25～30% 撐到足月；7 級 × 品質 1（×0.5）約第 10 週流產；4 級 × 品質 1 約第 5 週；1 級 × 品質 0.25（×2.25）第 2 週就見底。
-- 這只管健康會不會見底，不擋 `bsAbortion`；要完全打不掉用流產免疫。
-- 耐受是整體的耐折騰程度，不分傷害種類。某種東西對某個種族無害或格外致命（矮人照常豪飲、魔族遇聖水），由模型按種族特性與世界設定決定記不記、記多重：`bsFetalEvent` 的說明要它不按人類常識判斷，經母體傳給胎兒的毒物、藥物、疾病要看母胎兩邊的種族。
+### Gánh nặng di chuyển thai kỳ
 
-### 孕期拖累
+Prompt theo dõi và tuyến chính dùng `pregnant.burden` mô tả đi lại, đứng dậy, làm việc hoặc vận động mạnh vất vả cỡ nào. Đây là chữ chỉ đọc, do `describePregnancyBurden` phân cấp `pregnant.fetalEnergyDrain` ở hậu trường mà ra. Hậu trường tính theo [công thức gánh nặng thai nhi](#gánh-nặng-thai-nhi), gồm bội số phần của chủng tộc, mức sàn phụ tải của phần đã lớn, và phần giảm sức chịu tải khi vượt số lứa bình thường. [Kết toán phụ tải](../../scripts/tools.js), [phân cấp gánh nặng](../../scripts/maternal_body.js).
 
-追蹤與主線提示以 `pregnant.burden` 描述走路、起身、做事或激烈活動時有多吃力。這是唯讀文字，由 `describePregnancyBurden` 將後台的 `pregnant.fetalEnergyDrain` 分級產生。後台依[胎兒負擔公式](#胎兒負擔)計算，包含種族份量倍率、已長成份量的負荷下限，以及超出正常窩數後的承載耐受折減。[負荷結算](../../scripts/tools.js)、[拖累分級](../../scripts/maternal_body.js)。
-
-| `fetalEnergyDrain` | 提示文字 |
+| `fetalEnergyDrain` | Chữ gợi ý |
 |---|---|
-| < 0.25 | 幾乎無礙，照常行動 |
-| ≥ 0.25 且 < 0.5 | 略有負擔：久站久走容易累，彎腰不便 |
-| ≥ 0.5 且 < 0.8 | 明顯負擔：動作放慢、容易喘、常要扶腰歇息 |
-| ≥ 0.8 且 < 1.6 | 沉重：步履蹣跚、起身吃力，劇烈活動力不從心 |
-| ≥ 1.6 | 極其沉重：行動大受限制，多半要人攙扶或臥床 |
+| < 0.25 | Gần như không trở ngại, hành động như thường |
+| ≥ 0.25 và < 0.5 | Hơi có gánh nặng: đứng lâu đi lâu dễ mệt, cúi người bất tiện |
+| ≥ 0.5 và < 0.8 | Gánh nặng rõ: động tác chậm lại, dễ thở dốc, thường phải chống eo nghỉ |
+| ≥ 0.8 và < 1.6 | Nặng nề: bước đi lặc lè, đứng dậy vất vả, vận động mạnh lực bất tòng tâm |
+| ≥ 1.6 | Cực kỳ nặng nề: hành động bị hạn chế nhiều, phần lớn cần người dìu hoặc nằm giường |
 
-孕肚大小 ≥ 6 且 `fetalEnergyDrain` 低於「略有負擔」的上限（目前為 0.5）時，文字加上「孕肚雖大，身體扛得住：」。只有妊娠狀態已投影、有至少一胎著床、孕肚大小 > 0 且階段不是產後恢復時才送出。孕服四維描述衣物對孕肚的餘裕，活力反映劇情中當下的體力，活力等級代表長期體質；拖累文字的分級與呈現不會改動這些數值。[提示投影](../../scripts/tracker.js)、[孕期合身](wardrobe-and-skills.md#孕期合身)。
+Khi độ lớn bụng bầu ≥ 6 mà `fetalEnergyDrain` thấp hơn giới hạn trên của “hơi có gánh nặng” (hiện là 0.5), chữ thêm “bụng bầu tuy to, cơ thể vẫn gánh nổi:”. Chỉ gửi khi trạng thái thai kỳ đã được chiếu ra, có ít nhất một thai làm tổ, độ lớn bụng bầu > 0 và giai đoạn không phải hồi phục hậu sản. Bốn chiều của đồ bầu mô tả độ dư của quần áo với bụng bầu, sinh lực phản ánh thể lực lúc đó trong truyện, cấp sinh lực đại diện thể chất lâu dài; việc phân cấp và trình bày chữ gánh nặng không sửa các trị số này. [Bản chiếu prompt](../../scripts/tracker.js), [độ vừa trong thai kỳ](wardrobe-and-skills.md#độ-vừa-vặn-khi-mang-thai).
 
-人類校準樣本的結果大致維持不變。單胎有效孕日 120 天、180 天約為 0.41、0.74，足月約 0.90～0.93，雙胎足月約 1.88～1.93。承載耐受為 5 的單胎足月樣本約為 0.18。1.7.1 變更紀錄另列出下列各族的足月數值。[1.7.1 變更紀錄](../../Changelog.md#v171)、[負擔測試](../../tests/fetal_health.test.mjs)。
+Kết quả của mẫu hiệu chuẩn Nhân tộc đại thể không đổi. Đơn thai ở ngày thai hữu hiệu 120, 180 khoảng 0.41, 0.74, đủ tháng khoảng 0.90～0.93, song thai đủ tháng khoảng 1.88～1.93. Mẫu đơn thai đủ tháng có sức chịu tải 5 khoảng 0.18. Ghi chép thay đổi 1.7.1 còn liệt kê trị số đủ tháng của các tộc dưới đây. [Ghi chép thay đổi 1.7.1](../../Changelog.md#v171), [kiểm thử gánh nặng](../../tests/fetal_health.test.mjs).
 
-| 足月樣本 | `fetalEnergyDrain` |
+| Mẫu đủ tháng | `fetalEnergyDrain` |
 |---|---|
-| 觸手怪、寶箱怪、菌毒族，各懷正常窩數 | 約 1.2～1.4 |
-| 西方龍，2 胎 | 約 0.70 |
-| 鳥族，2 胎 | 約 1.31 |
+| Xúc Tu Quái, Bảo Tương Quái, Khuẩn Độc tộc, mỗi tộc mang số lứa bình thường | Khoảng 1.2～1.4 |
+| Tây Phương Long, 2 thai | Khoảng 0.70 |
+| Điểu tộc, 2 thai | Khoảng 1.31 |
 
-以上是校準值，分級門檻以 `PREGNANCY_BURDEN_TIERS` 為準。[分級常數](../../scripts/maternal_body.js)。
+Trên đây là giá trị hiệu chuẩn, ngưỡng phân cấp lấy `PREGNANCY_BURDEN_TIERS` làm chuẩn. [Hằng số phân cấp](../../scripts/maternal_body.js).
 
-### 胎兒守護（精方作弊）
+### Bảo hộ thai nhi (gian lận của Tinh phương)
 
-精方開了「胎兒守護」（`fetalGuard`，在變量頁這位精方的調試工具分頁切換，見[精方註冊](registration.md)）時，這位精方在場、母體也在場的期間，胎父包含他的胎兒每過一小時回復上限的 2%，回到一半（平穩）為止；高於一半不動，所以只保命、不會養出巨胎。嵌合胎的父方來源有一位在場就算；同一母體裡別人的胎不受影響。扶她看卵方本人在不在場。回復在每次時間推進的週結算之前，見底警告中的胎兒只要撐過這段，下一次結算就解除警告。傷害與疏忽照常扣，事件照常記。[回復](../../scripts/fetal_health.js)、[誰在守護](../../scripts/sires.js)。
+Khi Tinh phương bật “Bảo hộ thai nhi” (`fetalGuard`, chuyển ở thẻ công cụ gỡ lỗi của Tinh phương này trong trang Biến, xem [đăng ký Tinh phương](registration.md)), trong lúc Tinh phương này có mặt, người mẹ cũng có mặt, thai có cha gồm người đó cứ qua một giờ thì hồi 2% giới hạn, tới một nửa (ổn định) thì dừng; cao hơn một nửa thì không động, nên chỉ giữ mạng, không nuôi ra thai khổng lồ. Nguồn cha của thai thể khảm có một người có mặt là tính; thai của người khác trong cùng thân mẹ không bị ảnh hưởng. Futanari thì xét chính Noãn phương đó có mặt không. Việc hồi diễn ra trước kết toán tuần của mỗi lần đẩy thời gian, thai đang cảnh báo cạn đáy chỉ cần trụ qua đoạn này là lần kết toán sau gỡ cảnh báo. Tổn hại và lơ là vẫn trừ, sự kiện vẫn ghi. [Hồi phục](../../scripts/fetal_health.js), [ai đang bảo hộ](../../scripts/sires.js).
 
-追蹤視角那一胎帶 `guarded: 父方某某在場庇護`，提示詞要模型照常記傷害，可以寫胎兒在父親身邊格外安穩、傷後很快平復；追蹤頁健康小條的滑鼠提示也寫明守護中。
+Góc nhìn theo dõi thì thai đó mang `guarded: 父方某某在场庇护` (người cha X có mặt che chở), prompt yêu cầu mô hình vẫn ghi tổn hại như thường, có thể viết thai ở cạnh cha thì đặc biệt yên ổn, bị thương xong nhanh dịu lại; gợi ý khi dừng chuột ở thanh sức khỏe nhỏ của trang Theo dõi cũng ghi rõ đang được bảo hộ.
 
-### 產前護理
+### Chăm sóc trước sinh
 
-鏡頭外的日常養胎：飲食、作息、休養、產檢。1.7.6 起模型用 `bsReproductiveCare` 的 `target=policy` 設定方針，態度改變時（決定留下或不要、被照顧或被逼迫）再設一次，`reset` 拿掉；舊的 `cognition` 附 `prenatalCare` 照收。方針與她知不知道懷孕分開：設方針不改認知，改認知也不蓋掉方針。記在 `pregnant.prenatalCare`，跟著這次妊娠，妊娠結束時清掉；假孕期也能設，但沒有胎兒，不產生胎兒事件，之後真的懷孕才生效。**沒設定時照她的認知推**：[懷疑或相信](reproductive-tracking.md#目前的認知176)懷孕當「一般」，其餘當「未察覺」，照平常過日子、沒有特別照顧。[六檔](../../scripts/fetal_health.js)、[設定](../../scripts/reproductive.js)。
+Việc dưỡng thai hằng ngày ngoài ống kính: ăn uống, sinh hoạt, nghỉ dưỡng, khám thai. Từ 1.7.6 mô hình dùng `target=policy` của `bsReproductiveCare` đặt phương châm, thái độ thay đổi (quyết định giữ hay không giữ, được chăm sóc hay bị ép buộc) thì đặt lại, `reset` thì bỏ đi; cách cũ `cognition` kèm `prenatalCare` vẫn nhận. Phương châm tách khỏi việc nhân vật có biết mình mang thai không: đặt phương châm không sửa nhận thức, sửa nhận thức cũng không đè phương châm. Ghi ở `pregnant.prenatalCare`, đi theo lần mang thai này, hết thai kỳ thì xóa; trong thai giả cũng đặt được, nhưng không có thai nhi, không sinh sự kiện thai nhi, sau này mang thai thật mới có hiệu lực. **Không đặt thì suy theo nhận thức của nhân vật**: [nghi ngờ hoặc tin](reproductive-tracking.md#nhận-thức-hiện-tại-176) mình mang thai thì coi là “bình thường”, còn lại coi là “chưa nhận ra”, sống như mọi ngày, không chăm sóc riêng. [Sáu mức](../../scripts/fetal_health.js), [cách đặt](../../scripts/reproductive.js).
 
-1.6.2 起檔位改管**鏡頭外胎兒事件**的頻率與方向，週回歸一律往 50 拉；檔位的差別全由事件帶出來（1.6.1 以前是改週回歸的目標）。
+Từ 1.6.2, mức đổi sang quản tần suất và hướng của **sự kiện thai nhi ngoài ống kính**, hồi quy tuần luôn kéo về 50; khác biệt giữa các mức hoàn toàn do sự kiện mang lại (trước 1.6.1 là sửa mục tiêu hồi quy tuần).
 
-| 檔位 | 每孕週平均幾件 | 方向 | 只靠護理的人類單胎足月胎重（1.7.1 模擬校準） |
+| Mức | Trung bình mấy việc mỗi tuần thai | Hướng | Cân nặng thai đủ tháng của đơn thai Nhân tộc chỉ dựa vào chăm sóc (mô phỏng hiệu chuẩn 1.7.1) |
 |---|---|---|---|
-| `devoted` 悉心安胎 | 1.9 | 全部有利 | 1.34 |
-| `attentive` 用心 | 0.8 | 八成五有利 | 1.10 |
-| `normal` 一般 | 0.5 | 各半 | 0.99 |
-| `unaware` 未察覺（沒設定時） | 0.42 | 八成五不利 | 0.92 |
-| `neglect` 疏忽 | 0.9 | 全部不利 | 0.78 |
-| `abusive` 虐孕 | 1.26 | 全部不利，三成到 significant | 0.59 |
+| `devoted` Tận tâm an thai | 1.9 | Toàn bộ có lợi | 1.34 |
+| `attentive` Chu đáo | 0.8 | 85% có lợi | 1.10 |
+| `normal` Bình thường | 0.5 | Mỗi bên một nửa | 0.99 |
+| `unaware` Chưa nhận ra (khi không đặt) | 0.42 | 85% bất lợi | 0.92 |
+| `neglect` Bỏ bê | 0.9 | Toàn bộ bất lợi | 0.78 |
+| `abusive` Hành hạ thai | 1.26 | Toàn bộ bất lợi, 30% tới significant | 0.59 |
 
-- **抽法**：每個孕週（跟著週結算，在結算之前）用角色種子 × 這一胎 × 孕週抽泊松件數，再抽每件的方向與類別；推進怎麼切都一樣。有利的是 `rest` 休養、`other_care` 進補；不利的是 `overexertion` 過勞、`substance` 吃喝了不該碰的、`other_harm` 作息。不用 `treatment`、`medicine`、`blessing`、`trauma`、`illness`、`curse`：那些是劇情才會有的大事。
-- **結算**：每件照 `slight`（虐孕部分 `significant`）作用到全部已著床的胎；不利的照樣乘種族敏感度（看那一週落在哪個孕期）與耐受，所以非生物種族碰 `substance` 自動抵免。不受每天上限、7 天遞減與「同類一天一次」限制，也不佔劇情事件的這些名額。角色不在場時不做週結算，也不抽。
-- **寫進事件堆**：一次推進的事件併成一條（`origin: "routine"`），先寫「（鏡頭外 21 天，待補寫）過勞 2、作息 1」。追蹤資料的 `pregnant.pendingOffscreen` 列出待補寫的（編號、時段、有利或不利、各類次數、她知不知道懷孕），追蹤模型用 `bsFetalEvent` 給 `routineId` 補一句內容：照她的處境寫這段時間可能做了什麼，未察覺時寫她不知情的平常舉動；系統只取 `content`，數值早已結算，模型填的 `kind`、`change` 不採用，也不能否決。這一輪之後再兩輪沒補，換成「（鏡頭外）日常作息的起伏」。主線本來就看不到事件堆。
-- 校準工具：`node tools/calibrate-prenatal-care.mjs [每次推進天數] [種子數]`。
+- **Cách rút**: mỗi tuần thai (đi cùng kết toán tuần, trước khi kết toán) dùng hạt giống nhân vật × thai này × tuần thai rút số việc theo Poisson, rồi rút hướng và loại của từng việc; cắt lần đẩy thế nào cũng như nhau. Có lợi là `rest` nghỉ dưỡng, `other_care` tẩm bổ; bất lợi là `overexertion` lao lực, `substance` ăn uống thứ không nên, `other_harm` sinh hoạt. Không dùng `treatment`, `medicine`, `blessing`, `trauma`, `illness`, `curse`: đó là việc lớn chỉ truyện mới có.
+- **Kết toán**: mỗi việc theo `slight` (hành hạ thai thì một phần `significant`) tác dụng lên mọi thai đã làm tổ; bất lợi thì vẫn nhân độ nhạy của chủng tộc (xét tuần đó rơi vào giai đoạn thai kỳ nào) và chịu đựng, nên chủng tộc phi sinh vật gặp `substance` thì tự miễn. Không chịu giới hạn mỗi ngày, giảm dần 7 ngày và “cùng loại một ngày một lần”, cũng không chiếm suất của sự kiện trong truyện. Khi nhân vật không có mặt thì không kết toán tuần, cũng không rút.
+- **Ghi vào đống sự kiện**: sự kiện của một lần đẩy gộp thành một mục (`origin: "routine"`), trước hết viết “(ngoài ống kính 21 ngày, chờ viết bù) lao lực 2, sinh hoạt 1”. `pregnant.pendingOffscreen` của dữ liệu theo dõi liệt kê mục chờ viết bù (số hiệu, khoảng thời gian, có lợi hay bất lợi, số lần từng loại, nhân vật có biết mang thai không), mô hình theo dõi dùng `bsFetalEvent` cho `routineId` để bù một câu nội dung: theo hoàn cảnh của nhân vật mà viết quãng này có thể đã làm gì, chưa nhận ra thì viết hành động thường ngày khi không hay biết; hệ thống chỉ lấy `content`, trị số đã kết toán từ trước, `kind`, `change` mô hình điền thì không dùng, cũng không phủ quyết được. Sau lượt này thêm hai lượt nữa không bù thì đổi thành “(ngoài ống kính) sinh hoạt hằng ngày lên xuống”. Tuyến chính vốn không thấy đống sự kiện.
+- Công cụ hiệu chuẩn: `node tools/calibrate-prenatal-care.mjs [số ngày mỗi lần đẩy] [số hạt giống]`.
 
-週回歸的單獨作用（關掉事件時）六檔都收斂在 50，不會見底；事件讓胎兒健康在 50 上下起伏，虐孕平均約落在 20 附近，再加鏡頭內的傷害事件或需求拖到爆才會中斷；角色不在場時不做週結算、不判見底。悉心安胎的足月胎重平均約 1.34，落在「偏大」一檔，低於巨大胎門檻 1.5。[1.7.1 護理校準](../../Changelog.md#v171)。需求照料、胎兒事件、守護照常疊在上面；目標再按母胎分配偏 ±8（見[母胎分配](#母胎分配與孕期身體)）。追蹤視角在有已著床胎兒時一律帶 `pregnant.prenatalCare` 文字，追蹤頁健康小條的滑鼠提示寫明檔位、是否為預設、分配與實際目標。舊存檔進行中、沒設定的妊娠在 v15 補成一般，維持 1.3.0 的行為。
+Tác dụng riêng của hồi quy tuần (khi tắt sự kiện) thì cả sáu mức đều hội tụ ở 50, không cạn đáy; sự kiện làm sức khỏe thai lên xuống quanh 50, hành hạ thai trung bình rơi quanh 20, thêm sự kiện tổn hại trong ống kính hoặc nhu cầu kéo tới bùng thì mới gián đoạn; nhân vật không có mặt thì không kết toán tuần, không phán cạn đáy. Cân nặng thai đủ tháng của tận tâm an thai trung bình khoảng 1.34, rơi vào mức “hơi lớn”, thấp hơn ngưỡng thai to 1.5. [Hiệu chuẩn chăm sóc 1.7.1](../../Changelog.md#v171). Chăm sóc theo nhu cầu, sự kiện thai nhi, bảo hộ vẫn chồng lên trên; mục tiêu còn lệch ±8 theo phân bổ mẹ - thai (xem [phân bổ mẹ - thai](#phân-bổ-mẹ---thai-và-cơ-thể-thai-kỳ)). Góc nhìn theo dõi khi có thai đã làm tổ thì luôn mang chữ `pregnant.prenatalCare`, gợi ý khi dừng chuột ở thanh sức khỏe nhỏ của trang Theo dõi ghi rõ mức, có phải mặc định không, phân bổ và mục tiêu thực tế. Thai kỳ đang diễn ra của bản lưu cũ mà chưa đặt thì ở v15 bù thành bình thường, giữ hành vi của 1.3.0.
 
-### 週結算
+### Kết toán tuần
 
-按**孕週**結算：有效孕日每跨過一個 7 的倍數結算一次，一次推進跨幾個就結算幾次，所有物種同一把尺（孕速 10 的怪鳥類一個日曆天約 1.4 次，孕速 0.25 的龍約 4 個日曆週一次）。已結算到第幾孕週記在 `pregnant.healthSettledWeek`；角色不在場時只推進這個進度、不結算。每個已著床的胎兒依序：
+Kết toán theo **tuần thai**: ngày thai hữu hiệu cứ vượt một bội số của 7 thì kết toán một lần, một lần đẩy vượt mấy cái thì kết toán mấy lần, mọi chủng tộc dùng cùng một thước (Quái Điểu loại tốc độ thai 10 thì một ngày lịch khoảng 1.4 lần, rồng tốc độ thai 0.25 thì khoảng 4 tuần lịch một lần). Đã kết toán tới tuần thai thứ mấy ghi ở `pregnant.healthSettledWeek`; nhân vật không có mặt thì chỉ đẩy tiến độ này, không kết toán. Mỗi thai đã làm tổ lần lượt:
 
-1. 換算胎重：`delta = clamp((health ÷ 100 − 0.5) × 斜率 + ln(供給倍率) × 0.018, −0.03, 0.03)`，`weight = clamp(weight × exp(delta), 0.33, 3)`。健康高於一半時斜率為 0.034，其餘為 0.06。健康恰為一半時，仍會依器官供給調整胎重。
-2. 見底檢查（下節）。
-3. 週回歸：當前值往 50（1.6.2 起六檔都是 50，見上節；再按母胎分配 α 偏 ±8、夾在 10～90）拉回兩成，`health += (目標 − health) × 0.2`。沒人照料也沒人疏忽時收斂到目標，所以一次跳過三個月回來，一般護理的胎兒是平穩，不會餓死。
+1. Quy đổi cân nặng thai: `delta = clamp((health ÷ 100 − 0.5) × độ dốc + ln(bội số cung cấp) × 0.018, −0.03, 0.03)`, `weight = clamp(weight × exp(delta), 0.33, 3)`. Sức khỏe cao hơn một nửa thì độ dốc là 0.034, còn lại là 0.06. Sức khỏe đúng một nửa thì vẫn chỉnh cân nặng thai theo cung cấp của cơ quan.
+2. Kiểm tra cạn đáy (mục sau).
+3. Hồi quy tuần: giá trị hiện tại kéo về 50 (từ 1.6.2 cả sáu mức đều là 50, xem mục trên; còn lệch ±8 theo α phân bổ mẹ - thai, kẹp trong 10～90) hai phần mười, `health += (mục tiêu − health) × 0.2`. Không ai chăm cũng không ai lơ là thì hội tụ về mục tiêu, nên nhảy một lần ba tháng rồi quay lại, thai được chăm sóc bình thường là ổn định, không chết đói.
 
-[週結算](../../scripts/fetal_health.js)、[結算點](../../scripts/tools.js)。
+[Kết toán tuần](../../scripts/fetal_health.js), [điểm kết toán](../../scripts/tools.js).
 
-增重或減重藥的胎兒份額會在時間推進尾端另行乘入各已著床胎兒的胎重，胎兒健康維持由健康機制結算。藥效造成的胎重變化會反映在孕肚、胎兒負擔、胎動強度、難產風險與出生紀錄的胎重比。[體重藥的母胎分配](character-systems.md#身材與體重藥)、[胎重與出生結算](../../scripts/tools.js)。
+Phần của thai trong thuốc tăng cân hoặc giảm cân được nhân riêng vào cân nặng của từng thai đã làm tổ ở cuối lần đẩy thời gian, sức khỏe thai nhi vẫn do cơ chế sức khỏe kết toán. Thay đổi cân nặng thai do thuốc phản ánh vào bụng bầu, gánh nặng thai nhi, cường độ thai máy, rủi ro khó sinh và tỷ lệ cân nặng trong ghi chép sinh. [Phân bổ mẹ - thai của thuốc cân nặng](character-systems.md#vóc-dáng-và-thuốc-cân-nặng), [cân nặng thai và kết toán khi sinh](../../scripts/tools.js).
 
-### 見底
+### Cạn đáy
 
-週結算時健康 ≤ 10 先警告：胎兒卡標「危急警告中」，追蹤提醒寫明下一次週結算仍未好轉就會中斷，回升後警告解除。警告之後要再過滿 1 個日曆天（搶救緩衝，記在 `healthWarnedAt`，以妊娠日曆天數計），之後的結算仍見底才中斷；人類一個孕週就是 7 天，快孕物種才用得上這個緩衝。中斷的結果見下（[見底中斷](../../scripts/tools.js)）：
+Khi kết toán tuần mà sức khỏe ≤ 10 thì cảnh báo trước: thẻ thai ghi “đang cảnh báo nguy cấp”, nhắc nhở theo dõi ghi rõ lần kết toán tuần sau vẫn chưa khá lên thì sẽ gián đoạn, hồi lên thì gỡ cảnh báo. Sau cảnh báo phải qua đủ 1 ngày lịch (khoảng đệm cứu chữa, ghi ở `healthWarnedAt`, tính theo số ngày lịch của thai kỳ), lần kết toán sau đó vẫn cạn đáy mới gián đoạn; Nhân tộc một tuần thai là 7 ngày, chủng tộc thai nhanh mới dùng tới khoảng đệm này. Kết quả gián đoạn xem dưới đây ([gián đoạn do cạn đáy](../../scripts/tools.js)):
 
-- 胚前期、孕早期、孕中期：單胎（或全部胎兒都見底）流產（進產後恢復、流產經驗 +1；胚前期不進產後恢復，直接從月經期第 0 天開始新的一輪，那次出血就當晚來的月經；1.5.3 起宮壓危機在這兩期也是扣健康、走這條）；多胎時只有見底那一胎停止發育、被母體吸收，連同它體內的孕中孕。角色還不知道的那一胎被吸收時，提示只寫下腹隱痛、少量出血，不透露胎數。
-- 孕晚期、臨產期、逾期：早產，進產兆前驅。
-- 流產免疫、延產期、回歸期、產兆前驅與產程中：不中斷，健康停在 1%。
+- Tiền phôi kỳ, thai kỳ đầu, thai kỳ giữa: đơn thai (hoặc mọi thai đều cạn đáy) thì sẩy thai (vào hồi phục hậu sản, kinh nghiệm sẩy thai +1; tiền phôi kỳ thì không vào hồi phục hậu sản, bắt đầu thẳng vòng mới từ ngày 0 của kỳ kinh nguyệt, lần ra máu đó coi như kinh tới muộn; từ 1.5.3 khủng hoảng áp lực tử cung ở hai kỳ này cũng là trừ sức khỏe, đi theo đường này); đa thai thì chỉ thai cạn đáy ngừng phát triển, bị thân mẹ hấp thu, cùng với thai trong thai ở trong nó. Khi thai mà nhân vật chưa biết bị hấp thu, gợi ý chỉ viết bụng dưới đau âm ỉ, ra ít máu, không lộ số thai.
+- Thai kỳ cuối, lâm bồn kỳ, quá hạn: sinh non, vào tiền triệu chuyển dạ.
+- Miễn sẩy thai, kỳ diên sản, thời kỳ hồi quy, trong tiền triệu và chuyển dạ: không gián đoạn, sức khỏe dừng ở 1%.
 
-胎兒事件把健康扣到見底也一樣走這個流程，不會當場流產。已在宮內孵出的卵胎生另有[同胞相殘危機](#同胞相殘危機)的緩衝。
+Sự kiện thai nhi trừ sức khỏe tới cạn đáy cũng đi quy trình này, không sẩy ngay tại chỗ. Noãn thai sinh đã nở trong tử cung còn có khoảng đệm của [khủng hoảng anh em tương tàn](#khủng-hoảng-anh-em-tương-tàn).
 
-### 胎兒事件
+### Sự kiện thai nhi
 
-`bsFetalEvent` 一次記一件影響胎兒的事（1.3.0 起取代母胎互動工具）。[工具實作](../../scripts/tools.js)。
+`bsFetalEvent` mỗi lần ghi một việc ảnh hưởng thai nhi (từ 1.3.0 thay công cụ tương tác mẹ - thai). [Phần cài đặt công cụ](../../scripts/tools.js).
 
-| 類別 | kind | 作用 |
+| Loại | kind | Tác dụng |
 |---|---|---|
-| 親和 | `bonding` 母胎親近：母體撫摸、哼歌、說話、胎教，胎兒回應或安靜下來 | 親密度增加 |
-| 親和 | `estrangement` 母胎疏離：母體排斥、厭惡、拒絕這一胎，胎兒對她排斥或不安亂動 | 親密度減少 |
-| 傷害 | `substance` 有害物質、`trauma` 腹部外傷、`overexertion` 過勞、`illness` 生病、`curse` 詛咒、`other_harm` 其他 | 健康減少 |
-| 照料 | `medicine` 安胎藥或補品、`treatment` 直接治療（舊名 `checkup`，只做檢查不算）、`rest` 充分休養、`blessing` 祝福或治療魔法、`other_care` 其他 | 健康增加，不超過上限 |
+| Thân hòa | `bonding` mẹ thai gần gũi: người mẹ xoa bụng, ngân nga, trò chuyện, thai giáo, thai đáp lại hoặc yên xuống | Độ thân thiết tăng |
+| Thân hòa | `estrangement` mẹ thai xa cách: người mẹ bài xích, chán ghét, từ chối thai này, thai bài xích mẹ hoặc bất an cựa quậy | Độ thân thiết giảm |
+| Tổn hại | `substance` chất có hại, `trauma` chấn thương bụng, `overexertion` lao lực, `illness` sinh bệnh, `curse` nguyền rủa, `other_harm` khác | Sức khỏe giảm |
+| Chăm sóc | `medicine` thuốc an thai hoặc đồ bổ, `treatment` điều trị trực tiếp (tên cũ `checkup`, chỉ kiểm tra thì không tính), `rest` nghỉ dưỡng đầy đủ, `blessing` chúc phúc hoặc phép trị liệu, `other_care` khác | Sức khỏe tăng, không vượt giới hạn |
 
-- **數值**：健康輕微 3、明顯 8、嚴重 18（嚴重一次約等於疏於照料一週）；親和輕微 0.5、明顯 1、嚴重 2，延產期加倍，範圍 -50～50。四類都只看 `change` 的程度，方向由 kind 決定，和健康一樣；沒有隨機。母體心煩意亂、安撫不了時，模型照劇情記疏離或不記。
-- **耐受**：傷害另乘上節的耐受係數。
-- **孕期敏感度**：有害物質、生病、詛咒在胚前期是**全有或全無**：每一胎各擲一次，輕微 10%、明顯 35%、嚴重 70%（再乘這一胎的耐受係數與孕中孕減半，最多 95%）停止發育，交給健康見底當場結算（多胎吸收、單胎流產，流產免疫擋得住）；活下來的完全不扣健康。孕早期 ×1.5、孕中期 ×1、孕晚期起 ×0.7。外傷、過勞用下方的外力結算。孕中孕被包在宿主體內的那一胎，健康事件 ×0.5。
-- **對象**：`fetusIndex` 按可見胎兒順序從 0 起算；省略時傷害與照料作用於全部已著床胎兒（每胎各吃完整變化，包括角色還不知道的那一胎），親和作用於隨機一胎。未著床的胚胎不受影響。角色不知道自己懷孕也照樣結算。
-- **防刷**：以故事日記帳。同一天、同一胎、同一 kind 只結算一次，第二次照樣記進事件堆但沒有效果；親和與照料在最近 7 天內同一 kind 的第 n 次 × 1/(1+n)；每胎每天親和最多 ±2（延產期 ±4）、照料最多 +10；傷害不遞減。同一則訊息重新追蹤只記一次。
-- **不重複結算**（1.7.6）：當天已由藥效或器官修復結算過的同一件事，不再加一次健康。
-- **轉卵傾向**（1.7.6）：`eggTransition`（舊名 `shell`）只影響還沒決定的胎轉卵生胎兒，不加減健康。
-- 親和的其他用途不變：鍛鍊技能時按親和把經驗傳給胎兒天賦、衍生遺傳的母方拉力、出生時記成孩子的 `birthAffinity`；插入推頂照舊降親和。
+- **Trị số**: sức khỏe nhẹ 3, rõ 8, nặng 18 (nặng một lần khoảng bằng lơ là chăm sóc một tuần); thân hòa nhẹ 0.5, rõ 1, nặng 2, kỳ diên sản gấp đôi, phạm vi -50～50. Cả bốn loại chỉ xét mức độ của `change`, hướng do kind quyết định, giống sức khỏe; không có ngẫu nhiên. Người mẹ rối bời, dỗ không được thì mô hình theo truyện mà ghi xa cách hoặc không ghi.
+- **Chịu đựng**: tổn hại nhân thêm hệ số chịu đựng ở mục trên.
+- **Độ nhạy theo thai kỳ**: chất có hại, sinh bệnh, nguyền rủa ở tiền phôi kỳ là **hoặc mất hết hoặc không sao**: mỗi thai gieo một lần, nhẹ 10%, rõ 35%, nặng 70% (nhân thêm hệ số chịu đựng của thai này và phần giảm nửa của thai trong thai, tối đa 95%) thì ngừng phát triển, giao cho phần cạn đáy sức khỏe kết toán ngay (đa thai thì hấp thu, đơn thai thì sẩy, miễn sẩy thai chặn được); thai sống sót thì hoàn toàn không trừ sức khỏe. Thai kỳ đầu ×1.5, thai kỳ giữa ×1, từ thai kỳ cuối ×0.7. Chấn thương, lao lực dùng kết toán ngoại lực bên dưới. Thai trong thai nằm trong thân vật chủ thì sự kiện sức khỏe ×0.5.
+- **Đối tượng**: `fetusIndex` tính từ 0 theo thứ tự thai nhìn thấy được; lược thì tổn hại và chăm sóc tác dụng lên mọi thai đã làm tổ (mỗi thai nhận trọn thay đổi, gồm cả thai mà nhân vật chưa biết), thân hòa tác dụng lên một thai ngẫu nhiên. Phôi chưa làm tổ không bị ảnh hưởng. Nhân vật không biết mình mang thai cũng vẫn kết toán.
+- **Chống lặp**: ghi sổ theo ngày truyện. Cùng ngày, cùng thai, cùng kind chỉ kết toán một lần, lần thứ hai vẫn ghi vào đống sự kiện nhưng không có hiệu quả; thân hòa và chăm sóc trong 7 ngày gần nhất, lần thứ n của cùng kind × 1/(1+n); mỗi thai mỗi ngày thân hòa tối đa ±2 (kỳ diên sản ±4), chăm sóc tối đa +10; tổn hại không giảm dần. Theo dõi lại cùng một tin nhắn thì chỉ ghi một lần.
+- **Không kết toán trùng** (1.7.6): cùng một việc đã được hiệu lực thuốc hoặc sửa cơ quan kết toán trong ngày thì không cộng sức khỏe lần nữa.
+- **Khuynh hướng chuyển noãn** (1.7.6): `eggTransition` (tên cũ `shell`) chỉ ảnh hưởng thai thuộc dạng thai chuyển noãn sinh chưa quyết định, không cộng trừ sức khỏe.
+- Công dụng khác của thân hòa không đổi: khi luyện kỹ năng thì theo thân hòa truyền kinh nghiệm vào thiên phú của thai, lực kéo phía mẹ của di truyền phái sinh, khi sinh thì ghi thành `birthAffinity` của con; đưa vào thúc đẩy lên thì vẫn giảm thân hòa.
 
-### 生殖處置
+### Xử trí sinh sản
 
-劇情直接作用在器官上時用 `bsReproductiveCare`（1.7.6）。整胎的健康、外傷、過勞與照料仍用 `bsFetalEvent`，持續藥效用 `bsReproductiveIntervention`。[結算](../../scripts/tools.js)。
+Khi truyện tác động thẳng lên cơ quan thì dùng `bsReproductiveCare` (1.7.6). Sức khỏe, chấn thương, lao lực và chăm sóc của cả thai vẫn dùng `bsFetalEvent`, hiệu lực thuốc kéo dài dùng `bsReproductiveIntervention`. [Kết toán](../../scripts/tools.js).
 
-| 對象 | 操作 | 輕／明顯／嚴重 |
+| Đối tượng | Thao tác | Nhẹ / rõ / nặng |
 |---|---|---|
-| 胎盤、共生核、蛋殼 | 損傷、修復 | 完整度 3／8／15 個百分點；傷核除以共生核的穩定倍率，修復不除 |
-| 羊膜 | 只能修復，已破不行 | 5／10／15 點 |
-| 宮頸封閉度 | 只能修復 | 5／10／15 點；上限足月前 100、臨產期 60、逾期 40、延產期 100，產兆前驅與產程停用，已超過上限不扣 |
-| 羊水 | 增加、減少 | 該池正常量的 10%／25%／50% |
-| 宮脫 | 三種加重、復位、支撐、修復 | 沿用原規則 |
+| Nhau thai, nhân cộng sinh, vỏ trứng | Tổn hại, sửa chữa | Độ nguyên vẹn 3 / 8 / 15 điểm phần trăm; tổn thương nhân thì chia cho bội số ổn định của nhân cộng sinh, sửa chữa thì không chia |
+| Màng ối | Chỉ sửa được, đã vỡ thì không được | 5 / 10 / 15 điểm |
+| Độ khép cổ tử cung | Chỉ sửa được | 5 / 10 / 15 điểm; giới hạn trước đủ tháng 100, lâm bồn kỳ 60, quá hạn 40, kỳ diên sản 100, tiền triệu và chuyển dạ thì ngừng dùng, đã vượt giới hạn thì không trừ |
+| Nước ối | Tăng, giảm | 10% / 25% / 50% lượng bình thường của bể đó |
+| Sa tử cung | Ba loại nặng thêm, đặt lại, nâng đỡ, sửa chữa | Dùng quy tắc cũ |
 
-- 同一個器官、羊膜囊或蛋，每個故事日每個方向只結算一次；同一天可以先受傷再治療。被動磨損、自然再生與藥效不占次數。同一件外傷已經傷到器官時，不會再扣第二次。
-- 完整度歸零的胎盤仍可修復。修殼不補卵黃、內膜或成熟度；失去的殼（第 196 日以前）補不回來。
-- `bsRecordExperience` 的宮脫與 `bsFetalEvent` 的羊水增減不再列給模型，舊的呼叫仍會轉到同一處結算，去重互通。
+- Cùng một cơ quan, túi ối hoặc trứng thì mỗi ngày truyện mỗi hướng chỉ kết toán một lần; cùng ngày có thể bị thương trước rồi chữa sau. Hao mòn bị động, tái sinh tự nhiên và hiệu lực thuốc không chiếm số lần. Cùng một chấn thương đã làm tổn thương cơ quan thì không trừ lần thứ hai.
+- Nhau thai có độ nguyên vẹn về không vẫn sửa được. Sửa vỏ không bù noãn hoàng, màng trong hay độ chín; vỏ đã mất (trước ngày 196) thì không bù lại được.
+- Sa tử cung của `bsRecordExperience` và việc tăng giảm nước ối của `bsFetalEvent` không còn liệt kê cho mô hình, lời gọi cũ vẫn được chuyển tới cùng một chỗ kết toán, loại trùng thông nhau.
 
-### 外力的三層結算
+### Kết toán ba tầng của ngoại lực
 
-| 層次 | 外傷 `trauma` 與過勞 `overexertion` |
+| Tầng | Chấn thương `trauma` và lao lực `overexertion` |
 |---|---|
-| 母體承受 | 按當下的 `bio.breedTolerance` 算承受係數 `max(0.2, 1 ÷ max(1, bio.breedTolerance))`。耐受 1 以下維持原值，耐受 2 減半，耐受 5 以上剩兩成。事件有實際健康變化時，宮壓基值依程度為 +3／+8／+15，乘承受係數後整個子宮加一次。 |
-| 供養器官 | 造成健康變化的事件會讓作用中的胎盤與不定型器官扣 `integrity`，外傷按輕微／明顯／嚴重取 0.01／0.04／0.12，過勞取一半，再乘外力孕期敏感度與承受係數。同一件事對共用器官只扣一次，內胎算宿主的器官。 |
-| 胎兒健康 | 健康傷害乘外力孕期敏感度、母體承受係數與前述耐受係數。仍包在宿主內的胎兒，其健康傷害再減半。 |
+| Sức chịu của mẹ | Tính hệ số chịu theo `bio.breedTolerance` hiện thời `max(0.2, 1 ÷ max(1, bio.breedTolerance))`. Sức chịu tải từ 1 trở xuống giữ giá trị gốc, 2 thì giảm nửa, từ 5 còn hai phần mười. Sự kiện có thay đổi sức khỏe thực tế thì giá trị nền áp lực tử cung theo mức độ là +3 / +8 / +15, nhân hệ số chịu rồi cả tử cung cộng một lần. |
+| Cơ quan nuôi dưỡng | Sự kiện gây thay đổi sức khỏe sẽ trừ `integrity` của nhau thai và cơ quan bất định hình đang hoạt động, chấn thương theo nhẹ / rõ / nặng lấy 0.01 / 0.04 / 0.12, lao lực lấy một nửa, rồi nhân độ nhạy ngoại lực theo thai kỳ và hệ số chịu. Cùng một việc thì cơ quan dùng chung chỉ trừ một lần, thai trong tính vào cơ quan của vật chủ. |
+| Sức khỏe thai nhi | Tổn hại sức khỏe nhân độ nhạy ngoại lực theo thai kỳ, hệ số chịu của mẹ và hệ số chịu đựng nêu trên. Thai còn nằm trong vật chủ thì tổn hại sức khỏe giảm thêm một nửa. |
 
-外力孕期敏感度在胚前期與孕早期為 0.7、孕中期為 1、孕晚期起（含產程）為 1.3，用於器官與胎兒健康傷害。宮壓按表中的基值與承受係數結算。同一胎、同天同類的重複事件仍受防刷限制。鏡頭外的日常過勞也以承受係數折減胎兒健康傷害，器官完整度與宮壓維持原值。[外力係數與基礎扣值](../../scripts/fetal_health.js)、[劇情與鏡頭外事件結算](../../scripts/tools.js)。
+Độ nhạy ngoại lực theo thai kỳ ở tiền phôi kỳ và thai kỳ đầu là 0.7, thai kỳ giữa là 1, từ thai kỳ cuối (gồm chuyển dạ) là 1.3, dùng cho tổn hại cơ quan và sức khỏe thai nhi. Áp lực tử cung kết toán theo giá trị nền trong bảng và hệ số chịu. Sự kiện lặp của cùng thai, cùng ngày, cùng loại vẫn chịu giới hạn chống lặp. Lao lực hằng ngày ngoài ống kính cũng chiết giảm tổn hại sức khỏe thai nhi bằng hệ số chịu, độ nguyên vẹn của cơ quan và áp lực tử cung giữ nguyên. [Hệ số ngoại lực và lượng trừ cơ bản](../../scripts/fetal_health.js), [kết toán sự kiện trong truyện và ngoài ống kính](../../scripts/tools.js).
 
-### 事件堆
+### Đống sự kiện
 
-每次 `bsFetalEvent` 都記進 `pregnant.fetalEvents`（時間、kind、程度、對象的胎兒編號、白描、各胎實際效果、是否結算、是否釘選）。胎兒以 `embryoId` 記，換位、吸收後仍對得上。器官確實受損時，紀錄另有 `organs`，以器官 ID 為鍵保存完整度的實際變化（扣減記負值），通知會加上「供養器官受損」。
+Mỗi `bsFetalEvent` đều ghi vào `pregnant.fetalEvents` (thời gian, kind, mức độ, số hiệu thai là đối tượng, bạch miêu, hiệu quả thực tế của từng thai, đã kết toán chưa, có ghim không). Thai ghi bằng `embryoId`, đổi chỗ, hấp thu rồi vẫn khớp được. Khi cơ quan thực sự bị tổn thương, ghi chép có thêm `organs`, lấy ID cơ quan làm khóa lưu thay đổi thực tế của độ nguyên vẹn (phần trừ ghi số âm), thông báo thêm “cơ quan nuôi dưỡng bị tổn thương”.
 
-- **按批併入**：送出窗口外（不在最近 5 條、沒釘選、超過 7 天）的條目累積到 5 條，就整批併進摘要、整理一次要點，所以模型看不到內容、只剩次數的條目最多 4 條。[壓縮](../../scripts/fetal_health.js)。
-- **保存上限**：每次妊娠預設 30 條，是硬上限；超過時最舊、沒釘選的條目併進一筆摘要 `fetalEventSummary`（各 kind 次數、起訖日期、各胎的傷害與照料次數）。近 7 天內的事件不併：防刷（同日一次、7 天遞減、每日上限）要看原始紀錄，記得太密時會暫時超過上限，過了 7 天才併。
-- **要點整理**：併進摘要的條目先排進 `pending`（最多留最新 40 條）。追蹤結束、記下樓層快照之前，對有 `pending` 的角色另發一次請求，把它們連同舊的要點改寫成新的要點 `notes`（不超過 300 字），留下仍然有效的事實：診察結論與醫囑、持續中的祝福或詛咒、還沒好的傷病、哪一胎較弱、最嚴重的幾次傷害。只有這一輪真的有條目併進摘要才會多這一次請求；失敗時 `pending` 留著，下一輪追蹤再送。[整理請求](../../scripts/record_notes.js)、[整理規則](../../scripts/prompts/rules.js)。
-- **釘選**：`pin=true` 的條目每輪都送；釘選預設最多 5 條，超過時保留最新的。
-- **送給追蹤模型的窗口**：最近 5 條加釘選、一行更早事件的摘要（次數與日期，整理過的再接「要點：…」）、今天已結算過的 kind。主線模型不收事件堆，只看各胎的健康刻度。
-- 條數都在百科「生殖世界基準」調整，可綁卡（見[世界基準](settings-and-encyclopedia.md#世界基準與提示詞名錄)）；送出條數只影響模型這一輪看得到多少，效果與防刷照樣按完整紀錄計算。改小保存上限要等下一次寫入才壓縮。
-- 追蹤頁妊娠頁以時間軸畫出事件堆，被防刷擋下的條目標灰。
-- **妊娠結束**（分娩、流產、終止）時清掉事件堆。出生的孩子只留摘要 `prenatalSummary`：受傷害與受照料次數、最嚴重的一件（kind 與白描）、出生時的健康比例，壓縮過的部分也算進去；族譜詳情與註冊頁的孩子來源顯示。摘要只是紀錄，不影響孩子本身。
+- **Gộp theo lô**: mục nằm ngoài cửa sổ gửi (không trong 5 mục gần nhất, không ghim, quá 7 ngày) tích đủ 5 mục thì gộp cả lô vào tóm tắt, chỉnh lý yếu điểm một lần, nên mục mà mô hình không thấy nội dung, chỉ còn số lần thì tối đa 4 mục. [Nén](../../scripts/fetal_health.js).
+- **Giới hạn lưu**: mỗi thai kỳ mặc định 30 mục, là giới hạn cứng; vượt thì mục cũ nhất, không ghim gộp vào một bản tóm tắt `fetalEventSummary` (số lần từng kind, ngày đầu cuối, số lần tổn hại và chăm sóc của từng thai). Sự kiện trong 7 ngày gần đây không gộp: chống lặp (cùng ngày một lần, giảm dần 7 ngày, giới hạn mỗi ngày) phải xem ghi chép gốc, ghi quá dày thì tạm vượt giới hạn, qua 7 ngày mới gộp.
+- **Chỉnh lý yếu điểm**: mục gộp vào tóm tắt thì xếp vào `pending` trước (tối đa giữ 40 mục mới nhất). Theo dõi xong, trước khi ghi bản chụp tầng, nhân vật có `pending` thì gửi riêng một yêu cầu, viết lại chúng cùng yếu điểm cũ thành yếu điểm mới `notes` (không quá 300 chữ), giữ lại sự thật còn hiệu lực: kết luận khám và lời dặn của thầy thuốc, chúc phúc hoặc nguyền rủa đang kéo dài, thương bệnh chưa khỏi, thai nào yếu hơn, mấy lần tổn hại nặng nhất. Chỉ khi lượt này thực sự có mục gộp vào tóm tắt mới có thêm yêu cầu này; thất bại thì `pending` để lại, lượt theo dõi sau gửi tiếp. [Yêu cầu chỉnh lý](../../scripts/record_notes.js), [quy tắc chỉnh lý](../../scripts/prompts/rules.js).
+- **Ghim**: mục `pin=true` thì lượt nào cũng gửi; ghim mặc định tối đa 5 mục, vượt thì giữ mục mới nhất.
+- **Cửa sổ gửi mô hình theo dõi**: 5 mục gần nhất cộng mục ghim, một dòng tóm tắt sự kiện sớm hơn (số lần và ngày, đã chỉnh lý thì nối “yếu điểm: …”), các kind đã kết toán hôm nay. Mô hình tuyến chính không nhận đống sự kiện, chỉ thấy thang chữ sức khỏe của từng thai.
+- Số mục đều chỉnh ở “Chuẩn thế giới sinh sản” của Bách khoa, gắn thẻ được (xem [chuẩn thế giới](settings-and-encyclopedia.md#chuẩn-thế-giới-và-danh-lục-prompt)); số mục gửi đi chỉ ảnh hưởng mô hình lượt này thấy bao nhiêu, hiệu quả và chống lặp vẫn tính theo ghi chép đầy đủ. Giảm giới hạn lưu thì đợi lần ghi sau mới nén.
+- Trang Thai kỳ của trang Theo dõi vẽ đống sự kiện thành trục thời gian, mục bị chống lặp chặn thì tô xám.
+- **Hết thai kỳ** (sinh, sẩy thai, chấm dứt) thì xóa đống sự kiện. Con sinh ra chỉ giữ tóm tắt `prenatalSummary`: số lần bị tổn hại và được chăm sóc, việc nặng nhất (kind và bạch miêu), tỷ lệ sức khỏe lúc sinh, phần đã nén cũng tính vào; hiển thị ở chi tiết gia phả và nguồn con cái của trang Đăng ký. Tóm tắt chỉ là ghi chép, không ảnh hưởng bản thân đứa con.
 
-## 母胎分配與孕期身體
+## Phân bổ mẹ - thai và cơ thể thai kỳ
 
-1.3.1 起，「這胎養分偏給誰」同時接上胎兒健康與母體的身材。設計見 `plan/done/MATERNAL_FETAL_ALLOCATION_PLAN.md` §0；純函式在 [maternal_body.js](../../scripts/maternal_body.js)。
+Từ 1.3.1, “dưỡng chất của thai này nghiêng về ai” nối cùng lúc vào sức khỏe thai nhi và vóc dáng người mẹ. Thiết kế xem `plan/done/MATERNAL_FETAL_ALLOCATION_PLAN.md` §0; hàm thuần ở [maternal_body.js](../../scripts/maternal_body.js).
 
-### 母體傾向與本胎 α
+### Khuynh hướng về mẹ và α của thai này
 
-- **母體傾向** `base.allocationBias`：−1 偏養母～+1 偏養寶，個人體質。註冊時照角色卡填（「一懷孕就發福」往負，「被胎兒榨乾、只長肚子」往正），沒寫就抽 N(0, 0.3)。
-- **每胎索取**（不存）：`min(2, 1 + 0.25 × |log₂(母體族耐受 ÷ 胎兒族耐受)|)`，再乘核型（雄核 1.25、雌核 0.8、嵌合兩種都有當 1）。兩邊都讀種族表（混血按血脈加權）；計算索取時使用種族表的基準值；超出正常窩數所造成的 `bio.breedTolerance` 折減用於母體承載。
-- **本胎 α**（不存）＝ `clamp(母體傾向 + 0.5 × (平均索取 − 1), −1, 1)`，平均按各胎生長型份量 × 胎重加權。文字刻度：|α| < 0.2 平衡、0.2～0.6 偏養母／偏養寶、≥ 0.6 極度。追蹤視角在有已著床胎兒時帶 `pregnant.allocation` 文字。
+- **Khuynh hướng về mẹ** `base.allocationBias`: −1 thiên dưỡng mẫu～+1 thiên dưỡng thai, thể chất cá nhân. Khi đăng ký thì điền theo thẻ nhân vật (“hễ mang thai là phát phì” về phía âm, “bị thai vắt kiệt, chỉ to bụng” về phía dương), không viết thì rút N(0, 0.3).
+- **Đòi hỏi mỗi thai** (không lưu): `min(2, 1 + 0.25 × |log₂(sức chịu tải của tộc mẹ ÷ sức chịu tải của tộc thai)|)`, rồi nhân nhân hình (Hùng hạch 1.25, Thư hạch 0.8, thể khảm có cả hai thì coi là 1). Cả hai bên đều đọc bảng chủng tộc (lai thì lấy trọng số huyết mạch); khi tính đòi hỏi thì dùng giá trị chuẩn của bảng chủng tộc; phần giảm `bio.breedTolerance` do vượt số lứa bình thường thì dùng cho sức mang của mẹ.
+- **α của thai này** (không lưu) = `clamp(khuynh hướng về mẹ + 0.5 × (đòi hỏi trung bình − 1), −1, 1)`, trung bình lấy trọng số theo phần của kiểu sinh trưởng × cân nặng thai. Thang chữ: |α| < 0.2 cân bằng, 0.2～0.6 thiên dưỡng mẫu / thiên dưỡng thai, ≥ 0.6 cực độ. Góc nhìn theo dõi khi có thai đã làm tổ thì mang chữ `pregnant.allocation`.
 
-| 作用點 | 公式 | α＝−1 | 0 | +1 |
+| Điểm tác dụng | Công thức | α = −1 | 0 | +1 |
 |---|---|---|---|---|
-| 胎兒負擔（`fetalEnergyDrain`） | 各胎已計入索取與承載耐受的[負擔](#胎兒負擔)加總，再乘（1 + 0.25 × 母體傾向） | ×0.75 | ×1 | ×1.25 |
-| 照料加分給胎兒 | ×（1 + 0.4α） | ×0.6 | ×1 | ×1.4 |
-| 爆的扣分給胎兒 | ×（1 − 0.4α），偏養寶時母體先扛 | ×1.4 | ×1 | ×0.6 |
-| 週回歸目標 | 護理目標 + 8α | −8 | ±0 | +8 |
+| Gánh nặng thai nhi (`fetalEnergyDrain`) | Cộng [gánh nặng](#gánh-nặng-thai-nhi) các thai đã tính đòi hỏi và sức chịu tải, rồi nhân (1 + 0.25 × khuynh hướng về mẹ) | ×0.75 | ×1 | ×1.25 |
+| Điểm cộng chăm sóc cho thai | × (1 + 0.4α) | ×0.6 | ×1 | ×1.4 |
+| Điểm trừ do bùng cho thai | × (1 − 0.4α), thiên dưỡng thai thì mẹ gánh trước | ×1.4 | ×1 | ×0.6 |
+| Mục tiêu hồi quy tuần | Mục tiêu chăm sóc + 8α | −8 | ±0 | +8 |
 
-同族、每胎索取為 1，且母體傾向為 0 時，胎兒負擔的傾向倍率為 1，本胎 α 為 0。舊版只靠一般護理的人類單胎校準中，偏養母足月約 0.86、偏養寶約 1.17。
+Cùng tộc, đòi hỏi mỗi thai là 1, khuynh hướng về mẹ là 0 thì bội số khuynh hướng của gánh nặng thai nhi là 1, α của thai này là 0. Trong hiệu chuẩn bản cũ của đơn thai Nhân tộc chỉ dựa vào chăm sóc bình thường, thiên dưỡng mẫu đủ tháng khoảng 0.86, thiên dưỡng thai khoảng 1.17.
 
-### 身材
+### Vóc dáng
 
-| 欄位 | 範圍 | 註冊預設 |
+| Trường | Phạm vi | Mặc định khi đăng ký |
 |---|---|---|
-| `base.build` 體重比例 | 0–100（50 勻稱） | 50 |
-| `base.bust` 胸部豐滿度 | 0–100，每 10 一個罩杯（0＝AAA、40＝C、100＝I）；孕期可到 150（N） | 40 |
-| `base.hip` 臀部飽滿度（骨盆加臀） | 0–100 | 50 |
-| `base.bustGain` 胸部增長傾向 | 0–3（平衡時單胎足月大幾個罩杯） | 抽樣，平均 1.5 |
-| `base.hipGain` 臀部增長傾向 | 0–2（級，每級 10） | 抽樣，平均 0.5 |
+| `base.build` tỷ lệ thể trọng | 0–100 (50 cân đối) | 50 |
+| `base.bust` độ đầy đặn của ngực | 0–100, mỗi 10 một cúp (0 = AAA, 40 = C, 100 = I); thai kỳ có thể tới 150 (N) | 40 |
+| `base.hip` độ nở nang của mông (khung chậu cộng mông) | 0–100 | 50 |
+| `base.bustGain` khuynh hướng tăng ngực | 0–3 (khi cân bằng, đơn thai đủ tháng lớn thêm mấy cúp) | Rút mẫu, trung bình 1.5 |
+| `base.hipGain` khuynh hướng tăng mông | 0–2 (cấp, mỗi cấp 10) | Rút mẫu, trung bình 0.5 |
 
-孕期增量即時算出、不存（照現實拆成單向：α 只管母體留多少；胸臀是荷爾蒙與鬆弛素的個人體質，與 α 無關）：
+Lượng tăng trong thai kỳ được tính tức thời, không lưu (tách thành một chiều theo thực tế: α chỉ quản người mẹ giữ lại bao nhiêu; ngực và mông là thể chất cá nhân về hormone và relaxin, không liên quan α):
 
 ```text
-孕程 p ＝ 有效孕日 ÷ 280 × 早期係數（超過 280 的部分只算一半，上限 1.25）
-       早期係數：胚前期（前 35 天）0，孕早期 smoothstep 升到 1，14 週起 1
-胎量帶動 B ＝ min(2, √(胎量 ÷ p))，胎量與孕肚大小同一個
-母體份額 m ＝ 1 − 0.75α
-體重 ＝ 8 × m × 護理係數 × p − max(0, α) × max(0, 50 − 平均健康) × 0.4 × p
-       護理係數：虐孕 0.3、疏忽 0.6、未察覺 0.9、一般 1、用心 1.2、悉心安胎 1.5
-胸 ＝ 10 × 胸部傾向 × B × p^0.7 ＋ 0.15 × 體重增量
-臀 ＝ 10 × 臀部傾向 × B × p^1.2 ＋ 0.4 × 體重增量
+tiến trình thai p = ngày thai hữu hiệu ÷ 280 × hệ số giai đoạn sớm (phần vượt 280 chỉ tính một nửa, giới hạn 1.25)
+       hệ số giai đoạn sớm: tiền phôi kỳ (35 ngày đầu) 0, thai kỳ đầu smoothstep tăng lên 1, từ tuần 14 là 1
+lượng thai kéo theo B = min(2, √(lượng thai ÷ p)), lượng thai cùng một giá trị với độ lớn bụng bầu
+phần của mẹ m = 1 − 0.75α
+cân nặng = 8 × m × hệ số chăm sóc × p − max(0, α) × max(0, 50 − sức khỏe trung bình) × 0.4 × p
+       hệ số chăm sóc: hành hạ thai 0.3, bỏ bê 0.6, chưa nhận ra 0.9, bình thường 1, chu đáo 1.2, tận tâm an thai 1.5
+ngực = 10 × khuynh hướng ngực × B × p^0.7 + 0.15 × lượng tăng cân nặng
+mông = 10 × khuynh hướng mông × B × p^1.2 + 0.4 × lượng tăng cân nặng
 ```
 
-人類單胎足月、一般護理、傾向取平均：體重 +8、胸 +16（1.6 罩杯）、臀 +8；偏養母 +14／+17／+11，偏養寶 +2／+16.5／+6；三胎胸 +27。胚前期身體不變，所以胚前期流產沒有產後回落；假孕期只長到孕早期結束的程度，回歸期不長，產程中已娩出的胎兒仍算進胎量帶動。
+Đơn thai Nhân tộc đủ tháng, chăm sóc bình thường, khuynh hướng lấy trung bình: cân nặng +8, ngực +16 (1.6 cúp), mông +8; thiên dưỡng mẫu +14 / +17 / +11, thiên dưỡng thai +2 / +16.5 / +6; tam thai ngực +27. Tiền phôi kỳ cơ thể không đổi, nên sẩy thai ở tiền phôi kỳ không có phần lui sau sinh; thai giả chỉ lớn tới mức cuối thai kỳ đầu, thời kỳ hồi quy thì không lớn, thai đã sinh ra trong chuyển dạ vẫn tính vào phần lượng thai kéo theo.
 
-- **產後**：妊娠結束（分娩、流產、墮胎、見底中斷）當下，增量拆成留存（體重 30%、胸 25%、臀 40%，直接加回基準）與回落（存進 `pregnant.postpartumBody`，產後恢復期間線性歸零，回到月經期時刪掉）。所以每生一次會留下一點經產的痕跡；要變回來或長期改變，可用 `bsGrowBody`。若劇情寫到服用[體重藥](character-systems.md#身材與體重藥)，則由時間推進調整體重基準 `base.build`。
-- **長期變化** `bsGrowBody`：卵方用 `female`、已建檔的精方用 `male`（體型、劍偏移、檔案精子品質；精方年齡 1.3.1 起也跟著故事時間增加）。距上次改變（`base.bodyChangedAtAge`，精方存在檔案）至少長了 1 歲才能用，之後任何時候都能記；改活力與情壓等級、體重、胸、臀、體型的基準（給變化量），不設上限、只夾在欄位範圍內，懷孕中也能用；成功時更新錨點並記一條「身材變化：…」的經歷認知。錨點第一次註冊時填註冊年齡、v15 遷移填當下年齡。
-- **給模型**：只送文字 `base.figure`（體重×活力的精實／壯碩／纖弱／豐腴、罩杯與「比孕前大了約幾個罩杯」、臀部），數值與傾向不外露；`bodyChangedAtAge` 只給追蹤模型。胸部大小與奶量無關。
-- 追蹤頁：1.4.0 起「描述」分頁最上面是孕體特寫（身體側面的像素畫），身材、孕期變化與孕肚大小直接看畫面，體型標在特寫左側的量尺；按住畫面會浮現孕前的身體。有孕肚又穿著衣服時「衣著」區附上衣服合身的四維量表。母體傾向、本胎分配與增長傾向是隱藏數值，追蹤頁不顯示，只在變量頁「調試工具」的「身材」區看得到、改得到。
+- **Sau sinh**: ngay lúc hết thai kỳ (sinh, sẩy thai, phá thai, gián đoạn do cạn đáy), lượng tăng tách thành phần giữ lại (cân nặng 30%, ngực 25%, mông 40%, cộng thẳng vào chuẩn) và phần lui (lưu vào `pregnant.postpartumBody`, trong hồi phục hậu sản về không tuyến tính, trở lại kỳ kinh nguyệt thì xóa). Nên mỗi lần sinh để lại một chút dấu vết đã sinh; muốn trở lại hoặc thay đổi lâu dài thì dùng `bsGrowBody`. Nếu truyện viết uống [thuốc cân nặng](character-systems.md#vóc-dáng-và-thuốc-cân-nặng) thì việc đẩy thời gian chỉnh chuẩn cân nặng `base.build`.
+- **Thay đổi lâu dài** `bsGrowBody`: Noãn phương dùng `female`, Tinh phương đã lập hồ sơ dùng `male` (thể hình, độ lệch Kiếm, phẩm chất tinh trùng của hồ sơ; tuổi Tinh phương từ 1.3.1 cũng tăng theo thời gian truyện). Cách lần thay đổi trước (`base.bodyChangedAtAge`, Tinh phương lưu ở hồ sơ) phải lớn thêm ít nhất 1 tuổi mới dùng được, sau đó lúc nào cũng ghi được; sửa cấp sinh lực và cấp áp lực tinh thần, chuẩn của cân nặng, ngực, mông, thể hình (cho lượng thay đổi), không đặt giới hạn trên, chỉ kẹp trong phạm vi trường, đang mang thai cũng dùng được; thành công thì cập nhật mốc và ghi một mục nhận thức trải nghiệm “thay đổi vóc dáng: …”. Mốc khi đăng ký lần đầu điền tuổi đăng ký, chuyển đổi v15 điền tuổi lúc đó.
+- **Gửi mô hình**: chỉ gửi chữ `base.figure` (cân nặng × sinh lực thành săn chắc / vạm vỡ / mảnh yếu / đẫy đà, cúp và “lớn hơn trước khi mang thai khoảng mấy cúp”, mông), trị số và khuynh hướng không lộ ra; `bodyChangedAtAge` chỉ gửi mô hình theo dõi. Cỡ ngực không liên quan lượng sữa.
+- Trang Theo dõi: từ 1.4.0, trên cùng thẻ “Mô tả” là cận cảnh thân thể mang thai (tranh pixel góc nghiêng), vóc dáng, thay đổi thai kỳ và độ lớn bụng bầu nhìn thẳng trên hình, thể hình ghi ở thước đo bên trái cận cảnh; giữ chuột trên hình thì hiện cơ thể trước khi mang thai. Có bụng bầu mà lại mặc quần áo thì khu “trang phục” kèm thang bốn chiều về độ vừa của quần áo. Khuynh hướng về mẹ, phân bổ của thai này và khuynh hướng tăng là trị số ẩn, trang Theo dõi không hiển thị, chỉ thấy và sửa được ở khu “vóc dáng” của “Công cụ gỡ lỗi” trong trang Biến.
 
-## 供養器官（1.7.0／1.7.1）
+## Cơ quan nuôi dưỡng (1.7.0 / 1.7.1)
 
-1.7.0 起，已著床的胎兒有自己的供養器官，或與同卵手足共用一組。1.7.1 起，器官的狀態會影響需求照料與每週胎重結算。[器官資料與分組](../../scripts/nourishment.js)。
+Từ 1.7.0, thai đã làm tổ có cơ quan nuôi dưỡng riêng, hoặc dùng chung một bộ với anh em cùng trứng. Từ 1.7.1, trạng thái cơ quan ảnh hưởng chăm sóc theo nhu cầu và kết toán cân nặng thai mỗi tuần. [Dữ liệu cơ quan và chia nhóm](../../scripts/nourishment.js).
 
-| 胚型 | 器官 | 位置與轉換 |
+| Phôi hình | Cơ quan | Vị trí và chuyển đổi |
 |---|---|---|
-| 胎生、轉殼前的胎轉卵生 | 胎盤 | 著床在前壁或後壁。胎轉卵生由同囊成員共同判定轉卵或維持胎盤供養，詳見下節。 |
-| 卵生、卵胎生、轉殼後的胎轉卵生 | 卵黃 | 卵生系的卵黃在蛋內，卵胎生可見腹前卵黃囊。卵胎生在卵黃耗盡、卵膜破開後改吃子宮乳，解除同殼綁定，之後逐胎娩出。詳見[卵胎生的卵黃與卵膜](#卵胎生的卵黃與卵膜)。 |
-| 不定型 | 共生核 | 可在宮腔漂移、於宮壁扎根或寄附取養。 |
+| Thai sinh, thai chuyển noãn sinh trước khi chuyển vỏ | Nhau thai | Làm tổ ở thành trước hoặc thành sau. Thai chuyển noãn sinh do các thành viên cùng túi cùng phán chuyển noãn hay giữ nuôi bằng nhau thai, chi tiết xem mục sau. |
+| Noãn sinh, noãn thai sinh, thai chuyển noãn sinh sau khi chuyển vỏ | Noãn hoàng | Noãn hoàng của hệ noãn sinh nằm trong trứng, noãn thai sinh thì thấy được túi noãn hoàng trước bụng. Noãn thai sinh sau khi cạn noãn hoàng, màng trứng rách thì chuyển sang ăn sữa tử cung, gỡ ràng buộc cùng vỏ, sau đó sinh ra từng thai. Chi tiết xem [noãn hoàng và màng trứng của noãn thai sinh](#noãn-hoàng-và-màng-trứng-của-noãn-thai-sinh). |
+| Bất định hình | Nhân cộng sinh | Trôi được trong khoang tử cung, cắm rễ ở thành tử cung hoặc ký sinh lấy dưỡng chất. |
 
-著床位置有三軸：所在壁面、左右五格、高度。高度分宮頂、宮中、低置與宮頸口。位於宮頸口時，正中是完全前置、左右各一格是部分前置、最外兩格是邊緣前置。偏低的胎盤有機會隨孕程上移，程式依器官編號固定抽樣，在有效孕日 140～224 天間推算目前高度。前壁胎盤與沾黏前壁的不定型組織會將該胎的胎動感知門檻乘 1.3。[著床位置與胎盤上移](../../scripts/nourishment.js)。
+Vị trí làm tổ có ba trục: mặt thành, năm ô trái phải, độ cao. Độ cao chia đáy tử cung, giữa tử cung, nằm thấp và lỗ cổ tử cung. Ở lỗ cổ tử cung thì chính giữa là tiền đạo hoàn toàn, mỗi bên một ô là tiền đạo một phần, hai ô ngoài cùng là tiền đạo mép. Nhau thai thấp có cơ hội dịch lên theo thai kỳ, chương trình rút mẫu cố định theo số hiệu cơ quan, suy ra độ cao hiện tại trong ngày thai hữu hiệu 140～224. Nhau thai ở thành trước và mô bất định hình dính thành trước sẽ nhân 1.3 vào ngưỡng cảm nhận thai máy của thai đó. [Vị trí làm tổ và nhau thai dịch lên](../../scripts/nourishment.js).
 
-胎盤完全前置或不定型組織堵住宮頸口時，在場角色的先露胎會卡在子宮低位，兩種分娩模式的自然產都會受阻，需用 `bsChildbirth` 手術產。離場時按其他硬性難產放行。[宮頸阻塞](../../scripts/nourishment.js)、[分娩阻塞判定](../../scripts/tools.js)。
+Khi nhau thai tiền đạo hoàn toàn hoặc mô bất định hình bịt lỗ cổ tử cung, thai ngôi trước của nhân vật có mặt sẽ kẹt ở vị trí thấp của tử cung, sinh tự nhiên ở cả hai chế độ sinh nở đều bị cản, phải dùng sinh phẫu thuật của `bsChildbirth`. Khi rời cảnh thì cho qua như các ca khó sinh cứng khác. [Tắc nghẽn cổ tử cung](../../scripts/nourishment.js), [phán định tắc nghẽn sinh nở](../../scripts/tools.js).
 
-| 同卵分裂時機 | 註冊用 `identicalSplit` | 胎盤系 | 卵黃系 |
+| Thời điểm phân tách cùng trứng | `identicalSplit` dùng khi đăng ký | Hệ nhau thai | Hệ noãn hoàng |
 |---|---|---|---|
-| 早期（30%） | `separate` | 各自胎盤、各自羊膜囊 | 各自蛋殼、各自卵黃 |
-| 中期（66%） | `placenta` | 共胎盤、各自羊膜囊 | 共殼、各自卵黃 |
-| 晚期（4%） | `sac` | 共胎盤、共羊膜囊 | 共殼、共卵黃 |
+| Sớm (30%) | `separate` | Nhau thai riêng, túi ối riêng | Vỏ trứng riêng, noãn hoàng riêng |
+| Giữa (66%) | `placenta` | Chung nhau thai, túi ối riêng | Chung vỏ, noãn hoàng riêng |
+| Muộn (4%) | `sac` | Chung nhau thai, chung túi ối | Chung vỏ, chung noãn hoàng |
 
-未指定分法時按分裂時機抽樣，後一次分裂不會早於前一次，促分裂效果會提高偏晚分裂的機率。同囊或同殼由獨立的胎囊編號判定。卵生與胎轉卵生的同殼胎整顆蛋一同入盆、娩出；胎生同囊仍逐胎娩出。蛋殼完整度存在卵黃器官的 `integrity`，同殼多顆卵黃同步到最低值。產程拖長、受阻或急產時，生蛋的胎改扣蛋殼完整度。[分裂與同殼分組](../../scripts/nourishment.js)、[產程磨損](../../scripts/tools.js)。
+Không chỉ định cách chia thì rút mẫu theo thời điểm phân tách, lần phân tách sau không sớm hơn lần trước, hiệu quả thúc phân tách tăng xác suất phân tách nghiêng về muộn. Cùng túi hay cùng vỏ do số hiệu túi thai độc lập phán định. Thai cùng vỏ của noãn sinh và thai chuyển noãn sinh thì cả quả trứng cùng vào khung chậu, sinh ra; thai sinh cùng túi vẫn sinh ra từng thai. Độ nguyên vẹn vỏ trứng lưu ở `integrity` của cơ quan noãn hoàng, nhiều noãn hoàng cùng vỏ đồng bộ theo giá trị thấp nhất. Khi chuyển dạ kéo dài, bị cản hoặc sinh gấp thì thai đẻ trứng đổi sang trừ độ nguyên vẹn vỏ trứng. [Phân tách và chia nhóm cùng vỏ](../../scripts/nourishment.js), [hao mòn khi chuyển dạ](../../scripts/tools.js).
 
-### 五胚型共同供養
+### Nuôi dưỡng chung của năm phôi hình
 
-1.7.3 起，每段時間先按母體狀態與全窩需求計算可分配的養分，再依各胎的器官與供養途徑結算。同一筆供給不能由不同胚型重複領取。快進會在供養狀態改變時分段處理。[共同預算](../../scripts/nourishment_budget.js)與[時間分段](../../scripts/nourishment_span.js)提供實作細節。
+Từ 1.7.3, mỗi đoạn thời gian trước hết tính dưỡng chất chia được theo trạng thái người mẹ và nhu cầu cả lứa, rồi kết toán theo cơ quan và đường nuôi dưỡng của từng thai. Cùng một phần cung cấp không thể bị các phôi hình khác nhau nhận trùng. Tua nhanh thì chia đoạn xử lý khi trạng thái nuôi dưỡng thay đổi. [Ngân sách chung](../../scripts/nourishment_budget.js) và [chia đoạn thời gian](../../scripts/nourishment_span.js) cho chi tiết cài đặt.
 
-- **胎生**沿用胎盤分配。共用胎盤可能分得不均，是否同囊另行判定。
-- **卵生**逐步累積卵黃與結殼，蛋殼成熟度參與分娩時鐘。敲殼可能損傷外殼。1.7.6 起，卵生與已轉卵的胎轉卵生蛋從自己的第 196 有效孕日起，殼完整度與成熟度各自至少 1%，殼傷本身不會流產；內膜未破就能按蛋娩出，不再要求 25% 成熟度。卵胎生與已產出的蛋不套用。外殼破裂後仍有內膜保護，失殼或未充分結殼就分娩時直接出生，不再等待孵化。同殼以一個分娩單位按總重通過產道。合格整蛋娩出後列入待孵清單，產後恢復結束時才孵化並註冊子女。[蛋體發育與損傷](../../scripts/egg_development.js)
-- **卵胎生**先消耗卵黃，宮內破殼後轉為子宮乳供養，缺乳時可取食可及的伴生卵。未破殼早產仍可帶膜出生，不列入待孵清單。
-- **胎轉卵生**的蓄養型胎盤會累積儲備。第 98 有效孕日判定候選，候選者於第 140～196 有效孕日依生長需求與儲備判定轉卵。離壁後繼承存量並按卵生規則發育，鎖定生胎則保留胎盤與儲備。[轉卵判定](../../scripts/placenta_conversion.js)
-- **不定型**的共生核可跨排寄附、合流與分裂，改變供養關係但不改變胎數。潰散可能使供給不足而降低健康。敲擊可求援或反哺，再凝聚後仍需看實際供養量。[共生核結算](../../scripts/symbiotic_core.js)
+- **Thai sinh** dùng tiếp cách chia của nhau thai. Dùng chung nhau thai có thể chia không đều, có cùng túi hay không thì phán riêng.
+- **Noãn sinh** tích lũy dần noãn hoàng và kết vỏ, độ chín vỏ trứng tham gia đồng hồ sinh nở. Gõ vỏ có thể làm hỏng vỏ ngoài. Từ 1.7.6, trứng của noãn sinh và của thai chuyển noãn sinh đã chuyển noãn thì từ ngày thai hữu hiệu 196 của mình, độ nguyên vẹn và độ chín của vỏ mỗi thứ ít nhất 1%, bản thân vỏ bị thương không gây sẩy thai; màng trong chưa rách là sinh ra theo trứng được, không còn đòi độ chín 25%. Noãn thai sinh và trứng đã đẻ ra thì không áp dụng. Vỏ ngoài vỡ rồi vẫn còn màng trong bảo vệ, mất vỏ hoặc chưa kết vỏ đủ mà sinh thì ra đời thẳng, không đợi ấp nữa. Cùng vỏ thì là một đơn vị sinh nở, qua đường sinh theo tổng cân nặng. Trứng nguyên đạt chuẩn sinh ra xong thì vào danh sách chờ ấp, hết hồi phục hậu sản mới nở và đăng ký con cái. [Phát triển và tổn hại của trứng](../../scripts/egg_development.js)
+- **Noãn thai sinh** tiêu hao noãn hoàng trước, phá vỏ trong tử cung thì chuyển sang nuôi bằng sữa tử cung, thiếu sữa thì lấy ăn được noãn kèm trong tầm với. Chưa phá vỏ mà sinh non thì vẫn có thể ra đời còn màng, không vào danh sách chờ ấp.
+- **Thai chuyển noãn sinh** có nhau thai kiểu dự trữ, tích lũy phần dự trữ. Ngày thai hữu hiệu 98 phán ứng viên, ứng viên ở ngày thai hữu hiệu 140～196 thì phán chuyển noãn theo nhu cầu sinh trưởng và phần dự trữ. Rời thành thì thừa kế phần tồn và phát triển theo quy tắc noãn sinh, khóa ở thai sinh thì giữ nhau thai và phần dự trữ. [Phán định chuyển noãn](../../scripts/placenta_conversion.js)
+- **Bất định hình** có nhân cộng sinh ký sinh, hợp lưu và phân tách qua hàng được, đổi quan hệ nuôi dưỡng nhưng không đổi số thai. Tan rã có thể khiến cung cấp thiếu mà giảm sức khỏe. Gõ có thể cầu viện hoặc nuôi ngược lại, ngưng tụ lại rồi vẫn phải xét lượng nuôi dưỡng thực tế. [Kết toán nhân cộng sinh](../../scripts/symbiotic_core.js)
 
-驗收資料涵蓋[六檔安胎](../v173-calibration.md)、[快進一致性](../v173-fast-forward.md)、[混合妊娠共生核](../v173-mixed-core.md)與[自然分娩](../v173-natural-labor.md)。
+Tư liệu nghiệm thu gồm [an thai sáu mức](../v173-calibration.md), [tính nhất quán khi tua nhanh](../v173-fast-forward.md), [nhân cộng sinh trong thai kỳ hỗn hợp](../v173-mixed-core.md) và [sinh tự nhiên](../v173-natural-labor.md).
 
-### 供給倍率與保胎
+### Bội số cung cấp và dưỡng thai
 
-| 器官 | `getOrganSupply` 供給倍率 |
+| Cơ quan | Bội số cung cấp `getOrganSupply` |
 |---|---|
-| 胎盤 | 效率 × 完整度 × 著床位置 × 同壁擁擠 × 整窩超容量 × 受壓。宮頂、宮中為 1，低置 0.85，邊緣／部分／完全前置為 0.8／0.75／0.7。同壁且左右、上下各差一格以內的其他胎盤，每塊使擁擠倍率減 0.05，最低 0.8。已著床且未被宿主包住的胎數除以母體種族正常窩數，若比值大於 1，超容量倍率為 `1 ÷ √比值`，最低 0.5。受其他胎壓住時乘 0.8。 |
-| 不定型 | 效率 × 完整度 × 受壓，受壓時同樣乘 0.8。 |
-| 卵黃 | 器官供給倍率固定為 1，卵胎生另算卵黃消耗及孵出後的子宮乳供需。 |
+| Nhau thai | Hiệu suất × độ nguyên vẹn × vị trí làm tổ × chen chúc cùng thành × cả lứa vượt dung lượng × bị ép. Đáy tử cung, giữa tử cung là 1, nằm thấp 0.85, tiền đạo mép / một phần / hoàn toàn là 0.8 / 0.75 / 0.7. Mỗi nhau thai khác cùng thành và cách trong một ô trái phải, trên dưới làm bội số chen chúc giảm 0.05, thấp nhất 0.8. Số thai đã làm tổ và không bị vật chủ bọc chia cho số lứa bình thường của chủng tộc mẹ, nếu tỷ số lớn hơn 1 thì bội số vượt dung lượng là `1 ÷ √tỷ số`, thấp nhất 0.5. Bị thai khác đè thì nhân 0.8. |
+| Bất định hình | Hiệu suất × độ nguyên vẹn × bị ép, khi bị ép cũng nhân 0.8. |
+| Noãn hoàng | Bội số cung cấp của cơ quan cố định là 1, noãn thai sinh tính riêng tiêu hao noãn hoàng và cung cầu sữa tử cung sau khi nở. |
 
-供給總倍率最低 0.3。分到的需求照料加分乘供給倍率、扣分除以供給倍率，損失的照料點數不轉給其他胎兒。共用器官的份額總和為 1，雙胎每胎至少 0.2，三胎以上每胎至少 0.1；共用卵黃的份額在 1.7.1 尚不影響照料分配。孕中孕內胎沿用宿主那份器官供給倍率。[供給與份額](../../scripts/nourishment.js)、[照料結算](../../scripts/tools.js)。
+Tổng bội số cung cấp thấp nhất 0.3. Điểm cộng chăm sóc được chia thì nhân bội số cung cấp, điểm trừ thì chia cho bội số cung cấp, điểm chăm sóc mất đi không chuyển cho thai khác. Tổng phần chia của cơ quan dùng chung là 1, song thai mỗi thai ít nhất 0.2, từ tam thai mỗi thai ít nhất 0.1; phần chia của noãn hoàng dùng chung ở 1.7.1 chưa ảnh hưởng phân chia chăm sóc. Thai trong của thai trong thai dùng bội số cung cấp của cơ quan vật chủ. [Cung cấp và phần chia](../../scripts/nourishment.js), [kết toán chăm sóc](../../scripts/tools.js).
 
-[外傷與過勞](#外力的三層結算)扣除的完整度會反映在胎盤與不定型器官的供給倍率。胎盤早剝與出血交由後續的出血系統處理。
+Độ nguyên vẹn bị [chấn thương và lao lực](#kết-toán-ba-tầng-của-ngoại-lực) trừ đi sẽ phản ánh vào bội số cung cấp của nhau thai và cơ quan bất định hình. Nhau bong non và ra máu giao cho hệ thống ra máu về sau xử lý.
 
-受孕時機係數自 1.7.1 起乘入卵子品質快照，再透過器官品質影響胎盤與不定型器官的效率。卵黃系仍將時機係數乘入初始健康。足月後，每次週結算會從有效孕齡滿 37 週起讓作用中的胎盤完整度乘 0.99，40 週起改乘 0.97。延產期停止老化。[受孕及老化](../../scripts/tools.js)、[器官品質](../../scripts/nourishment.js)。
+Từ 1.7.1 hệ số thời cơ thụ thai nhân vào bản chụp phẩm chất trứng, rồi qua phẩm chất cơ quan mà ảnh hưởng hiệu suất của nhau thai và cơ quan bất định hình. Hệ noãn hoàng vẫn nhân hệ số thời cơ vào sức khỏe ban đầu. Sau đủ tháng, mỗi lần kết toán tuần từ tuổi thai hữu hiệu đủ 37 tuần thì nhân 0.99 vào độ nguyên vẹn của nhau thai đang hoạt động, từ 40 tuần đổi thành nhân 0.97. Kỳ diên sản dừng lão hóa. [Thụ thai và lão hóa](../../scripts/tools.js), [phẩm chất cơ quan](../../scripts/nourishment.js).
 
-保胎（`amnion`）是 1.7.1 的效果名稱，舊稱「固膜」。寫實世界的通用藥單也有保胎藥。孕期可修復未破的羊膜、減輕磨損，並維持胎盤與不定型器官的完整度。同時有多筆生效時取最強一檔。[保胎效果](../../scripts/repro_effects.js)。
+Dưỡng thai (`amnion`) là tên hiệu quả của 1.7.1, tên cũ là “cố màng”. Danh sách thuốc thông dụng của thế giới tả thực cũng có thuốc dưỡng thai. Trong thai kỳ, nó sửa được màng ối chưa vỡ, giảm hao mòn, và giữ độ nguyên vẹn của nhau thai cùng cơ quan bất định hình. Nhiều mục cùng hiệu lực thì lấy mức mạnh nhất. [Hiệu quả dưỡng thai](../../scripts/repro_effects.js).
 
-| 新增效果 | 輕／一般／強 |
+| Hiệu quả thêm mới | Nhẹ / thường / mạnh |
 |---|---|
-| 胎盤老化速率 | ×0.75／×0.5／×0.25 |
-| 胎盤與不定型器官每日完整度修復 | +0.01／+0.02／+0.03，上限 1 |
-| 時鐘提前的幅度、宮壓累積量與宮壓過高引起的早產風險率 | ×0.85／×0.7／×0.55，時鐘及宮壓累積的折扣到有效孕齡滿 42 週為止 |
-| 孕期宮頸封閉度流失（1.7.5） | ×0.7／×0.5／×0.3，只減緩不回升，產兆前驅起無效；同一折扣也用於封閉度引起的早產與宮頸機能不全風險（沿用時鐘修正） |
+| Tốc độ lão hóa nhau thai | ×0.75 / ×0.5 / ×0.25 |
+| Sửa độ nguyên vẹn mỗi ngày của nhau thai và cơ quan bất định hình | +0.01 / +0.02 / +0.03, giới hạn 1 |
+| Biên độ đồng hồ tới sớm, lượng áp lực tử cung tích lũy và tỷ suất nguy cơ sinh non do áp lực tử cung quá cao | ×0.85 / ×0.7 / ×0.55, phần chiết giảm về đồng hồ và áp lực tử cung tích lũy tới khi tuổi thai hữu hiệu đủ 42 tuần |
+| Hao hụt độ khép cổ tử cung trong thai kỳ (1.7.5) | ×0.7 / ×0.5 / ×0.3, chỉ làm chậm không hồi lên, từ tiền triệu chuyển dạ thì vô hiệu; cùng phần chiết giảm này cũng dùng cho nguy cơ sinh non và thiểu năng cổ tử cung do độ khép (dùng chỉnh của đồng hồ) |
 
-### 手足搶食與敲器官
+### Anh em giành ăn và gõ cơ quan
 
-- **共用器官**：踢或推擠有機會讓動手的胎兒多拿 0.02 份額，由其他共用胎按比例讓出。份額越接近 0.7 越難搶，依偎會將兩胎的份額拉近。
-- **各自器官**：相鄰推擠可暫時壓住對方仍在作用的器官，胎盤與不定型器官的供給乘 0.8。壓迫在 24～48 個故事小時後解除。被壓的胎推回去、兩胎依偎、施壓胎移開或入盆、進入產兆前驅也會解壓。母體睡眠需求一次下降至少 25 點時，每處有一半機會解除。產兆前驅起停止搶食。
-- **敲器官**：`bsAssistFetalPosition action=knock` 由胎兒敲自己的作用中器官。前壁胎盤限最前排，後壁限最深排，平面上須同格或相鄰。共生核各排共用投影，游離時可及，扎根時看平面距離。卵黃對所屬成員可及。敲胎盤可多取養分，敲共生核可能求援或反哺。敲卵胎生的卵黃會加快消耗，破殼後改敲宮壁。卵生系敲殼會磨損外殼，不會補充卵黃。
-  - **母體需求**：敲胎盤或不定型器官時，每份增量為 `6 × 這胎索取`（索取夾在 0.25～4）。一般母體及仍需飲食的衍生類型（如魔導、神祇、不死），餓 `food`、渴 `thirst` 各增加一份。抵免食意的衍生類型（血族、修煉、妖怪、機械、器靈）改推一份極性需求 `flux`，方向依目前正負極，為 0 時往正，另乘情壓與 `flux` 快積倍率。敲卵黃或蛋殼不增加母體的餓、渴或極性需求。
-  - **通知**：主動敲胎盤或不定型器官時，仍需飲食的母體會出現「胃裡跟著空了起來，口也乾了」；抵免食意時按衍生類型的極性需求名稱寫，例如「對血慾的渴求跟著湧了上來」。
-- **鏡頭外手足戲**：跟著鏡頭外胎兒事件的 routine 開關。孕中期起，每跨一個故事日按胎兒當天的活動與供養狀況判定。母體離場時機率減半，卵生敲蛋殼再減半。自動敲擊與手動工具共用結算，鏡頭外省略通知。配對與優先順序見[鏡頭外的手足宮鬥](special-cases.md#鏡頭外的手足宮鬥)。
+- **Cơ quan dùng chung**: đá hoặc chen đẩy có cơ hội làm thai ra tay lấy thêm 0.02 phần, do các thai dùng chung khác nhường theo tỷ lệ. Phần càng gần 0.7 càng khó giành, nép vào nhau thì kéo gần phần của hai thai.
+- **Cơ quan riêng**: chen đẩy liền kề có thể tạm đè cơ quan còn hoạt động của đối phương, cung cấp của nhau thai và cơ quan bất định hình nhân 0.8. Việc đè ép tự gỡ sau 24～48 giờ truyện. Thai bị đè đẩy lại, hai thai nép vào nhau, thai đè dời đi hoặc vào khung chậu, vào tiền triệu chuyển dạ cũng giải ép. Khi nhu cầu ngủ của mẹ giảm ít nhất 25 điểm trong một lần thì mỗi chỗ có một nửa cơ hội gỡ. Từ tiền triệu chuyển dạ thì dừng giành ăn.
+- **Gõ cơ quan**: `bsAssistFetalPosition action=knock` là thai gõ cơ quan đang hoạt động của mình. Nhau thai thành trước thì chỉ hàng trước nhất, thành sau chỉ hàng sâu nhất, trên mặt phẳng phải cùng ô hoặc liền kề. Nhân cộng sinh thì các hàng dùng chung hình chiếu, lúc trôi tự do thì với tới, lúc cắm rễ thì xét khoảng cách mặt phẳng. Noãn hoàng thì thành viên thuộc về nó với tới được. Gõ nhau thai lấy thêm được dưỡng chất, gõ nhân cộng sinh thì có thể cầu viện hoặc nuôi ngược lại. Gõ noãn hoàng của noãn thai sinh thì tiêu hao nhanh hơn, phá vỏ rồi thì đổi sang gõ thành tử cung. Hệ noãn sinh gõ vỏ thì mòn vỏ ngoài, không bù noãn hoàng.
+  - **Nhu cầu của mẹ**: khi gõ nhau thai hoặc cơ quan bất định hình, mỗi phần tăng là `6 × đòi hỏi của thai này` (đòi hỏi kẹp trong 0.25～4). Người mẹ thường và loại phái sinh còn cần ăn uống (như Ma Đạo, Thần Kỳ, Bất Tử) thì đói `food`, khát `thirst` mỗi thứ tăng một phần. Loại phái sinh miễn thèm ăn (Huyết Tộc, Tu Luyện, Yêu Quái, Cơ Giới, Khí Linh) thì đổi sang đẩy một phần nhu cầu cực tính `flux`, hướng theo cực âm dương hiện tại, là 0 thì về phía dương, nhân thêm bội số áp lực tinh thần và tích nhanh `flux`. Gõ noãn hoàng hoặc vỏ trứng không tăng nhu cầu đói, khát hay cực tính của mẹ.
+  - **Thông báo**: khi chủ động gõ nhau thai hoặc cơ quan bất định hình, người mẹ còn cần ăn uống sẽ hiện “bụng cũng trống rỗng theo, miệng cũng khô”; miễn thèm ăn thì viết theo tên nhu cầu cực tính của loại phái sinh, ví dụ “cơn khát huyết dục cũng dâng lên theo”.
+- **Màn anh em ngoài ống kính**: đi theo công tắc routine của sự kiện thai nhi ngoài ống kính. Từ thai kỳ giữa, mỗi lần qua một ngày truyện thì phán theo hoạt động và tình trạng nuôi dưỡng của thai hôm đó. Mẹ rời cảnh thì xác suất giảm nửa, noãn sinh gõ vỏ trứng giảm nửa nữa. Gõ tự động và công cụ tay dùng chung kết toán, ngoài ống kính thì lược thông báo. Ghép cặp và thứ tự ưu tiên xem [cung đấu của anh em ngoài ống kính](special-cases.md#tranh-đấu-tay-chân-ngoài-ống-kính).
 
-[搶食、解壓與敲器官](../../scripts/tools.js)。
+[Giành ăn, giải ép và gõ cơ quan](../../scripts/tools.js).
 
-### 卵胎生的卵黃與卵膜
+### Noãn hoàng và màng trứng của noãn thai sinh
 
-每胎按自己的有效孕日、孕齡倍率、生長型、胎重與當天活動消耗卵黃。建立卵黃器官時，初始存量有 ±12% 的個體差，重算同一顆卵黃會得到相同結果。均勻型標準胎約在第 196 有效孕日吃完。獨立卵吃完便孵，同殼多黃等最後一顆吃完才整殼孵出。先吃完的胎每有效孕日掉 1.5 健康。同殼成員孵出時互記曾一起在卵膜裡長大，宮內孵化不算母親破水。[卵黃建立](../../scripts/nourishment.js)、[卵黃結算](../../scripts/tools.js)。
+Mỗi thai tiêu hao noãn hoàng theo ngày thai hữu hiệu, bội số tuổi thai, kiểu sinh trưởng, cân nặng thai và hoạt động trong ngày của mình. Khi lập cơ quan noãn hoàng, phần tồn ban đầu có khác biệt cá thể ±12%, tính lại cùng một noãn hoàng thì được cùng kết quả. Thai chuẩn kiểu đều khoảng ngày thai hữu hiệu 196 thì ăn hết. Trứng riêng ăn hết là nở, nhiều noãn hoàng cùng vỏ thì đợi cái cuối ăn hết mới cả vỏ cùng nở. Thai ăn hết trước thì mỗi ngày thai hữu hiệu mất 1.5 sức khỏe. Thành viên cùng vỏ khi nở thì ghi cho nhau việc từng lớn lên cùng nhau trong màng trứng, nở trong tử cung không tính là mẹ vỡ ối. [Lập noãn hoàng](../../scripts/nourishment.js), [kết toán noãn hoàng](../../scripts/tools.js).
 
-強效保胎／固膜（`strong`）生效且整殼完整度 > 0.5 時，卵黃吃完也會留在膜內等候，同樣每天掉 1.5 健康。輕、中檔照常孵出；強效停藥或失效後，下個結算點就能自然孵出。
+Khi dưỡng thai / cố màng loại mạnh (`strong`) đang hiệu lực và độ nguyên vẹn cả vỏ > 0.5, noãn hoàng ăn hết rồi vẫn ở lại trong màng mà đợi, mỗi ngày cũng mất 1.5 sức khỏe. Mức nhẹ, vừa thì vẫn nở như thường; loại mạnh ngừng thuốc hoặc hết hiệu lực thì điểm kết toán kế tiếp nở tự nhiên được.
 
-兩種待破情況下都能敲卵膜。一般一次磨 0.05、沒有養分，強效固膜阻滯且健康 < 40 時改磨 0.08。健康 < 40 也會解除完整度 0.4 的停手線，鏡頭外自主敲膜率改為 `min(0.5, max(原率 × 2, 保底))`，健康 < 25 時保底 40%，其餘保底 25%，最後再乘母體離場係數。原率是 0 的安靜檔也能敲。磨穿就會整殼孵出，未破而娩出則可能[帶膜出生](#薄膜卵與帶膜出生)。[敲膜門檻與耗損](../../scripts/ovovivi.js)。
+Cả hai trường hợp chờ rách đều gõ màng trứng được. Thường thì một lần mòn 0.05, không có dưỡng chất, khi bị cố màng loại mạnh giữ lại mà sức khỏe < 40 thì mòn 0.08. Sức khỏe < 40 cũng gỡ bỏ vạch dừng tay ở độ nguyên vẹn 0.4, tỷ lệ tự gõ màng ngoài ống kính đổi thành `min(0.5, max(tỷ lệ gốc × 2, mức sàn))`, sức khỏe < 25 thì mức sàn 40%, còn lại 25%, cuối cùng nhân hệ số mẹ rời cảnh. Mức yên tĩnh có tỷ lệ gốc 0 cũng gõ được. Mòn thủng thì cả vỏ nở ra, chưa rách mà sinh ra thì có thể [ra đời còn màng](#trứng-màng-mỏng-và-ra-đời-còn-màng). [Ngưỡng gõ màng và hao mòn](../../scripts/ovovivi.js).
 
-### 子宮乳與伴生卵
+### Sữa tử cung và noãn kèm
 
-宮內孵出的卵胎生改吃子宮乳，母體各種胚型都能分泌。以母體正常窩數 `L0` 與吃乳幼體數 `N` 計，`N ≤ L0` 時基礎池為 `L0`，超過才擴成 `min(L0 × 2.5, √(L0 × N))`。再乘營養、活力及延產的綜合倍率（0.25～1.35）。全池按 70% 需求、30% 競爭力分，個體實得上限是 `1.35 × D / adapt`。`D` 是需求，`adapt` 是吸收適應性，供需比 `R = 實得 × adapt / D`。
+Noãn thai sinh nở trong tử cung thì chuyển sang ăn sữa tử cung, người mẹ thuộc phôi hình nào cũng tiết được. Lấy số lứa bình thường của mẹ `L0` và số con non ăn sữa `N` mà tính, `N ≤ L0` thì bể cơ bản là `L0`, vượt mới mở rộng thành `min(L0 × 2.5, √(L0 × N))`. Rồi nhân bội số tổng hợp của dinh dưỡng, sinh lực và diên sản (0.25～1.35). Cả bể chia theo 70% nhu cầu, 30% sức cạnh tranh, giới hạn thực nhận của cá thể là `1.35 × D / adapt`. `D` là nhu cầu, `adapt` là độ thích ứng hấp thu, tỷ lệ cung cầu `R = thực nhận × adapt / D`.
 
-| 母胎適應性 | `adapt` |
+| Độ thích ứng mẹ - thai | `adapt` |
 |---|---|
-| 純種（母體為卵胎生、母胎同一純種） | 1.10 |
-| 混種同胚（母體為卵胎生） | 1.00 |
-| 混種異胚（母體為其他胚型） | 0.85 |
-| 代孕同胚（母體為卵胎生） | 0.78 |
-| 代孕異胚（母體為其他胚型） | 0.68 |
+| Thuần chủng (mẹ là noãn thai sinh, mẹ và thai cùng một thuần chủng) | 1.10 |
+| Lai cùng phôi hình (mẹ là noãn thai sinh) | 1.00 |
+| Lai khác phôi hình (mẹ là phôi hình khác) | 0.85 |
+| Mang thai hộ cùng phôi hình (mẹ là noãn thai sinh) | 0.78 |
+| Mang thai hộ khác phôi hình (mẹ là phôi hình khác) | 0.68 |
 
-適應性每次按代孕身分、胚型和血統即時計算。每有效孕日的健康變動 `δ(R)` 在吃得不足時是 `−6 × (1 − R)²`，吃飽後是 `2 × (R − 1)`。吃一半掉 1.5，吃到 1.35 倍回 0.7。母體的飲食照料經子宮乳影響這些幼體的健康。[子宮乳公式](../../scripts/ovovivi.js)、[供給結算](../../scripts/tools.js)。
+Độ thích ứng mỗi lần tính tức thời theo thân phận mang thai hộ, phôi hình và huyết thống. Biến động sức khỏe mỗi ngày thai hữu hiệu `δ(R)` khi ăn không đủ là `−6 × (1 − R)²`, ăn no rồi là `2 × (R − 1)`. Ăn một nửa thì mất 1.5, ăn tới 1.35 lần thì hồi 0.7. Việc chăm ăn uống của mẹ ảnh hưởng sức khỏe các con non này qua sữa tử cung. [Công thức sữa tử cung](../../scripts/ovovivi.js), [kết toán cung cấp](../../scripts/tools.js).
 
-- **伴生卵補食**：缺乳時先吃自己的，再向三維相鄰的手足討，優先找原同殼手足。被拒且健康 < 40 才搶，每胎每有效孕日最多吃一顆。持有者健康 < 40 時，最後一顆會保留，既不讓也搶不走。前驅與產程只吃自己的。一顆回 `clamp(eggBulk × 100, 4, 18)` 健康，`eggBulk` 是原始卵量；健康封頂 100，吃進的卵量只以 25% 轉成胎重。是否取食還看健康：≤ 40 時可吃，高於 40 時，距離 50 的缺口須至少等於整顆收益。
-- **敲宮壁**：幼體在最前排敲前壁、最深排敲後壁，中間排夠不到。缺乳時額外分泌的乳量 60% 優先補敲的胎、40% 分給全窩，補乳也按適應性折算，最多補到 `R = 1`。母體因此又餓又渴，孕週夠大時也會增加宮壓。同一輪 `n` 胎一起敲時每胎效果乘 `1 / √n`；每六小時額外乳量最多 0.2 個正常窩數，額外宮壓最多為上限的 6%。
+- **Ăn bù noãn kèm**: khi thiếu sữa thì ăn của mình trước, rồi xin anh em liền kề trong ba chiều, ưu tiên tìm anh em vốn cùng vỏ. Bị từ chối mà sức khỏe < 40 mới giành, mỗi thai mỗi ngày thai hữu hiệu ăn tối đa một noãn. Khi người giữ có sức khỏe < 40 thì noãn cuối cùng được giữ lại, không nhường cũng không bị giành. Tiền triệu và chuyển dạ thì chỉ ăn của mình. Một noãn hồi `clamp(eggBulk × 100, 4, 18)` sức khỏe, `eggBulk` là lượng trứng gốc; sức khỏe tối đa 100, lượng trứng ăn vào chỉ 25% chuyển thành cân nặng thai. Có ăn hay không còn xét sức khỏe: ≤ 40 thì ăn được, cao hơn 40 thì phần thiếu so với 50 phải ít nhất bằng lợi ích của cả noãn.
+- **Gõ thành tử cung**: con non ở hàng trước nhất gõ thành trước, ở hàng sâu nhất gõ thành sau, hàng giữa với không tới. Khi thiếu sữa thì lượng sữa tiết thêm 60% ưu tiên bù cho thai gõ, 40% chia cho cả lứa, sữa bù cũng quy đổi theo độ thích ứng, bù nhiều nhất tới `R = 1`. Người mẹ vì vậy vừa đói vừa khát, tuần thai đủ lớn thì cũng tăng áp lực tử cung. Cùng một lượt có `n` thai cùng gõ thì hiệu quả mỗi thai nhân `1 / √n`; mỗi sáu giờ lượng sữa thêm tối đa 0.2 số lứa bình thường, áp lực tử cung thêm tối đa 6% giới hạn.
 
-### 同胞相殘危機
+### Khủng hoảng anh em tương tàn
 
-已孵出的卵胎生幼體見底、仍缺乳又拿不到伴生卵，且直接相鄰的已孵手足健康 ≥ 25、至少高出見底者 15 點時，時間推進只會記下危機（`pregnant.uterineMilk.crisis`）並顯示腹中躁動。先留一輪讓母體照料，之後只有主線明確演出沒能及時補食，才用 `bsAssistFetalPosition action=devour` 重驗並執行。條件消失會解除危機；產兆前驅及產程中不判。[危機判定](../../scripts/tools.js)、[工具參考](tool-reference.md#精源受孕與分娩)。
+Khi con non noãn thai sinh đã nở mà cạn đáy, vẫn thiếu sữa lại không lấy được noãn kèm, và anh em đã nở liền kề trực tiếp có sức khỏe ≥ 25, cao hơn thai cạn đáy ít nhất 15 điểm, thì đẩy thời gian chỉ ghi lại khủng hoảng (`pregnant.uterineMilk.crisis`) và hiển thị trong bụng xao động. Để lại một lượt cho người mẹ chăm sóc trước, sau đó chỉ khi tuyến chính diễn rõ là không kịp bù ăn thì mới dùng `bsAssistFetalPosition action=devour` để kiểm lại và thực hiện. Điều kiện biến mất thì gỡ khủng hoảng; trong tiền triệu và chuyển dạ thì không phán. [Phán định khủng hoảng](../../scripts/tools.js), [tham khảo công cụ](tool-reference.md#nguồn-tinh-thụ-thai-và-sinh-nở).
 
-### 胎兒記憶
+### Ký ức thai nhi
 
-胎兒自己的經歷由系統寫入 `memories`，每格保存 `{ who, kind, count, lastAt }`。同一對象的同一類經歷每個故事日最多加 1，`count` 是有印象的天數。對人池 3 格，自身與宮內環境池 2 格，各池滿時按次數與新近程度淘汰最淡的一格。[記憶取樣](../../scripts/tools.js)。
+Trải nghiệm của chính thai nhi do hệ thống ghi vào `memories`, mỗi ô lưu `{ who, kind, count, lastAt }`. Cùng loại trải nghiệm với cùng đối tượng thì mỗi ngày truyện tối đa cộng 1, `count` là số ngày có ấn tượng. Bể đối với người 3 ô, bể bản thân và môi trường trong tử cung 2 ô, từng bể đầy thì loại ô nhạt nhất theo số lần và độ mới. [Lấy mẫu ký ức](../../scripts/tools.js).
 
-| 池 | `who` | `kind` |
+| Bể | `who` | `kind` |
 |---|---|---|
-| 對人 | 手足的 `embryoId` | `kicked`／`kickedBy`（踢／被踢）、`shoved`／`shovedBy`（推／被推）、`pressing`／`pressedBy`（壓／被壓）、`cuddled`（依偎） |
-| 對人 | 熟悉角色的名字 | `familiar`（熟悉的存在） |
-| 自身與宮內環境 | `self` | `knockedOrgan`（敲器官）、`flipped`（取樣到角度改變至少 90°） |
-| 自身與宮內環境 | `womb` | `deprived`（母體餓、渴或衍生需求達滿，或胎兒供給過低）、`stressed`（健康過低或器官完整度低於一半）、`tenseWomb`（母體情壓高）、`cramped`（孕晚期宮壓高、擁擠或入盆，或母體憋尿憋便到滿） |
+| Đối với người | `embryoId` của anh em | `kicked` / `kickedBy` (đá / bị đá), `shoved` / `shovedBy` (đẩy / bị đẩy), `pressing` / `pressedBy` (đè / bị đè), `cuddled` (nép vào nhau) |
+| Đối với người | Tên nhân vật quen thuộc | `familiar` (sự hiện diện quen thuộc) |
+| Bản thân và môi trường trong tử cung | `self` | `knockedOrgan` (gõ cơ quan), `flipped` (lấy mẫu thấy góc đổi ít nhất 90°) |
+| Bản thân và môi trường trong tử cung | `womb` | `deprived` (mẹ đói, khát hoặc nhu cầu phái sinh đạt đầy, hoặc cung cấp cho thai quá thấp), `stressed` (sức khỏe quá thấp hoặc độ nguyên vẹn cơ quan dưới một nửa), `tenseWomb` (áp lực tinh thần của mẹ cao), `cramped` (thai kỳ cuối áp lực tử cung cao, chật chội hoặc vào khung chậu, hoặc mẹ nhịn tiểu nhịn đại tiện tới đầy) |
 
-1.7.2 加入讓食、搶食、保護及對應的被動經歷，也會記討食被拒、同殼、被救和敲宮壁。
+1.7.2 thêm nhường ăn, giành ăn, bảo vệ và các trải nghiệm bị động tương ứng, cũng ghi xin ăn bị từ chối, cùng vỏ, được cứu và gõ thành tử cung.
 
-著床後至孕早期結束只記缺養與受損。`familiar` 要等該胎有效孕齡滿 20 週。母體在場時，同在一處的角色或明確在場的精方每累計 12 個故事小時取樣一次，母體本人不計。熟悉的記錄不區分感官；母體的撫摸、說話與胎教仍走胎兒事件，出生後進入孕期紀錄。孕期的 `memories` 會轉為白話送給追蹤模型參考。出生時寫入孩子的 `fetalMemories`，孕期紀錄另併入最顯著的兩三條，供日後註冊時參考。[胎兒記憶與出生紀錄](../../scripts/tools.js)、[追蹤投影](tracking-and-state.md#生殖狀態與提示投影)、[子女註冊材料](registration.md#從子女紀錄註冊)。
+Sau làm tổ tới hết thai kỳ đầu thì chỉ ghi thiếu dưỡng chất và bị tổn thương. `familiar` phải đợi tuổi thai hữu hiệu của thai đó đủ 20 tuần. Khi mẹ có mặt, nhân vật ở cùng một chỗ hoặc Tinh phương có mặt rõ ràng cứ cộng dồn 12 giờ truyện thì lấy mẫu một lần, không tính chính người mẹ. Ghi chép quen thuộc không phân biệt giác quan; việc mẹ xoa bụng, trò chuyện và thai giáo vẫn đi theo sự kiện thai nhi, sinh ra thì vào ghi chép thai kỳ. `memories` trong thai kỳ được chuyển thành lời thường gửi mô hình theo dõi tham khảo. Khi sinh thì ghi vào `fetalMemories` của con, ghi chép thai kỳ gộp thêm hai ba mục nổi bật nhất, để sau này đăng ký thì tham khảo. [Ký ức thai nhi và ghi chép sinh](../../scripts/tools.js), [bản chiếu theo dõi](tracking-and-state.md#trạng-thái-sinh-sản-và-bản-chiếu-prompt), [tư liệu đăng ký con cái](registration.md#đăng-ký-từ-hồ-sơ-con).
 
-### 追蹤標籤
+### Nhãn theo dõi
 
-追蹤頁與追蹤提示從已著床胎兒取三種文字標籤，達到門檻才顯示。主線按份量感描寫。胎盤位置與共用資訊另由器官摘要提供。[胎重與發育標籤](../../scripts/fetal_size.js)、[供給標籤](../../scripts/tools.js)、[提示投影](../../scripts/tracker.js)。
+Trang Theo dõi và prompt theo dõi lấy ba loại nhãn chữ từ thai đã làm tổ, đạt ngưỡng mới hiển thị. Tuyến chính miêu tả theo cảm giác nặng nhẹ. Vị trí nhau thai và thông tin dùng chung thì do tóm tắt cơ quan cung cấp. [Nhãn cân nặng thai và phát triển](../../scripts/fetal_size.js), [nhãn cung cấp](../../scripts/tools.js), [bản chiếu prompt](../../scripts/tracker.js).
 
-| 欄位 | 檢查內容 |
+| Trường | Nội dung kiểm tra |
 |---|---|
-| `size` | 胎重 ≥ 1.25／1.5／2 為偏大／巨大胎／超巨胎；≤ 0.8／0.67／0.5 為偏小／很小／極小。 |
-| `growth` | 胎重嚴格低於受孕時胎重潛力 ÷ 1.25 時標發育偏緩，低於 ÷ 1.5 時標明顯遲緩。天生小的胎也用自己的受孕基準。 |
-| `supply` | 一般器官供給倍率 ≥ 0.9 略過；0.7～未滿 0.9 為供養略差、0.5～未滿 0.7 為供養偏弱，低於 0.5 為供養很差。已孵出的卵胎生改看乳量供需比：≥ 0.95 略過，0.75～未滿 0.95 為子宮乳略少，0.5～未滿 0.75 為不夠吃，低於 0.5 為嚴重不足；殼內待破則提示卵黃已吃完、正在等候。 |
+| `size` | Cân nặng thai ≥ 1.25 / 1.5 / 2 là hơi lớn / thai to / thai siêu to; ≤ 0.8 / 0.67 / 0.5 là hơi nhỏ / rất nhỏ / cực nhỏ. |
+| `growth` | Cân nặng thai thấp hơn hẳn tiềm năng cân nặng lúc thụ thai ÷ 1.25 thì ghi phát triển hơi chậm, thấp hơn ÷ 1.5 thì ghi chậm rõ rệt. Thai bẩm sinh nhỏ cũng dùng mốc thụ thai của mình. |
+| `supply` | Bội số cung cấp của cơ quan thường ≥ 0.9 thì lược; 0.7～dưới 0.9 là nuôi dưỡng hơi kém, 0.5～dưới 0.7 là nuôi dưỡng hơi yếu, dưới 0.5 là nuôi dưỡng rất kém. Noãn thai sinh đã nở thì xét tỷ lệ cung cầu sữa: ≥ 0.95 thì lược, 0.75～dưới 0.95 là sữa tử cung hơi ít, 0.5～dưới 0.75 là không đủ ăn, dưới 0.5 là thiếu trầm trọng; trong vỏ chờ rách thì báo noãn hoàng đã ăn hết, đang đợi. |
 
-## 胎位、羊膜與宮壓
+## Ngôi thai, màng ối và áp lực tử cung
 
-胎兒記錄傾角 `tendencyAngle`、胎背 `backSide`、下降位置、先露身份和胚胎 ID。角度與胎背是兩個獨立維度；同卵分裂的新胎會鏡像胎背左右方向。孕早期的胚胎只有幾毫米，不浮動、不翻身，也不發位置提示，從孕中期起才活動；產兆前驅和產程使用另一套活動與下降規則。[胎背與胎動](../../scripts/tools.js)。
+Thai nhi ghi góc nghiêng `tendencyAngle`, lưng thai `backSide`, vị trí hạ xuống, thân phận ngôi trước và ID phôi. Góc và lưng thai là hai chiều độc lập; thai mới do phân tách cùng trứng thì phản chiếu hướng trái phải của lưng thai. Phôi ở thai kỳ đầu chỉ vài milimet, không trôi, không trở mình, cũng không phát gợi ý vị trí, từ thai kỳ giữa mới hoạt động; tiền triệu và chuyển dạ dùng một bộ quy tắc hoạt động và hạ xuống khác. [Lưng thai và thai máy](../../scripts/tools.js).
 
-### 三維子宮空間
+### Không gian tử cung ba chiều
 
-每排有七格，宮頂 A、B，宮中 C、D、E，低位 F、G，排成 2–3–2。每排最多五胎，有 `ceil(胎數 / 5)` 排；全宮只有一個骨盆入口 H，位於中央深度 `pelvicZ = (排數 − 1) / 2`，各排 F、G 均可爭入。胎兒以 `row` 記排、`lane` 記層內格位、高度沿用 `descentStage`。同排相鄰格或前後兩排的同一格，才算手足互動的直接鄰居。
+Mỗi hàng có bảy ô, đáy tử cung A, B, giữa tử cung C, D, E, vị trí thấp F, G, xếp thành 2–3–2. Mỗi hàng tối đa năm thai, có `ceil(số thai / 5)` hàng; cả tử cung chỉ có một lối vào khung chậu H, nằm ở độ sâu trung tâm `pelvicZ = (số hàng − 1) / 2`, F, G của các hàng đều tranh vào được. Thai lấy `row` ghi hàng, `lane` ghi ô trong lớp, độ cao vẫn dùng `descentStage`. Ô liền kề cùng hàng hoặc cùng một ô ở hai hàng trước sau mới tính là láng giềng trực tiếp để anh em tương tác.
 
-同排可對調，跨排只能和前一排同格的胎一進一退，對方空格不能直接補上。同囊可柔性移動，但全組仍須連通；同殼要整顆剛性平移或翻轉，換位不合規則便取消。真正娩出後才逐排往前補，每胎一次最多前移一排，空掉的排才撤掉。舊檔第一次推進會按原本高度和順序補位；重畫、讀檔、更動陣列順序都不會重排已有格位。[格位與相鄰規則](../../scripts/womb_space.js)、[下降與娩出](../../scripts/tools.js)。
+Cùng hàng thì đổi chỗ được, khác hàng chỉ đổi một tiến một lùi với thai cùng ô ở hàng trước, ô đối diện trống thì không bù thẳng vào được. Cùng túi thì di chuyển mềm được, nhưng cả nhóm vẫn phải liền nhau; cùng vỏ thì phải tịnh tiến hoặc lật cứng cả quả, đổi chỗ không đúng quy tắc thì hủy. Thực sự sinh ra rồi mới bù từng hàng về phía trước, mỗi thai một lần dời tối đa một hàng, hàng trống mới bỏ đi. Bản lưu cũ lần đẩy đầu tiên thì bù chỗ theo độ cao và thứ tự cũ; vẽ lại, đọc bản lưu, đổi thứ tự mảng đều không xếp lại ô đã có. [Quy tắc ô và liền kề](../../scripts/womb_space.js), [hạ xuống và sinh ra](../../scripts/tools.js).
 
-多胎時，一胎單次轉動超過 30°（自然胎動或 `bsAssistFetalPosition rotate`）會碰到直接相鄰的胎兒。擁擠度為 `(胎量 − 0.5) / 2.5`，限制在 0～1（胎量 0.5 以下不擠，足月三胎全滿）。對每個鄰胎，先以 `擁擠度 × 鄰胎胎重 / (鄰胎胎重 + 本胎胎重)` 判定是否被擋住；被擋住時整次不轉，自然胎動退回原角度，助產則拒絕且狀態不變。沒被擋住時，能自由活動且角色已知的鄰胎有 `擁擠度 × 0.5` 的機率被帶著同向轉 30%（同一胎囊 50%）。已入盆、未揭曉、包在宿主體內或待著床的胎兒不會被帶動；待著床與內胎也不算鄰胎。這套判定不保存任何新資料。
+Khi đa thai, một thai xoay một lần quá 30° (thai máy tự nhiên hoặc `bsAssistFetalPosition rotate`) thì chạm vào thai liền kề trực tiếp. Độ chật là `(lượng thai − 0.5) / 2.5`, giới hạn trong 0～1 (lượng thai từ 0.5 trở xuống không chật, tam thai đủ tháng thì đầy hẳn). Với mỗi thai láng giềng, trước hết lấy `độ chật × cân nặng thai láng giềng / (cân nặng thai láng giềng + cân nặng thai này)` phán có bị chặn không; bị chặn thì cả lần không xoay, thai máy tự nhiên trở về góc cũ, trợ sản thì từ chối và trạng thái không đổi. Không bị chặn thì thai láng giềng cử động tự do được và nhân vật đã biết có xác suất `độ chật × 0.5` bị kéo xoay cùng hướng 30% (cùng một túi thai thì 50%). Thai đã vào khung chậu, chưa hé lộ, nằm trong thân vật chủ hoặc chờ làm tổ thì không bị kéo theo; thai chờ làm tổ và thai trong cũng không tính là láng giềng. Bộ phán định này không lưu dữ liệu mới nào.
 
-### 多胎搶入盆
+### Đa thai giành vào khung chậu
 
-各排 F、G 往 H 下移時，依深度距離計算 `D = 1 / (1 + 0.35 × |Z − pelvicZ|)`，競爭力為 `Eᵢ = 體型 × 活動 × 健康 × 胎位對準 × 先手 × D`。同殼以整顆參與，同囊各自參與。以宮壓占上限的比例 `u` 算 `γ = 1 + 0.8 × u`，兩個單位競爭時，一方勝率為 `E₁^γ / (E₁^γ + E₂^γ)`，夾在 15%～85%。三個以上單位依 `Eᵢ^γ / Σ Eⱼ^γ` 同輪抽選，單一單位勝率最高 85%。僵持只看競爭力最高的兩個單位。
+Khi F, G của các hàng dời xuống H, theo khoảng cách độ sâu mà tính `D = 1 / (1 + 0.35 × |Z − pelvicZ|)`, sức cạnh tranh là `Eᵢ = thể hình × hoạt động × sức khỏe × độ thẳng ngôi thai × ra tay trước × D`. Cùng vỏ thì tham gia cả quả, cùng túi thì mỗi thai tham gia riêng. Lấy tỷ lệ áp lực tử cung trên giới hạn `u` tính `γ = 1 + 0.8 × u`, khi hai đơn vị cạnh tranh thì tỷ lệ thắng của một bên là `E₁^γ / (E₁^γ + E₂^γ)`, kẹp trong 15%～85%. Từ ba đơn vị thì rút cùng lượt theo `Eᵢ^γ / Σ Eⱼ^γ`, tỷ lệ thắng của một đơn vị cao nhất 85%. Giằng co chỉ xét hai đơn vị có sức cạnh tranh cao nhất.
 
-只有產兆前驅會先判僵持，`P_tie = 0.45 × (較小 E / 較大 E)² × (1 − 0.6 × u)`，最高 45%。僵持會扣母體活力 `2 × 耐受承受係數`，兩胎各記一次推擠；第一產程補選和多胎間歇在當輪決勝。同一輪重算、讀檔都沿用判定。[入盆勝率](../../scripts/womb_space.js)、[僵持與入盆結算](../../scripts/tools.js)。
+Chỉ tiền triệu chuyển dạ mới phán giằng co trước, `P_tie = 0.45 × (E nhỏ hơn / E lớn hơn)² × (1 − 0.6 × u)`, cao nhất 45%. Giằng co thì trừ sinh lực của mẹ `2 × hệ số chịu theo sức chịu tải`, hai thai mỗi bên ghi một lần chen đẩy; việc chọn bù ở giai đoạn chuyển dạ 1 và quãng nghỉ giữa các thai thì quyết thắng ngay trong lượt. Cùng một lượt tính lại, đọc bản lưu đều dùng lại phán định. [Tỷ lệ thắng khi vào khung chậu](../../scripts/womb_space.js), [kết toán giằng co và vào khung chậu](../../scripts/tools.js).
 
-下降位置需要[reconcileFetalDescent](../../scripts/tools.js)整理：通常僅一胎能入盆，先露胎由 `presentingEmbryoId` 固定引用，不因左右換位而改成另一胎。真實分娩模式的硬阻塞包括胎生／卵胎生橫位、雙胎互鎖、肩難產與頭盆不稱。胎盤完全前置在兩種分娩模式都會阻塞。雙胎互鎖要求**臀位先露胎已入盆、第二胎頭位、胎重比至少 0.85、宮壓達上限 66%**，且第二胎嘗試下移時另有 20% 機率卡入；先露頭位、第二胎臀位不符合。互鎖後不能等時間自行解開。離場的角色沒人能助產或手術產，所以硬阻塞會放行，產程會自己走完；回場後恢復判定。[互鎖判定](../../scripts/tools.js)、[阻塞判定](../../scripts/tools.js)。`bsAssistFetalPosition` 可依行動與對象嘗試轉位、抬升、下降、破膜或取出，並有階段、體力及目標限制。[助產工具](../../scripts/tools.js)。
+Vị trí hạ xuống cần [reconcileFetalDescent](../../scripts/tools.js) chỉnh lý: thường chỉ một thai vào khung chậu được, thai ngôi trước do `presentingEmbryoId` trỏ cố định, không vì đổi chỗ trái phải mà thành thai khác. Tắc nghẽn cứng của chế độ sinh nở chân thực gồm ngôi ngang của thai sinh / noãn thai sinh, song thai khóa nhau, kẹt vai và bất xứng đầu chậu. Nhau thai tiền đạo hoàn toàn thì tắc ở cả hai chế độ sinh nở. Song thai khóa nhau đòi **thai ngôi trước là ngôi mông đã vào khung chậu, thai thứ hai ngôi đầu, tỷ lệ cân nặng thai ít nhất 0.85, áp lực tử cung đạt 66% giới hạn**, và khi thai thứ hai thử dời xuống thì có thêm xác suất 20% bị kẹt vào; ngôi trước ngôi đầu, thai thứ hai ngôi mông thì không phù hợp. Khóa nhau rồi thì không thể đợi thời gian tự gỡ. Nhân vật rời cảnh không có ai trợ sản hay mổ, nên tắc nghẽn cứng cho qua, chuyển dạ tự đi hết; trở lại cảnh thì phán định lại. [Phán định khóa nhau](../../scripts/tools.js), [phán định tắc nghẽn](../../scripts/tools.js). `bsAssistFetalPosition` theo hành động và đối tượng mà thử xoay ngôi, nâng lên, hạ xuống, phá màng hoặc lấy ra, có giới hạn về giai đoạn, thể lực và mục tiêu. [Công cụ trợ sản](../../scripts/tools.js).
 
-在真實分娩模式下，第一、第二產程的先露胎若胎背朝後，有效進度乘 0.8、疼痛加 0.8；入盆後也可能自然轉成朝前。`lift` 不能在產程中托回已入盆胎兒；雙胎互鎖須以 `rotate` 轉開其中一胎（兩胎都已入盆，最多轉 30°）。卵生與已轉卵的胎轉卵生以整蛋娩出時，沒有胎背、下巴與肩：不顯示胎背方位、不受枕後位拖慢、不會雙胎互鎖，`rotate` 也不能指定胎背。胎位難度仍依胚型各自計算：卵生頭尾對稱，頭位、臀位都是 1.0，只有橫放較難（1.5）；胎轉卵生同樣頭尾對稱（頭位、臀位 1.0、橫位 1.5），但蛋還在合攏、必須對得很準：偏離最近的正位超過 5° 就每度加 0.075，最高 2.25。橫位一律以 90°、270° 為中心各 ±15°，只有胎生、卵胎生的橫位會造成硬阻塞。`actor=fetus` 自主操作不扣母體活力，但仍會造成疼痛或壓力，且不能自行 `extract`。[胎背修正](../../scripts/tools.js)、[胎兒自主操作](../../scripts/tools.js)。
+Trong chế độ sinh nở chân thực, thai ngôi trước của giai đoạn chuyển dạ 1, 2 nếu lưng thai quay về sau thì tiến độ hữu hiệu nhân 0.8, đau cộng 0.8; sau khi vào khung chậu cũng có thể tự xoay về trước. `lift` không thể trong chuyển dạ nâng thai đã vào khung chậu trở lại; song thai khóa nhau phải dùng `rotate` xoay một thai ra (hai thai đều đã vào khung chậu, xoay nhiều nhất 30°). Noãn sinh và thai chuyển noãn sinh đã chuyển noãn khi sinh ra nguyên trứng thì không có lưng thai, cằm và vai: không hiển thị hướng lưng thai, không bị ngôi chẩm sau làm chậm, không khóa nhau, `rotate` cũng không chỉ định được lưng thai. Độ khó ngôi thai vẫn tính riêng theo phôi hình: noãn sinh hai đầu đối xứng, ngôi đầu, ngôi mông đều 1.0, chỉ nằm ngang là khó hơn (1.5); thai chuyển noãn sinh cũng hai đầu đối xứng (ngôi đầu, ngôi mông 1.0, ngôi ngang 1.5), nhưng trứng còn đang khép, phải thẳng rất chuẩn: lệch khỏi ngôi thẳng gần nhất quá 5° thì mỗi độ cộng 0.075, cao nhất 2.25. Ngôi ngang luôn lấy 90°, 270° làm tâm mỗi bên ±15°, chỉ ngôi ngang của thai sinh, noãn thai sinh mới gây tắc nghẽn cứng. Thao tác tự chủ `actor=fetus` không trừ sinh lực của mẹ, nhưng vẫn gây đau hoặc áp lực, và không tự `extract` được. [Chỉnh theo lưng thai](../../scripts/tools.js), [thao tác tự chủ của thai](../../scripts/tools.js).
 
-羊膜以囊為單位；共用同一胎囊時耐久同步，下降與產程會使其磨損。未進入產程前有耐久下限，破膜工具也有階段或宮壓要求。[羊膜分組與磨損](../../scripts/tools.js)、[破膜條件](../../scripts/tools.js)。
+Màng ối lấy túi làm đơn vị; dùng chung một túi thai thì độ bền đồng bộ, hạ xuống và chuyển dạ làm nó hao mòn. Trước khi vào chuyển dạ thì có mức sàn độ bền, công cụ phá màng cũng có yêu cầu về giai đoạn hoặc áp lực tử cung. [Chia nhóm và hao mòn màng ối](../../scripts/tools.js), [điều kiện phá màng](../../scripts/tools.js).
 
-妊娠期宮壓達個人上限的 50% 先發警告（宮壓危機）；示警之後還沒緩解時，各階段結果不同（1.5.3 起孕早中期與孕晚期不再是一推進就定生死）：
+Áp lực tử cung trong thai kỳ đạt 50% giới hạn cá nhân thì phát cảnh báo trước (khủng hoảng áp lực tử cung); cảnh báo rồi vẫn chưa dịu thì kết quả khác nhau theo giai đoạn (từ 1.5.3, thai kỳ đầu, giữa và cuối không còn đẩy một cái là định sống chết):
 
-- **胚前期、孕早期、孕中期**：不直接流產，改成每小時扣胎兒健康，扣多少看超出多少：剛過門檻每小時 0.15，滿宮壓每小時 0.5（從平常的 50 扣到見底約 3～4 天）。流產只走[健康見底](#健康量表)那條，有示警、有緩衝，流產免疫擋得住見底，但照樣會傷胎。做愛衝高宮壓一兩個小時、之後降下來，只會扣一點。
-- **孕晚期**：流產免疫可阻止早產。分娩時鐘滿 37 週即照足月規則發動。時鐘尚未到時，宮壓示警後按超出量及經過時數擲早產機率，保胎會降低風險率。發動後進入產兆前驅。[分娩時鐘](#分娩時鐘)。
-- **臨產期、逾期**：照舊，示警後下一次推進進入產兆前驅；達 66% 時當下自然發動，不受免疫阻擋（臨產期示警後的提前發動仍受免疫阻擋）。
+- **Tiền phôi kỳ, thai kỳ đầu, thai kỳ giữa**: không sẩy thẳng, đổi thành mỗi giờ trừ sức khỏe thai nhi, trừ bao nhiêu xét vượt bao nhiêu: vừa qua ngưỡng thì mỗi giờ 0.15, áp lực tử cung đầy thì mỗi giờ 0.5 (từ mức thường ngày 50 trừ tới cạn đáy khoảng 3～4 ngày). Sẩy thai chỉ đi đường [sức khỏe cạn đáy](#thang-sức-khỏe), có cảnh báo, có khoảng đệm, miễn sẩy thai chặn được cạn đáy, nhưng vẫn hại thai như thường. Làm tình đẩy áp lực tử cung cao một hai giờ rồi hạ xuống thì chỉ trừ một chút.
+- **Thai kỳ cuối**: miễn sẩy thai ngăn được sinh non. Đồng hồ sinh nở đủ 37 tuần thì khởi phát theo quy tắc đủ tháng. Đồng hồ chưa tới thì sau cảnh báo áp lực tử cung sẽ gieo xác suất sinh non theo lượng vượt và số giờ đã qua, dưỡng thai làm giảm tỷ suất nguy cơ. Khởi phát thì vào tiền triệu chuyển dạ. [Đồng hồ sinh nở](#đồng-hồ-sinh-nở).
+- **Lâm bồn kỳ, quá hạn**: như cũ, cảnh báo rồi thì lần đẩy sau vào tiền triệu chuyển dạ; đạt 66% thì khởi phát tự nhiên ngay, không bị miễn chặn (khởi phát sớm sau cảnh báo ở lâm bồn kỳ vẫn bị miễn chặn).
 
-模型不該拿宮壓硬推流產或催生：要流產或催生，照劇情用生殖干預（名錄裡的墮胎藥、催產藥，系統擲成敗）或 `bsAbortion`、`bsExtendPregnancy` 的引產（結果已確定的處置）。產兆前驅與第一、第二產程中用催產藥是加強宮縮：宮壓至少拉到上限的 75%／85%／95%，已更高就不動；宮縮變強，疼痛照宮壓公式跟著變高。
+Mô hình không nên lấy áp lực tử cung mà ép sẩy thai hoặc giục sinh: muốn sẩy thai hay giục sinh thì theo truyện dùng can thiệp sinh sản (thuốc phá thai, thuốc giục sinh trong danh lục, hệ thống gieo thành bại) hoặc `bsAbortion`, giục sinh của `bsExtendPregnancy` (xử trí đã có kết quả chắc chắn). Dùng thuốc giục sinh trong tiền triệu và giai đoạn chuyển dạ 1, 2 là tăng cường cơn co: áp lực tử cung kéo tới ít nhất 75% / 85% / 95% giới hạn, đã cao hơn thì không động; cơn co mạnh lên, đau theo công thức áp lực tử cung mà tăng theo.
 
-臨產期到第一產程期間，主模型會收到「尚未進入第二產程：禁止描寫胎兒經產道娩出」的禁令，和破水禁令同一類；剖腹等手術產不受這條限制，劇情可以照寫，追蹤模型記 `bsChildbirth`。劇情若仍搶先寫出自然分娩，追蹤模型用 `bsChildbirth`（`mode=natural`）一次同步，記為自然產；已在第二產程時改用 `extract` 逐胎同步。[風險提示](../../scripts/tools.js)、[實際危機處理](../../scripts/tools.js)。直接修改宮壓也會更新相關警示，見 [bsUpdateCharacterStatus](../../scripts/tools.js)。
+Từ lâm bồn kỳ tới giai đoạn chuyển dạ 1, mô hình chính nhận lệnh cấm “chưa vào giai đoạn chuyển dạ 2: cấm miêu tả thai sinh ra qua đường sinh”, cùng loại với lệnh cấm vỡ ối; sinh phẫu thuật như mổ bụng thì không chịu hạn chế này, truyện viết như thường được, mô hình theo dõi ghi `bsChildbirth`. Nếu truyện vẫn viết trước ra sinh tự nhiên thì mô hình theo dõi dùng `bsChildbirth` (`mode=natural`) đồng bộ một lần, ghi là sinh tự nhiên; đã ở giai đoạn chuyển dạ 2 thì đổi sang dùng `extract` đồng bộ từng thai. [Gợi ý rủi ro](../../scripts/tools.js), [xử lý khủng hoảng thực tế](../../scripts/tools.js). Sửa thẳng áp lực tử cung cũng cập nhật cảnh báo liên quan, xem [bsUpdateCharacterStatus](../../scripts/tools.js).
 
-## 產兆到出生
+## Từ điềm báo sinh tới ra đời
 
-自然分娩先進入產兆前驅，再走第一、第二、第三產程；各階段有更細的 phase。第一產程是潛伏、活躍、過渡；第二產程是胎體下降、娩出及多胎間歇；第三產程是產後組織排出（內部階段名「供养器官娩出」）及產後觀察；1.7.5 起改為逐件排出，見[孕液、宮頸封閉度與產後組織](#孕液宮頸封閉度與產後組織175)。第一、三產程與多胎間歇用全體平均的分娩難度；第二產程的胎體下降與娩出逐胎計算，用正在娩出那一胎自己種族的分娩難度（仍乘胎數修正），痛感也隨之變化，所以異種多胎時每一胎生得難易不同。[phase 清單](../../scripts/tools.js)。
+Sinh tự nhiên vào tiền triệu chuyển dạ trước, rồi đi giai đoạn chuyển dạ 1, 2, 3; mỗi giai đoạn có phase nhỏ hơn. Giai đoạn chuyển dạ 1 là tiềm tàng, hoạt động, chuyển tiếp; giai đoạn 2 là thai hạ xuống, sinh ra và quãng nghỉ giữa các thai; giai đoạn 3 là tống xuất mô sau sinh (tên giai đoạn nội bộ “供养器官娩出”, tức sổ cơ quan nuôi dưỡng) và theo dõi sau sinh; từ 1.7.5 đổi thành tống xuất từng món, xem [dịch thai, độ khép cổ tử cung và mô sau sinh](#dịch-thai-độ-khép-cổ-tử-cung-và-mô-sau-sinh-175). Giai đoạn 1, 3 và quãng nghỉ giữa các thai dùng độ khó sinh trung bình của cả lứa; việc thai hạ xuống và sinh ra ở giai đoạn 2 tính từng thai, dùng độ khó sinh của chủng tộc chính thai đang sinh ra (vẫn nhân chỉnh theo số thai), cảm giác đau cũng đổi theo, nên đa thai khác chủng tộc thì mỗi thai sinh khó dễ khác nhau. [Danh sách phase](../../scripts/tools.js).
 
-產兆前驅固定 48 小時（分娩軸變速時另計，見[身體變速](#身體變速)），不受分娩難度影響：前驅是子宮在準備發動，跟胎兒過不過得了產道無關。基準產程時數是第一產程 12 小時、第二產程 2 小時、第三產程 0.5 小時，胎數增加時有額外時數；實際門檻再受 `birthDifficulty`、既有自然產經驗、胎位及胎重影響。第一產程分 50%／35%／15%；第二產程單胎下降與娩出分 60%／40%。產後觀察至少 2 小時。[階段常數](../../scripts/stage_config.js)、[門檻運算](../../scripts/tools.js)。
+Tiền triệu chuyển dạ cố định 48 giờ (trục sinh nở biến tốc thì tính khác, xem [biến tốc cơ thể](#biến-tốc-cơ-thể)), không chịu ảnh hưởng của độ khó sinh: tiền triệu là tử cung chuẩn bị khởi phát, không liên quan thai có qua được đường sinh không. Số giờ chuẩn của chuyển dạ là giai đoạn 1 12 giờ, giai đoạn 2 2 giờ, giai đoạn 3 0.5 giờ, số thai tăng thì có giờ thêm; ngưỡng thực tế còn chịu ảnh hưởng của `birthDifficulty`, kinh nghiệm sinh tự nhiên đã có, ngôi thai và cân nặng thai. Giai đoạn 1 chia 50% / 35% / 15%; giai đoạn 2 đơn thai thì hạ xuống và sinh ra chia 60% / 40%. Theo dõi sau sinh ít nhất 2 giờ. [Hằng số giai đoạn](../../scripts/stage_config.js), [phép tính ngưỡng](../../scripts/tools.js).
 
-每次時間推進會累積實際 `laborHours`，再按宮壓、性欲、胎位及阻塞等條件增加 `effectiveLaborHours`。真實分娩模式在宮縮弱時可出現零進度：宮壓未達上限 66% 時，跟著每小時事件，每跨過一個整點判定一次，停滯機率為 1 − 宮壓比例，停滯的那一小時沒有進度、照樣計入產程時數（不到一小時的零頭累積到下次湊滿才判），第三產程胎兒都生完後不判定。[每小時停滯](../../scripts/tools.js)。硬阻塞需助產或手術產；不論經由延產期滿、引產、離場發動或調試進入產兆前驅，宮壓都至少補到上限的 66%，與在場自然發動的門檻相同；非真實模式在宮壓達上限、而且這次推進跨過整點時有快速推進路徑（產程突然加速，直接跳一個階段、宮壓降回一半）：要產婦先緩過來（用力疲勞 20 以下，與「緩過來了」通知同一條線）才觸發，每觸發一次疲勞 +30，所以不能連跳，中間一定要休息。[產程區段](../../scripts/tools.js)。疼痛按 phase 基準區間，另受生產難度、活力與情壓等級、阻塞、後背位及助產暫時痛感影響；產程中（產後觀察除外）再加宮壓項（(宮壓比例 − 0.75) × 4：滿宮壓 +1、半宮壓 −1），任何階段推到力竭最多 +1；第二產程的胎體下降與娩出再加胎重（+(胎重 − 1)，夾在 −0.5 到 +2），休息 −1。最後限制在 0–10。[疼痛計算](../../scripts/tools.js)。
+Mỗi lần đẩy thời gian cộng dồn `laborHours` thực tế, rồi tăng `effectiveLaborHours` theo áp lực tử cung, ham muốn, ngôi thai và tắc nghẽn. Chế độ sinh nở chân thực khi cơn co yếu có thể có tiến độ bằng không: áp lực tử cung chưa đạt 66% giới hạn thì đi theo sự kiện mỗi giờ, cứ qua một giờ tròn thì phán một lần, xác suất đình trệ là 1 − tỷ lệ áp lực tử cung, giờ bị đình trệ thì không có tiến độ, vẫn tính vào số giờ chuyển dạ (phần lẻ chưa tới một giờ dồn tới khi đủ mới phán), giai đoạn 3 thai đã sinh hết thì không phán. [Đình trệ mỗi giờ](../../scripts/tools.js). Tắc nghẽn cứng cần trợ sản hoặc sinh phẫu thuật; dù vào tiền triệu qua hết kỳ diên sản, giục sinh, khởi phát khi rời cảnh hay gỡ lỗi, áp lực tử cung đều được bù tới ít nhất 66% giới hạn, giống ngưỡng khởi phát tự nhiên khi có mặt; chế độ không chân thực khi áp lực tử cung đạt giới hạn và lần đẩy này qua giờ tròn thì có đường tiến nhanh (chuyển dạ bỗng tăng tốc, nhảy thẳng một giai đoạn, áp lực tử cung hạ về một nửa): phải đợi sản phụ hồi lại trước (mệt do rặn từ 20 trở xuống, cùng một vạch với thông báo “đã hồi lại”) mới kích phát, mỗi lần kích phát thì mệt +30, nên không nhảy liên tiếp được, giữa chừng nhất định phải nghỉ. [Các đoạn chuyển dạ](../../scripts/tools.js). Đau theo khoảng chuẩn của phase, còn chịu ảnh hưởng của độ khó sinh, cấp sinh lực và cấp áp lực tinh thần, tắc nghẽn, ngôi lưng sau và cảm giác đau tạm thời do trợ sản; trong chuyển dạ (trừ theo dõi sau sinh) cộng thêm mục áp lực tử cung ((tỷ lệ áp lực tử cung − 0.75) × 4: áp lực đầy +1, nửa áp lực −1), giai đoạn nào rặn tới kiệt sức thì tối đa +1; thai hạ xuống và sinh ra ở giai đoạn 2 thì cộng thêm cân nặng thai (+(cân nặng thai − 1), kẹp trong −0.5 tới +2), nghỉ −1. Cuối cùng giới hạn trong 0–10. [Phép tính đau](../../scripts/tools.js).
 
-**推／休（1.1.7）**：追蹤模型用 `bsAssistFetalPosition` 的 `action=push` 或 `action=rest` 切換產婦自己用力或休息，切換後維持到下次切換，胎兒不能代勞；`bsUpdateCharacterStatus` 只管數值增減。系統不替角色扣活力，用力消耗的體力由模型照劇情自己扣。推的時候用力疲勞 `pushFatigue` 每小時 +40 × 胎重^1.5（第三產程沒有胎兒，按胎重 1），休的時候每小時 −180 ×（1.5 − 情壓比例）× min(1, 1.5 − 宮壓比例)：越冷靜消退越快；宮縮一陣接一陣時喘不過氣，滿宮壓只剩一半，半宮壓以下不打折。產程中的宮壓因此是取舍：越高產程越快，但越痛、越難緩過來；模型照劇情降宮壓（放鬆呼吸、宮縮間隙、鎮痛），換來疼痛減輕、休息更有效，代價是產程變慢；宮壓的改變要排在那段時間的 `bsPassedTime` 之前，那段時間才按新宮壓結算。疲勞不隨換階段歸零，進入潛伏期（一次分娩開始）時歸零，分娩結束清掉。各階段的效果與進入時的預設：
+**Rặn / nghỉ (1.1.7)**: mô hình theo dõi dùng `action=push` hoặc `action=rest` của `bsAssistFetalPosition` chuyển sản phụ tự rặn hay nghỉ, chuyển rồi giữ tới lần chuyển sau, thai không làm thay được; `bsUpdateCharacterStatus` chỉ quản tăng giảm trị số. Hệ thống không trừ sinh lực thay nhân vật, thể lực tiêu hao khi rặn do mô hình tự trừ theo truyện. Khi rặn thì mệt do rặn `pushFatigue` mỗi giờ +40 × cân nặng thai^1.5 (giai đoạn 3 không còn thai, tính theo cân nặng 1), khi nghỉ thì mỗi giờ −180 × (1.5 − tỷ lệ áp lực tinh thần) × min(1, 1.5 − tỷ lệ áp lực tử cung): càng bình tĩnh càng mau hết; cơn co dồn dập thì thở không kịp, áp lực tử cung đầy chỉ còn một nửa, từ nửa áp lực trở xuống thì không chiết khấu. Vì vậy áp lực tử cung trong chuyển dạ là chuyện được mất: càng cao chuyển dạ càng nhanh, nhưng càng đau, càng khó hồi; mô hình theo truyện hạ áp lực tử cung (thở thả lỏng, quãng giữa cơn co, giảm đau) thì đổi được đau nhẹ, nghỉ hiệu quả hơn, cái giá là chuyển dạ chậm lại; thay đổi áp lực tử cung phải đặt trước `bsPassedTime` của quãng thời gian đó thì quãng đó mới kết toán theo áp lực mới. Mệt không về không khi đổi giai đoạn, vào pha tiềm tàng (bắt đầu một lần sinh) thì về không, hết sinh nở thì xóa. Hiệu quả từng giai đoạn và mặc định khi vào:
 
-| 階段 | 進入時預設 | 推 | 休 |
+| Giai đoạn | Mặc định khi vào | Rặn | Nghỉ |
 |---|---|---|---|
-| 第一產程（潛伏、活躍、過渡期） | 休 | 白費力氣：只累積疲勞，進度照常 | 照常 |
-| 第二產程・胎體下降、娩出 | 推 | 疲勞 60 以下全速，60→100 效率由 1 線性降到 0.2 | 只靠宮縮，0.1 倍速 |
-| 第二產程・間歇期 | 休 | 白費力氣 | 照常 |
-| 第三產程・供養器官娩出 | 休 | 2 倍速，同樣受疲勞效率影響 | 照常 |
-| 第三產程・產後觀察 | — | 不接受 | 不接受 |
+| Giai đoạn chuyển dạ 1 (pha tiềm tàng, hoạt động, chuyển tiếp) | Nghỉ | Phí sức: chỉ tích mệt, tiến độ như thường | Như thường |
+| Giai đoạn chuyển dạ 2・thai hạ xuống, sinh ra | Rặn | Mệt từ 60 trở xuống thì hết tốc độ, 60→100 thì hiệu suất từ 1 giảm tuyến tính tới 0.2 | Chỉ nhờ cơn co, tốc độ 0.1 lần |
+| Giai đoạn chuyển dạ 2・quãng nghỉ | Nghỉ | Phí sức | Như thường |
+| Giai đoạn chuyển dạ 3・sổ cơ quan nuôi dưỡng | Nghỉ | Tốc độ 2 lần, cũng chịu ảnh hưởng hiệu suất do mệt | Như thường |
+| Giai đoạn chuyển dạ 3・theo dõi sau sinh | — | Không nhận | Không nhận |
 
-下降、娩出與胎盤娩出每 5 分鐘一步模擬，走到階段門檻就停、剩下的時間交給下一階段；白費力氣的階段只算疲勞。真實分娩模式的宮縮微弱停滯與硬性難產（入口受阻、肩難產）期間進度不動，疲勞也照白費力氣的方式結算：還在推就累積，歇著就消退。推到 60 時通知「推不動了」（白推時是「白白用力到力竭」），休到 20 以下通知「緩過來了」。疼痛：下降與娩出時看胎重、休息減一；任何階段推到力竭都更痛。第三產程胎兒都生完了，`bsAssistFetalPosition` 仍會送給模型。人類單胎一般胎重約休 1 次，2 倍胎重約 7 次，3 倍胎重約 20 次。原本「胎重 1.5 以上、活力不足就減慢下降」的規則由推／休取代。追蹤頁的階段區塊顯示「用力中／休息中」，發光強弱表示疲勞（五段），推到 80 以上慢速閃爍，提示文字有確切數字。[推／休](../../scripts/tools.js)。
+Hạ xuống, sinh ra và sổ nhau thai mô phỏng mỗi bước 5 phút, tới ngưỡng giai đoạn thì dừng, thời gian còn lại giao cho giai đoạn sau; giai đoạn phí sức thì chỉ tính mệt. Trong chế độ sinh nở chân thực, lúc đình trệ do cơn co yếu và khó sinh cứng (bị cản ở lối vào, kẹt vai) thì tiến độ không động, mệt cũng kết toán theo cách phí sức: còn rặn thì tích, nghỉ thì tan. Rặn tới 60 thì thông báo “rặn không nổi nữa” (rặn phí sức thì là “phí sức tới kiệt”), nghỉ xuống từ 20 thì thông báo “đã hồi lại”. Đau: lúc hạ xuống và sinh ra thì xét cân nặng thai, nghỉ thì trừ một; giai đoạn nào rặn tới kiệt sức đều đau hơn. Giai đoạn 3 thai đã sinh hết thì `bsAssistFetalPosition` vẫn được gửi cho mô hình. Đơn thai Nhân tộc cân nặng bình thường nghỉ khoảng 1 lần, cân nặng 2 lần thì khoảng 7 lần, 3 lần thì khoảng 20 lần. Quy tắc cũ “cân nặng thai từ 1.5, sinh lực không đủ thì hạ xuống chậm lại” được rặn / nghỉ thay thế. Khối giai đoạn ở trang Theo dõi hiển thị “đang rặn / đang nghỉ”, độ sáng biểu thị mệt (năm mức), rặn tới từ 80 thì nhấp nháy chậm, chữ gợi ý có con số chính xác. [Rặn / nghỉ](../../scripts/tools.js).
 
-`bsAddSperm action=insert` 在產兆前驅會把領頭胎往上頂，延後初始前驅時長的四分之一；在第一產程入盆時造成疼痛；在第二產程的產道或著冠位置，會倒退「這一段產程所需時數」的 30% 或 50%（最多退回這一段的起點），並磨損先露胎胎膜 25 或 50 點；先露部已出（深度 3）或肩難產時沒有東西可推。非真實模式的倒退量再乘 0.6。前驅期 `deposit` 則會縮短初始前驅時長的八分之一。作用以每次插入或沉積計算。[推頂與催熟](../../scripts/tools.js)、[精源工具](../../scripts/tools.js)。
+`bsAddSperm action=insert` trong tiền triệu chuyển dạ thì đẩy thai dẫn đầu lên trên, kéo dài thêm một phần tư thời lượng tiền triệu ban đầu; ở giai đoạn 1 khi đã vào khung chậu thì gây đau; ở giai đoạn 2 khi ở đường sinh hoặc vị trí lọt đỉnh thì lùi 30% hoặc 50% “số giờ cần của đoạn chuyển dạ này” (nhiều nhất lùi về đầu đoạn), và mòn màng thai của thai ngôi trước 25 hoặc 50 điểm; ngôi trước đã ra (độ sâu 3) hoặc kẹt vai thì không có gì để đẩy. Chế độ không chân thực thì lượng lùi nhân thêm 0.6. `deposit` trong tiền triệu thì rút ngắn một phần tám thời lượng tiền triệu ban đầu. Tác dụng tính theo mỗi lần đưa vào hoặc lắng đọng. [Thúc đẩy lên và thúc chín](../../scripts/tools.js), [công cụ nguồn tinh](../../scripts/tools.js).
 
-胎兒娩出會從胎兒陣列移除，建立子女紀錄並更新生產經歷；最後進入產後恢復，恢復天數寫入 `bio.recoveryDays`。直接使用 `bsChildbirth`、`bsAbortion` 有各自的工具邏輯，與自然時間推進路徑不同。[出生及子女紀錄](../../scripts/tools.js)、[直接分娩](../../scripts/tools.js)、[流產工具](../../scripts/tools.js)。
+Thai sinh ra thì bị gỡ khỏi mảng thai, lập ghi chép con cái và cập nhật kinh nghiệm sinh; cuối cùng vào hồi phục hậu sản, số ngày hồi phục ghi vào `bio.recoveryDays`. Dùng thẳng `bsChildbirth`, `bsAbortion` thì có logic công cụ riêng, khác đường đẩy thời gian tự nhiên. [Ra đời và ghi chép con cái](../../scripts/tools.js), [sinh trực tiếp](../../scripts/tools.js), [công cụ sẩy thai](../../scripts/tools.js).
 
-概覽頁的產後恢復進度使用該角色保存的 `bio.recoveryDays`，缺值時預設 56 天；例如已恢復 10 天、總期 56 天顯示 `10 / 56 天`，零天恢復顯示「无需恢复」。產後恢復不顯示自然受精預覽。各階段的時計、分母、產程 phase 與無固定期限的顯示規則見[階段進度核對](../v110-ui-stage-progress.md)。
+Tiến độ hồi phục hậu sản ở trang Tổng quan dùng `bio.recoveryDays` lưu của nhân vật đó, thiếu thì mặc định 56 ngày; ví dụ đã hồi phục 10 ngày, tổng kỳ 56 ngày thì hiển thị `10 / 56 ngày`, hồi phục không ngày thì hiển thị “không cần hồi phục”. Hồi phục hậu sản không hiển thị xem trước thụ tinh tự nhiên. Đồng hồ, mẫu số, phase chuyển dạ và cách hiển thị giai đoạn không có kỳ hạn cố định xem [đối chiếu tiến độ giai đoạn](../v110-ui-stage-progress.md).
 
-產後恢復天數在分娩或流產當下定下，之後不再變動：`56 × 恢復係數 × 活力因子 × 經產因子 × 胎數因子 × 子宮乏力因子 × 巨大胎因子`。恢復係數只看母體物種（混血取平均，衍生類型不影響），可在百科按物種修改；活力 1～7 級依序為 1.5／1.3／1.15／1／0.9／0.85／0.75；經產以這次之前的自然與手術分娩次數計，初產 1、1～3 次 0.9、4 次以上 1.1；胎數因子為 `1 + 0.15 × (這次娩出胎數 − 1)`，封頂 2，伴生卵不計。子宮乏力每級讓倍率加 0.1。這次娩出的最重胎兒為巨大胎時乘 1.1、超巨胎時乘 1.2，其餘乘 1。流產另乘孕程比例 `有效孕日 / 280`，最少 1/4。胚前期整個妊娠結束（流產、墮胎、`bsAbortion`）不進產後恢復，直接進月經期第 0 天，不漲奶、沒有產後宮縮，流產或墮胎經驗照記。妊娠速度、分娩難度、承載耐受與胚型都不參與。[公式](../../scripts/race_config.js)、[分娩／流產當下計算](../../scripts/tools.js)。
+Số ngày hồi phục hậu sản được định ngay lúc sinh hoặc sẩy thai, sau đó không đổi: `56 × hệ số hồi phục × hệ số sinh lực × hệ số đã sinh × hệ số số thai × hệ số tử cung mất trương lực × hệ số thai to`. Hệ số hồi phục chỉ xét chủng tộc của mẹ (lai lấy trung bình, loại phái sinh không ảnh hưởng), sửa được theo chủng tộc trong Bách khoa; sinh lực cấp 1～7 lần lượt là 1.5 / 1.3 / 1.15 / 1 / 0.9 / 0.85 / 0.75; đã sinh thì tính theo số lần sinh tự nhiên và phẫu thuật trước lần này, con so 1, 1～3 lần 0.9, từ 4 lần 1.1; hệ số số thai là `1 + 0.15 × (số thai sinh ra lần này − 1)`, tối đa 2, không tính noãn kèm. Tử cung mất trương lực mỗi cấp làm bội số thêm 0.1. Thai nặng nhất sinh ra lần này là thai to thì nhân 1.1, thai siêu to thì nhân 1.2, còn lại nhân 1. Sẩy thai thì nhân thêm tỷ lệ tiến trình thai `ngày thai hữu hiệu / 280`, ít nhất 1/4. Cả lần mang thai kết thúc ở tiền phôi kỳ (sẩy thai, phá thai, `bsAbortion`) thì không vào hồi phục hậu sản, vào thẳng ngày 0 của kỳ kinh nguyệt, không căng sữa, không có cơn co sau sinh, kinh nghiệm sẩy hoặc phá thai vẫn ghi. Tốc độ thai kỳ, độ khó sinh, sức chịu tải và phôi hình đều không tham gia. [Công thức](../../scripts/race_config.js), [tính ngay lúc sinh / sẩy thai](../../scripts/tools.js).
 
-### 孕液、宮頸封閉度與產後組織（1.7.5）
+### Dịch thai, độ khép cổ tử cung và mô sau sinh (1.7.5)
 
-在小手機的「妊娠」頁，點子宮圖左上角清單可切換「胎儿」與「营养器官」。
+Ở trang “Thai kỳ” của điện thoại nhỏ, bấm danh sách ở góc trên bên trái sơ đồ tử cung để chuyển giữa “thai nhi” và “cơ quan dinh dưỡng”.
 
-- 展開胎兒卡可查看膜殼與孕液狀態。共囊的胎兒會標出彼此的可見胎序，使用同一池的評級。宮內孵化後，胎兒卡只列個別供乳情況，宮腔乳液存量放在營養器官頁。
-- 營養器官頁列出每個器官供養哪些胎兒。進入第三產程時預選此頁，隊首顯示排出進度，後續項目顯示等待。圖下只保留本輪變化與受阻提示。跳時直接進入產後恢復時，仍可看到這一輪已排出的組織。
-- 點圖左下角放大鏡可查看宮頸。黏液栓依序呈現完整、變薄垂絲、鬆脫和脫落。延產封口另畫晶鎖。栓體脫落不代表宮口全開。再點一次放大鏡或按 Esc 關閉。
+- Mở thẻ thai để xem trạng thái màng vỏ và dịch thai. Thai chung túi sẽ ghi thứ tự thai nhìn thấy được của nhau, dùng đánh giá của cùng một bể. Sau khi nở trong tử cung, thẻ thai chỉ liệt kê tình hình cấp sữa từng thai, lượng sữa trong khoang tử cung đặt ở trang cơ quan dinh dưỡng.
+- Trang cơ quan dinh dưỡng liệt kê mỗi cơ quan nuôi thai nào. Vào giai đoạn chuyển dạ 3 thì chọn sẵn trang này, món đầu hàng hiển thị tiến độ tống xuất, các món sau hiển thị đang đợi. Dưới hình chỉ giữ thay đổi của lượt này và gợi ý bị cản. Nhảy thời gian vào thẳng hồi phục hậu sản thì vẫn xem được các mô đã tống xuất trong lượt này.
+- Bấm kính lúp góc dưới bên trái hình để xem cổ tử cung. Nút nhầy lần lượt hiện nguyên vẹn, mỏng đi và rủ sợi, lỏng ra và rơi. Bịt diên sản thì vẽ riêng khóa tinh thể. Nút rơi không có nghĩa là cổ tử cung mở hết. Bấm kính lúp lần nữa hoặc nhấn Esc để đóng.
 
-在角色「變量」的「調試」頁，可分別修改一池的毫升數或宮頸封閉度。改液量不會觸發破膜。第三產程可調整隊首有效時數，或以單件、混合組替換整張待排清單。替換會重設當件進度。混合組依序為碎殼、輕度滯留殘膜和三級滯留胎盤。
+Ở trang “Gỡ lỗi” trong “Biến” của nhân vật, sửa riêng được số mililit của một bể hoặc độ khép cổ tử cung. Sửa lượng dịch không kích phát vỡ màng. Giai đoạn chuyển dạ 3 thì chỉnh được số giờ hữu hiệu của món đầu hàng, hoặc thay cả danh sách chờ tống xuất bằng một món hoặc một tổ hợp. Thay thì đặt lại tiến độ của món hiện tại. Tổ hợp lần lượt là mảnh vỏ, màng sót lưu lại mức nhẹ và nhau thai lưu lại cấp ba.
 
-**孕液**：每池一個實際餘量 V。池分三種：各囊羊水 `s<sacId>`／`e<embryoId>`、殼內液、孵後宮腔液 `cavity`。是否算宮腔液，看胎兒是否真的在宮內孵出，不看母體種族。
-- 正常量 N 按胎齡曲線、胎量與胎重推得；共囊、共殼乘 n^−0.2。
-- 目標 T = N × 個體傾向 × 供給係數。個體傾向以本次妊娠識別碼與胚胎種子固定，不會每輪重抽。
-- 供給係數：胎盤供應的羊水用分拆公式 min(√1.2, (0.7 + 0.3C) × √P)。
-  - C = clamp(份額 × 擁擠, 0, 1.2)：多胎分食只佔三成權重，正常多胎不再幾乎都判羊水過少。份額沿用營養快照，不重算超載。
-  - P = clamp(效率 × 完整度 × 位置 × 壓迫, 0.5, 1.2)：胎盤本身的好壞。
-  - 胎轉卵生未轉殼時，儲備補償只算一次：壓迫改為 1 − (1 − 壓迫) × 儲備壓迫修正，再乘儲備供給加成。
-  - 殼內液、宮腔液、共生液與其他羊水仍用 √(夾限後的供養)。胎兒成長的供養、殼內液、子宮乳與共生公式都不變。[分拆公式](../../scripts/gestation_fluid.js)。
-- 每次推時以故事整點切段，對 dV/dt = a(T − V) − kV 求閉式解，所以一次推 6 小時與分六次推結果相同。回補 a = 有效孕速／24，進產程後為 1/24。外漏 k 只在已破羊膜與宮腔液出現，隨封閉度、宮壓、先露下降而變。
-- 首次破膜時，該池一次湧出 30%，只扣一次。
-- **同次推時的事件時點**（1.7.5 第四階段）：遇到下列事件時，先把孕液結清到事件時點，再按新的池與供養算剩下的時間，不拿段末狀態套整段。所以一次推 6 小時與分 6 次推，破膜與娩出後的液量一致。
-  - 孵化與轉殼：營養帳的段末。
-  - 產程段內磨穿破膜：按線性磨損算出是段內第幾成磨穿。
-  - 換分期、娩出、換先露：產程每段的段末。
-- **持續外漏提示**：
-  - 累積滿 5 mL 才報；之後至少隔 60 個故事分鐘，或流速變為 2 倍、降到一半以下時再報。
-  - 正文按來源定性描述，不寫毫升數。羊水與宮腔液同時外漏時分列。
-  - 數值留在手機的本輪摘要與調試工具。
-- **見紅與破水合併**：以工具批次為界。同批見紅與破水只演一次帶血破水。
-- 孵化時殼內液等量移入宮腔。孵後未滿 1 有效孕日，若 V < 0.7N ≤ T、有回補且不外漏，畫面寫「孵後正在補充」。
-- 轉殼時多出的液體一次收回到 N。
-- 娩出時，該胎的份額留給同池仍在宮內的手足。
-- 舊檔缺值時，以 N 補（已破的補 0.3N），保留合法的 0。
-- **羊水增多／減少事件**：`bsReproductiveCare` 的 `target=fluid`（1.7.6 前是 `bsFetalEvent` 的 `fluid_increase`／`fluid_decrease`，舊呼叫仍可用）一次性改羊水池的 V，不加任何持久變量，之後照原目標 T 自然趨近。
-  - 幅度為池正常量 N 的輕 10%、中 25%、重 50%，方向由 kind 決定，下限 0。不動胎膜、健康、親和與胎盤。
-  - `fetusIndex` 指可見胎所在的羊膜囊，共囊只算一次；省略時每個羊膜囊各一次。殼內液、宮腔液、共生液、孕中孕內胎與非法序號都不收。
-  - 同一池同一天同類只結算一次，以池成員辨識：共囊第一名娩出後池鍵會從 `s<囊>` 變成 `e<胎>`，仍認得出。`sourceId` 重放不重算。
-  - 只記劇情裡新發生、系統沒結算過的變化。產檢只是看出既有的偏多偏少、持續狀態、破水與漏液都不記。
-  - 事件記錄的 `effects[首名胎].fluidMl` 是實際增減毫升數（減到見底另標 `floored`），只有部分池生效時回報會列出未變的池。
-  - 已破池的減量，以及本批剛破的池的增減，預設跳過，因為首湧與外流已經結算過；`independentCause: true` 時才放行。完整池照常結算。
-  - 回報只用可見序號點名，不寫池鍵；未察覺胎的池照算，但不寫進回報。
-- [分池與遷移](../../scripts/gestation_pools.js)、[純公式](../../scripts/gestation_fluid.js)、[結算](../../scripts/tools.js)。
+**Dịch thai**: mỗi bể một lượng còn lại thực tế V. Bể chia ba loại: nước ối từng túi `s<sacId>` / `e<embryoId>`, dịch trong vỏ, dịch khoang tử cung sau khi nở `cavity`. Có tính là dịch khoang tử cung không thì xét thai có thực sự nở trong tử cung không, không xét chủng tộc của mẹ.
+- Lượng bình thường N suy từ đường cong tuổi thai, lượng thai và cân nặng thai; chung túi, chung vỏ thì nhân n^−0.2.
+- Mục tiêu T = N × khuynh hướng cá thể × hệ số cung cấp. Khuynh hướng cá thể cố định theo mã nhận dạng thai kỳ này và hạt giống phôi, không rút lại mỗi lượt.
+- Hệ số cung cấp: nước ối do nhau thai cung cấp dùng công thức tách min(√1.2, (0.7 + 0.3C) × √P).
+  - C = clamp(phần chia × chen chúc, 0, 1.2): đa thai chia nhau ăn chỉ chiếm ba phần mười trọng số, đa thai bình thường không còn gần như đều bị phán thiểu ối. Phần chia dùng bản chụp dinh dưỡng, không tính lại quá tải.
+  - P = clamp(hiệu suất × độ nguyên vẹn × vị trí × đè ép, 0.5, 1.2): bản thân nhau thai tốt xấu.
+  - Thai chuyển noãn sinh chưa chuyển vỏ thì phần bù của dự trữ chỉ tính một lần: đè ép đổi thành 1 − (1 − đè ép) × chỉnh đè ép của dự trữ, rồi nhân phần cộng cung cấp của dự trữ.
+  - Dịch trong vỏ, dịch khoang tử cung, dịch cộng sinh và nước ối khác vẫn dùng √(nuôi dưỡng sau khi kẹp biên). Phần nuôi dưỡng cho thai lớn, dịch trong vỏ, sữa tử cung và công thức cộng sinh đều không đổi. [Công thức tách](../../scripts/gestation_fluid.js).
+- Mỗi lần đẩy thời gian thì cắt đoạn theo giờ tròn của truyện, lấy nghiệm đóng của dV/dt = a(T − V) − kV, nên đẩy 6 giờ một lần và chia sáu lần thì kết quả như nhau. Bù lại a = tốc độ thai hữu hiệu / 24, vào chuyển dạ rồi thì là 1/24. Rò ra k chỉ xuất hiện ở màng ối đã vỡ và dịch khoang tử cung, đổi theo độ khép, áp lực tử cung, ngôi trước hạ xuống.
+- Lần đầu vỡ màng thì bể đó trào một lần 30%, chỉ trừ một lần.
+- **Thời điểm sự kiện trong cùng một lần đẩy** (giai đoạn bốn của 1.7.5): gặp các sự kiện sau thì kết toán dịch thai tới đúng thời điểm sự kiện trước, rồi tính thời gian còn lại theo bể và nuôi dưỡng mới, không lấy trạng thái cuối đoạn áp cho cả đoạn. Nên đẩy 6 giờ một lần và chia 6 lần thì lượng dịch sau vỡ màng và sau khi sinh ra như nhau.
+  - Nở và chuyển vỏ: cuối đoạn của sổ dinh dưỡng.
+  - Mòn thủng vỡ màng trong đoạn chuyển dạ: theo hao mòn tuyến tính mà tính ra thủng ở phần mấy của đoạn.
+  - Đổi phân kỳ, sinh ra, đổi ngôi trước: cuối mỗi đoạn chuyển dạ.
+- **Gợi ý rò liên tục**:
+  - Cộng dồn đủ 5 mL mới báo; sau đó cách ít nhất 60 phút truyện, hoặc tốc độ chảy gấp đôi, giảm xuống dưới một nửa thì báo lại.
+  - Chính văn mô tả định tính theo nguồn, không viết số mililit. Nước ối và dịch khoang tử cung cùng rò thì liệt kê riêng.
+  - Con số để ở tóm tắt lượt này trên điện thoại và công cụ gỡ lỗi.
+- **Gộp ra máu báo và vỡ ối**: lấy lô công cụ làm ranh giới. Ra máu báo và vỡ ối cùng lô thì chỉ diễn một lần vỡ ối lẫn máu.
+- Khi nở thì dịch trong vỏ chuyển nguyên lượng vào khoang tử cung. Sau khi nở chưa đủ 1 ngày thai hữu hiệu, nếu V < 0.7N ≤ T, có bù lại và không rò ra thì màn hình viết “sau khi nở đang bổ sung”.
+- Khi chuyển vỏ thì phần dịch thừa thu một lần về N.
+- Khi sinh ra thì phần chia của thai đó để lại cho anh em cùng bể còn trong tử cung.
+- Bản lưu cũ thiếu giá trị thì bù bằng N (đã vỡ thì bù 0.3N), giữ số 0 hợp lệ.
+- **Sự kiện nước ối tăng / giảm**: `target=fluid` của `bsReproductiveCare` (trước 1.7.6 là `fluid_increase` / `fluid_decrease` của `bsFetalEvent`, lời gọi cũ vẫn dùng được) sửa một lần V của bể nước ối, không thêm biến lâu dài nào, sau đó tự nhiên tiến về mục tiêu T cũ.
+  - Biên độ là nhẹ 10%, vừa 25%, nặng 50% lượng bình thường N của bể, hướng do kind quyết định, sàn là 0. Không động màng thai, sức khỏe, thân hòa và nhau thai.
+  - `fetusIndex` chỉ túi ối chứa thai nhìn thấy được, chung túi thì chỉ tính một lần; lược thì mỗi túi ối một lần. Dịch trong vỏ, dịch khoang tử cung, dịch cộng sinh, thai trong của thai trong thai và số thứ tự không hợp lệ thì không nhận.
+  - Cùng bể cùng ngày cùng loại chỉ kết toán một lần, nhận dạng bằng thành viên của bể: thai đầu tiên của túi chung sinh ra rồi thì khóa bể đổi từ `s<túi>` sang `e<thai>`, vẫn nhận ra. Phát lại `sourceId` thì không tính lại.
+  - Chỉ ghi thay đổi mới xảy ra trong truyện mà hệ thống chưa kết toán. Khám thai chỉ nhìn ra vốn đã nhiều hay ít, trạng thái kéo dài, vỡ ối và rò dịch thì không ghi.
+  - `effects[thai đầu].fluidMl` của ghi chép sự kiện là số mililit tăng giảm thực tế (giảm tới đáy thì ghi thêm `floored`), khi chỉ một phần bể có hiệu lực thì tin trả về liệt kê bể không đổi.
+  - Phần giảm của bể đã vỡ, và phần tăng giảm của bể vừa vỡ trong lô này, mặc định bỏ qua, vì phần trào lần đầu và chảy ra đã được kết toán; `independentCause: true` thì mới cho qua. Bể nguyên vẹn kết toán như thường.
+  - Tin trả về chỉ gọi bằng số thứ tự nhìn thấy được, không viết khóa bể; bể của thai chưa nhận ra thì vẫn tính, nhưng không viết vào tin trả về.
+- [Chia bể và chuyển đổi](../../scripts/gestation_pools.js), [công thức thuần](../../scripts/gestation_fluid.js), [kết toán](../../scripts/tools.js).
 
-**孕肚與胎動**：
-- 孕肚在原公式上加 0.8 × (ΣV − B)／800，夾在 0–15。B 是同齡胎生的外觀基線，逐胎相加。所以正常胎生不變；孵後補足宮腔液會變大，轉殼回收會回縮，破水後變小但胎兒仍在。衣物合身度讀同一個值。
-- 胎動有三個倍率，按所在池的 r = V/N 計：
-  - 活動倍率 √r：影響胎動提示與鏡頭外每日事件。
-  - 轉位倍率 r^0.65：影響孕期每日的偏轉量。
-  - 衝擊倍率 1/√r：只修正母體感到的踢力痛感。
-- 三個倍率只給可自由活動的胎；封殼、宿主體內等既有限制優先。
+**Bụng bầu và thai máy**:
+- Bụng bầu cộng thêm vào công thức cũ 0.8 × (ΣV − B) / 800, kẹp trong 0–15. B là nền ngoại hình của thai sinh cùng tuổi, cộng từng thai. Nên thai sinh bình thường không đổi; sau khi nở bù đủ dịch khoang tử cung thì to ra, chuyển vỏ thu dịch thì co lại, vỡ ối thì nhỏ đi nhưng thai vẫn còn. Độ vừa của quần áo đọc cùng một giá trị.
+- Thai máy có ba bội số, tính theo r = V/N của bể chứa nó:
+  - Bội số hoạt động √r: ảnh hưởng gợi ý thai máy và sự kiện hằng ngày ngoài ống kính.
+  - Bội số xoay ngôi r^0.65: ảnh hưởng lượng lệch xoay mỗi ngày trong thai kỳ.
+  - Bội số va đập 1/√r: chỉ chỉnh cảm giác đau do lực đá mà người mẹ cảm nhận.
+- Ba bội số chỉ cho thai cử động tự do được; các giới hạn sẵn có như vỏ kín, nằm trong thân vật chủ được ưu tiên.
 
-**宮頸封閉度** `pregnant.cervicalSeal`（0–100）：
-- 每小時自然損耗 = 階段率 × (0.5 + 1.5u²) × (1 + 0.35 max(0, b − 1)) × (1 + 0.5d)。
-- 階段率依序為：孕晚期 0.01、臨產期 0.06、逾期 0.15、產兆前驅 1.2、潛伏期 3、活躍期 8、過渡期 15。孕早、中期與第二產程起為 0。
-- 孕期按有效孕時計，產兆前驅起按實際時數，延產期凍結，第二產程起歸零。產程分期的切換點由產程推進回報，一次跨分期的推時也按各分期的實際時數計。
-- 孕中期與孕晚期會額外計入妊娠超負荷、低位胎兒局部壓迫及羊水偏多。每天最多額外損耗 1 點，按有效孕日計。超負荷用母體種族同孕齡的常態負擔校正，局部壓迫以低位胎兒中最大的當下胎量計算，並為天生大胎的母體調整基準。共囊羊水只算一次，卵內液、共生介質和子宮乳不計入。前置胎盤沒有額外的宮頸損耗。
-- 分娩時鐘已允許發動時，封閉度低於 40 會線性降低預警與發動門檻。封閉度 20 時分別為 40% 和 56%，降至 0 時分別為 30% 和 46%。前驅仍從 48 小時開始。
-- 孕晚期且分娩時鐘尚未開放時，封閉度低於 20 有機會獨立進入前驅。未受保胎修正時，每有效孕日的危險率為 0.025 × (1 − 封閉度 / 20)²。封閉度固定為 0 時，一個有效孕日的機率約 2.47%。流產免疫可阻止早產。這條路徑在推時分段末判定，不會直接破水或跳過前驅。跨越發動窗口的分段只累積窗口開啟前的風險，保胎效果沿用分娩時鐘的修正。
-- **宮頸機能不全（孕中期）**：孕中期用同一條危險率另外累積。觸發時宮頸無痛鬆開，整個妊娠一起流產（含未察覺的胎），照既有流產結算：流產經驗 +1、產後恢復天數按流產計、清空妊娠。流產免疫可阻止，保胎沿用時鐘修正打折，有效時間凍結時不累積。一次推時從孕中期跨進孕晚期時，兩段暴露合併擲一次，觸發算早產（進產兆前驅）。
-- **提早軟化示警**：孕中期，以及分娩時鐘尚未開放的孕晚期，封閉度往下跨過 40 或 20 時示警，一輪只報跨過的最低一道。跨過 40：主線寫下腹墜脹、分泌物變多，通知提示有流產／早產風險；跨過 20：主線寫下腹一陣陣往下墜、分泌物稀而帶粉色，通知提示隨時可能流產／早產、軟化收不回來。有流產免疫時通知加註受到保護。跨過 60、40、0 的黏液與見紅提示照舊。
-- **保胎**：孕期封閉度流失（階段率加額外損耗）乘 0.7／0.5／0.3（輕／一般／強），按每小時中點是否有藥效計算。只減緩、不回升，產兆前驅起無效。
-- **憋回妊娠**（1.7.6）：非真實產程把產兆前驅延後到退回妊娠時，補回這次前驅自然流失的封閉度。原有損耗與藥物造成的鬆動照留；只是延後、真實產程的托高，以及沒有紀錄的舊檔都不補。
-- **主動修復**（1.7.6）：見[生殖處置](#生殖處置)。
-- **催產**：每次用藥先讓封閉度直接下降 10／20／30，發不發動都降。[催產藥](settings-and-encyclopedia.md#藥物名錄)。
-- 常態估算：[估算腳本](../../tools/estimate-v175-cervix.mjs)以真實引擎逐日推進。151 物種在常態胎數、標準胎重與種族耐性下，孕中期流產與孕晚期開鐘前早產的風險都是 0。
-- 物種平衡（1.7.5）：低耐性的水生多卵物種原本一次高潮滿卵就可能流產或早產，因此調高 `breedTolerance`：海蛞蝓族 0.25 → 0.65、水母族 0.5 → 0.65、斯庫拉 0.3 → 0.45、海馬族 0.4 → 0.8。調整後安全與保留風險的胎數（孕中期流產／孕晚期早產）：
-  - 海蛞蝓族 6 胎 0／0，8 胎 0／55%，10 胎 11%／68%；
-  - 水母族 8 胎 0／0，10 胎 0／10%，12 胎 11%／48%；
-  - 斯庫拉 4 胎 0／0，5 胎 0／7%，6 胎 11%／41%；
-  - 海馬族 5 胎 0／0，6 胎 0／8%，7 胎 11%／41%。
-- 保留風險的物種：袋獸族（育兒袋物種，耐性 0.01）雙胎孕晚期約 42% 提前發動入袋，三胎起孕中期約 15%；怪植類、獨居蟲人耐性正常，只在一個週期兩次高潮滿卵（9–12 胎）時觸發。
-- 設計準則：高潮額外排卵 ≥ 2 的非育兒袋物種，耐性原則上 ≥ 0.45，額外排卵 ≥ 4 時原則上 ≥ 0.65；一次高潮滿卵再加一對同卵（1 + 額外排卵 + 1 胎）不得出現孕中期流產。[物種護欄測試](../../tests/species_cervix_guard_175.test.mjs)會逐一檢查。
-- 往下跨過 60 時黏液增多；跨過 40 時見紅（同一輪已破水則改成破水帶血）；到 0 時黏液栓完全脫落。一次跨多檻合為一句。封閉度只往下降，與產程各自判定，歸零不會強制破膜或發動。
+**Độ khép cổ tử cung** `pregnant.cervicalSeal` (0–100):
+- Hao hụt tự nhiên mỗi giờ = tỷ suất giai đoạn × (0.5 + 1.5u²) × (1 + 0.35 max(0, b − 1)) × (1 + 0.5d).
+- Tỷ suất giai đoạn lần lượt là: thai kỳ cuối 0.01, lâm bồn kỳ 0.06, quá hạn 0.15, tiền triệu chuyển dạ 1.2, pha tiềm tàng 3, pha hoạt động 8, pha chuyển tiếp 15. Thai kỳ đầu, giữa và từ giai đoạn chuyển dạ 2 là 0.
+- Thai kỳ tính theo thời gian thai hữu hiệu, từ tiền triệu tính theo số giờ thực tế, kỳ diên sản đóng băng, từ giai đoạn chuyển dạ 2 thì về không. Điểm chuyển phân kỳ chuyển dạ do việc đẩy chuyển dạ báo lại, một lần đẩy qua nhiều phân kỳ cũng tính theo số giờ thực tế của từng phân kỳ.
+- Thai kỳ giữa và cuối còn tính thêm thai kỳ quá tải, thai ở vị trí thấp đè ép cục bộ và đa ối. Mỗi ngày hao hụt thêm tối đa 1 điểm, tính theo ngày thai hữu hiệu. Quá tải thì hiệu chỉnh bằng gánh nặng thường trạng của chủng tộc mẹ cùng tuổi thai, đè ép cục bộ thì tính theo lượng thai lúc đó lớn nhất trong các thai ở vị trí thấp, và chỉnh mốc cho người mẹ có thai bẩm sinh lớn. Nước ối chung túi chỉ tính một lần, dịch trong trứng, môi chất cộng sinh và sữa tử cung không tính vào. Nhau thai tiền đạo không làm cổ tử cung hao hụt thêm.
+- Khi đồng hồ sinh nở đã cho phép khởi phát, độ khép dưới 40 thì hạ tuyến tính ngưỡng cảnh báo và ngưỡng khởi phát. Độ khép 20 thì lần lượt là 40% và 56%, xuống 0 thì lần lượt là 30% và 46%. Tiền triệu vẫn bắt đầu từ 48 giờ.
+- Thai kỳ cuối mà đồng hồ sinh nở chưa mở, độ khép dưới 20 thì có cơ hội độc lập vào tiền triệu. Chưa có chỉnh của dưỡng thai thì tỷ suất nguy cơ mỗi ngày thai hữu hiệu là 0.025 × (1 − độ khép / 20)². Độ khép cố định là 0 thì xác suất một ngày thai hữu hiệu khoảng 2.47%. Miễn sẩy thai ngăn được sinh non. Đường này phán ở cuối đoạn khi đẩy thời gian, không vỡ ối thẳng hay bỏ qua tiền triệu. Đoạn vắt qua cửa sổ khởi phát thì chỉ tích lũy nguy cơ trước khi cửa sổ mở, hiệu quả dưỡng thai dùng chỉnh của đồng hồ sinh nở.
+- **Thiểu năng cổ tử cung (thai kỳ giữa)**: thai kỳ giữa dùng cùng tỷ suất nguy cơ mà tích lũy riêng. Khi kích phát thì cổ tử cung mở ra không đau, cả lần mang thai cùng sẩy (gồm thai chưa nhận ra), kết toán theo sẩy thai sẵn có: kinh nghiệm sẩy thai +1, số ngày hồi phục hậu sản tính theo sẩy thai, xóa trống thai kỳ. Miễn sẩy thai ngăn được, dưỡng thai dùng chỉnh của đồng hồ mà chiết khấu, thời gian hữu hiệu đóng băng thì không tích lũy. Một lần đẩy vắt từ thai kỳ giữa sang thai kỳ cuối thì hai đoạn phơi nhiễm gộp gieo một lần, kích phát thì tính là sinh non (vào tiền triệu chuyển dạ).
+- **Cảnh báo mềm sớm**: ở thai kỳ giữa, và ở thai kỳ cuối khi đồng hồ sinh nở chưa mở, độ khép đi xuống qua 40 hoặc 20 thì cảnh báo, một lượt chỉ báo vạch thấp nhất đã qua. Qua 40: tuyến chính viết bụng trĩu căng, dịch tiết nhiều lên, thông báo gợi ý có nguy cơ sẩy thai / sinh non; qua 20: tuyến chính viết bụng dưới từng cơn trĩu xuống, dịch tiết loãng và phớt hồng, thông báo gợi ý có thể sẩy thai / sinh non bất cứ lúc nào, mềm rồi thì không thu lại được. Có miễn sẩy thai thì thông báo ghi thêm là được bảo hộ. Gợi ý chất nhầy và ra máu báo khi qua 60, 40, 0 vẫn như cũ.
+- **Dưỡng thai**: hao hụt độ khép trong thai kỳ (tỷ suất giai đoạn cộng hao hụt thêm) nhân 0.7 / 0.5 / 0.3 (nhẹ / thường / mạnh), tính theo điểm giữa mỗi giờ có hiệu lực thuốc không. Chỉ làm chậm, không hồi lên, từ tiền triệu chuyển dạ thì vô hiệu.
+- **Nhịn lại về thai kỳ** (1.7.6): khi chuyển dạ không chân thực đẩy lùi tiền triệu tới mức quay về thai kỳ, thì bù lại độ khép hao hụt tự nhiên của lần tiền triệu này. Hao hụt vốn có và phần lỏng do thuốc thì vẫn giữ; chỉ kéo dài thôi, nâng lên trong chuyển dạ chân thực, và bản lưu cũ không có ghi chép thì không bù.
+- **Chủ động sửa chữa** (1.7.6): xem [xử trí sinh sản](#xử-trí-sinh-sản).
+- **Giục sinh**: mỗi lần dùng thuốc thì trước hết độ khép giảm thẳng 10 / 20 / 30, khởi phát hay không đều giảm. [Thuốc giục sinh](settings-and-encyclopedia.md#danh-lục-dược-phẩm).
+- Ước lượng thường trạng: [kịch bản ước lượng](../../tools/estimate-v175-cervix.mjs) đẩy từng ngày bằng động cơ thật. 151 chủng tộc ở số thai thường trạng, cân nặng thai chuẩn và sức chịu của chủng tộc thì nguy cơ sẩy thai kỳ giữa và sinh non trước khi đồng hồ mở ở thai kỳ cuối đều là 0.
+- Cân bằng chủng tộc (1.7.5): chủng tộc sống dưới nước đẻ nhiều trứng, sức chịu thấp vốn một lần cao trào đầy trứng là có thể sẩy thai hoặc sinh non, nên tăng `breedTolerance`: Hải Quát Du tộc 0.25 → 0.65, Thủy Mẫu tộc 0.5 → 0.65, Scylla 0.3 → 0.45, Hải Mã tộc 0.4 → 0.8. Số thai an toàn và số thai còn nguy cơ sau khi chỉnh (sẩy thai kỳ giữa / sinh non thai kỳ cuối):
+  - Hải Quát Du tộc 6 thai 0 / 0, 8 thai 0 / 55%, 10 thai 11% / 68%;
+  - Thủy Mẫu tộc 8 thai 0 / 0, 10 thai 0 / 10%, 12 thai 11% / 48%;
+  - Scylla 4 thai 0 / 0, 5 thai 0 / 7%, 6 thai 11% / 41%;
+  - Hải Mã tộc 5 thai 0 / 0, 6 thai 0 / 8%, 7 thai 11% / 41%.
+- Chủng tộc còn giữ nguy cơ: Đại Thú tộc (chủng tộc có túi ấp, sức chịu 0.01) song thai ở thai kỳ cuối khoảng 42% khởi phát sớm để vào túi, từ tam thai thì ở thai kỳ giữa khoảng 15%; Quái Thực loại, Độc Cư Trùng Nhân sức chịu bình thường, chỉ kích phát khi trong một chu kỳ hai lần cao trào đầy trứng (9–12 thai).
+- Nguyên tắc thiết kế: chủng tộc không có túi ấp mà rụng trứng thêm khi cao trào ≥ 2 thì sức chịu về nguyên tắc ≥ 0.45, rụng trứng thêm ≥ 4 thì về nguyên tắc ≥ 0.65; một lần cao trào đầy trứng cộng một cặp cùng trứng (1 + rụng trứng thêm + 1 thai) không được xảy ra sẩy thai kỳ giữa. [Kiểm thử hàng rào chủng tộc](../../tests/species_cervix_guard_175.test.mjs) kiểm tra từng tộc.
+- Đi xuống qua 60 thì chất nhầy nhiều lên; qua 40 thì ra máu báo (cùng lượt đã vỡ ối thì đổi thành vỡ ối lẫn máu); tới 0 thì nút nhầy rơi hoàn toàn. Một lần qua nhiều vạch thì gộp thành một câu. Độ khép chỉ đi xuống, phán riêng với chuyển dạ, về không cũng không cưỡng ép vỡ màng hay khởi phát.
 
-**第三產程逐件排出**：`pregnant.afterbirth` 是唯一的待排清單，每件記 `{ id, type, severity }`。
-- 來源：
-  - 最後一名相連胎兒娩出時，登記胎盤與共生核。
-  - 帶殼出生判碎殼，帶膜出生判殘膜，宮內孵化留下候選殘膜，成功轉殼判轉化殘體。
-  - 同一來源鍵只登記一次。純吸收、吞食等非娩出路徑不登記。
-- 留存與滯留級別（0 正常、1 輕度、2 重度、3 嵌入）以本次妊娠種子、來源鍵與用途各擲一次，換樓、存讀、重試都不重擲。判定因子包括：既往手術、人工終止與流產（X），胎盤前置（L），共用（C），殼膜完整度（D），孵後天數（M）。[判定公式](../../scripts/gestation_fluid.js)。
-- 進第三產程時，先把候選殘膜定級，再按級別由低到高、同級按來源鍵排序。清單空就直接進產後觀察；否則內部階段為「供养器官娩出」，介面與正文稱「產後組織排出」。
-- 一次只排隊首一件。單件門檻 H = B × W × K × A：
-  - B：原第三產程門檻。
-  - W：胎盤與共生核 1，轉化殘體 0.5，碎殼與殘膜 0.25。
-  - K：0、1、2 級依序為 1、3、8。
-  - A = 1／max(0.5, 1 − 0.1 × 子宮乏力)。
-- 用力一樣能加快。每排完一件，當件有效時數歸零，剩下的時間續算下一件；實際產程時數與疲勞連續累積。胎盤或共生核出列時，宮壁上的對應器官一起移除。
-- **硬卡**：3 級在場且開啟真實分娩時，進度停住。時間、用力疲勞與休息恢復照算，每件第一次受阻提示一次。小手機妊娠首頁和營養器官頁會持續指出受阻的組織，提醒等待或用力無法解除，需手術取出。還在排隊的三級組織只標示滯留級別。離場或關閉真實分娩時按 2 級速度通過，保留原級別。非真實模式的快速推進與整胎自然同步也只排到硬卡為止，不會直接清空。
-- **處置**：第三產程（胎兒都已生完）呼叫 `bsChildbirth`：
-  - `mode=surgical`：清掉全部待排組織，進產後觀察。出生方式、孩子與順序都保留，不增加生產次數，清單已空時拒絕。
-  - `mode=natural`：同步自己排出的組織，排到硬卡為止。
-  - 第三產程以前的整胎手術產照舊一併處置。
-  - 產後組織手術不累積生產或手術經驗，也不留疤痕，不影響下一胎的疤痕因子 X；整胎手術產照原規則記經驗。
-- **舊檔**：第二、第三產程缺清單時，宮壁上的胎盤與共生核按 0 級接回，並保留當前進度；已在觀察的給空清單。未知孵化時間與舊轉殼結果不追補。
-- **進度**：`getStageProgress` 在「產後組織排出」時只算隊首這一件（硬卡時停在原處並標 `blocked`），產後觀察單獨計時。
-- **提示**：追蹤模型收到 `afterbirth` 逐件文字（種類、級別、排出中或受阻）；主線只在排出或受阻時收到「刚刚发生」事件，並按實際項目稱呼，不統稱胎盤。
-- **畫面**：本輪已排出的項目記在 `profile.afterbirthRound`，以工具批次為界（每批開頭清空）。每排出一件發 `afterbirthExit { itemId, tissueType }` 演出。調試用 `bsDebugSetAfterbirth`。手機與調試的契約見 [plan/V175_PHASE3_API.md](../../plan/V175_PHASE3_API.md)。
+**Giai đoạn chuyển dạ 3 tống xuất từng món**: `pregnant.afterbirth` là danh sách chờ tống xuất duy nhất, mỗi món ghi `{ id, type, severity }`.
+- Nguồn:
+  - Khi thai liên kết cuối cùng sinh ra thì đăng ký nhau thai và nhân cộng sinh.
+  - Ra đời còn vỏ thì phán mảnh vỏ, ra đời còn màng thì phán màng sót, nở trong tử cung thì để lại màng sót ứng viên, chuyển vỏ thành công thì phán tàn dư chuyển hóa.
+  - Cùng khóa nguồn chỉ đăng ký một lần. Đường không phải sinh ra như bị hấp thu, bị nuốt ăn thì không đăng ký.
+- Việc giữ lại và cấp lưu lại (0 bình thường, 1 nhẹ, 2 nặng, 3 cài chặt) mỗi thứ gieo một lần bằng hạt giống thai kỳ này, khóa nguồn và công dụng, đổi tầng, lưu nạp, thử lại đều không gieo lại. Nhân tố phán định gồm: phẫu thuật, chấm dứt nhân tạo và sẩy thai trước đây (X), nhau thai tiền đạo (L), dùng chung (C), độ nguyên vẹn vỏ màng (D), số ngày sau khi nở (M). [Công thức phán định](../../scripts/gestation_fluid.js).
+- Vào giai đoạn 3 thì định cấp cho màng sót ứng viên trước, rồi xếp theo cấp từ thấp tới cao, cùng cấp thì theo khóa nguồn. Danh sách trống thì vào thẳng theo dõi sau sinh; nếu không thì giai đoạn nội bộ là “供养器官娩出” (sổ cơ quan nuôi dưỡng), giao diện và chính văn gọi là “tống xuất mô sau sinh”.
+- Mỗi lần chỉ tống món đầu hàng. Ngưỡng một món H = B × W × K × A:
+  - B: ngưỡng giai đoạn chuyển dạ 3 cũ.
+  - W: nhau thai và nhân cộng sinh 1, tàn dư chuyển hóa 0.5, mảnh vỏ và màng sót 0.25.
+  - K: cấp 0, 1, 2 lần lượt là 1, 3, 8.
+  - A = 1 / max(0.5, 1 − 0.1 × tử cung mất trương lực).
+- Rặn vẫn làm nhanh hơn. Mỗi khi tống xong một món thì số giờ hữu hiệu của món hiện tại về không, thời gian còn lại tính tiếp món sau; số giờ chuyển dạ thực tế và mệt cộng dồn liên tục. Nhau thai hoặc nhân cộng sinh ra khỏi hàng thì cơ quan tương ứng trên thành tử cung bị gỡ cùng.
+- **Kẹt cứng**: cấp 3 mà có mặt và bật sinh nở chân thực thì tiến độ dừng. Thời gian, mệt do rặn và hồi phục khi nghỉ vẫn tính, mỗi món lần đầu bị cản thì gợi ý một lần. Trang đầu Thai kỳ và trang cơ quan dinh dưỡng của điện thoại nhỏ chỉ rõ liên tục mô bị cản, nhắc rằng đợi hay rặn đều không gỡ được, phải lấy ra bằng phẫu thuật. Mô cấp ba còn xếp hàng thì chỉ ghi cấp lưu lại. Rời cảnh hoặc tắt sinh nở chân thực thì qua theo tốc độ cấp 2, giữ cấp cũ. Đường tiến nhanh của chế độ không chân thực và việc đồng bộ sinh tự nhiên cả thai cũng chỉ tống tới chỗ kẹt cứng, không xóa sạch thẳng.
+- **Xử trí**: ở giai đoạn chuyển dạ 3 (thai đã sinh hết) gọi `bsChildbirth`:
+  - `mode=surgical`: dọn hết mô chờ tống xuất, vào theo dõi sau sinh. Cách ra đời, con và thứ tự đều giữ, không tăng số lần sinh, danh sách đã trống thì từ chối.
+  - `mode=natural`: đồng bộ phần mô tự tống ra, tống tới chỗ kẹt cứng thì dừng.
+  - Sinh phẫu thuật cả thai trước giai đoạn 3 vẫn xử trí luôn như cũ.
+  - Phẫu thuật mô sau sinh không cộng kinh nghiệm sinh hay phẫu thuật, cũng không để lại sẹo, không ảnh hưởng nhân tố sẹo X của thai sau; sinh phẫu thuật cả thai thì ghi kinh nghiệm theo quy tắc cũ.
+- **Bản lưu cũ**: giai đoạn chuyển dạ 2, 3 mà thiếu danh sách thì nhau thai và nhân cộng sinh trên thành tử cung được nối lại theo cấp 0, giữ tiến độ hiện tại; đã ở theo dõi thì cho danh sách trống. Thời gian nở chưa rõ và kết quả chuyển vỏ cũ thì không truy bù.
+- **Tiến độ**: `getStageProgress` khi “tống xuất mô sau sinh” chỉ tính món đầu hàng này (kẹt cứng thì dừng tại chỗ và ghi `blocked`), theo dõi sau sinh tính giờ riêng.
+- **Gợi ý**: mô hình theo dõi nhận chữ từng món của `afterbirth` (loại, cấp, đang tống hay bị cản); tuyến chính chỉ khi tống ra hoặc bị cản mới nhận sự kiện “Vừa xảy ra”, và gọi theo món thực tế, không gọi chung là nhau thai.
+- **Màn hình**: món đã tống xuất trong lượt này ghi ở `profile.afterbirthRound`, lấy lô công cụ làm ranh giới (đầu mỗi lô thì xóa trống). Mỗi khi tống một món thì phát màn `afterbirthExit { itemId, tissueType }`. Gỡ lỗi thì dùng `bsDebugSetAfterbirth`. Giao ước của điện thoại và gỡ lỗi xem [plan/V175_PHASE3_API.md](../../plan/V175_PHASE3_API.md).
 
-### 胎重與產程（1.7.1）
+### Cân nặng thai và chuyển dạ (1.7.1)
 
-| 情況 | 判定與效果 |
+| Trường hợp | Phán định và hiệu quả |
 |---|---|
-| 頭盆不稱（`cephalopelvic`） | 在場、真實分娩模式下，胎生或卵胎生的超巨先露胎（胎重 ≥ 2）入盆時判一次並保存結果。未減免的機率為 `min(0.4, 0.08 + 0.24 × (胎重 − 2))`。卡在骨盆入口後只能以 `bsChildbirth` 手術產處理，轉胎位、托高、拉出均無法解除。 |
-| 巨大胎肩難產 | 在場、真實分娩模式下，胎生頭位的先露部剛娩出時，胎重 ≥ 1.5 可另觸發肩難產。未減免的機率為 `min(0.3, 0.05 + 0.14 × (胎重 − 1.5))`，與原有的肩難產判定並存。 |
-| 小胎急產 | 兩種分娩模式都會判定。第一產程或第二產程的下降、娩出期間，領頭胎重 ≤ 0.67、宮壓達上限 66% 時，跨整點有機會快速跨過一段產程。每小時約為胎重 0.67 時 4%、0.5 時 10%、0.33 時 18%；這條路不看也不增加用力疲勞。 |
-| 小胎第一產程 | 領頭胎胎重 < 1 時，第一產程所需時數乘 `√胎重`。 |
+| Bất xứng đầu chậu (`cephalopelvic`) | Có mặt, chế độ sinh nở chân thực, thai ngôi trước siêu to (cân nặng thai ≥ 2) của thai sinh hoặc noãn thai sinh khi vào khung chậu thì phán một lần và lưu kết quả. Xác suất chưa giảm là `min(0.4, 0.08 + 0.24 × (cân nặng thai − 2))`. Kẹt ở lối vào khung chậu thì chỉ xử lý được bằng sinh phẫu thuật của `bsChildbirth`, xoay ngôi, nâng lên, kéo ra đều không gỡ được. |
+| Kẹt vai do thai to | Có mặt, chế độ sinh nở chân thực, ngôi trước của thai sinh ngôi đầu vừa ra, cân nặng thai ≥ 1.5 thì có thể kích phát thêm kẹt vai. Xác suất chưa giảm là `min(0.3, 0.05 + 0.14 × (cân nặng thai − 1.5))`, tồn tại song song với phán định kẹt vai cũ. |
+| Sinh gấp do thai nhỏ | Cả hai chế độ sinh nở đều phán. Trong giai đoạn chuyển dạ 1 hoặc lúc hạ xuống, sinh ra ở giai đoạn 2, thai dẫn đầu nặng ≤ 0.67, áp lực tử cung đạt 66% giới hạn thì khi qua giờ tròn có cơ hội vượt nhanh một đoạn chuyển dạ. Mỗi giờ khoảng 4% khi cân nặng 0.67, 10% khi 0.5, 18% khi 0.33; đường này không xét cũng không tăng mệt do rặn. |
+| Giai đoạn chuyển dạ 1 của thai nhỏ | Thai dẫn đầu nặng < 1 thì số giờ cần của giai đoạn chuyển dạ 1 nhân `√cân nặng thai`. |
 
-頭盆不稱與巨大胎肩難產的機率都除以 `max(1, 承載耐受)`，再按既有自然產次數每次減 15%，最多減 45%。母體體型沒有額外的機率減免。達偏大門檻但未達巨大胎門檻時，胎重仍影響產程、用力疲勞與疼痛。[胎重難產與急產判定](../../scripts/tools.js)。
+Xác suất bất xứng đầu chậu và kẹt vai do thai to đều chia cho `max(1, sức chịu tải)`, rồi mỗi lần sinh tự nhiên đã có giảm 15%, tối đa giảm 45%. Thể hình của mẹ không giảm thêm xác suất. Đạt ngưỡng hơi lớn mà chưa đạt ngưỡng thai to thì cân nặng thai vẫn ảnh hưởng chuyển dạ, mệt do rặn và đau. [Phán định khó sinh và sinh gấp theo cân nặng thai](../../scripts/tools.js).
 
-### 薄膜卵與帶膜出生
+### Trứng màng mỏng và ra đời còn màng
 
-未孵出的整顆卵以同殼成員胎重相加，計算產程時數、疼痛和推擠疲勞，總重不截回單胎上限 3，也不改各胎胎重。薄膜卵通過產道的負擔為 `總胎重 × (0.70 + 0.15 × 卵膜完整度)`。
+Cả quả trứng chưa nở thì lấy tổng cân nặng thai của các thành viên cùng vỏ để tính số giờ chuyển dạ, đau và mệt do rặn, tổng cân nặng không bị cắt về giới hạn đơn thai 3, cũng không sửa cân nặng từng thai. Gánh nặng khi trứng màng mỏng qua đường sinh là `tổng cân nặng thai × (0.70 + 0.15 × độ nguyên vẹn màng trứng)`.
 
-產兆前驅、入盆、第一產程完成、進產道、先露部露出的基礎損耗依次是 0／0.05／0.10／0.15／0.20，每個節點只磨一次。實際磨損為 `基礎損耗 × clamp(√總胎重, 0.75, 1.5) × (0.85 + 0.30 × u)`，`u` 是宮壓占上限的比例。膜磨穿時，還在宮內就原地孵出；已入盆但未進產道，由原先露胎繼續；已進產道時全組鎖定、一起娩出。三種情況都會記「產程中破膜」。整顆保持卵膜出生時，每名孩子補 `min(10, 剩餘卵黃 × 10)` 健康，出生紀錄會標「帶膜出生」。手術產不補扣產道磨損。[薄膜公式](../../scripts/ovovivi.js)、[產程與出生結算](../../scripts/tools.js)。
+Hao hụt cơ bản ở tiền triệu chuyển dạ, vào khung chậu, xong giai đoạn chuyển dạ 1, vào đường sinh, lộ ngôi trước lần lượt là 0 / 0.05 / 0.10 / 0.15 / 0.20, mỗi nút chỉ mòn một lần. Hao mòn thực tế là `hao hụt cơ bản × clamp(√tổng cân nặng thai, 0.75, 1.5) × (0.85 + 0.30 × u)`, `u` là tỷ lệ áp lực tử cung trên giới hạn. Khi màng mòn thủng, còn trong tử cung thì nở tại chỗ; đã vào khung chậu mà chưa vào đường sinh thì thai ngôi trước cũ đi tiếp; đã vào đường sinh thì cả nhóm khóa lại, cùng sinh ra. Cả ba trường hợp đều ghi “rách màng trong chuyển dạ”. Cả quả giữ màng trứng mà ra đời thì mỗi con được bù `min(10, noãn hoàng còn lại × 10)` sức khỏe, ghi chép sinh ghi “ra đời còn màng”. Sinh phẫu thuật không trừ bù hao mòn đường sinh. [Công thức màng mỏng](../../scripts/ovovivi.js), [kết toán chuyển dạ và ra đời](../../scripts/tools.js).
 
-### 假宮縮與察覺分娩
+### Cơn gò giả và nhận ra đang sinh
 
-- **假宮縮**：`bsAssistFetalPosition action=tighten`，劇情寫到肚子一陣陣發緊、發硬時用。有效孕齡滿 20 週到延產期有效，產兆前驅以後的宮縮是真的、會被跳過。只發畫面事件 `falseContraction`：子宮圖不演，孕體特寫在之後三分鐘內不規律地演幾次宮縮（孕肚往上收、側腹的暗面往前推）。不推產程、不改宮壓與健康、不耗活力。
-- **察覺分娩**：產兆前驅與產程是系統結果，不等於她知道自己在生。何時認出交給模型照狀態判斷（規則給了參考：經產婦一進第一產程多半認得出，初產婦常要等破水或宮縮規律密集，第二產程很難不察覺但仍可能誤以為是便意，急產可能來不及反應），認出時記一條認知；直到生下來都沒認出也照常結算。產程提醒用中性寫法（「產程即將開始（她未必意識到）」）。
+- **Cơn gò giả**: `bsAssistFetalPosition action=tighten`, dùng khi truyện viết bụng từng cơn căng lên, cứng lên. Có hiệu lực từ tuổi thai hữu hiệu đủ 20 tuần tới kỳ diên sản, cơn co từ tiền triệu chuyển dạ là thật, sẽ bị bỏ qua. Chỉ phát sự kiện màn hình `falseContraction`: sơ đồ tử cung không diễn, cận cảnh thân thể mang thai trong ba phút sau đó diễn vài lần co thắt không đều (bụng bầu thu lên, mặt tối bên sườn đẩy ra trước). Không đẩy chuyển dạ, không đổi áp lực tử cung và sức khỏe, không tốn sinh lực.
+- **Nhận ra đang sinh**: tiền triệu và chuyển dạ là kết quả của hệ thống, không có nghĩa là nhân vật biết mình đang sinh. Lúc nào nhận ra thì giao cho mô hình phán theo trạng thái (quy tắc có cho tham khảo: người đã từng sinh phần lớn vừa vào giai đoạn chuyển dạ 1 là nhận ra, con so thường phải đợi vỡ ối hoặc cơn co đều và dày, giai đoạn 2 rất khó không nhận ra nhưng vẫn có thể tưởng là buồn đại tiện, sinh gấp thì có thể không kịp phản ứng), nhận ra thì ghi một mục nhận thức; tới khi sinh ra vẫn chưa nhận ra thì cũng kết toán như thường. Nhắc nhở chuyển dạ dùng cách viết trung tính (“chuyển dạ sắp bắt đầu (nhân vật chưa chắc nhận ra)”).
 
-### 產程傷胎與出生紀錄（1.4.2）
+### Tổn thương thai khi chuyển dạ và ghi chép sinh (1.4.2)
 
-- 扣的是胎兒健康上限的比例，產程中不流產，最低停在 1%：硬阻塞卡住前 2 小時每小時 2%、之後 4%；胎體下降超過該族預期時數 2 倍後每小時 1%；肩難產助產拉出一次 2.5%（15% 留下產傷）；急產一次 1.5%（10% 留下產傷）；產傷不寫部位與症狀，交給模型照那一族的身體描寫。生蛋的胚型改記蛋殼受損，不定型減半，手術產不扣。[產程傷胎](../../scripts/tools.js)。
-- 經過記在 `fetus.laborRecord`（時數、併發症、產傷），追蹤時只送文字 `labor`。
-- 出生時孩子多 `birth`：生產方式、出生孕齡（< 259 天早產、> 294 天過期）、第幾胎（共幾胎）、併發症、產傷、出生健康；以及 `prenatalLog`：妊娠摘要要點、這一胎的事件與分娩經過拼成的固定格式，下一輪由紀錄摘要整理改寫，失敗留固定格式。
-- 生殖疼痛：分娩、妊娠、月經的痛即時算成 0–10 加來源，取各來源最大值：產程照分娩痛；月經期前兩天 3／2；胎動取最用力那一胎的踢力 × 0.65（與孕體特寫同一條力道公式 `getFetalKickStrength`）；假宮縮 1 ＋ 0.5 × 整窩胎量（最多 +2）＋ 0.5 × 宮壓比例；產後宮縮痛起點 1.5 ＋ 0.5 × 生下的胎量（最多 3），在產後恢復前三成降到 0；假宮縮與胎兒互踢是瞬時痛，每故事小時減半。產程以外的來源加上 (4 − 活力等級) × 0.5 ＋ (情壓等級 − 4) × 0.25；有「耐痛」增益時（1.7.6），胎動與假宮縮最後再 ×0.8；只給描寫。角色可開「痛即為爽」（`immune.painPleasure`），只改描寫，不加性慾。
+- Cái bị trừ là tỷ lệ của giới hạn sức khỏe thai nhi, trong chuyển dạ không sẩy, thấp nhất dừng ở 1%: tắc nghẽn cứng thì 2 giờ đầu mỗi giờ 2%, sau đó 4%; thai hạ xuống vượt 2 lần số giờ dự tính của tộc đó thì mỗi giờ 1%; kẹt vai được trợ sản kéo ra thì một lần 2.5% (15% để lại chấn thương sinh); sinh gấp thì một lần 1.5% (10% để lại chấn thương sinh); chấn thương sinh không viết bộ phận và triệu chứng, giao cho mô hình miêu tả theo cơ thể của tộc đó. Phôi hình đẻ trứng thì đổi thành ghi vỏ trứng bị tổn hại, bất định hình giảm nửa, sinh phẫu thuật không trừ. [Tổn thương thai khi chuyển dạ](../../scripts/tools.js).
+- Quá trình ghi ở `fetus.laborRecord` (số giờ, biến chứng, chấn thương sinh), khi theo dõi chỉ gửi chữ `labor`.
+- Khi sinh ra, con có thêm `birth`: cách sinh, tuổi thai lúc sinh (< 259 ngày là sinh non, > 294 ngày là quá ngày), là thai thứ mấy (tổng mấy thai), biến chứng, chấn thương sinh, sức khỏe lúc sinh; và `prenatalLog`: định dạng cố định ghép từ yếu điểm tóm tắt thai kỳ, sự kiện của thai này và quá trình sinh, lượt sau do phần chỉnh lý tóm tắt ghi chép viết lại, thất bại thì giữ định dạng cố định.
+- Đau do sinh sản: đau của sinh nở, thai kỳ, kinh nguyệt tính tức thời thành 0–10 kèm nguồn, lấy giá trị lớn nhất của các nguồn: chuyển dạ theo đau sinh; hai ngày đầu kỳ kinh nguyệt 3 / 2; thai máy lấy lực đá của thai mạnh nhất × 0.65 (cùng công thức lực với cận cảnh thân thể mang thai `getFetalKickStrength`); cơn gò giả 1 + 0.5 × lượng thai cả lứa (tối đa +2) + 0.5 × tỷ lệ áp lực tử cung; đau co sau sinh khởi điểm 1.5 + 0.5 × lượng thai đã sinh (tối đa 3), trong ba phần mười đầu của hồi phục hậu sản giảm về 0; cơn gò giả và thai đá nhau là đau tức thời, mỗi giờ truyện giảm nửa. Nguồn ngoài chuyển dạ cộng (4 − cấp sinh lực) × 0.5 + (cấp áp lực tinh thần − 4) × 0.25; khi có tăng ích “chịu đau” (1.7.6) thì thai máy và cơn gò giả cuối cùng ×0.8 nữa; chỉ dành cho miêu tả. Nhân vật có thể bật “đau tức là khoái” (`immune.painPleasure`), chỉ đổi miêu tả, không cộng ham muốn.
 
-## 特殊胎兒
+## Thai nhi đặc biệt
 
-胚胎 tag 的九種名稱、自然生成條件、註冊校正及儲存方式，見[胚胎 tag 如何產生](special-cases.md#胚胎-tag-如何產生)。`embryoId` 用來穩定引用；自然生成的孕中孕宿主胎重門檻為 1.25，內胎會跟隨宿主胎處理，可在相關破膜或出生時釋放／連動。[胚胎 ID 與巢狀關係](../../scripts/tools.js)。這些標記會影響分組、顯示和出生紀錄，不宜只按 `fetuses.length` 理解每個畫面數字。
+Chín tên của tag phôi, điều kiện sinh tự nhiên, chỉnh khi đăng ký và cách lưu, xem [tag phôi sinh ra thế nào](special-cases.md#tag-phôi-thai-được-sinh-ra-thế-nào). `embryoId` dùng để tham chiếu ổn định; ngưỡng cân nặng của thai vật chủ trong thai trong thai sinh tự nhiên là 1.25, thai trong được xử lý theo thai vật chủ, có thể được thả ra / liên động khi vỡ màng hoặc ra đời tương ứng. [ID phôi và quan hệ lồng](../../scripts/tools.js). Các đánh dấu này ảnh hưởng chia nhóm, hiển thị và ghi chép sinh, không nên chỉ dựa vào `fetuses.length` mà hiểu từng con số trên màn hình.

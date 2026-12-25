@@ -2,7 +2,7 @@
 // （GitHub 的 /blob/ 页面常因限流回 503「独角兽」页）。
 // 只实现 docs 实际用到的 Markdown：标题、段落、清单、表格、程式码区块、粗体、行内程式码、连结。
 
-export const REPO_BLOB_BASE = 'https://github.com/Liuuuu54/st_bs_biotracker/blob/main/';
+export const REPO_BLOB_BASE = 'https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/';
 const REPO_ROOT_URL = new URL('../', import.meta.url);
 
 function escapeHtml(value) {

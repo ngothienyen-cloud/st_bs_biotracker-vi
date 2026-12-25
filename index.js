@@ -3605,7 +3605,7 @@ function renderRacePhysiologyEditor(race) {
   const introductionPreview = document.createElement('span');
   const introductionDoc = document.createElement('a');
   introductionDoc.className = 'bs-bt-doc-link';
-  introductionDoc.href = 'https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#物種與衍生類型的參數覆寫';
+  introductionDoc.href = 'https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/settings-and-encyclopedia.md#ghi-đè-tham-số-chủng-tộc-và-loại-phái-sinh';
   introductionDoc.target = '_blank';
   introductionDoc.rel = 'noopener noreferrer';
   introductionDoc.title = '物种短叙述说明';
@@ -8798,7 +8798,7 @@ function renderTrackDebug(viewModel, fetalTalentHtml = '', sireCheatHtml = '') {
         <button type="button" class="menu_button bs-bt-inline-button" data-debug-action="extend-pregnancy"${canExtendPregnancy ? '' : ' disabled'}>延产</button>
         <button type="button" class="menu_button bs-bt-inline-button" data-debug-action="induce-pregnancy"${canInducePregnancy ? '' : ' disabled'}>引产</button>
       </div>
-      <div class="bs-bt-track-debug-hint">已延产 ${extensionCount} 次，子宫乏力 ${uterineAtony} 级 <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/pregnancy-and-labor.md#延產期" target="_blank" rel="noopener noreferrer" title="延产说明" aria-label="延产说明">?</a></div>
+      <div class="bs-bt-track-debug-hint">已延产 ${extensionCount} 次，子宫乏力 ${uterineAtony} 级 <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/pregnancy-and-labor.md#kỳ-diên-sản" target="_blank" rel="noopener noreferrer" title="延产说明" aria-label="延产说明">?</a></div>
     </div>
     <div class="bs-bt-track-section" style="margin-top: 10px;">
       <div class="bs-bt-track-section-title">胎儿自主活动调试</div>

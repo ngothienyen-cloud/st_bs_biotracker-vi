@@ -1,57 +1,57 @@
-# 特殊流程與資料不變條件
+# Quy trình đặc biệt và điều kiện bất biến của dữ liệu
 
-[返回機制索引](README.md)
+[Về mục lục cơ chế](README.md)
 
-## 胚胎 tag 如何產生
+## Tag phôi thai được sinh ra thế nào
 
-系統認得九種 tag。`deriveFetusTags` 會把**可由欄位即時計算**的標記與 `fetus.tags` 中**事件發生時寫入**的標記合併、去重，按固定順序顯示；未知 ID 會被丟棄。tag ID 存英文，中文是介面標籤。[目錄與推導](../../scripts/fetus_tags.js)。
+Hệ thống nhận chín loại tag. `deriveFetusTags` gộp các dấu **tính tức thời được từ trường dữ liệu** với các dấu **được ghi vào lúc sự kiện xảy ra** trong `fetus.tags`, loại trùng rồi hiển thị theo thứ tự cố định; ID lạ bị bỏ. ID của tag lưu tiếng Anh, chữ trong giao diện chỉ là nhãn. [Danh mục và phép suy ra](../../scripts/fetus_tags.js).
 
-| tag | 產生時機與條件 | 儲存方式 |
+| tag | Thời điểm và điều kiện sinh ra | Cách lưu |
 | --- | --- | --- |
-| `chimera`（嵌合體） | 著床前至少兩顆胚胎可配對，受精進度超過 1 日後，每對按種族同卵率、受孕難度、胚型及衍生類型計算融合率；成功時合成一胎並寫入 `chimera` 來源資料。1.7.0 起，融合後的胚胎可再融合，最多合併 5 顆受精卵。若合併後共有 n 個來源，此次判定用該配對基礎機率的 n−1 次方，最高 0.9。同批次的已檢查配對不重擲。[融合機率](../../scripts/tools.js)、[融合流程](../../scripts/tools.js) | 從 `chimera` 欄位推導。 |
-| `surrogacy`（代孕） | 遺傳母方 `providerSources`／`provider` 與承載者不同時成立；`bsImplantEmbryo` 可指定供體。[母源判定](../../scripts/fetus_tags.js)、[植入工具](../../scripts/tools.js) | 從母源與承載者名稱推導。 |
-| `selfing`（自交） | `fathers` 中至少一個有效名字與遺傳母方名字相同。[親代比對](../../scripts/fetus_tags.js) | 從親代欄位推導。 |
-| `identical`（同卵） | 著床成功時按胎兒種族的 `identicalProbability` 抽分裂，自 1.7.0 起可成 2～5 胎。原胎與新胎共享 `identicalGroup`，器官與胎囊是否共用由分裂時機決定。異期胚胎著床只對新批次抽籤。[分裂流程](../../scripts/tools.js) | 事件寫入各胎 `tags`，另存 `identicalGroup`。 |
-| `rebirth`（胎內回歸） | `bsWombReturn` 把回歸者建成胎兒時寫入。[工具實作](../../scripts/tools.js) | 寫入 `tags`。 |
-| `superfetation`（異期復孕） | 胚前期、孕早期在受精窗口內已有卵、精源並再次受精，或在窗口內追加代孕胚胎時寫入。自然受精的機率係數為 `0.35 × 衰減`，衰減照有效孕日走第 4／8／12 週的折線（1 → 0.6 → 0.1 → 窗口末端 0，見[異期曲線](../../scripts/superfetation_curve.js)）；窗口上限是 `max(0, 孕早期 98 − 著床所需實際日數 × 有效孕速)`。[自然窗口](../../scripts/tools.js)、[受精路徑](../../scripts/tools.js)、[植入路徑](../../scripts/tools.js) | 寫入 `tags`、`conceivedAtDays`，並在著床前標為待著床。 |
-| `nested`（孕中孕） | 自然異期受精成功後，若當前有效孕日達 56、精源總量大於 100，且已有胎重至少 1.25（1.7.1 起，原 1.5）的已著床宿主胎，則新胎寄在宿主體內；優先選最重者，同重時優先女胎，性別不設限。宿主五種胚型都可以（1.5.2 起；奇幻處理，不以殼或卵膜擋精液為由）。宿主是卵生、卵胎生或胎轉卵生時，內胎被封在宿主裡：它的胎膜不扣耐久、破膜工具會拒絕，只會隨宿主一起娩出；胎生與不定型宿主的內胎胎膜破了就離開宿主。註冊與調試注入照同樣規則。[宿主條件](../../scripts/tools.js)、[受精判定](../../scripts/tools.js) | 同時寫入 `nested` 與 `superfetation`，用 `nestedInEmbryoId` 指向宿主。 |
-| `androgenesis`（雄核發生） | 精卵雙方恰有一方採特殊核型，且該方的繼承模式為父系時，建立胚胎就標記。[核型判定](../../scripts/race_config.js)、[建胎](../../scripts/tools.js) | 寫入 `tags`。 |
-| `gynogenesis`（雌核發生） | 同一核型判定中，唯一的特殊核型一方採母系繼承模式時寫入；兩方都是一般或都是特殊核型時不產生這兩種標記。[核型判定](../../scripts/race_config.js) | 寫入 `tags`。 |
+| `chimera` (Thể khảm) | Trước khi làm tổ có ít nhất hai phôi ghép cặp được, sau khi tiến độ thụ tinh vượt 1 ngày, mỗi cặp tính tỷ lệ dung hợp theo xác suất cùng trứng của chủng tộc, độ khó thụ thai, phôi hình và loại phái sinh; thành công thì hợp thành một thai và ghi dữ liệu nguồn `chimera`. Từ 1.7.0, phôi đã dung hợp có thể dung hợp tiếp, gộp tối đa 5 trứng thụ tinh. Nếu gộp xong có n nguồn, lần phán định này dùng xác suất cơ sở của cặp đó lũy thừa n−1, cao nhất 0.9. Cặp đã kiểm tra trong cùng lứa không gieo lại. [Xác suất dung hợp](../../scripts/tools.js), [quy trình dung hợp](../../scripts/tools.js) | Suy ra từ trường `chimera`. |
+| `surrogacy` (Mang thai hộ) | Thành lập khi mẹ di truyền `providerSources` / `provider` khác với người mang; `bsImplantEmbryo` có thể chỉ định người cho. [Phán định nguồn mẹ](../../scripts/fetus_tags.js), [công cụ cấy](../../scripts/tools.js) | Suy ra từ nguồn mẹ và tên người mang. |
+| `selfing` (Tự giao) | Trong `fathers` có ít nhất một tên hợp lệ trùng với tên mẹ di truyền. [So cha mẹ](../../scripts/fetus_tags.js) | Suy ra từ trường cha mẹ. |
+| `identical` (Cùng trứng) | Khi làm tổ thành công, rút việc phân tách theo `identicalProbability` của chủng tộc thai nhi; từ 1.7.0 có thể thành 2～5 thai. Thai gốc và thai mới dùng chung `identicalGroup`, có chung cơ quan và túi thai hay không do thời điểm phân tách quyết định. Phôi dị kỳ làm tổ chỉ rút cho lứa mới. [Quy trình phân tách](../../scripts/tools.js) | Sự kiện ghi vào `tags` của từng thai, lưu thêm `identicalGroup`. |
+| `rebirth` (Thai nội hồi quy) | Ghi khi `bsWombReturn` dựng người hồi quy thành thai nhi. [Phần cài đặt công cụ](../../scripts/tools.js) | Ghi vào `tags`. |
+| `superfetation` (Dị kỳ phục thai) | Ghi khi ở tiền phôi kỳ, thai kỳ đầu, trong cửa sổ thụ tinh đã có trứng, nguồn tinh và thụ tinh thêm lần nữa, hoặc thêm phôi mang thai hộ trong cửa sổ. Hệ số xác suất của thụ tinh tự nhiên là `0.35 × độ suy giảm`, suy giảm theo đường gấp khúc của tuần 4 / 8 / 12 tính bằng ngày thai hữu hiệu (1 → 0.6 → 0.1 → 0 ở cuối cửa sổ, xem [đường cong dị kỳ](../../scripts/superfetation_curve.js)); giới hạn cửa sổ là `max(0, thai kỳ đầu 98 − số ngày thực cần để làm tổ × tốc độ thai hữu hiệu)`. [Cửa sổ tự nhiên](../../scripts/tools.js), [đường thụ tinh](../../scripts/tools.js), [đường cấy](../../scripts/tools.js) | Ghi vào `tags`, `conceivedAtDays`, và đánh dấu chờ làm tổ cho đến khi làm tổ. |
+| `nested` (Thai trong thai) | Sau khi thụ tinh dị kỳ tự nhiên thành công, nếu ngày thai hữu hiệu hiện tại đạt 56, tổng nguồn tinh lớn hơn 100, và đã có thai vật chủ đã làm tổ nặng ít nhất 1.25 (từ 1.7.1, trước là 1.5), thì thai mới gửi trong cơ thể vật chủ; ưu tiên thai nặng nhất, bằng nhau thì ưu tiên thai nữ, giới tính không bị giới hạn. Vật chủ thuộc cả năm phôi hình đều được (từ 1.5.2; xử lý theo kỳ ảo, không lấy lý do vỏ hay màng trứng cản tinh dịch). Khi vật chủ là noãn sinh, noãn thai sinh hoặc thai chuyển noãn sinh, thai trong bị bọc kín trong vật chủ: màng thai của nó không trừ độ bền, công cụ làm vỡ màng sẽ từ chối, nó chỉ ra cùng vật chủ; với vật chủ thai sinh và bất định hình thì màng thai trong vỡ là rời vật chủ. Đăng ký và tiêm gỡ lỗi theo cùng quy tắc. [Điều kiện vật chủ](../../scripts/tools.js), [phán định thụ tinh](../../scripts/tools.js) | Ghi đồng thời `nested` và `superfetation`, dùng `nestedInEmbryoId` trỏ tới vật chủ. |
+| `androgenesis` (Hùng hạch phát sinh) | Khi trong hai bên tinh và trứng có đúng một bên dùng nhân hình đặc biệt, và chế độ kế thừa của bên đó là phụ hệ, thì đánh dấu lúc dựng phôi. [Phán định nhân hình](../../scripts/race_config.js), [dựng thai](../../scripts/tools.js) | Ghi vào `tags`. |
+| `gynogenesis` (Thư hạch phát sinh) | Trong cùng phép phán định nhân hình, ghi khi bên duy nhất có nhân hình đặc biệt dùng chế độ kế thừa mẫu hệ; cả hai bên đều thường hoặc đều đặc biệt thì không sinh hai loại dấu này. [Phán định nhân hình](../../scripts/race_config.js) | Ghi vào `tags`. |
 
-`superfetation` 的新胚胎需要經過自己的著床判定；未著床就進入孕中期會被移除。成功著床的普通異期胎在有效孕日 98（孕中期開始、14 週）揭曉，`nested` 在 196（孕晚期開始、28 週）揭曉；揭曉前不進追蹤頁與模型可見胎兒列表，但仍在狀態中發育。[著床與揭曉](../../scripts/tools.js)。
+Phôi mới của `superfetation` phải qua phán định làm tổ của riêng nó; chưa làm tổ mà vào thai kỳ giữa thì bị gỡ. Thai dị kỳ thường đã làm tổ thành công được hé lộ ở ngày thai hữu hiệu 98 (đầu thai kỳ giữa, tuần 14), `nested` hé lộ ở 196 (đầu thai kỳ cuối, tuần 28); trước khi hé lộ thì không vào trang theo dõi và danh sách thai nhi mô hình thấy được, nhưng vẫn phát triển trong trạng thái. [Làm tổ và hé lộ](../../scripts/tools.js).
 
-開局已懷孕時，註冊模型可直接給特殊來源欄位與 `tags`，使用者也可在註冊頁指定來源。正規化會把 `nestedInIndex` 換成宿主 `embryoId`、撤銷沒有有效宿主的 `nested` 與孤立的 `identical`，並依 `conceivedAtDays` 對齊異期標記；代孕、自交與嵌合仍由支撐欄位推導。[註冊規則](../../scripts/prompts/rules.js)、[標記校正](../../scripts/registry.js)。同卵可有多組：模型用 `identicalGroup` 的整數區分不同受精卵，只標 `identical` 沒給組別的按父方、提供者、種族與性別自動成組；一組超過 5 胎（自然分裂的上限）時自動拆組，先按性別分開再平均切，落單的一胎併入還有空位的組。組內父方、種族、性別與胚型以第一胎為準，組號換成組內第一胎的 `embryoId`。可用 `identicalSplit` 指定共用方式，省略時按分裂規則決定。[同卵分組](../../scripts/registry.js)、[分裂時機與共用器官](pregnancy-and-labor.md#供養器官170171)。調試工具也能直接注入指定來源或強制同卵／嵌合，見[工具參考](tool-reference.md#ui-診斷工具)。
+Khi mở đầu đã mang thai, mô hình đăng ký có thể cho thẳng trường nguồn đặc biệt và `tags`, người dùng cũng có thể chỉ định nguồn ở trang đăng ký. Bước chuẩn hóa đổi `nestedInIndex` thành `embryoId` của vật chủ, thu hồi `nested` không có vật chủ hợp lệ và `identical` đơn độc, rồi căn dấu dị kỳ theo `conceivedAtDays`; mang thai hộ, tự giao và thể khảm vẫn suy ra từ trường chống đỡ. [Quy tắc đăng ký](../../scripts/prompts/rules.js), [hiệu chỉnh dấu](../../scripts/registry.js). Có thể có nhiều nhóm cùng trứng: mô hình dùng số nguyên `identicalGroup` để phân biệt các trứng thụ tinh khác nhau, chỉ đánh `identical` mà không cho nhóm thì tự gom nhóm theo phía cha, người cung cấp, chủng tộc và giới tính; một nhóm vượt 5 thai (giới hạn phân tách tự nhiên) thì tự tách nhóm, chia theo giới tính trước rồi cắt đều, thai lẻ được gộp vào nhóm còn chỗ. Trong nhóm, phía cha, chủng tộc, giới tính và phôi hình lấy theo thai đầu, số nhóm đổi thành `embryoId` của thai đầu trong nhóm. Có thể dùng `identicalSplit` chỉ định cách dùng chung, bỏ trống thì quyết định theo quy tắc phân tách. [Gom nhóm cùng trứng](../../scripts/registry.js), [thời điểm phân tách và cơ quan dùng chung](pregnancy-and-labor.md#cơ-quan-nuôi-dưỡng-170--171). Công cụ gỡ lỗi cũng có thể tiêm trực tiếp nguồn chỉ định hoặc ép cùng trứng / thể khảm, xem [tham khảo công cụ](tool-reference.md#công-cụ-chẩn-đoán-trên-ui).
 
-## 異卵雙黃蛋
+## Trứng hai lòng đỏ khác trứng
 
-同期兩顆各自獨立的卵生或卵胎生蛋，有機會合成一顆雙黃蛋。每對符合條件的蛋有 `clamp(0.04 × √正常窩數, 0.04, 0.12)` 機率合殼；輕、一般、強效促嵌合再乘 1.5／2／3，最高 35%。同殼仍各吃自己的卵黃，卵胎生到最後一顆吃完才會一起自然孵出。[雙黃蛋判定](../../scripts/nourishment.js)、[卵胎生卵膜](pregnancy-and-labor.md#卵胎生的卵黃與卵膜)。
+Hai trứng cùng kỳ, độc lập, thuộc noãn sinh hoặc noãn thai sinh, có cơ hội hợp thành một trứng hai lòng đỏ. Mỗi cặp trứng đủ điều kiện có xác suất chung vỏ `clamp(0.04 × √số con mỗi lứa bình thường, 0.04, 0.12)`; thuốc thúc thể khảm mức nhẹ, thường, mạnh nhân thêm 1.5 / 2 / 3, cao nhất 35%. Chung vỏ thì mỗi thai vẫn ăn noãn hoàng của mình, với noãn thai sinh phải đợi thai cuối cùng ăn hết mới cùng nở tự nhiên. [Phán định trứng hai lòng đỏ](../../scripts/nourishment.js), [màng trứng noãn thai sinh](pregnancy-and-labor.md#noãn-hoàng-và-màng-trứng-của-noãn-thai-sinh).
 
-## 鏡頭外的手足宮鬥
+## Tranh đấu tay chân ngoài ống kính
 
-孕中期起，整輪用互動前的狀態判斷，發起者和直接相鄰的對象都會打亂順序。缺養的先求生，能搶就搶同池的子宮乳或共用胎盤份額，無可搶才推擠；有餘力的會讓食，或幫被壓的手足把施壓者推開。各自供養的胎盤之間不能轉份額。
+Từ thai kỳ giữa, cả lượt được phán đoán bằng trạng thái trước khi tương tác, thứ tự của bên khởi xướng và đối tượng liền kề trực tiếp đều bị xáo trộn. Thai thiếu nuôi dưỡng lo sống trước: giành được thì giành sữa tử cung cùng bể hoặc phần nhau thai dùng chung, không có gì để giành mới xô đẩy; thai còn dư sức thì nhường ăn, hoặc giúp đẩy kẻ đang ép ra khỏi anh em bị đè. Phần của các nhau thai nuôi riêng không thể chuyển cho nhau.
 
-全窩每天最多 `min(4, ceil(胎數 / 5))` 組，同輪每胎只參與一組。鏡頭外照樣結算供養與胎兒記憶，省略通知。手足搶寵由模型照情境演。[手足互動判定](../../scripts/sibling_feed.js)、[鏡頭外結算](../../scripts/tools.js)。
+Cả lứa mỗi ngày tối đa `min(4, ceil(số thai / 5))` nhóm, trong một lượt mỗi thai chỉ tham gia một nhóm. Ngoài ống kính vẫn kết toán nuôi dưỡng và ký ức thai nhi như thường, chỉ lược thông báo. Việc anh em tranh sủng do mô hình diễn theo tình cảnh. [Phán định tương tác anh em](../../scripts/sibling_feed.js), [kết toán ngoài ống kính](../../scripts/tools.js).
 
-## 外源胚胎植入
+## Cấy phôi ngoại nguồn
 
-`bsImplantEmbryo` 用於代孕或胚胎移植等情節：`provider` 記錄母源歸屬，`race`／`fatherRace` 決定遺傳資料，承載者只負責妊娠。工具把胚胎加入共用的受精／著床窗口，並非一呼叫就成為已著床胎兒。產後若只有單一母源，可將子女紀錄轉交供體；多母源嵌合體留在孕母名下。[植入工具](../../scripts/tools.js)、[子女轉交](../../scripts/tools.js)。回歸期中禁止再植入。異期復孕只在允許的早期窗口生效。[孕期窗口](../../scripts/tools.js)。
+`bsImplantEmbryo` dùng cho các tình tiết như mang thai hộ hoặc chuyển phôi: `provider` ghi quyền sở hữu nguồn mẹ, `race` / `fatherRace` quyết định dữ liệu di truyền, người mang chỉ chịu trách nhiệm mang thai. Công cụ đưa phôi vào cửa sổ thụ tinh / làm tổ dùng chung, chứ không phải gọi là thành thai đã làm tổ ngay. Sau sinh, nếu chỉ có một nguồn mẹ thì hồ sơ con có thể chuyển cho người cho; thể khảm nhiều nguồn mẹ ở lại dưới tên thai phụ. [Công cụ cấy](../../scripts/tools.js), [chuyển hồ sơ con](../../scripts/tools.js). Trong thời kỳ hồi quy cấm cấy thêm. Dị kỳ phục thai chỉ có hiệu lực trong cửa sổ sớm cho phép. [Cửa sổ thai kỳ](../../scripts/tools.js).
 
-給 `hostFetusIndex` 時胚胎植入腹中那一胎體內（例如爐蚜把自己的受精卵嵌進代孕胎兒當外殼）：同樣只在孕早期的異期窗口，宿主胚型限制與孕中孕相同，但不受自然孕中孕的有效孕日、宿主胎重與精源總量三道門檻限制。這時 `provider` 可以是承載者自己，孩子出生後留在她名下；血緣、揭曉時機與分娩都照孕中孕處理，宿主胎兒是新胎的母親，原本的委託方成了祖輩。
+Khi cho `hostFetusIndex`, phôi được cấy vào trong cơ thể thai đó trong bụng (ví dụ Lô Nha nhét trứng thụ tinh của mình vào thai mang hộ để làm vỏ ngoài): cũng chỉ trong cửa sổ dị kỳ của thai kỳ đầu, giới hạn phôi hình vật chủ giống thai trong thai, nhưng không chịu ba ngưỡng của thai trong thai tự nhiên là ngày thai hữu hiệu, cân nặng thai vật chủ và tổng nguồn tinh. Lúc này `provider` có thể là chính người mang, đứa trẻ sinh ra ở lại dưới tên người đó; huyết duyên, thời điểm hé lộ và sinh nở đều xử lý theo thai trong thai, thai vật chủ là mẹ của thai mới, bên ủy thác ban đầu trở thành ông bà.
 
-## 胎內回歸
+## Thai nội hồi quy
 
-`bsWombReturn` 讓另一人回到承載者子宮；回歸者可未註冊，但承載者必須已註冊，不能自己回歸自己。承載者只可處於月經階段（含乏情期）或無經期，也不能本身已在別人體內。操作先清空承載者原有精源、卵及胎兒，再建立一個帶 `rebirth` 標記的胎兒。回歸者的種族來源按「明示參數 → 已註冊回歸者 → 承載者」決定；胎兒繼承天賦，技能不直接帶入。[工具實作](../../scripts/tools.js)。
+`bsWombReturn` đưa một người khác trở lại tử cung của người mang; người hồi quy có thể chưa đăng ký, nhưng người mang bắt buộc đã đăng ký, không thể tự hồi quy vào chính mình. Người mang chỉ được ở giai đoạn kinh nguyệt (gồm kỳ nghỉ tình) hoặc kỳ không kinh, và bản thân cũng không được đang ở trong cơ thể người khác. Thao tác xóa sạch nguồn tinh, trứng và thai nhi vốn có của người mang, rồi dựng một thai nhi mang dấu `rebirth`. Nguồn chủng tộc của người hồi quy quyết định theo “tham số nêu rõ → người hồi quy đã đăng ký → người mang”; thai nhi kế thừa thiên phú, kỹ năng không trực tiếp mang vào. [Phần cài đặt công cụ](../../scripts/tools.js).
 
-回歸期以 `hours` 倒數，胎重從 3.0 線性降到 1.0；到期轉入胚前期第 1 日，超出的時間一併算入孕日。`hours=0` 立即完成。若回歸者已註冊，其 `wombReturnHost` 會讓時間推進凍結，部分生理工具也被擋下；承載者被註銷後，下次時間推進會解除這種凍結。[時間與凍結](../../scripts/tools.js)、[受阻工具清單](../../scripts/tools.js)、[全員時間推進](../../scripts/tools.js)。
+Thời kỳ hồi quy đếm ngược bằng `hours`, cân nặng thai giảm tuyến tính từ 3.0 xuống 1.0; hết hạn thì chuyển vào ngày 1 của tiền phôi kỳ, phần thời gian vượt cũng tính vào ngày thai. `hours=0` là hoàn tất ngay. Nếu người hồi quy đã đăng ký, `wombReturnHost` của người đó khiến việc đẩy thời gian bị đóng băng, một phần công cụ sinh lý cũng bị chặn; sau khi người mang bị hủy đăng ký, lần đẩy thời gian kế tiếp sẽ gỡ sự đóng băng này. [Thời gian và đóng băng](../../scripts/tools.js), [danh sách công cụ bị chặn](../../scripts/tools.js), [đẩy thời gian toàn bộ nhân vật](../../scripts/tools.js).
 
-若在回歸期使用 `bsAbortion` 中斷，規則視為回歸者被消化吸收，已註冊的回歸者保持凍結；這條路徑不會把她還原成普通角色。[中斷分支](../../scripts/tools.js)。
+Nếu trong thời kỳ hồi quy dùng `bsAbortion` để cắt ngang, quy tắc xem như người hồi quy bị tiêu hóa hấp thu, người hồi quy đã đăng ký vẫn bị đóng băng; đường này không khôi phục người đó thành nhân vật bình thường. [Nhánh cắt ngang](../../scripts/tools.js).
 
-## 指定胎兒與隱藏胎兒
+## Chỉ định thai nhi và thai nhi ẩn
 
-胎兒陣列包含尚未揭曉的異期胚胎、巢狀胎兒等。對模型開放的 `fetusIndex` 按**可見胎兒列表**定位；例如定向流產會先將可見序號解析為胎兒，再刪除實際陣列中的對象，避免誤刪未知胚胎。同一批工具呼叫裡，序號一律以模型收到資料時（這批開始前）的可見順序為準：前面的工具推進時間讓胎兒換位，或已經減掉一胎，後面的序號仍指向原本那一胎；那一胎已不在時視為無效序號而拒絕。巢狀胎兒所依附的承載胎兒被移除時，也會一起移除。[可見胎兒解析](../../scripts/tools.js)、[指定流產](../../scripts/tools.js)。
+Mảng thai nhi gồm cả phôi dị kỳ chưa hé lộ, thai lồng v.v. `fetusIndex` mở cho mô hình định vị theo **danh sách thai nhi thấy được**; ví dụ sẩy thai có chỉ định sẽ phân giải số thứ tự thấy được thành thai nhi trước, rồi mới xóa đối tượng trong mảng thực, tránh xóa nhầm phôi chưa biết. Trong cùng một lô gọi công cụ, số thứ tự luôn lấy theo thứ tự thấy được lúc mô hình nhận dữ liệu (trước khi lô này bắt đầu): công cụ phía trước đẩy thời gian khiến thai đổi chỗ, hay đã bớt một thai, thì số thứ tự phía sau vẫn trỏ tới thai ban đầu; thai đó không còn thì xem là số thứ tự không hợp lệ và từ chối. Khi thai mang mà thai lồng nương vào bị gỡ, thai lồng cũng bị gỡ cùng. [Phân giải thai nhi thấy được](../../scripts/tools.js), [sẩy thai có chỉ định](../../scripts/tools.js).
 
-同卵組、胚胎 ID、羊膜分組與先露 ID 是不同的識別用途。每次工具執行前，胚胎編號計數器會先越過現有最大號，以免刪胎後重發舊號；執行後再修正破膜巢狀胎、先露參照和下降位置。[工具前後整理](../../scripts/tools.js)。
+Nhóm cùng trứng, ID phôi, nhóm màng ối và ID ngôi trước là các mục đích nhận dạng khác nhau. Trước mỗi lần công cụ thực thi, bộ đếm số phôi vượt qua số lớn nhất hiện có, tránh cấp lại số cũ sau khi xóa thai; thực thi xong thì sửa thai lồng đã vỡ màng, tham chiếu ngôi trước và vị trí hạ xuống. [Chỉnh lý trước và sau công cụ](../../scripts/tools.js).
 
-## 直接流產與自然危機
+## Sẩy thai trực tiếp và khủng hoảng tự nhiên
 
-`bsAbortion` 可指定可見胎兒，也可清除整個受孕／妊娠狀態。`immune.miscarriage` 會擋工具，除非明示 `force`。沒有胎兒的假孕不能用它結束，應走月經階段設定。著床前終止回到卵泡期；已進入孕期且清空胎兒後，通常轉產後恢復並增加流產經歷。[工具實作](../../scripts/tools.js)。這與宮壓觸發的自然流產是兩條程式路徑；後者先警告，再於下一次仍高壓的推進判定。[宮壓危機](../../scripts/tools.js)。
+`bsAbortion` có thể chỉ định thai nhi thấy được, cũng có thể xóa toàn bộ trạng thái thụ thai / thai kỳ. `immune.miscarriage` sẽ chặn công cụ, trừ khi nêu rõ `force`. Thai giả không có thai nhi thì không thể kết thúc bằng nó, phải đi qua thiết lập giai đoạn kinh nguyệt. Chấm dứt trước khi làm tổ thì về giai đoạn nang noãn; đã vào thai kỳ và xóa hết thai nhi thì thường chuyển sang hồi phục hậu sản và tăng số lần sẩy thai. [Phần cài đặt công cụ](../../scripts/tools.js). Đây và sẩy thai tự nhiên do áp lực tử cung kích phát là hai đường chương trình khác nhau; đường sau cảnh báo trước, rồi phán định ở lần đẩy kế tiếp nếu áp lực vẫn cao. [Khủng hoảng áp lực tử cung](../../scripts/tools.js).

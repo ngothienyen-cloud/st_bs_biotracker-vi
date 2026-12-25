@@ -1,74 +1,74 @@
-# 服裝與技能機制
+# Cơ chế trang phục và kỹ năng
 
-[返回機制索引](README.md) · [逐項工具參考](tool-reference.md)
+[Về mục lục cơ chế](README.md) · [Tham khảo từng công cụ](tool-reference.md)
 
-## 衣櫃與當前穿著是兩份資料
+## Tủ đồ và đồ đang mặc là hai phần dữ liệu
 
-`profile.wardrobe.items` 存長期擁有的衣物；`profile.outfit` 存此刻主服、配件 ID、暫時衣物、穿著狀態與孕期合身評估。衣櫃預設有不可刪的 `id=0`「全裸」，但當前主服 `mainItemId=null` 表示**衣著未記錄**，`mainItemId=0` 才是**明確全裸**。暫時衣物只存在於目前穿著，脫掉後會從 `transientItems` 移除；要留下就用 `bsAddWardrobeItem` 引用它（或在衣櫃頁按「收進衣櫃」），會轉成長期衣物，id 與穿著不變。[預設值](../../scripts/state.js)、[換裝實作](../../scripts/tools.js)。
+`profile.wardrobe.items` lưu quần áo sở hữu lâu dài; `profile.outfit` lưu đồ chính lúc này, ID phụ kiện, đồ tạm thời, trạng thái mặc và đánh giá độ vừa vặn khi mang thai. Tủ đồ mặc định có mục `id=0` “Khỏa thân” không xóa được, nhưng đồ chính hiện tại `mainItemId=null` nghĩa là **chưa ghi nhận đồ mặc**, còn `mainItemId=0` mới là **khỏa thân rõ ràng**. Đồ tạm thời chỉ tồn tại trong bộ đang mặc, cởi ra là bị gỡ khỏi `transientItems`; muốn giữ lại thì dùng `bsAddWardrobeItem` tham chiếu nó (hoặc bấm “cất vào tủ” ở trang tủ đồ), nó sẽ chuyển thành đồ lâu dài, id và cách mặc không đổi. [Giá trị mặc định](../../scripts/state.js), [phần cài đặt thay đồ](../../scripts/tools.js).
 
-### 衣物數值
+### Chỉ số quần áo
 
-主服用 `fitProfile` 的四個離散檔位轉為數值；配件最多兩項不同維度的效果，每項對相應維度加／減 2。穿著時主服與配件相加，四個總值各限制在 0–10；身上有任一件標成 `maternity`（特製孕婦用品，例如孕肚托、魔法伸縮布料）時放寬到 0–15，疊得夠高才壓得住超過 10 的爆表壓力。特製標記可在衣櫃頁新增或編輯衣物時勾選，模型也能在 `bsAddWardrobeItem`、`bsChangeOutfit` 新建衣物時帶上。[衣物設定](../../scripts/wardrobe_config.js)、[穿著總值](../../scripts/tools.js)。
+Đồ chính dùng bốn mức rời rạc của `fitProfile` để quy ra số; phụ kiện có tối đa hai hiệu ứng thuộc hai chiều khác nhau, mỗi hiệu ứng cộng / trừ 2 vào chiều tương ứng. Khi mặc, đồ chính cộng với phụ kiện, bốn tổng số đều bị giới hạn trong 0–10; nếu trên người có bất kỳ món nào được đánh dấu `maternity` (đồ bà bầu đặc chế, ví dụ đai đỡ bụng bầu, vải co giãn ma pháp) thì nới ra 0–15, phải chồng đủ cao mới đè được áp lực vượt ngưỡng trên 10. Dấu đặc chế có thể đánh khi thêm hoặc sửa quần áo ở trang tủ đồ, mô hình cũng có thể kèm theo khi tạo quần áo mới bằng `bsAddWardrobeItem`, `bsChangeOutfit`. [Thiết lập quần áo](../../scripts/wardrobe_config.js), [tổng số khi mặc](../../scripts/tools.js).
 
-| 維度 | 主服檔位與數值 | 解讀 |
+| Chiều | Mức và trị số của đồ chính | Cách hiểu |
 | --- | --- | --- |
-| `masking` | `very_low=2`、`low=4`、`medium=6`、`high=8` | 遮蔽／隱藏。 |
-| `support` | `none=0`、`normal=4`、`strong=8` | 支撐。 |
-| `capacity` | `tight=1`、`fitted=3`、`stretch=7`、`loose=9` | 容身空間。 |
-| `convenience` | `inconvenient=2`、`normal=5`、`convenient=8` | 行動或處理身體需求的方便程度。 |
+| `masking` | `very_low=2`, `low=4`, `medium=6`, `high=8` | Che chắn / giấu. |
+| `support` | `none=0`, `normal=4`, `strong=8` | Nâng đỡ. |
+| `capacity` | `tight=1`, `fitted=3`, `stretch=7`, `loose=9` | Khoảng chứa cơ thể. |
+| `convenience` | `inconvenient=2`, `normal=5`, `convenient=8` | Mức thuận tiện khi di chuyển hoặc giải quyết nhu cầu cơ thể. |
 
-配件 `category` 可是 `underwear`、`outerwear`、`footwear`、`headwear`、`ornament`、`support`、`other`；`effects` 使用如 `capacity_up`、`support_down` 的八種上下效果。同一維度重複效果只保留一項，最多兩個效果。主服 `parts` 最多保留六個非空部件。[正規化](../../scripts/wardrobe_config.js)。這些維度目前主要用於**穿著壓力評估**，不能把 `support=8` 解讀成會直接降低宮壓或改變受孕率。
+`category` của phụ kiện có thể là `underwear`, `outerwear`, `footwear`, `headwear`, `ornament`, `support`, `other`; `effects` dùng tám loại hiệu ứng tăng giảm như `capacity_up`, `support_down`. Hiệu ứng trùng chiều chỉ giữ một, tối đa hai hiệu ứng. `parts` của đồ chính giữ tối đa sáu bộ phận không rỗng. [Chuẩn hóa](../../scripts/wardrobe_config.js). Các chiều này hiện chủ yếu dùng để **đánh giá áp lực khi mặc**, không được hiểu `support=8` là trực tiếp giảm áp lực tử cung hay đổi tỷ lệ thụ thai.
 
-### 孕期合身
+### Độ vừa vặn khi mang thai
 
-孕肚大小 `bellySize` 是身體量，不屬於衣櫃：衣櫃關著也照算，送給追蹤模型時放在 `pregnant.bellySize`，不存檔、每次即時算出（[計算](../../scripts/tools.js)）。孕期由有效孕日進度與肚子實際裝的量計算：`clamp(0.5 × r + ((min(1.25, 有效孕日/280) × r)^1.35 × 5) + 胎量 × 1.5, 0, 15)`，其中 r 是早期係數（胚前期 0、孕早期平滑升到 1、14 週起 1，與[孕期身體](pregnancy-and-labor.md)同一個），所以胚前期孕肚是 0；其中胎量＝每胎「按自身孕齡取得的生長型份量 ×（胎重 × 胎兒份量倍率 + 伴生卵數 × 單卵份量）」加總；胎兒份量倍率表達窩仔物種每隻較小（月兔約 0.68，足月四胞胎約 2.7 胎份），見[百科](settings-and-encyclopedia.md#百科)，胎重本身不受影響；單卵份量＝`0.15 ÷ (1 + 典型伴生卵數 ÷ 8)`，典型數量看胎兒自己的族（混血按血統加權），所以賽壬（1）一顆約 0.13、阿拉克涅（12）0.06、蛙族（35）約 0.03，蛙族足月一窩 35 顆只多約 1 胎份，不會撐成五胞胎。子宮容量（精液佔滿率）用同一套份量與倍率。胎量與[胎兒負擔](pregnancy-and-labor.md#胎兒負擔)共用種族份量倍率。孕肚只依胎量與孕程計算；負擔另取成長速度與已長成份量的較大項，並納入母體的承載耐受。校準錨點為足月單胎 7、雙胎 8.5、三胎 10。10 是任何衣服的極限，衣櫃量表以 10 為滿格；超過 10 為「爆表」，照樣往上算到 15 為止（足月五胎約 13，過期再撐到 15），量表的刻線釘在最右並標出爆表。[胎量](../../scripts/tools.js)。產後恢復從 4 線性降至 0；胎內回歸從 10 隨剩餘時間線性降至 0。`outfit.pregFit` 只存四個 `gap`，分別是該維度穿著總值減孕肚大小（1.3.1 起遮蔽與承托另有修正，見下）；主服未記錄或不在有孕肚的階段時 `pregFit=null`。[孕期](../../scripts/tools.js)、[產後／回歸](../../scripts/tools.js)、[重新計算](../../scripts/tools.js)。
+Độ lớn bụng bầu `bellySize` là đại lượng của cơ thể, không thuộc tủ đồ: tắt tủ đồ vẫn tính, khi gửi cho mô hình theo dõi thì đặt ở `pregnant.bellySize`, không lưu vào bản lưu mà tính tức thời mỗi lần ([cách tính](../../scripts/tools.js)). Trong thai kỳ, nó tính từ tiến độ ngày thai hữu hiệu và lượng thực sự chứa trong bụng: `clamp(0.5 × r + ((min(1.25, ngày thai hữu hiệu/280) × r)^1.35 × 5) + lượng thai × 1.5, 0, 15)`, trong đó r là hệ số giai đoạn sớm (tiền phôi kỳ là 0, thai kỳ đầu tăng êm lên 1, từ tuần 14 là 1, cùng một hệ số với [cơ thể trong thai kỳ](pregnancy-and-labor.md)), nên bụng bầu ở tiền phôi kỳ là 0; lượng thai = tổng của từng thai “phần kích thước theo kiểu sinh trưởng ứng với tuổi thai của chính nó × (cân nặng thai × hệ số phần thai + số noãn kèm × phần của mỗi noãn)”; hệ số phần thai thể hiện việc chủng tộc đẻ lứa có mỗi con nhỏ hơn (Nguyệt Thố khoảng 0.68, bốn thai đủ tháng khoảng 2.7 phần thai), xem [Bách khoa](settings-and-encyclopedia.md#bách-khoa), bản thân cân nặng thai không bị ảnh hưởng; phần của mỗi noãn = `0.15 ÷ (1 + số noãn kèm điển hình ÷ 8)`, số điển hình lấy theo chủng tộc của chính thai nhi (con lai lấy trung bình có trọng số theo huyết thống), nên một noãn của Siren (1) khoảng 0.13, Arachne (12) 0.06, Oa tộc (35) khoảng 0.03, một lứa 35 noãn đủ tháng của Oa tộc chỉ thêm khoảng 1 phần thai, không căng thành năm thai. Dung tích tử cung (tỷ lệ tinh dịch chiếm chỗ) dùng cùng bộ phần và hệ số này. Lượng thai dùng chung hệ số phần của chủng tộc với [gánh nặng thai nhi](pregnancy-and-labor.md#gánh-nặng-thai-nhi). Bụng bầu chỉ tính theo lượng thai và tiến trình thai; gánh nặng thì lấy giá trị lớn hơn giữa tốc độ lớn và phần đã lớn, đồng thời xét sức chịu tải của cơ thể mẹ. Điểm mốc hiệu chuẩn là đơn thai đủ tháng 7, song thai 8.5, ba thai 10. 10 là giới hạn của mọi loại quần áo, thang đo tủ đồ lấy 10 làm đầy; vượt 10 là “vượt ngưỡng”, vẫn tính tiếp lên đến 15 (năm thai đủ tháng khoảng 13, quá hạn thì căng thêm tới 15), vạch trên thang đo ghim ở mép phải và ghi rõ vượt ngưỡng. [Lượng thai](../../scripts/tools.js). Hồi phục hậu sản giảm tuyến tính từ 4 về 0; thai nội hồi quy giảm tuyến tính từ 10 theo thời gian còn lại về 0. `outfit.pregFit` chỉ lưu bốn `gap`, lần lượt là tổng chỉ số mặc của chiều đó trừ độ lớn bụng bầu (từ 1.3.1, che chắn và nâng đỡ có điều chỉnh riêng, xem dưới); khi chưa ghi nhận đồ chính hoặc không ở giai đoạn có bụng bầu thì `pregFit=null`. [Thai kỳ](../../scripts/tools.js), [hậu sản / hồi quy](../../scripts/tools.js), [tính lại](../../scripts/tools.js).
 
-1.3.1 起兩個只改 `gap` 的算子（不改孕肚大小、不改身體、不進像素圖；沒穿衣服時沒有作用）：
+Từ 1.3.1 có hai toán tử chỉ đổi `gap` (không đổi độ lớn bụng bầu, không đổi cơ thể, không vào hình pixel; không mặc quần áo thì không có tác dụng):
 
-- **顯懷係數**只乘在遮蔽：`gap.masking ＝ 遮蔽總量 − 孕肚大小 × lerp(係數, 1, 收斂度)`。係數 ＝ 1 − 0.06 × 身高 σ − 0.05 ×（活力等級 − 4）＋ 體重項（體重比例 < 40 最多 +0.10、> 60 最多 −0.20）＋ 0.10 × 生產次數（最多 +0.25）＋ 胸部項（D 罩杯以上每多一罩杯 −0.03，最多 −0.20），夾 0.6～1.4；收斂度在孕程 60%→100% 之間平滑升到 1，足月人人藏不住；產後不套。高挑、結實、豐腴、大胸的人較晚藏不住，瘦小、經產婦較早。
-- **胸部承托**：承托 `gap` 再減 0.75 × 胸部孕期增量的罩杯數，最多 −3（胸罩撐不住）。
+- **Hệ số lộ bụng** chỉ nhân vào phần che chắn: `gap.masking = tổng che chắn − độ lớn bụng bầu × lerp(hệ số, 1, độ hội tụ)`. Hệ số = 1 − 0.06 × σ chiều cao − 0.05 × (cấp sinh lực − 4) + phần cân nặng (tỷ lệ cân nặng < 40 cộng tối đa +0.10, > 60 trừ tối đa −0.20) + 0.10 × số lần sinh (tối đa +0.25) + phần ngực (từ cúp D trở lên mỗi cúp thêm −0.03, tối đa −0.20), kẹp trong 0.6～1.4; độ hội tụ tăng êm lên 1 trong khoảng 60%→100% tiến trình thai, đủ tháng thì ai cũng không giấu nổi; hậu sản không áp dụng. Người cao, rắn chắc, đầy đặn, ngực lớn thì muộn mới không giấu được, người gầy nhỏ, đã từng sinh thì sớm hơn.
+- **Nâng đỡ ngực**: `gap` nâng đỡ trừ thêm 0.75 × số cúp ngực tăng thêm trong thai kỳ, tối đa −3 (áo ngực không đỡ nổi).
 
-`pregFit` 另存 `totals`（四維總值）與 `cap`（這套衣服的上限，10 或特製品的 15），給量表照實畫：滿格是 `cap`，每一維的刻線是「總值 − 余裕」，也就是它實際要撐的量，所以四條的刻線不一定對齊。量表出現在衣櫃頁與追蹤頁「描述」分頁的「衣著」區。不壓遮蔽。
+`pregFit` còn lưu `totals` (tổng bốn chiều) và `cap` (giới hạn của bộ đồ này, 10 hoặc 15 với đồ đặc chế) để thang đo vẽ đúng thực tế: đầy thang là `cap`, vạch của mỗi chiều là “tổng − phần dư”, tức lượng nó thực sự phải chịu, nên vạch của bốn thanh không nhất thiết thẳng hàng. Thang đo xuất hiện ở trang tủ đồ và vùng “đồ mặc” trong tab “Mô tả” của trang theo dõi. Nó không làm giảm che chắn.
 
-增刪衣物、換裝、時間推進或孕期狀態變化都可能重新計算 `pregFit`。它是服裝適應度提示，不會回寫胎重、宮壓等生理值。[相關工具](../../scripts/tools.js)。
+Thêm bớt quần áo, thay đồ, đẩy thời gian hoặc trạng thái thai kỳ thay đổi đều có thể tính lại `pregFit`. Đây là gợi ý về độ phù hợp của trang phục, không ghi ngược vào các trị số sinh lý như cân nặng thai, áp lực tử cung. [Công cụ liên quan](../../scripts/tools.js).
 
-### 兩個服裝工具
+### Hai công cụ trang phục
 
-| 工具 | 操作與限制 |
+| Công cụ | Thao tác và giới hạn |
 | --- | --- |
-| [`bsAddWardrobeItem`](../../scripts/tools.js) | `female`、`item` 必填；`item` 要有 `name`、`note`、`slot`。指定正整數 `id` 更新該 ID；省略 ID 時按名稱更新，找不到才新增。衣櫃裡沒有、但 ID 或名稱對上正在穿的暫時衣物時，改為把它收進衣櫃（槽位以正在穿的為準）。`id=0` 保留。更新會替換整筆正規化衣物。 |
-| [`bsChangeOutfit`](../../scripts/tools.js) | `female` 必填。可用既有 ID／名稱，也可在 `main`、`accessories` 直接建立並穿上；`scope=owned` 存衣櫃，`temporary` 僅暫存。`accessoryItemIds` 覆蓋整表；`addAccessoryItemIds`／`removeAccessoryItemIds` 在現有清單增減。主服變更時若未指定 `wearState`，預設回「整齊」。`discardItemIds`（ID 或準確名稱）在換裝後永久刪除長期衣物：刪除仍穿著的主服會使主服變成未記錄，配件自當前清單移除，`id=0` 不可刪。無效引用會拒絕整次換裝。 |
+| [`bsAddWardrobeItem`](../../scripts/tools.js) | Bắt buộc có `female`, `item`; `item` phải có `name`, `note`, `slot`. Chỉ định `id` nguyên dương thì cập nhật ID đó; bỏ ID thì cập nhật theo tên, không tìm thấy mới thêm mới. Nếu tủ đồ không có, nhưng ID hoặc tên khớp với đồ tạm thời đang mặc thì chuyển thành cất món đó vào tủ (vị trí mặc lấy theo món đang mặc). `id=0` được dành riêng. Cập nhật sẽ thay nguyên cả mục quần áo đã chuẩn hóa. |
+| [`bsChangeOutfit`](../../scripts/tools.js) | Bắt buộc có `female`. Có thể dùng ID / tên sẵn có, cũng có thể tạo và mặc ngay trong `main`, `accessories`; `scope=owned` lưu vào tủ, `temporary` chỉ lưu tạm. `accessoryItemIds` ghi đè cả danh sách; `addAccessoryItemIds` / `removeAccessoryItemIds` thêm bớt trên danh sách hiện có. Khi đổi đồ chính mà không chỉ định `wearState` thì mặc định về “chỉnh tề”. `discardItemIds` (ID hoặc tên chính xác) xóa vĩnh viễn đồ lâu dài sau khi thay: xóa đồ chính còn đang mặc sẽ khiến đồ chính thành chưa ghi nhận, phụ kiện thì bị gỡ khỏi danh sách hiện tại, `id=0` không xóa được. Tham chiếu không hợp lệ sẽ khiến cả lần thay đồ bị từ chối. |
 
-衣櫃頁的「備裝」讓模型代入角色整理衣櫃，結果是 `{items, remove}`：`items` 逐件以 `bsAddWardrobeItem` 寫入，`remove` 是要丟的既有衣物 id 與理由。套用時先丟後加，正在穿的、`id=0` 與找不到的丟棄項會跳過並回報，任一新增失敗整份不寫。[備裝套用](../../scripts/registry.js)。
+“Chuẩn bị trang phục” ở trang tủ đồ để mô hình nhập vai nhân vật mà sắp xếp tủ, kết quả là `{items, remove}`: `items` được ghi từng món bằng `bsAddWardrobeItem`, `remove` là id của quần áo sẵn có cần bỏ kèm lý do. Khi áp dụng thì bỏ trước thêm sau; mục cần bỏ mà đang mặc, là `id=0` hoặc không tìm thấy sẽ bị bỏ qua và báo lại; bất kỳ món thêm mới nào thất bại thì không ghi cả lần. [Áp dụng chuẩn bị trang phục](../../scripts/registry.js).
 
-`wearState` 是動態文字標籤，移除 `|`、`;` 與換行並截至 12 個字元；它不改衣物的長期 `note` 或四維數值。[sanitizeWearState](../../scripts/wardrobe_config.js)。
+`wearState` là nhãn chữ động, bị bỏ `|`, `;` và xuống dòng rồi cắt còn 12 ký tự (bản Việt hóa nới thành 60); nó không đổi `note` lâu dài hay trị số bốn chiều của quần áo. [sanitizeWearState](../../scripts/wardrobe_config.js).
 
-## 技能目錄、角色技能與天賦
+## Danh mục kỹ năng, kỹ năng nhân vật và thiên phú
 
-`chatState.skillCatalog` 是**本聊天共用**的技能定義（ID、名稱、描述）；`profile.skills` 是角色已覺醒技能的等級／經驗；`profile.talents` 是角色資質；`profile.skillHistory` 記錄升級事件。技能 ID 隨 `nextSkillId` 遞增，同名定義會重用。註冊角色時也可推論初始技能和天賦。[狀態](../../scripts/state.js)、[定義規則](../../scripts/skill_config.js)、[初始化](../../scripts/registry.js)。
+`chatState.skillCatalog` là định nghĩa kỹ năng **dùng chung trong cuộc trò chuyện này** (ID, tên, mô tả); `profile.skills` là cấp / kinh nghiệm của kỹ năng nhân vật đã thức tỉnh; `profile.talents` là tư chất nhân vật; `profile.skillHistory` ghi sự kiện lên cấp. ID kỹ năng tăng dần theo `nextSkillId`, định nghĩa trùng tên được dùng lại. Khi đăng ký nhân vật cũng có thể suy luận kỹ năng và thiên phú ban đầu. [Trạng thái](../../scripts/state.js), [quy tắc định nghĩa](../../scripts/skill_config.js), [khởi tạo](../../scripts/registry.js).
 
-技能頁的「技能基準」按聊天保存，送入初始技能推演與追蹤，約束要建立、成長哪些方向的技能；它不刪除已有的技能，留空即不限制。「可選預設技能」把一組預設技能（部位開發、行為與傾向）按聊天匯入圖鑑，兩組可各自匯入，重複匯入會自動去重；這個聊天還沒有技能基準時，匯入會一併把基準設成「只追蹤調教類技能」。每個技能的描述會隨圖鑑送進追蹤，作為技能成立與成長的判斷標準。[預設技能](../../scripts/skill_config.js)。
+“Chuẩn kỹ năng” ở trang kỹ năng lưu theo từng cuộc trò chuyện, được gửi vào phần suy diễn kỹ năng ban đầu và phần theo dõi, ràng buộc nên tạo và phát triển kỹ năng theo hướng nào; nó không xóa kỹ năng đã có, để trống là không giới hạn. “Kỹ năng preset tùy chọn” nhập một nhóm kỹ năng dựng sẵn (khai phá bộ phận, hành vi và khuynh hướng) vào danh mục theo từng cuộc trò chuyện, hai nhóm có thể nhập riêng, nhập lặp sẽ tự loại trùng; khi cuộc trò chuyện chưa có chuẩn kỹ năng, việc nhập sẽ đồng thời đặt chuẩn thành “chỉ theo dõi kỹ năng loại điều giáo”. Mô tả của từng kỹ năng được gửi vào phần theo dõi cùng danh mục, làm tiêu chuẩn phán đoán kỹ năng có thành lập và phát triển hay không. [Kỹ năng preset](../../scripts/skill_config.js).
 
-### 適用身體（1.4.2）
+### Cơ thể áp dụng (1.4.2)
 
-技能定義多一個適用身體：卵方專屬（要有陰道、子宮）、精方專屬（要有陰莖）、通用。內建預設只有兩組：「部位開發」（口腔、胸部、外陰、子宮、陰莖、陰囊、後庭、尿道）與「行為與傾向」。外陰開發、子宮開發是卵方專屬，陰莖開發、陰囊開發是精方專屬，其餘通用。1.5.2 起「性器開發」改名「外陰開發」，舊聊天裡的「性器開發」照樣認作卵方專屬，不會自動改名。看身體不看身分：扶她（同名也是精方）兩邊都能有；純卵方用 `bsTrainSkill` 練精方專屬會被拒絕，註冊時身體不合的技能會被略過。天賦不分身體。精方也能有技能：註冊時由模型判斷，或在技能頁手動設定；精方不追蹤，技能不會自己成長。[判斷](../../scripts/skill_config.js)。
+Định nghĩa kỹ năng có thêm cơ thể áp dụng: riêng Noãn phương (phải có âm đạo, tử cung), riêng Tinh phương (phải có dương vật), dùng chung. Preset dựng sẵn chỉ có hai nhóm: “khai phá bộ phận” (khoang miệng, ngực, âm hộ, tử cung, dương vật, bìu, hậu đình, niệu đạo) và “hành vi và khuynh hướng”. Khai phá âm hộ, khai phá tử cung là riêng Noãn phương; khai phá dương vật, khai phá bìu là riêng Tinh phương; còn lại dùng chung. Từ 1.5.2, “khai phá tính khí” đổi tên thành “khai phá âm hộ”, “khai phá tính khí” trong cuộc trò chuyện cũ vẫn được nhận là riêng Noãn phương, không tự đổi tên. Xét cơ thể chứ không xét thân phận: futanari (cùng tên cũng là Tinh phương) có được cả hai phía; Noãn phương thuần túy dùng `bsTrainSkill` luyện kỹ năng riêng Tinh phương sẽ bị từ chối, khi đăng ký thì kỹ năng không hợp cơ thể bị bỏ qua. Thiên phú không phân biệt cơ thể. Tinh phương cũng có thể có kỹ năng: do mô hình phán đoán khi đăng ký, hoặc đặt tay ở trang kỹ năng; Tinh phương không được theo dõi nên kỹ năng không tự phát triển. [Phán đoán](../../scripts/skill_config.js).
 
-### 角色卡技能種子
+### Hạt giống kỹ năng trên thẻ nhân vật
 
-v1.1.3 起，技能頁可把目前圖鑑與基準「存到角色卡」，或「從角色卡帶入」。卡片只保存名稱、描述和基準，不保存聊天技能 ID、角色等級、經驗與天賦。
+Từ v1.1.3, trang kỹ năng có thể “lưu vào thẻ nhân vật” danh mục và chuẩn hiện tại, hoặc “mang vào từ thẻ nhân vật”. Thẻ chỉ lưu tên, mô tả và chuẩn, không lưu ID kỹ năng của cuộc trò chuyện, cấp nhân vật, kinh nghiệm và thiên phú.
 
-新聊天的圖鑑與基準都空時會自動帶入一次，技能按聊天的 ID 分配器編號。已有圖鑑或基準時不自動合併，清空後也不再自動帶；手動帶入沿用同名定義，保留已有基準。清除卡片種子不刪聊天資料。技能總開關關閉時不帶入，卡片資料保留；舊聊天與舊快照在遷移時標為已處理，避免升級後突然出現新技能。
+Khi danh mục và chuẩn của cuộc trò chuyện mới đều trống, hệ thống tự mang vào một lần, kỹ năng được đánh số theo bộ cấp ID của cuộc trò chuyện. Đã có danh mục hoặc chuẩn thì không tự gộp, xóa trống rồi cũng không tự mang vào nữa; mang vào thủ công sẽ dùng lại định nghĩa trùng tên, giữ chuẩn sẵn có. Xóa hạt giống trên thẻ không xóa dữ liệu trò chuyện. Khi tổng công tắc kỹ năng tắt thì không mang vào, dữ liệu trên thẻ vẫn giữ; cuộc trò chuyện cũ và bản chụp cũ được đánh dấu đã xử lý khi chuyển đổi, tránh sau nâng cấp bỗng xuất hiện kỹ năng mới.
 
-### 技能升級
+### Lên cấp kỹ năng
 
-角色技能從 Lv1 開始，下一級需求是 `100 × 目前等級²` 經驗；一次可跨多級，最高 Lv10，滿級的經驗歸零。`bsTrainSkill` 只接受已登記的技能 ID／名稱、非負整數 `skillExp` 和非空 `reason`；圖鑑沒有的新技能在同一次呼叫給 `define`（說明、適用身體）先登記。角色沒有該技能時，須明確傳 `awaken=true`；覺醒後從 Lv1 起算。升級會寫入最多保留 100 筆的歷史並產生通知。[requiredExp](../../scripts/skill_config.js)、[加經驗](../../scripts/skill_config.js)、[訓練](../../scripts/tools.js)。
+Kỹ năng nhân vật bắt đầu từ Lv1, lượng cần cho cấp kế tiếp là `100 × cấp hiện tại²` kinh nghiệm; một lần có thể vượt nhiều cấp, cao nhất Lv10, đầy cấp thì kinh nghiệm về 0. `bsTrainSkill` chỉ nhận ID / tên kỹ năng đã đăng ký, `skillExp` nguyên không âm và `reason` không rỗng; kỹ năng mới chưa có trong danh mục thì đăng ký trước bằng `define` (giải thích, cơ thể áp dụng) trong cùng lần gọi. Khi nhân vật chưa có kỹ năng đó, phải truyền rõ `awaken=true`; thức tỉnh rồi tính từ Lv1. Lên cấp sẽ ghi vào lịch sử (giữ tối đa 100 mục) và sinh thông báo. [requiredExp](../../scripts/skill_config.js), [cộng kinh nghiệm](../../scripts/skill_config.js), [huấn luyện](../../scripts/tools.js).
 
-### 天賦與胎兒承接
+### Thiên phú và phần thai nhi tiếp nhận
 
-角色自己的天賦對 LLM 工具**唯讀**，不能藉 `bsTrainSkill` 的 `talentExp` 修改；使用者可在外部介面編輯。天賦是一條可跨零的有號進度軸：正側表示擅長，負側表示苦手；從 Lv0 到正／負 Lv1 各需 100 點，之後沿用技能等級需求，界限為 ±Lv5。[天賦算法](../../scripts/skill_config.js)、[訓練拒絕](../../scripts/tools.js)。
+Thiên phú của chính nhân vật là **chỉ đọc** với công cụ LLM, không thể mượn `talentExp` của `bsTrainSkill` để sửa; người dùng có thể sửa ở giao diện bên ngoài. Thiên phú là một trục tiến độ có dấu, đi qua được số 0: phía dương là giỏi, phía âm là kém; từ Lv0 đến Lv1 dương / âm mỗi bên cần 100 điểm, sau đó dùng lượng cần của cấp kỹ năng, giới hạn ±Lv5. [Thuật toán thiên phú](../../scripts/skill_config.js), [từ chối huấn luyện](../../scripts/tools.js).
 
-**先天天賦**：受孕當下，胎兒從遺傳父母雙方各承接 25% 的天賦經驗（同一技能兩邊相加，正負都算，四捨五入後為 0 的不留）。母方是遺傳母（代孕時是提供卵的人）；父方讀精方檔案的天賦，同名卵方（扶她）讀卵方的，未註冊的一次性對象沒有天賦。之後的胎教在這個起點上加減。[先天天賦](../../scripts/skill_config.js)。
+**Thiên phú bẩm sinh**: ngay lúc thụ thai, thai nhi nhận từ mỗi bên cha mẹ di truyền 25% kinh nghiệm thiên phú (cùng kỹ năng thì cộng hai bên, dương âm đều tính, làm tròn thành 0 thì không giữ). Phía mẹ là mẹ di truyền (khi mang thai hộ là người cung cấp trứng); phía cha đọc thiên phú trong hồ sơ Tinh phương, Noãn phương trùng tên (futanari) thì đọc của Noãn phương, đối tượng một lần chưa đăng ký thì không có thiên phú. Thai giáo về sau cộng trừ từ điểm xuất phát này. [Thiên phú bẩm sinh](../../scripts/skill_config.js).
 
-**精方的天賦**：精方只有天賦、沒有技能（技能要靠追蹤鍛鍊，精方不追蹤）。註冊精方時模型依角色卡與這個聊天的技能圖鑑一併推論，名字對不上圖鑑的略過；技能系統關閉或圖鑑是空的就不推論。之後在完整變量頁改。在場精方的天賦以名字與方向送進追蹤提示，不送經驗數字。
+**Thiên phú của Tinh phương**: Tinh phương chỉ có thiên phú, không có kỹ năng (kỹ năng phải rèn qua theo dõi, mà Tinh phương không được theo dõi). Khi đăng ký Tinh phương, mô hình suy luận cùng lúc dựa vào thẻ nhân vật và danh mục kỹ năng của cuộc trò chuyện, tên không khớp danh mục thì bỏ qua; hệ thống kỹ năng tắt hoặc danh mục trống thì không suy luận. Về sau sửa ở trang biến số đầy đủ. Thiên phú của Tinh phương có mặt được gửi vào prompt theo dõi bằng tên và hướng, không gửi con số kinh nghiệm.
 
-孕中期、孕晚期、臨產期、逾期、產兆前驅或第一產程的訓練，會隨機選一名已著床胎兒。轉移量為 `round(skillExp × |affinity| / 50) × sign(affinity)`，加到該胎兒對應技能的天賦；親近度零則不轉移。第二、第三產程不傳。這是胎兒天賦更新，不會扣掉母體獲得的技能經驗。[胎兒承接](../../scripts/tools.js)。
+Huấn luyện trong thai kỳ giữa, thai kỳ cuối, lâm bồn kỳ, quá hạn, tiền triệu chuyển dạ hoặc giai đoạn chuyển dạ 1 sẽ chọn ngẫu nhiên một thai nhi đã làm tổ. Lượng chuyển là `round(skillExp × |affinity| / 50) × sign(affinity)`, cộng vào thiên phú kỹ năng tương ứng của thai đó; độ thân thiết bằng 0 thì không chuyển. Giai đoạn chuyển dạ 2, 3 không truyền. Đây là cập nhật thiên phú của thai nhi, không trừ vào kinh nghiệm kỹ năng mà cơ thể mẹ nhận được. [Thai nhi tiếp nhận](../../scripts/tools.js).

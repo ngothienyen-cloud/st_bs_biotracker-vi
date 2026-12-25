@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng BS BioTracker
 
-BS BioTracker theo dõi trạng thái nhân vật dựa trên thiết lập nhân vật và hội thoại. Góc trên bên phải PDA của tiện ích có nút `?`, mở được bản hướng dẫn rút gọn bất cứ lúc nào; tài liệu này sắp xếp các bước thao tác theo thứ tự sử dụng. Muốn hiểu điều kiện phán định, cách tính và giới hạn của công cụ, hãy bắt đầu từ [Giải thích cơ chế](mechanics/README.md) (mục lục đã dịch, các bài chi tiết hiện vẫn là tiếng Trung).
+BS BioTracker theo dõi trạng thái nhân vật dựa trên thiết lập nhân vật và hội thoại. Góc trên bên phải PDA của tiện ích có nút `?`, mở được bản hướng dẫn rút gọn bất cứ lúc nào; tài liệu này sắp xếp các bước thao tác theo thứ tự sử dụng. Muốn hiểu điều kiện phán định, cách tính và giới hạn của công cụ, hãy bắt đầu từ [Giải thích cơ chế](mechanics/README.md).
 
 ## Trước khi bắt đầu
 

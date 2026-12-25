@@ -2,7 +2,7 @@
 
 Tài liệu này được sắp xếp theo mã nguồn hiện tại, dành cho người muốn hiểu quy tắc, tra lỗi trạng thái hoặc sửa cơ chế. Chữ trên giao diện có thể đã giản lược phép tính; khi thấy khác biệt, lấy mã nguồn được liên kết ở từng mục làm chuẩn. Thao tác nhập môn xem [Hướng dẫn sử dụng](../guide.md).
 
-> Ghi chú của bản dịch: các bài trong danh sách dưới đây hiện vẫn là nguyên văn tiếng Trung.
+> Ghi chú của bản dịch: các bài dưới đây dịch từ bản tiếng Trung v1.7.6. Giá trị dữ liệu cố định (tên giai đoạn, tên chủng tộc trong bản lưu) vẫn giữ tiếng Trung; biên bản hiệu chuẩn, kiểm chứng và nhật ký thay đổi chưa dịch.
 
 ## Thứ tự đọc
 

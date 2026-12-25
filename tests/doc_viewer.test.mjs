@@ -53,7 +53,7 @@ test('markdown renders headings with ids, lists, tables, code and links', () => 
   assert.match(html, /<h1 id="標題">標題<\/h1>/);
   assert.match(html, /<p>段落一行 接續同段，含 <code>&lt;code&gt;<\/code> 與 <strong>粗體<\/strong>。<\/p>/);
   assert.match(html, /data-doc-path="docs\/mechanics\/registration\.md" data-doc-anchor="開局"/);
-  assert.match(html, /href="https:\/\/github\.com\/Liuuuu54\/st_bs_biotracker\/blob\/main\/scripts\/tools\.js#L5" target="_blank"/);
+  assert.match(html, /href="https:\/\/github\.com\/ngothienyen-cloud\/st_bs_biotracker-vi\/blob\/main\/scripts\/tools\.js#L5" target="_blank"/);
   assert.match(html, /<ol><li>第一<\/li><li>第二<\/li><\/ol>/);
   assert.match(html, /<th>欄<\/th><th>說明<\/th>[\s\S]*<td>a<\/td><td>b<\/td>/);
   assert.match(html, /<pre><code>A --&gt; B<\/code><\/pre>/);
@@ -62,7 +62,7 @@ test('markdown renders headings with ids, lists, tables, code and links', () => 
 
 test('every in-app doc link points at a heading that exists in the bundled docs', async () => {
   const sources = await Promise.all(['settings.html', 'index.js'].map((name) => readFile(new URL(name, root), 'utf8')));
-  const hrefs = sources.flatMap((source) => [...source.matchAll(/href="(https:\/\/github\.com\/Liuuuu54\/st_bs_biotracker\/blob\/main\/docs\/[^"]+)"/g)].map((match) => match[1]));
+  const hrefs = sources.flatMap((source) => [...source.matchAll(/href="(https:\/\/github\.com\/ngothienyen-cloud\/st_bs_biotracker-vi\/blob\/main\/docs\/[^"]+)"/g)].map((match) => match[1]));
   assert.ok(hrefs.length >= 20);
   for (const href of hrefs) {
     const doc = parseDocHref(href);
