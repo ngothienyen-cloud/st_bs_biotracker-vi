@@ -1,6 +1,7 @@
 // 回复格式四选一：原生聊天消息（正文写 JSON）、格式化输出（response_format.json_object）、
 // 工具调用退回原生消息、工具调用退回格式化输出。取代旧的「格式化输出」开关（formattedOutputV4）、
 // 「工具调用」勾选（nativeToolCalls）与「退回时用格式化输出」勾选（toolFallbackFormatted），旧设定自动迁移。
+import { withOutputLanguageRule } from '../scripts/prompts/output_language.js';
 import assert from 'node:assert/strict';
 import test, { afterEach, beforeEach } from 'node:test';
 
@@ -128,11 +129,11 @@ test('格式化输出：主请求与「请只输出 JSON」纠错请求都带 re
   const registry = installDirectFetch([jsonResponse(textJsonResponse({ name: '艾拉' }))]);
   await callOpenAICompatible({ ...SETTINGS, replyFormat: 'formatted', model: 'deepseek-chat' }, { target_character: '艾拉' }, 'SYSTEM', { flow: 'registry' });
   assert.deepEqual(registry[0].body.response_format, { type: 'json_object' });
-  assert.equal(registry[0].body.messages[0].content, 'SYSTEM', '其他流程各有自己的 JSON 结构，不注入追踪的结构指令');
+  assert.equal(registry[0].body.messages[0].content, withOutputLanguageRule('SYSTEM'), '其他流程各有自己的 JSON 结构，不注入追踪的结构指令');
 
   const other = installDirectFetch([jsonResponse(textJsonResponse({ tool_calls: [] }))]);
   await callOpenAICompatible({ ...SETTINGS, replyFormat: 'formatted' }, trackerPayload(), 'SYSTEM', { flow: 'tracker', nativeTools: true });
-  assert.equal(other[0].body.messages[0].content, 'SYSTEM', '非 DeepSeek 模型不注入');
+  assert.equal(other[0].body.messages[0].content, withOutputLanguageRule('SYSTEM'), '非 DeepSeek 模型不注入');
 });
 
 test('格式化输出：上游回 400 时去掉 response_format 再送一次', async () => {
@@ -159,7 +160,7 @@ test('原生聊天消息：不带 response_format、不带 tools，DeepSeek 也�
   assert.equal(calls.length, 1);
   assert.equal(calls[0].body.response_format, undefined);
   assert.equal(calls[0].body.tools, undefined);
-  assert.equal(calls[0].body.messages[0].content, 'SYSTEM');
+  assert.equal(calls[0].body.messages[0].content, withOutputLanguageRule('SYSTEM'));
 
   const responses = installDirectFetch([jsonResponse({ status: 'completed', output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: '{"tool_calls":[]}' }] }] })]);
   await callOpenAICompatible({ ...SETTINGS, replyFormat: 'plain', apiFormat: 'openai_responses' }, trackerPayload(), 'SYSTEM', { flow: 'tracker' });
@@ -177,7 +178,7 @@ test('工具调用：有工具的流程带 tools；没有工具的流程与退�
   assert.equal(tracker[0].body.response_format, undefined);
   assert.equal(tracker[1].body.tools, undefined);
   assert.equal(tracker[1].body.response_format, undefined, '退回的文本请求不带 response_format');
-  assert.equal(tracker[1].body.messages[0].content, 'SYSTEM', '也不注入格式化输出的结构指令');
+  assert.equal(tracker[1].body.messages[0].content, withOutputLanguageRule('SYSTEM'), '也不注入格式化输出的结构指令');
 
   const registry = installDirectFetch([jsonResponse(textJsonResponse({ name: '艾拉' }))]);
   await callOpenAICompatible({ ...SETTINGS, replyFormat: 'tools' }, { target_character: '艾拉' }, 'SYSTEM', { flow: 'registry' });

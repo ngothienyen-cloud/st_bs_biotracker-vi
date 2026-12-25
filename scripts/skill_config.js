@@ -23,7 +23,7 @@ export function canBodyHaveSkill(definition, { hasWomb = false, hasSword = false
 }
 
 const MAX_NAME_LENGTH = 80;
-const MAX_DESCRIPTION_LENGTH = 800;
+const MAX_DESCRIPTION_LENGTH = 3000;
 const MAX_EXP_INPUT = 1000000;
 
 export const SKILL_PRESET_GROUPS = Object.freeze({

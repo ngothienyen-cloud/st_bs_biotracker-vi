@@ -44,7 +44,7 @@ export function getBellyHormoneStage(stage) {
  */
 export function isBellyNude(outfit) {
   if (!outfit || outfit.enabled !== true) return false;
-  if (/全裸|赤裸|一丝不挂|一絲不掛|裸体|裸體/.test(String(outfit.wearState || ''))) return true;
+  if (/全裸|赤裸|一丝不挂|一絲不掛|裸体|裸體|kh[ỏo][ảa] thân|trần truồng|l[õo][ãa] thể/i.test(String(outfit.wearState || ''))) return true;
   // 主衣物是衣柜保留的 id 0「全裸」（bsChangeOutfit mainItemId=0）就是明确全裸
   return !outfit.main || Number(outfit.main.id) === 0;
 }

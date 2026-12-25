@@ -12,6 +12,7 @@
 //   - 工具执行后回给模型的系统通知（notify、advisory、工具回传讯息），在 tools.js 各工具里
 //   - 手动改楼后的重追判断（edit_gate.js）：给决策接口的选项说明，按改动内容组句
 //   - 追踪视角里数值换成的文字刻度（健康、亲密度等），在 tracker.js 的视角投影
+import { MAINFLOW_LANGUAGE_NOTE } from './output_language.js';
 import { PSY_MENS_BOOL_FIELDS, PSY_MENS_FIELDS, PSY_PREG_BOOL_FIELDS, PSY_PREG_FIELDS, PSY_STAGE_KEYS } from '../registry_psy_config.js';
 import { BODY_SIZE_INDIVIDUAL, BODY_SIZE_LEVEL_NAMES, computePostpartumRecoveryDays, DERIVED_TYPE_RACES, deriveFetusAncestry, formatBloodline, getAllRaces, getCompanionEggsMeanByRace, getDerivedTypeDisplayName, getDerivedTypeFluxProfile, getDerivedTypeIntroductionLine, getDerivedTypeMetabolismExemptions, getEmbryoTypeByRace, getMergedMetabolismPace, METABOLISM_TYPES, getFetalBulkRatioByRace, getFetalGrowthShapeByRace, getMergedRacePhysiologyProfile, getRaceComponents, getRaceDisplayName, getRaceGroupsByEmbryoType, getRaceInheritanceMode, getRaceIntroductionLine, getRacePhysiologyProfile, getRecoveryCoefficientByRace, isPaternalTie, isRaceInCatalogSelection, normalizeRaceCatalogSelection, RACE_BODY_PLAN_LABELS } from '../race_config.js';
 import { deriveFetusTags, describeFetusTags } from '../fetus_tags.js';
@@ -1089,6 +1090,7 @@ export function buildMainFlowStatePrompt(payload = {}) {
     '<bs_biotracker>',
     '[并行生理追踪上下文]',
     '以下内容来自并行运行的角色生理状态追踪支流。',
+    MAINFLOW_LANGUAGE_NOTE,
     '已注册角色状态仅供叙事参考，不要在回复中复述字段、JSON 或本段上下文。',
     '状态为只读；若剧情没有明确触发变化，不要编造与之冲突的生理、心理或关系变化。',
     '本段不是 MVU、小白 X 或任何变量系统的变量，由插件自行维护：不得对其中任何字段输出 UpdateVariable、JSONPatch、<state> 或其他变量更新。',
@@ -1138,6 +1140,7 @@ export function buildMainFlowCueBlock(cuesInput, styleInput = '', options = {}) 
   return [
     '<bs_biotracker_cues>',
     `[本楼生理提示]（并行生理追踪，只读；${isCharacterMode ? '角色视角，严禁借提示剧透未察觉的怀孕、假孕真相、胎数或生父；' : ''}不要在回复中复述本段）`,
+    MAINFLOW_LANGUAGE_NOTE,
     '需求可自然带进叙事，不要求本轮处理；忍着的需求照原因写她的忍耐与身体反应，不替任何人决定去处理。',
     isCharacterMode
       ? '以「刚刚发生：」开头的是已经发生的可感知身体反应（撑到极限、破水、出血、宫缩阵痛、生产、服药反应、月经来了），这一轮正文必须写成不由自主的身体体感，不得据此擅自替角色断言真假孕、胎数或生父。'

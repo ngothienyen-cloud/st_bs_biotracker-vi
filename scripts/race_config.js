@@ -2237,7 +2237,7 @@ export function sanitizeDerivedTypeProfilePatch(profile) {
     if (Number.isFinite(value)) result.sireCyclePeakDays = Math.max(0, Math.min(60, value));
   }
   if (Object.prototype.hasOwnProperty.call(profile, 'sireCyclePrompt') && typeof profile.sireCyclePrompt === 'string') {
-    result.sireCyclePrompt = profile.sireCyclePrompt.trim().slice(0, 300);
+    result.sireCyclePrompt = profile.sireCyclePrompt.trim().slice(0, 1500);
   }
   return Object.keys(result).length > 0 ? result : null;
 }
@@ -2438,7 +2438,7 @@ export function setRacePhysiologyOverrides(overrides = {}) {
 /** 自订物种的栏位：标记与借用的族谱图示 */
 export const CUSTOM_RACE_FIELD = 'custom';
 export const CUSTOM_RACE_ICON_FIELD = 'iconRace';
-export const CUSTOM_RACE_NAME_MAX_LENGTH = 12;
+export const CUSTOM_RACE_NAME_MAX_LENGTH = 40;
 let customRaceNames = Object.freeze([]);
 
 function normalizeCustomRaceName(name) {

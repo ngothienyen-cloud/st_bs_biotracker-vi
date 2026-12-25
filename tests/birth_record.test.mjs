@@ -256,7 +256,7 @@ test('孕期日记当注册材料：照年龄与出生孕周回推怀孕期间�
   const chatState = state.createEmptyChatState();
   chatState.minutesPassed = 1000 * 1440;
   const diary = [];
-  for (let day = 0; day < 1000; day += 10) diary.push({ time: `第${day}天`, storyDayIndex: day, content: '字'.repeat(800) });
+  for (let day = 0; day < 1000; day += 10) diary.push({ time: `第${day}天`, storyDayIndex: day, content: '字'.repeat(SOURCE_CHILD_DIARY_ENTRY_CHARS + 300) });
   chatState.characters.A = { name: 'A', profile: { diary } };
   // 一年前（第 635 天）出生，怀了 280 天：第 355～635 天
   const child = { age: 1, birth: { gestationDays: 280 } };

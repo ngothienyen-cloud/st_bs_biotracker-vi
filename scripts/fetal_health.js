@@ -6,6 +6,7 @@
 // 所以长时间没人照料也没人疏忽，会收敛到「平稳」，不会饿死。
 //
 // 事件堆比照认知纪录：每次妊娠保存上限条，超过时最旧、没钉选的并进摘要；送给追踪模型的只有窗口。
+import { VI_LENGTH_FACTOR } from './prompts/output_language.js';
 import { CONCEPTION_WEIGHT_LOG_SD, getConceptionStageWeight } from './body_size.js';
 import { getMergedRacePhysiologyProfile } from './race_config.js';
 import { believesPregnant, suspectsPregnancy } from './cognition.js';
@@ -657,7 +658,7 @@ export function buildPrenatalSummary(pregnant, fetus) {
 }
 
 /** 孕期 log 的上限字数（与纪录摘要同级） */
-export const PRENATAL_LOG_MAX_CHARS = 300;
+export const PRENATAL_LOG_MAX_CHARS = 300 * VI_LENGTH_FACTOR;
 
 /**
  * 孕期 log（1.4.2）：分娩当下先拼固定格式，下一轮追踪后由纪录摘要整理改写成通顺的一段。

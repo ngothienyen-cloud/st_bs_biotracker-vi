@@ -292,7 +292,7 @@ test('角色视角：companion 知情与同方向的局部看法并成一行；�
 
 test('过长的备注整条不摘，不留下意思相反的半句；belief 照送，存档是全文', () => {
   const { chat, tracker, main } = scene();
-  const long = `${'丙到处说甲怀了双胞胎。'.repeat(20)}后来才知道全是假的。`;
+  const long = `${'丙到处说甲怀了双胞胎。'.repeat(100)}后来才知道全是假的。`;
   view(chat, '丙', '甲', { pregnancyBelief: 'denied' }, { content: long });
   for (const text of [JSON.stringify(tracker().pregnancy_views), main('gm'), main('character')]) {
     assert.doesNotMatch(text, /怀了双胞胎|全是假的/);

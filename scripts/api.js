@@ -1,3 +1,4 @@
+import { withOutputLanguageReminder, withOutputLanguageRule } from './prompts/output_language.js';
 import { API_FORMATS, DEFAULT_SYSTEM_PROMPT, GOOGLE_AI_STUDIO_BASE_URL, appendUrlQuery, getApiUrlForFormat, isFollowHostFormat, isGeminiApiFormat, isHostFallbackEnabled, normalizeApiBaseUrl, normalizeApiFormat, normalizeReplyFormat, normalizeWorldbookMode, normalizeReasoningEffort, normalizeTemperatureMode, redactApiUrl, REPLY_FORMATS, resolveUserTemperature, splitGeminiEndpointBase, usesNativeToolCalls } from './state.js';
 import { resolveHostWorldInfo } from './worldinfo_resolve.js';
 import { markOwnRequest } from './own_requests.js';
@@ -2738,8 +2739,8 @@ async function callOpenAICompatibleCore(settings, payload, systemPrompt = DEFAUL
   const stCtx = getSillyTavernContext();
   const resolvedPayload = await buildResolvedAsyncPayload(payload, stCtx, settings);
   const mainflowCopy = buildPayloadWithMainflowCopy(resolvedPayload, settings);
-  const safePayload = sanitizeTransportValue(mainflowCopy.payload);
-  const safeSystemPrompt = sanitizeTransportString(resolveWithStMacros(systemPrompt || DEFAULT_SYSTEM_PROMPT, stCtx));
+  const safePayload = withOutputLanguageReminder(sanitizeTransportValue(mainflowCopy.payload));
+  const safeSystemPrompt = withOutputLanguageRule(sanitizeTransportString(resolveWithStMacros(systemPrompt || DEFAULT_SYSTEM_PROMPT, stCtx)));
   const baseMessages = [
     { role: 'system', content: safeSystemPrompt },
     { role: 'user', content: JSON.stringify(safePayload) },

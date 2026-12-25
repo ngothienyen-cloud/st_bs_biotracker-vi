@@ -1,3 +1,4 @@
+import { VI_LENGTH_FACTOR } from './prompts/output_language.js';
 // 生殖干预（1.5.3）：所有「人为介入生殖」的效果——吃药、法术、外力，或照正文对齐阶段。
 // 效果存在角色身上（base.reproEffects），到期自动消失；药物名录（settings.drugCatalog，可绑卡）定义一种药带哪些效果。
 // 纯资料与数值，不碰状态；套用写在 tools.js 的 applyReproductiveIntervention。
@@ -180,7 +181,7 @@ export function normalizeReproEffects(list, nowMinutes = null) {
   return list
     .filter((item) => item && typeof item === 'object')
     .map((item) => ({
-      name: String(item.name || '').trim().slice(0, 40),
+      name: String(item.name || '').trim().slice(0, 100),
       effect: normalizeEffectKey(item.effect),
       strength: normalizeStrength(item.strength),
       fromMinutes: Number(item.fromMinutes) || 0,
@@ -294,8 +295,8 @@ export function describeReproEffects(profile, nowMinutes = 0) {
 
 // ---- 药物名录 ----
 
-const DRUG_NAME_MAX = 24;
-const DRUG_DESCRIPTION_MAX = 200;
+const DRUG_NAME_MAX = 60;
+const DRUG_DESCRIPTION_MAX = 200 * VI_LENGTH_FACTOR;
 const DRUG_CATALOG_MAX = 60;
 const PHASE_STAGES = Object.freeze(['卵泡期', '排卵期', '黄体期', '月经期', '乏情期', '产后恢复', '假孕期']);
 

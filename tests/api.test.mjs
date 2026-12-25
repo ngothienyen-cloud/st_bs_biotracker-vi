@@ -1,3 +1,4 @@
+import { withOutputLanguageReminder, withOutputLanguageRule } from '../scripts/prompts/output_language.js';
 import assert from 'node:assert/strict';
 import test, { afterEach } from 'node:test';
 
@@ -667,7 +668,7 @@ test('Google AI Studio：酒馆后端不认这个来源时，退回浏览器原�
   assert.equal(body.model, undefined, '模型在路径里，不进 body');
   assert.equal(body.messages, undefined);
   assert.equal(body.contents[0].role, 'user');
-  assert.equal(body.systemInstruction.parts[0].text, 'Return JSON.');
+  assert.equal(body.systemInstruction.parts[0].text, withOutputLanguageRule('Return JSON.'));
   assert.equal(body.generationConfig.temperature, 0.2);
   assert.equal(body.generationConfig.responseMimeType, 'application/json');
   assert.deepEqual(body.safetySettings.map((setting) => setting.threshold), ['OFF', 'OFF', 'OFF', 'OFF', 'OFF']);
@@ -847,8 +848,8 @@ test('跟随酒馆设定：不走 HTTP，直接借酒馆的 generateRaw，回覆
   assert.deepEqual(result, { operations: [] });
   assert.equal(calls.length, 0, '完全不碰自己填的网址与金钥');
   assert.equal(rawCalls.length, 1);
-  assert.equal(rawCalls[0].systemPrompt, 'Return JSON.');
-  assert.deepEqual(JSON.parse(rawCalls[0].prompt), { recent_messages: [] });
+  assert.equal(rawCalls[0].systemPrompt, withOutputLanguageRule('Return JSON.'));
+  assert.deepEqual(JSON.parse(rawCalls[0].prompt), withOutputLanguageReminder({ recent_messages: [] }));
   // 模型清单也直接沿用酒馆那条连接
   assert.deepEqual(await fetchModelList({ apiFormat: 'follow_host' }), ['gemini-2.5-pro']);
 });

@@ -1,3 +1,4 @@
+import { VI_LENGTH_FACTOR } from './prompts/output_language.js';
 import {
   calculatePregnancyPhysiology, getFetusCountBirthModifier, isFetusKnownToCharacter,
   PSEUDO_PREGNANCY_PROGRESS_CAP, combineBody, computeBodyIncrements, decayPostpartumBody, getAllocationAlpha, getMaternalShare, getBellySizeTier, getBodyBaseline, getBuildText,
@@ -3462,8 +3463,8 @@ export function setSomaticBandPool(profile, items) {
   for (const raw of items) {
     if (clean.length >= SOMATIC_BAND_POOL_SIZE) break;
     if (!raw || typeof raw !== 'object') continue;
-    const title = String(raw.title ?? '').replace(/[\r\n\t]+/g, ' ').replace(/<\/?/g, '').trim().slice(0, SOMATIC_TITLE_MAX).replace(/[。．.，,；;！!、\s]+$/u, '');
-    const desc = String(raw.desc ?? '').replace(/[\r\n\t]+/g, ' ').replace(/<\/?/g, '').trim().slice(0, SYMPTOM_FLAVOR_MAX).replace(/[。．.，,；;！!、\s]+$/u, '');
+    const title = String(raw.title ?? '').replace(/[\r\n\t]+/g, ' ').replace(/<\/?/g, '').trim().slice(0, SOMATIC_TITLE_MAX * VI_LENGTH_FACTOR).replace(/[。．.，,；;！!、\s]+$/u, '');
+    const desc = String(raw.desc ?? '').replace(/[\r\n\t]+/g, ' ').replace(/<\/?/g, '').trim().slice(0, SYMPTOM_FLAVOR_MAX * VI_LENGTH_FACTOR).replace(/[。．.，,；;！!、\s]+$/u, '');
     const rawIcon = String(raw.icon ?? '').trim();
     const icon = SOMATIC_ICON_KEYS.includes(rawIcon) ? rawIcon : 'pain';
     if (title && desc) clean.push({ title, desc, icon });
@@ -3564,7 +3565,7 @@ export function syncSymptomFlavorIdentity(chatState) {
 }
 
 function cleanSymptomFlavor(value) {
-  return String(value ?? '').replace(/[\r\n\t]+/g, ' ').replace(/<\/?/g, '').trim().slice(0, SYMPTOM_FLAVOR_MAX)
+  return String(value ?? '').replace(/[\r\n\t]+/g, ' ').replace(/<\/?/g, '').trim().slice(0, SYMPTOM_FLAVOR_MAX * VI_LENGTH_FACTOR)
     // 句尾标点去掉：显示时后面紧接「（原文）」
     .replace(/[。．.，,；;！!、\s]+$/u, '');
 }
@@ -4650,7 +4651,7 @@ export function setNeedHolding(profile, { needs, reason = '', release = false, s
     else {
       // 重新标一次就算续上（拿掉这一轮的「待续」记号）
       const { stale: _stale, ...previous } = holding[key] || {};
-      holding[key] = { ...previous, reason: String(reason || previous.reason || '').trim().slice(0, 60), source, since: previous.since ?? Math.round(Number(now) || 0) };
+      holding[key] = { ...previous, reason: String(reason || previous.reason || '').trim().slice(0, 200), source, since: previous.since ?? Math.round(Number(now) || 0) };
     }
   }
   if (Object.keys(holding).length) metabolism.holding = holding;
@@ -5164,7 +5165,7 @@ function fillRoutineFetalEvent(chatState, female, routineId, content) {
   const target = events.find((event) => event.origin === 'routine' && String(event.id) === String(routineId));
   if (!target) return { applied: false, message: `bsFetalEvent skipped for ${female}: 找不到待补写的 routineId ${routineId}。` };
   if (!target.pending) return { applied: false, unchanged: true, message: `bsFetalEvent: routineId ${routineId} 已补写过。` };
-  const text = String(content || '').trim().replace(/^（镜头外[^）]*）/, '').slice(0, 200);
+  const text = String(content || '').trim().replace(/^（镜头外[^）]*）/, '').slice(0, 200 * VI_LENGTH_FACTOR);
   if (!text) return { applied: false, message: `bsFetalEvent skipped for ${female}: 补写需要 content。` };
   target.content = `（镜头外 ${target.routine?.span || ''}）${text}`;
   target.pending = false;
@@ -6593,7 +6594,7 @@ function applyAdjustMetabolism(chatState, args) {
   if (!grades.length && options.flux === undefined && !hold) {
     return { applied: false, message: `bsAdjustMetabolism skipped for ${female || '(empty)'}: options 要给八意的分级（例如 urine: "severe_decrease"）或 hold${invalid.length ? `；认不出：${invalid.join('、')}` : ''}。` };
   }
-  const reason = String(args?.reason || '').trim().slice(0, 120);
+  const reason = String(args?.reason || '').trim().slice(0, 120 * VI_LENGTH_FACTOR);
   return withMetabolismProfile(chatState, female, 'bsAdjustMetabolism', (profile, next) => {
     if (options.flux !== undefined) {
       if (!hasDerivedMetabolism(profile)) return { applied: false, message: `bsAdjustMetabolism skipped for ${female}: flux 只给衍生种族。` };
@@ -14624,7 +14625,7 @@ function applyDebugSetGestationModifier(chatState, args) {
 
 function applyDebugFetalActivity(chatState, args) {
   const female = String(args?.female || '').trim();
-  const activityText = String(args?.activityText || '').trim().slice(0, 500);
+  const activityText = String(args?.activityText || '').trim().slice(0, 500 * VI_LENGTH_FACTOR);
   const character = chatState.characters?.[female];
   if (!female || !character) return { applied: false, message: `bsDebugFetalActivity skipped: unknown character ${female || '(empty)'}.` };
   if (!activityText) return { applied: false, message: `bsDebugFetalActivity skipped for ${female}: empty activity text.` };
@@ -14757,7 +14758,7 @@ function applyProlapseExperience(chatState, args) {
   const result = applyProlapseAction(next.profile, action, { now: Number(chatState.minutesPassed) || 0, hours: args.hours });
   if (!result.ok) return skip(`${result.message}。`);
   chatState.characters[female] = next;
-  const content = String(args?.content || '').trim().slice(0, 120);
+  const content = String(args?.content || '').trim().slice(0, 120 * VI_LENGTH_FACTOR);
   return { applied: true, message: `bsRecordExperience prolapse ${action} applied to ${female}: ${result.message}${content ? `（${content}）` : ''}。` };
 }
 

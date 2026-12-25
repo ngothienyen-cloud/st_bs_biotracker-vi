@@ -70,7 +70,7 @@ test('缺栏位以人类补齐；内置名、衍生名、分隔符都不能当�
   assert.match(validateCustomRaceName('血族'), /衍生类型/);
   assert.match(validateCustomRaceName('ab-c'), /不能含/);
   assert.match(validateCustomRaceName('Lynx'), /不能含/, 'x 是混血分隔符');
-  assert.match(validateCustomRaceName('一二三四五六七八九十一二三'), /最多/);
+  assert.match(validateCustomRaceName('妖'.repeat(41)), /最多/);
   assert.match(validateCustomRaceName('小妖'), /已有自订物种/);
   assert.equal(validateCustomRaceName('小妖', { allowExisting: true }), '');
   setRacePhysiologyOverrides({ 精灵: { custom: true } });

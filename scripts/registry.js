@@ -2151,10 +2151,10 @@ export function applyRegistryBreedingInference(ctx, options = {}) {
  * 每块都有上限，加上注册本来就送的聊天与世界书，不会顶到请求上限：
  * 孕期 log 1500 字、胎儿记忆最多 5 行（两池合计）、孕期日记最多 8 篇、每篇 500 字、合计 3000 字
  */
-export const SOURCE_CHILD_LOG_CHARS = 1500;
+export const SOURCE_CHILD_LOG_CHARS = 4000;
 export const SOURCE_CHILD_DIARY_ENTRIES = 8;
-export const SOURCE_CHILD_DIARY_ENTRY_CHARS = 500;
-export const SOURCE_CHILD_DIARY_TOTAL_CHARS = 3000;
+export const SOURCE_CHILD_DIARY_ENTRY_CHARS = 1500;
+export const SOURCE_CHILD_DIARY_TOTAL_CHARS = 9000;
 const MINUTES_PER_YEAR = 365 * 1440;
 
 function clipSourceText(value, max) {

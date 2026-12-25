@@ -100,7 +100,7 @@ test('normalizeTransientOutfitItems drops the reserved id and duplicates', () =>
 
 test('sanitizeWearState defaults, trims, strips separators and caps length', () => {
   assert.equal(sanitizeWearState(undefined), '整齐');
-  assert.equal(sanitizeWearState('  湿透且衬衫紧贴身体十分狼狈不堪  '), '湿透且衬衫紧贴身体十分狼');
+  assert.equal(sanitizeWearState(`  ${'湿'.repeat(70)}  `), '湿'.repeat(60));
   assert.equal(sanitizeWearState('敞开|x;;y'), '敞开 x y');
 });
 

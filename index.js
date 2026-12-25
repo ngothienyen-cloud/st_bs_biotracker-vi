@@ -3368,11 +3368,11 @@ function renderDrugRow(drug = {}, { open = false } = {}) {
   return `<details class="bs-bt-drug-row" data-drug-row${open ? ' open' : ''}>
     <summary class="bs-bt-drug-row__summary"><span data-drug-summary-name>${escapeHtml(summary.name)}</span><small data-drug-summary-detail>${escapeHtml(summary.detail)}</small></summary>
     <div class="bs-bt-drug-row__head">
-      <input class="text_pole" type="text" maxlength="24" data-drug-name placeholder="药名" value="${escapeHtml(drug.name || '')}" />
+      <input class="text_pole" type="text" maxlength="60" data-drug-name placeholder="药名" value="${escapeHtml(drug.name || '')}" />
       <label class="bs-bt-drug-days"><input class="text_pole" type="number" min="0" max="365" step="0.25" data-drug-days value="${Number(drug.days) || 0}" />天</label>
       <button type="button" class="menu_button" data-drug-remove title="删除这种药">删除</button>
     </div>
-    <textarea class="text_pole bs-bt-textarea" rows="2" maxlength="200" data-drug-description placeholder="给追踪模型看的说明：是什么、怎么用、代价">${escapeHtml(drug.description || '')}</textarea>
+    <textarea class="text_pole bs-bt-textarea" rows="2" maxlength="1000" data-drug-description placeholder="给追踪模型看的说明：是什么、怎么用、代价">${escapeHtml(drug.description || '')}</textarea>
     <div class="bs-bt-drug-effects">${effectInputs}</div>
   </details>`;
 }
@@ -4337,7 +4337,7 @@ function renderDerivedTypeEditor(derivedType) {
   const inheritance = { ...builtinInheritance, ...override };
   const cycle = { ...(DERIVED_TYPE_SIRE_CYCLE_PROFILES[derivedType] || {}), ...override };
   editor.innerHTML =
-    '<label class="bs-bt-race-editor-field bs-bt-race-editor-field-wide"><span>显示名覆盖</span><input id="bs-bt-derived-display-name" class="text_pole" type="text" maxlength="12" placeholder="留空沿用「' + escapeHtml(derivedType) + '」；不改存档键" value="' + escapeHtml(displayName) + '" /></label>' +
+    '<label class="bs-bt-race-editor-field bs-bt-race-editor-field-wide"><span>显示名覆盖</span><input id="bs-bt-derived-display-name" class="text_pole" type="text" maxlength="40" placeholder="留空沿用「' + escapeHtml(derivedType) + '」；不改存档键" value="' + escapeHtml(displayName) + '" /></label>' +
     '<label class="bs-bt-race-editor-field bs-bt-race-editor-field-wide"><span>衍生短敘述</span><textarea id="bs-bt-derived-introduction-line" class="text_pole bs-bt-race-introduction-input">' + escapeHtml(introductionLine) + '</textarea></label>' +
     '<label class="bs-bt-race-editor-field bs-bt-race-editor-field-wide"><span>Flux 描述</span><textarea id="bs-bt-derived-flux-definition" class="text_pole bs-bt-race-introduction-input">' + escapeHtml(flux.fluxDefinition || '') + '</textarea></label>' +
     '<label class="bs-bt-race-editor-field"><span>遗传速度</span><input id="bs-bt-derived-inheritance-speed" class="text_pole" type="number" min="0" step="0.01" value="' + escapeHtml(inheritance.inheritanceSpeed) + '" /></label>' +
@@ -5255,7 +5255,7 @@ function renderHoldingControl(name, view) {
       <div class="bs-bt-track-debug-hint">${summary} · 自理：${escapeHtml(view.selfCare)}。平常由追踪模型照剧情标（找不到厕所、被命令不准去、考试中想睡……）；这里是模型漏判时手动补。勾选的需求不在镜头外处理，照常累积、撑到极限会自己发生；剧情里处理了那一项会自动放开。自理档位在 JSON 的 base.selfCareLevel 改。</div>
       <div class="bs-bt-holding-needs">${view.needs.map((need) => `<label><input type="checkbox" data-holding-need="${need.key}"${need.held ? ' checked' : ''} />${need.label}</label>`).join('')}</div>
       <div class="bs-bt-holding-row">
-        <input type="text" class="text_pole" data-holding-reason maxlength="60" placeholder="原因（例如：被命令不准去）" value="${escapeHtml(view.reason)}" />
+        <input type="text" class="text_pole" data-holding-reason maxlength="200" placeholder="原因（例如：被命令不准去）" value="${escapeHtml(view.reason)}" />
         <button type="button" class="menu_button" data-holding-apply>套用</button>
       </div>
     </div>`;
@@ -5683,7 +5683,7 @@ function renderWardrobeCharacterPage(character) {
             <option value="0"${Number(outfit.main?.id) === 0 ? ' selected' : ''}>全裸</option>
             ${pickMains.map((item) => `<option value="${escapeHtml(item.id)}"${Number(outfit.main?.id) === Number(item.id) ? ' selected' : ''}>${escapeHtml(pickLabel(item))}</option>`).join('')}
           </select></label>
-          <label>状态<input id="bs-bt-wardrobe-outfit-state" class="text_pole" type="text" maxlength="12" value="${escapeHtml(outfit.wearState || '整齐')}"></label>
+          <label>状态<input id="bs-bt-wardrobe-outfit-state" class="text_pole" type="text" maxlength="60" value="${escapeHtml(outfit.wearState || '整齐')}"></label>
           <div class="bs-bt-wardrobe-accessory-checks">${pickAccessories.length > 0 ? Object.entries(WARDROBE_ACCESSORY_CATEGORY_LABELS).map(([category, label]) => {
             const group = pickAccessories.filter((item) => (item.category || 'other') === category);
             return group.length > 0 ? `<fieldset><legend>${escapeHtml(label)}</legend>${group.map((item) => `<label><input type="checkbox" data-wardrobe-outfit-accessory="${escapeHtml(item.id)}"${currentIds.has(item.id) ? ' checked' : ''}> ${escapeHtml(pickLabel(item))}</label>`).join('')}</fieldset>` : '';

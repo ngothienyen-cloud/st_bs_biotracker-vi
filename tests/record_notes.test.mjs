@@ -136,11 +136,11 @@ test('套用整理结果：写进 notes、清掉送出的 pending、截断过长
   const payload = buildRecordNotesPayload('A', profile);
   // 等待期间又并进一条：只清掉送出去的
   profile.cognitionSummary.pending.push({ time: '新', method: 'guess', content: '新的' });
-  const applied = applyRecordNotesResult(profile, payload, { fetal_event_notes: '第1胎胎盘偏低，产婆嘱咐不可提重物。', cognition_notes: `她验孕确认怀孕。${'很长'.repeat(400)}` });
+  const applied = applyRecordNotesResult(profile, payload, { fetal_event_notes: '第1胎胎盘偏低，产婆嘱咐不可提重物。', cognition_notes: `她验孕确认怀孕。${'很长'.repeat(1000)}` });
   assert.deepEqual(applied, ['fetal_events', 'cognition']);
   assert.equal(profile.pregnant.fetalEventSummary.pending, undefined);
   assert.deepEqual(profile.cognitionSummary.pending.map((item) => item.content), ['新的']);
-  assert.equal(profile.cognitionSummary.notes.length, 300);
+  assert.equal(profile.cognitionSummary.notes.length, 1500);
   const events = buildFetalEventWindow(profile.pregnant, chatState.reproductiveSettings, { minutesPassed: chatState.minutesPassed });
   assert.match(events.earlier, /^更早 \d+ 条：.*。要点：第1胎胎盘偏低，产婆嘱咐不可提重物。$/);
   const cognition = buildCognitionWindow(profile.cognitionRecords, profile.cognitionSummary, chatState.reproductiveSettings);

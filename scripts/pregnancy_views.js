@@ -8,6 +8,7 @@
 //
 // 只记看法：不碰持有人与对象的生理、心理、护理、真实胎父，也不算持有人自己的假孕资格。
 // 送提示词一律走 listPregnancyViewRows：两人都在场、而且写过，才有一行。
+import { VI_LENGTH_FACTOR } from './prompts/output_language.js';
 import { applyBeliefPatch, advanceBelief, archivePregnancyBelief, describeBelief, getPregnancyView, getViewedPregnancyBelief, normalizeBelief, suspectsPregnancy } from './cognition.js';
 import { compactCognitionRecords } from './fetal_health.js';
 import { COGNITION_METHODS, normalizeCognitionRecords, pushCognitionRecord } from './reproductive.js';
@@ -19,7 +20,7 @@ const VIEW_ARG_KEYS = new Set(['female', 'subject', 'action', 'time', 'method', 
 /** 一次最多送几行（最近写过的优先）；只送在场的人，平常远用不到 */
 export const VIEW_ROW_LIMIT = 20;
 /** 备注超过这个字数就整条不送：截一段出来，后半的「其实是假的」会不见，意思反过来。存档照留全文 */
-export const VIEW_NOTE_LIMIT = 160;
+export const VIEW_NOTE_LIMIT = 160 * VI_LENGTH_FACTOR;
 const LONG_NOTE = '（备注较长，这里不摘录，也不要猜内容；看法以 belief 为准）';
 
 const nameOf = (value) => String(value ?? '').trim();

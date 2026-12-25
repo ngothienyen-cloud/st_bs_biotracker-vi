@@ -1,3 +1,4 @@
+import { VI_LENGTH_FACTOR } from './prompts/output_language.js';
 export const WARDROBE_DIMENSIONS = Object.freeze(['masking', 'support', 'capacity', 'convenience']);
 
 export const WARDROBE_MAIN_LEVELS = Object.freeze({
@@ -108,7 +109,7 @@ export function normalizeWardrobeItemId(value, fallback = null) {
 }
 
 export const DEFAULT_WEAR_STATE = '整齐';
-const WEAR_STATE_MAX_LENGTH = 12;
+const WEAR_STATE_MAX_LENGTH = 12 * VI_LENGTH_FACTOR;
 
 export function sanitizeWearState(value, fallback = DEFAULT_WEAR_STATE) {
   const text = String(value ?? '').replace(/[|;\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();

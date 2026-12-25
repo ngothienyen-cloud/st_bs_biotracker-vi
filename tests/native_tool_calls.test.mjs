@@ -1,6 +1,7 @@
 // 原生工具调用：追踪把工具定义放进 tools 参数、直接读回包的工具调用；备装与起始着衣各用一个提交工具，
 // 参数沿用追踪工具的衣物定义。四种 API 格式都适用；上游不认 tools、模型没用工具、或调用没发完时
 // 退回原本的文本 JSON 协议。格式化输出（response_format）已移除。
+import { withOutputLanguageRule } from '../scripts/prompts/output_language.js';
 import assert from 'node:assert/strict';
 import test, { afterEach, beforeEach } from 'node:test';
 
@@ -201,7 +202,7 @@ test('上游拒绝 tools（400）：同一次改用文本 JSON 再要，之后�
   assert.ok(calls[0].body.tools);
   assert.equal(calls[1].body.tools, undefined);
   assert.deepEqual(JSON.parse(calls[1].body.messages.at(-1).content).available_tools.map((tool) => tool.name), ['bsPassedTime', 'bsUpdateCharacterStatus']);
-  assert.equal(calls[1].body.messages[0].content, 'SYSTEM', '文本协议沿用原本的系统提示词');
+  assert.equal(calls[1].body.messages[0].content, withOutputLanguageRule('SYSTEM'), '文本协议沿用原本的系统提示词');
 
   const again = installDirectFetch([jsonResponse(textJsonResponse(textResult))]);
   await callOpenAICompatible(SETTINGS, trackerPayload(), 'SYSTEM', { flow: 'tracker', nativeTools: true });
@@ -293,7 +294,7 @@ test('回复格式不是「工具调用」（默认是格式化输出）：追�
     await callOpenAICompatible(settings, trackerPayload(), 'SYSTEM', { flow: 'tracker', nativeTools: true });
     assert.equal(calls.length, 1);
     assert.equal(calls[0].body.tools, undefined);
-    assert.equal(calls[0].body.messages[0].content, 'SYSTEM', '系统提示词不加工具调用说明');
+    assert.equal(calls[0].body.messages[0].content, withOutputLanguageRule('SYSTEM'), '系统提示词不加工具调用说明');
     assert.ok(JSON.parse(calls[0].body.messages.at(-1).content).available_tools, '工具定义照旧放在用户消息里');
   }
 });
@@ -596,7 +597,7 @@ test('提交工具：没选工具调用不带 tools；模型直接回 JSON 照�
   await callOpenAICompatible({ ...SETTINGS, replyFormat: 'plain' }, payload, 'SYSTEM', { flow: 'wardrobe', nativeSubmitTool: WARDROBE_TOOL });
   assert.equal(off.length, 1);
   assert.equal(off[0].body.tools, undefined);
-  assert.equal(off[0].body.messages[0].content, 'SYSTEM');
+  assert.equal(off[0].body.messages[0].content, withOutputLanguageRule('SYSTEM'));
 
   const jsonReply = installDirectFetch([jsonResponse(textJsonResponse(prep))]);
   assert.deepEqual(await callOpenAICompatible(SETTINGS, payload, 'SYSTEM', { flow: 'wardrobe', nativeSubmitTool: WARDROBE_TOOL }), prep);
@@ -609,7 +610,7 @@ test('提交工具：没选工具调用不带 tools；模型直接回 JSON 照�
   assert.deepEqual(await callOpenAICompatible(SETTINGS, payload, 'SYSTEM', { flow: 'wardrobe', nativeSubmitTool: WARDROBE_TOOL }), prep);
   assert.equal(prose.length, 2);
   assert.equal(prose[1].body.tools, undefined);
-  assert.equal(prose[1].body.messages[0].content, 'SYSTEM', '文本请求用原本的系统提示词');
+  assert.equal(prose[1].body.messages[0].content, withOutputLanguageRule('SYSTEM'), '文本请求用原本的系统提示词');
 });
 
 test('追踪的「调用没发完」只让追踪改用文本；上游拒绝 tools 则其他流程也改用文本', async () => {

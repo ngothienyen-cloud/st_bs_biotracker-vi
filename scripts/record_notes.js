@@ -2,6 +2,7 @@
 // 追踪结束、记下快照之前，对有 pending 的角色各发一次请求，把 pending 连同旧的 notes 改写成新的 notes。
 // 放在快照之前，整理结果才会跟着快照走：之后的追踪从快照还原时不会丢掉要点、也不会重复整理。
 // 整理失败只留着 pending，下一轮追踪再送；不影响这一轮的追踪结果。
+import { VI_LENGTH_FACTOR } from './prompts/output_language.js';
 import { callOpenAICompatible } from './api.js';
 import { buildRecordNotesSystemPrompt } from './prompts/rules.js';
 import {
@@ -52,7 +53,7 @@ export function buildRecordNotesPayload(name, profile) {
 function cleanNotes(value) {
   if (typeof value !== 'string') return null;
   const text = value.replace(/\s+/g, ' ').trim();
-  return text ? text.slice(0, RECORD_NOTES_MAX_CHARS) : null;
+  return text ? text.slice(0, RECORD_NOTES_MAX_CHARS * VI_LENGTH_FACTOR) : null;
 }
 
 /**
