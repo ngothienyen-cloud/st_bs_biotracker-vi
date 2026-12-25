@@ -2,7 +2,7 @@
 
 > **Bản Việt hóa không chính thức** của [BS BioTracker](https://github.com/Liuuuu54/st_bs_biotracker) v1.7.6, tác giả gốc: Liuuuu54. Giấy phép Apache 2.0 (xem [LICENSE](LICENSE)).
 >
-> Các tệp đã sửa so với bản gốc: `README.md`, `index.js`, `settings.html`, `style.css`, `scripts/fetus_tags.js`, `scripts/skill_config.js`, `scripts/wardrobe_config.js`, `scripts/world_presets.js`, `docs/guide.md`. Tệp thêm mới: `scripts/i18n_vi.js`, `scripts/i18n_vi_data.js`.
+> Các tệp đã sửa so với bản gốc: `README.md`, `index.js`, `settings.html`, `style.css`, `scripts/fetus_tags.js`, `scripts/skill_config.js`, `scripts/wardrobe_config.js`, `scripts/world_presets.js`, `docs/guide.md`, `docs/mechanics/README.md`. Tệp thêm mới: `scripts/i18n_vi.js`, `scripts/i18n_vi_data.js`.
 >
 > **Cài đặt:** SillyTavern → Extensions → Install extension → dán Git URL của kho này (không phải URL bản gốc) → tải lại trang. Hãy gỡ bản gốc trước nếu đã cài.
 
@@ -20,7 +20,7 @@ Hỗ trợ SillyTavern, TauriTavern, Luker; các phiên bản đã được tác
 2. Mở **BS BioTracker**, đặt Base URL, API Key và mô hình của API tương thích OpenAI. Mô hình cần xuất JSON ổn định.
 3. Bật theo dõi bất đồng bộ, đăng ký nhân vật, rồi vào trang theo dõi nhân vật phân tích thủ công một lần để xác nhận cài đặt.
 
-Tiện ích còn có xem trạng thái nhân vật, đẩy thời gian, tư liệu chủng tộc, kỹ năng và thiên phú, tủ đồ, cùng nhiều chủ đề giao diện. Khi thao tác, có thể bấm `?` ở góc trên bên phải PDA để xem hướng dẫn có sẵn, hoặc đọc [Hướng dẫn sử dụng](docs/guide.md) và [Giải thích cơ chế](docs/mechanics/README.md) (tiếng Trung).
+Tiện ích còn có xem trạng thái nhân vật, đẩy thời gian, tư liệu chủng tộc, kỹ năng và thiên phú, tủ đồ, cùng nhiều chủ đề giao diện. Khi thao tác, có thể bấm `?` ở góc trên bên phải PDA để xem hướng dẫn có sẵn, hoặc đọc [Hướng dẫn sử dụng](docs/guide.md) và [Giải thích cơ chế](docs/mechanics/README.md) (các bài chi tiết còn tiếng Trung).
 
 ## Lưu ý khi nâng cấp
 
