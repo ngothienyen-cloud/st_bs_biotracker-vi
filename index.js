@@ -1,4 +1,4 @@
-import { installViLocalization } from './scripts/i18n_vi.js';
+import { installViLocalization, viText } from './scripts/i18n_vi.js';
 import { getStageProgress, formatProgressDays, formatProgressNumber } from './scripts/stage_progress.js';
 import { normalizeReproductiveSettings, COGNITION_METHODS, psychologySide } from './scripts/reproductive.js';
 import { abortActiveApiRequests, describeHostChatConnection, fetchModelList, isApiUserAbortError, CONNECTION_SIGNAL_EVENT, getConnectionSignal } from './scripts/api.js';
@@ -844,7 +844,7 @@ function deleteSkillDefinitionFromCatalog(ctx, skillId) {
     renderSkillCatalogPage(ctx);
     return;
   }
-  if (globalThis.confirm && !globalThis.confirm(`确定删除技能定义「${definition.name}」？`)) return;
+  if (globalThis.confirm && !globalThis.confirm(viText(`确定删除技能定义「${definition.name}」？`))) return;
   const result = removeSkillDefinition(chatState.skillCatalog, definition.id);
   if (!result.ok) {
     setSkillCatalogStatus(result.message, true);
@@ -1975,7 +1975,7 @@ async function registerSireFromForm(ctx) {
 
 function deleteSelectedSire(ctx) {
   if (!selectedSireName) return;
-  if (globalThis.confirm && !globalThis.confirm(`确定删除精方「${selectedSireName}」？既有胎儿与孩子保留当时的父方快照。`)) return;
+  if (globalThis.confirm && !globalThis.confirm(viText(`确定删除精方「${selectedSireName}」？既有胎儿与孩子保留当时的父方快照。`))) return;
   const chatState = getChatState(ctx, getSettings(ctx));
   // 由孩子注册来的精方：删掉档案时把孩子的「已注册为」一并清掉，孩子才能再注册
   const childSource = getSireRecord(chatState, selectedSireName)?.childSource;
@@ -4165,7 +4165,7 @@ function countRaceUsage(chatState, race) {
 function confirmDeleteCustomRace(ctx, race) {
   const used = countRaceUsage(getChatState(ctx, getSettings(ctx)), race);
   const note = used > 0 ? `这个聊天里有 ${used} 名角色、胎儿、孩子或精方用到它，删除后它们保留种族名称，但会变回名录外（数值退回预设）。` : '';
-  return globalThis.confirm ? globalThis.confirm(`删除自订物种「${race}」？${note}`) : true;
+  return globalThis.confirm ? globalThis.confirm(viText(`删除自订物种「${race}」？${note}`)) : true;
 }
 
 /** 族谱图示只能借用内置物种的图 */
@@ -4270,7 +4270,7 @@ async function importCustomRaceFromPanel(ctx) {
   const patch = sanitizeRacePhysiologyProfilePatch({ ...rest, [CUSTOM_RACE_FIELD]: true });
   // 缺的栏位以人类为底补齐，存下来就是完整定义
   const definition = { ...buildCustomRaceFromTemplate('人类'), ...patch, [CUSTOM_RACE_FIELD]: true };
-  if (existing && globalThis.confirm && !globalThis.confirm(`已有自订物种「${name}」，要用汇入的内容覆盖吗？`)) return;
+  if (existing && globalThis.confirm && !globalThis.confirm(viText(`已有自订物种「${name}」，要用汇入的内容覆盖吗？`))) return;
   await saveCustomRaceDefinition(ctx, name, definition);
   selectedRaceEncyclopedia = name;
   setCustomRaceStatus(`已汇入「${name}」。`, 'success');
@@ -4362,7 +4362,7 @@ function collectDerivedTypeEditorOverride(derivedType) {
   const rawDisplayName = String(document.getElementById('bs-bt-derived-display-name')?.value || '').trim();
   const displayError = validateDerivedTypeDisplayName(rawDisplayName, derivedType);
   if (displayError) {
-    if (globalThis.alert) globalThis.alert(`显示名覆盖无效：${displayError}`);
+    if (globalThis.alert) globalThis.alert(viText(`显示名覆盖无效：${displayError}`));
     return null;
   }
   const normalizedDisplay = rawDisplayName === derivedType ? '' : rawDisplayName;
@@ -8329,7 +8329,7 @@ function rememberCognitionTimeline(content) {
     const owner = timeline.dataset.cognitionOwner;
     if (!owner || timeline.dataset.cognitionRestorePending || !timeline.getClientRects().length) continue;
     const views = cognitionTimelineViews.get(owner) || {};
-    views[timeline.getAttribute('aria-label') || ''] = {
+    views[viText(timeline.getAttribute('aria-label') || '')] = {
       scrollTop: timeline.scrollTop,
       expanded: new Set([...timeline.querySelectorAll('[data-timeline-entry]')]
         .filter((entry) => entry.open).map((entry) => entry.dataset.timelineEntry)),
@@ -8348,7 +8348,7 @@ function restoreCognitionTimeline(content, owner) {
       continue;
     }
     delete timeline.dataset.cognitionRestorePending;
-    const state = cognitionTimelineViews.get(owner)?.[timeline.getAttribute('aria-label') || ''];
+    const state = cognitionTimelineViews.get(owner)?.[viText(timeline.getAttribute('aria-label') || '')];
     const entries = [...timeline.querySelectorAll('[data-timeline-entry]')];
     entries.forEach((entry) => { entry.open = state?.expanded.has(entry.dataset.timelineEntry) ?? false; });
     timeline.scrollTop = state?.scrollTop || 0;
@@ -13716,7 +13716,7 @@ async function ensureModal(ctx) {
       const character = getChatState(ctx, getSettings(ctx)).characters?.[selectedWardrobeName];
       const item = findWardrobeViewItem(character?.profile, itemId);
       if (!item) return;
-      if (globalThis.confirm && !globalThis.confirm(`确定从 ${selectedWardrobeName} 的衣柜删除「${item.name}」？`)) return;
+      if (globalThis.confirm && !globalThis.confirm(viText(`确定从 ${selectedWardrobeName} 的衣柜删除「${item.name}」？`))) return;
       try {
         const result = applyManualWardrobeTool(ctx, {
           name: 'bsRemoveWardrobeItem', arguments: { female: selectedWardrobeName, itemId },
@@ -14026,7 +14026,7 @@ async function ensureModal(ctx) {
       readSettingsFromForm(ctx);
       const settings = getSettings(ctx);
       const exists = (settings.apiProfiles || []).some((profile) => profile.name === name);
-      if (exists && globalThis.confirm && !globalThis.confirm(`已有配置组「${name}」，要用当前设置覆盖吗？`)) return;
+      if (exists && globalThis.confirm && !globalThis.confirm(viText(`已有配置组「${name}」，要用当前设置覆盖吗？`))) return;
       saveApiProfile(settings, name);
       saveSettings(ctx);
       renderApiProfileSelect(settings, name);
@@ -14041,7 +14041,7 @@ async function ensureModal(ctx) {
       globalThis.toastr?.warning?.('[BS BioTracker] 请先选择要删除的配置组');
       return;
     }
-    if (globalThis.confirm && !globalThis.confirm(`确定删除配置组「${name}」？当前连接设置不受影响。`)) return;
+    if (globalThis.confirm && !globalThis.confirm(viText(`确定删除配置组「${name}」？当前连接设置不受影响。`))) return;
     try {
       const settings = getSettings(ctx);
       deleteApiProfile(settings, name);

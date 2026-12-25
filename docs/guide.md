@@ -1,85 +1,87 @@
-# BS BioTracker 使用說明
+# Hướng dẫn sử dụng BS BioTracker
 
-BS BioTracker 會依角色設定與對話追蹤角色狀態。插件內的 PDA 右上角有 `?`，可隨時打開精簡版說明；這份文件則依使用順序整理操作步驟。想了解判定條件、計算方式與工具限制，從[機制說明](mechanics/README.md)開始。
+BS BioTracker theo dõi trạng thái nhân vật dựa trên thiết lập nhân vật và hội thoại. Góc trên bên phải PDA của tiện ích có nút `?`, mở được bản hướng dẫn rút gọn bất cứ lúc nào; tài liệu này sắp xếp các bước thao tác theo thứ tự sử dụng. Muốn hiểu điều kiện phán định, cách tính và giới hạn của công cụ, hãy bắt đầu từ [Giải thích cơ chế](mechanics/README.md) (hiện vẫn là tiếng Trung).
 
-## 開始之前
+## Trước khi bắt đầu
 
-- 安裝 BS BioTracker 並重新載入宿主。SillyTavern、TauriTavern 與 Luker 均在支援範圍內。
-- 準備可用的 API Base URL、API Key 與模型名稱。模型需要能穩定輸出結構化結果。
-- 每個聊天的追蹤資料分開保存。從 0.x 升級到 v1.0.0 時，舊存檔不再轉換，請開新聊天。
+- Cài BS BioTracker và tải lại host. Hỗ trợ SillyTavern, TauriTavern và Luker.
+- Chuẩn bị API Base URL, API Key và tên mô hình dùng được. Mô hình cần xuất ổn định kết quả có cấu trúc.
+- Dữ liệu theo dõi của mỗi cuộc trò chuyện được lưu riêng. Khi nâng cấp từ 0.x lên v1.0.0, bản lưu cũ không còn được chuyển đổi, hãy mở cuộc trò chuyện mới.
 
-## 1. 設定 API
+## 1. Cài đặt API
 
-機身底部的 Home 鍵回首頁，右側的側鍵關閉 PDA。點機身右上角的訊號格進入 `SYSTEM`（訊號格同時顯示連線狀態：打叉是還沒設定 API、滿格是最近一次請求成功、一格是失敗）。
+Phím Home ở đáy máy đưa về trang chủ, phím cạnh bên phải đóng PDA. Bấm vạch sóng ở góc trên bên phải thân máy để vào `SYSTEM` (vạch sóng đồng thời hiện trạng thái kết nối: dấu X là chưa cài API, đầy vạch là lần yêu cầu gần nhất thành công, một vạch là thất bại).
 
-1. 填寫 `API Base URL` 與 `API Key`。用 Google AI Studio 時選好格式、Base URL 留空即可；接反代就把反代主機填進來。
-2. 在 `API 格式` 選擇服務使用的端點格式。一般 OpenAI 相容服務使用 `/chat/completions`；Google AI Studio 與其反代選 `Google AI Studio（Gemini 原生）`，介面也提供其他自訂格式。
-3. 按 `连接并拉取模型` 選擇模型。若服務不支援模型列表，直接在 `模型名称` 輸入名稱即可。
-4. 勾選系統頁最上面的 `启用 BioTracker`。這是總開關，關掉時不注入狀態、不追蹤，已有資料保留。
+1. Điền `API Base URL` và `API Key`. Dùng Google AI Studio thì chọn đúng định dạng rồi để trống Base URL là được; dùng proxy ngược thì điền host của proxy vào.
+2. Ở `Định dạng API`, chọn định dạng endpoint mà dịch vụ dùng. Dịch vụ tương thích OpenAI thông thường dùng `/chat/completions`; Google AI Studio và proxy ngược của nó chọn `Google AI Studio (Gemini gốc)`; giao diện cũng có các định dạng tùy chỉnh khác.
+3. Bấm `Kết nối & tải mô hình` để chọn mô hình. Nếu dịch vụ không hỗ trợ danh sách mô hình, nhập thẳng tên vào `Tên mô hình` là được.
+4. Đánh dấu `Bật BioTracker` ở đầu trang Hệ thống. Đây là công tắc tổng; khi tắt sẽ không chèn trạng thái, không theo dõi, dữ liệu đã có vẫn giữ.
 
-自動追蹤一律在 AI 回覆定稿後進行。不想每次重 roll 正文都分析時，關掉追蹤頁的 `AI 回复后自动追踪`：之後只在按 `立即分析当前对话` 時追蹤，狀態注入照常。兩個開關切了都立即生效。需要調整送入分析的訊息數時，修改 `送入分析的最近消息数`。
+Tự động theo dõi luôn chạy sau khi phản hồi của AI đã chốt. Nếu không muốn mỗi lần roll lại chính văn đều phân tích, hãy tắt `Tự động theo dõi sau khi AI phản hồi` ở trang Theo dõi: từ đó chỉ theo dõi khi bấm `Phân tích hội thoại hiện tại ngay`, việc chèn trạng thái vẫn như thường. Cả hai công tắc đều có hiệu lực ngay khi đổi. Cần chỉnh số tin nhắn gửi đi phân tích thì sửa `Số tin nhắn gần nhất gửi đi phân tích`.
 
-## 2. 註冊角色
+## 2. Đăng ký nhân vật
 
-回首頁進入 `注册`，填入角色名與種族。種族旁的 `☥` 可打開選擇介面。
+Về trang chủ, vào `Đăng ký`, điền tên nhân vật và chủng tộc. Nút `☥` cạnh chủng tộc mở giao diện chọn.
 
-- `推演`：可先讓 AI 建立角色專屬的繁育心理設定；這一步可跳過。
-- `注册`：可填補充設定與描述規則，確認後建立角色初始狀態。
-- `着衣`、`日记`、`技能`：按需要設定起始服裝、寫第一篇日記、配置初始技能／天賦。三頁各自能生成、微調預覽後再寫入；`一次注册` 則在同一個請求裡把三者跟註冊一起做完。
+- `Suy diễn`: có thể để AI dựng trước thiết lập tâm lý sinh sản riêng cho nhân vật; bước này bỏ qua được.
+- `Đăng ký`: có thể điền thiết lập bổ sung và quy tắc mô tả, xác nhận xong thì tạo trạng thái ban đầu của nhân vật.
+- `Trang phục`, `Nhật ký`, `Kỹ năng`: khi cần thì đặt trang phục khởi đầu, viết nhật ký đầu tiên, cấu hình kỹ năng / thiên phú ban đầu. Ba trang này đều có thể tạo, xem trước, tinh chỉnh rồi mới ghi vào; `Đăng ký một lần` thì làm cả ba cùng việc đăng ký trong một yêu cầu.
 
-系統頁的 `着衣系统`、`技能系统` 開關可整個關掉對應功能：入口與子頁隱藏，追蹤模型也看不到相關工具與狀態，已有資料會保留。
+Các công tắc `Hệ thống trang phục` và `Hệ thống kỹ năng` ở trang Hệ thống có thể tắt trọn chức năng tương ứng: lối vào và trang con bị ẩn, mô hình theo dõi cũng không thấy công cụ và trạng thái liên quan, dữ liệu đã có vẫn giữ.
 
-註冊補充設定下的「初始認知紀錄」可預植故事日期、方式與內容，允許猜測或錯誤，與日記分開保存。
+“Ghi nhận nhận thức ban đầu” dưới phần thiết lập bổ sung khi đăng ký cho phép cài sẵn ngày trong truyện, cách biết và nội dung; được phép là phỏng đoán hoặc sai, và lưu tách khỏi nhật ký.
 
-直接註冊不會自動產生繁育心理人設。若要用推演結果作為角色設定，請先完成推演，再註冊。
+Đăng ký trực tiếp không tự sinh thiết lập tâm lý sinh sản. Nếu muốn dùng kết quả suy diễn làm thiết lập nhân vật, hãy hoàn tất suy diễn trước rồi mới đăng ký.
 
-註冊時 AI 會依角色資料判定 1–7 級的**活力等級**與**情壓等級**；它們表示長期體質與情緒特質，不是此刻的疲勞或心情。預設都是 4 級，系統據此設定初始活力 125、情壓 55。重新註冊會重算這兩個當前值。
+Khi đăng ký, AI dựa vào tư liệu nhân vật để phán định **cấp sinh lực** và **cấp áp lực tinh thần** từ 1 đến 7; chúng biểu thị thể chất lâu dài và khí chất cảm xúc, không phải sự mệt mỏi hay tâm trạng lúc này. Mặc định đều là cấp 4, hệ thống theo đó đặt sinh lực ban đầu 125, áp lực tinh thần 55. Đăng ký lại sẽ tính lại hai giá trị hiện tại này.
 
-活力／情壓等級、起始數值、開局妊娠及重新註冊的規則，見[角色註冊與初始值](mechanics/registration.md)；每聊天資料如何保存，見[追蹤、API 與存檔](mechanics/tracking-and-state.md)。
+Quy tắc về cấp sinh lực / áp lực tinh thần, trị số khởi đầu, mang thai từ lúc mở đầu và đăng ký lại, xem [Đăng ký nhân vật và giá trị ban đầu](mechanics/registration.md); dữ liệu từng cuộc trò chuyện được lưu thế nào, xem [Theo dõi, API và bản lưu](mechanics/tracking-and-state.md).
 
-## 3. 追蹤對話
+## 3. Theo dõi hội thoại
 
-進入 `追踪`，按 `立即分析当前对话` 測試一次。插件會分析近期對話並更新已註冊角色的狀態；之後每次 AI 回覆後會自動異步執行。`最新工具调用` 可協助確認最近一次分析的結果。
+Vào `Theo dõi`, bấm `Phân tích hội thoại hiện tại ngay` để thử một lần. Tiện ích sẽ phân tích hội thoại gần đây và cập nhật trạng thái các nhân vật đã đăng ký; sau đó mỗi lần AI phản hồi sẽ tự chạy bất đồng bộ. `Lần gọi công cụ mới nhất` giúp xác nhận kết quả của lần phân tích gần nhất.
 
-點選角色後，可以從以下分頁查看資料：
+Chọn một nhân vật rồi xem tư liệu ở các tab sau:
 
-| 分頁 | 用途 |
+| Tab | Công dụng |
 | --- | --- |
-| `概览` | 快速查看目前狀態。 |
-| `描述` | 查看角色的狀態描述。 |
-| `妊娠` | 查看妊娠與胎兒資料；適用時會顯示像素子宮圖。 |
-| `经历` | 查看技能、天賦、經歷與孩子紀錄。 |
-| `心情` | 查看心理、當期認知紀錄與日記。 |
+| `Tổng quan` | Xem nhanh trạng thái hiện tại. |
+| `Mô tả` | Xem mô tả trạng thái của nhân vật. |
+| `Thai kỳ` | Xem tư liệu thai kỳ và thai nhi; khi áp dụng sẽ hiện hình tử cung pixel. |
+| `Trải nghiệm` | Xem kỹ năng, thiên phú, trải nghiệm và hồ sơ con. |
+| `Tâm trạng` | Xem tâm lý, ghi nhận nhận thức của thời kỳ hiện tại và nhật ký. |
 
-`优先追踪角色名` 可選填；留空時，追蹤器會平等檢查所有已註冊角色。
+`Tên nhân vật ưu tiên theo dõi` không bắt buộc; để trống thì trình theo dõi kiểm tra bình đẳng mọi nhân vật đã đăng ký.
 
-想核對某次模型呼叫為何生效或被跳過，見[全部工具參考](mechanics/tool-reference.md)。
+Muốn đối chiếu vì sao một lần gọi của mô hình có hiệu lực hoặc bị bỏ qua, xem [Tham khảo toàn bộ công cụ](mechanics/tool-reference.md).
 
-## 4. 推進時間與查看完整資料
+## 4. Đẩy thời gian và xem tư liệu đầy đủ
 
-進入 `变量`，在 `全角色时间推进` 輸入年、月、週、天、時、分，再執行推進。這會同時作用於目前聊天中的已註冊角色，請先核對時間跨度。
+Vào `Biến số`, ở `Đẩy thời gian toàn bộ nhân vật` nhập năm, tháng, tuần, ngày, giờ, phút rồi thực hiện. Việc này tác động đồng thời lên các nhân vật đã đăng ký trong cuộc trò chuyện hiện tại, hãy kiểm tra khoảng thời gian trước.
 
-同一入口也可以查看單一角色的 `变量内容`、`历史` 與 `调试工具`。調試操作會直接改變狀態，適合校正資料或測試設定。
+> Ghi chú của bản dịch: ở phiên bản 1.7.6, ô đẩy thời gian nằm ở cuối trang `Lịch`.
 
-時間推進如何影響週期、受孕和產程，見[時間、週期與受孕](mechanics/cycles-and-conception.md)及[妊娠、供養與分娩](mechanics/pregnancy-and-labor.md)。
+Cùng lối vào đó cũng xem được `Nội dung biến số`, `Bản chụp` và `Gỡ lỗi` của từng nhân vật. Thao tác gỡ lỗi thay đổi trạng thái trực tiếp, hợp với việc hiệu chỉnh dữ liệu hoặc thử thiết lập.
 
-## 其他頁面
+Đẩy thời gian ảnh hưởng thế nào đến chu kỳ, thụ thai và chuyển dạ, xem [Thời gian, chu kỳ và thụ thai](mechanics/cycles-and-conception.md) và [Thai kỳ, nuôi dưỡng và sinh nở](mechanics/pregnancy-and-labor.md).
 
-| 首頁入口 | 用途 |
+## Các trang khác
+
+| Lối vào ở trang chủ | Công dụng |
 | --- | --- |
-| `预设` | 管理追蹤器使用的預設。 |
-| `排除` | 選擇世界書的傳輸模式與條目。 |
-| `技能` | 管理目前聊天的技能圖鑑。 |
-| `衣柜` | 先選角色，再查看衣物與穿著；各分類標題後的 `+` 可新增衣物，臨時衣物可收進衣櫃；`备装` 讓模型代入角色補衣物、汰換穿不下的衣物。 |
-| `百科` | 查閱種族、衍生類型與計算工具；`基准` 分頁可寫世界基準、開啟「寫實世界」（只有人類，不送異種設定）、個別開關代孕／胎歸／延產工具，並按胚胎型態分組勾選本故事會出現的種族與衍生類型。 |
-| `主题` | 調整 PDA 的外觀與配置；復古主題可換背光（綠、藍、琥珀），廢土主題可換磷光（綠、琥珀、白）；Home 鍵與側鍵的形狀，以及拉桿、勾選框、下拉選單、捲動條的樣子都跟著主題換（下拉選單點開後的清單在手機上是系統面板，不跟主題）。 |
+| `Preset` | Quản lý Preset mà trình theo dõi dùng. |
+| `Loại trừ` | Chọn chế độ truyền và các mục World Info. |
+| `Kỹ năng` | Quản lý danh mục kỹ năng của cuộc trò chuyện hiện tại. |
+| `Tủ đồ` | Chọn nhân vật trước, rồi xem quần áo và đồ đang mặc; dấu `+` sau tiêu đề mỗi phân loại dùng để thêm món mới, đồ tạm thời có thể cất vào tủ; `Chuẩn bị trang phục` để mô hình nhập vai nhân vật bổ sung quần áo, thải món mặc không vừa. |
+| `Bách khoa` | Tra cứu chủng tộc, loại phái sinh và công cụ tính toán; tab `Chuẩn mực` cho phép viết chuẩn thế giới, bật “Thế giới tả thực” (chỉ có Nhân tộc, không gửi thiết lập dị chủng), bật tắt riêng các công cụ mang thai hộ / thai quy / diên sản, và chọn theo nhóm phôi hình những chủng tộc cùng loại phái sinh sẽ xuất hiện trong truyện này. |
+| `Giao diện` | Chỉnh ngoại quan và bố cục của PDA; chủ đề hoài cổ đổi được đèn nền (lục, lam, hổ phách), chủ đề phế thổ đổi được lân quang (lục, hổ phách, trắng); hình dạng phím Home và phím cạnh, cùng kiểu thanh kéo, ô đánh dấu, trình đơn thả xuống và thanh cuộn đều đổi theo chủ đề (danh sách mở ra từ trình đơn thả xuống trên điện thoại là bảng của hệ thống, không theo chủ đề). |
 
-衣櫃四維數值、換裝、技能升級與天賦轉移，見[服裝與技能機制](mechanics/wardrobe-and-skills.md)。
+Bốn chỉ số của tủ đồ, thay trang phục, nâng cấp kỹ năng và chuyển giao thiên phú, xem [Cơ chế trang phục và kỹ năng](mechanics/wardrobe-and-skills.md).
 
-## 遇到問題時
+## Khi gặp vấn đề
 
-- **拉不到模型列表**：檢查 Base URL 與 API 格式；服務若沒有 `/models`，可手動填寫模型名稱。
-- **註冊或追蹤失敗**：確認 API Key、模型名稱與端點可用，並檢查模型是否能穩定輸出結構化結果；接著查看 `追踪` 頁的 `最新工具调用`。
-- **一直顯示「模型返回為空字串」**：錯誤訊息會接著寫出 `finish_reason`、輸出了多少 token、有沒有思考內容，以及照情況給的建議：輸出額度被思考用光（調高最大輸出、降低推理強度或換不思考的模型）、被渠道的內容審查擋下、上游回了空殼（反代撐不住長請求或不支援某些參數，也可以在 `预设` 頁把 `Tracker 专用预设` 改成 `裸请求（不套用预设）` 再試）。Playground 正常不代表追蹤也正常：追蹤每輪送的是約三萬 token 的規則與資料。要看模型實際回了什麼，點錯誤提示（或系統頁的「API 日志」）打開 API 日誌，裡面有每個請求的原始回應，可以匯出成 JSON 交給作者。
-- **狀態沒有更新**：確認已註冊角色、已開啟 `启用 BioTracker` 與 `AI 回复后自动追踪`；自動追蹤只在 AI 回覆後進行，使用者剛送出的訊息要等 AI 回覆後才會一起分析；也可先按 `立即分析当前对话` 手動測試。
-- **從 0.x 升級後找不到舊狀態**：v1.0.0 不再讀取或轉換舊存檔，請開新聊天。詳細變更見 [Changelog](../Changelog.md)。
+- **Không tải được danh sách mô hình**: kiểm tra Base URL và định dạng API; nếu dịch vụ không có `/models`, có thể điền tay tên mô hình.
+- **Đăng ký hoặc theo dõi thất bại**: xác nhận API Key, tên mô hình và endpoint dùng được, đồng thời kiểm tra mô hình có xuất ổn định kết quả có cấu trúc không; sau đó xem `Lần gọi công cụ mới nhất` ở trang `Theo dõi`.
+- **Cứ báo mô hình trả về chuỗi rỗng**: thông báo lỗi sẽ ghi tiếp `finish_reason`, đã xuất bao nhiêu token, có nội dung suy nghĩ hay không, cùng gợi ý theo tình huống: hạn mức đầu ra bị phần suy nghĩ dùng hết (tăng đầu ra tối đa, giảm cường độ suy luận hoặc đổi sang mô hình không suy nghĩ), bị kiểm duyệt nội dung của kênh chặn, hoặc thượng nguồn trả về vỏ rỗng (proxy ngược không kham nổi yêu cầu dài hoặc không hỗ trợ một số tham số; cũng có thể vào trang `Preset`, đổi `Preset riêng cho Tracker` thành `Yêu cầu trần (không áp dụng Preset)` rồi thử lại). Playground bình thường không có nghĩa là theo dõi cũng bình thường: mỗi lượt theo dõi gửi đi khoảng ba vạn token quy tắc và dữ liệu. Muốn xem mô hình thực sự trả về gì, bấm vào thông báo lỗi (hoặc “Nhật ký API” ở trang Hệ thống) để mở nhật ký API, trong đó có phản hồi gốc của từng yêu cầu, có thể xuất thành JSON gửi cho tác giả.
+- **Trạng thái không cập nhật**: xác nhận đã đăng ký nhân vật, đã bật `Bật BioTracker` và `Tự động theo dõi sau khi AI phản hồi`; tự động theo dõi chỉ chạy sau phản hồi của AI, tin nhắn người dùng vừa gửi phải chờ AI phản hồi rồi mới được phân tích cùng; cũng có thể bấm `Phân tích hội thoại hiện tại ngay` để thử thủ công trước.
+- **Nâng cấp từ 0.x xong không thấy trạng thái cũ**: v1.0.0 không còn đọc hoặc chuyển đổi bản lưu cũ, hãy mở cuộc trò chuyện mới. Chi tiết thay đổi xem [Changelog](../Changelog.md).

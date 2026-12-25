@@ -2,6 +2,8 @@
 // Preserves all internal Chinese canonical keys, save data, and AI prompts untouched.
 // Translates UI display text, attributes, race/derived names, stages, statuses, and toasts.
 
+import { VI_EXACT, VI_TEMPLATES } from './i18n_vi_data.js';
+
 const CJK_RE = /[一-鿿]/;
 
 const TRAD_SIMP_PAIRS = "類类靈灵爾尔獸兽諾诺馬马貓猫鳥鸟亞亚會会蟲虫觸触龜龟殼壳寶宝潛潜頭头魚鱼獨独蠍蝎羅罗華华蘊蕴歐欧龍龙東东獅狮鷲鹫惡恶鳳凤澤泽鯨鲸繭茧萊莱燭烛魘魇夢梦叢丛燈灯體体鎧铠偽伪煉炼導导際际機机變变異异縛缚愛爱溫温雞鸡賽赛蠑蝾燒烧鐮镰爐炉薩萨鮫鲛獄狱奪夺絨绒蠅蝇庫库瑪玛茲兹雙双聖圣寧宁鶴鹤梟枭電电圖图烏乌嚙啮齧啮齒齿陸陆鵝鹅脈脉鵑鹃蟬蝉鏡镜維维籠笼鵬鹏淵渊駝驼飛飞陽阳偉伟種种達达獵猎產产懷怀經经週周個个設设備备記记錄录資资訊讯連连線线選选擇择預预數数據据顯显頁页標标籤签調调試试啟启閉闭開开關关儲储無无為为與与從从對对於于這这裡里時时間间長长後后發发進进過过還还點点擊击確确認认刪删檢检測测狀状態态應应該该說说語语話话讀读寫写傳传輸输範范圍围單单複复雜杂簡简細细節节統统計计總总結结報报錯错誤误敗败動动靜静滿满補补釋释決决處处況况歷历檔档欄栏項项條条則则規规門门層层級级階阶換换轉转組组織织質质額额氣气養养護护復复癒愈傷伤熱热濕湿乾干軟软輕轻緩缓強强優优極极純纯實实虛虚隱隐鎖锁滲渗湧涌願愿戀恋親亲識识覺觉觀观聽听見见問问畫画紅红藍蓝綠绿黃黄銀银銅铜鐵铁鋼钢風风雲云島岛樹树葉叶莖茎蟻蚁鱷鳄鯊鲨貝贝鷹鹰鴉鸦豬猪國国鎮镇裝装褲裤襪袜飾饰環环鏈链劍剑槍枪書书紙纸筆笔藥药膚肤髮发頸颈臨临滯滞陰阴陽阳宮宫兒儿體体敘叙視视寫写譯译彙汇匯汇稱称號号術术醫医診诊斷断療疗劑剂針针壓压勞劳餓饿飢饥髒脏亂乱脫脱損损濕湿淨净掃扫載载運运";
@@ -272,12 +274,146 @@ const GLOSSARY_ENTRIES = [...EXACT_MAP.entries()]
   .filter(([k]) => k.length >= 2 && k.length <= 16 && CJK_RE.test(k))
   .sort((a, b) => b[0].length - a[0].length);
 
+// Added after GLOSSARY_ENTRIES so the partial replacement in step 5 keeps its original vocabulary.
+for (const [zh, vi] of Object.entries(VI_EXACT)) {
+  if (!EXACT_MAP.has(zh)) EXACT_MAP.set(zh, vi);
+}
+
+const countCjk = (text) => (text.match(/[一-鿿]/g) || []).length;
+
+// "{0}的胎儿{1}" → anchored regex; the longest literal is a cheap pre-filter.
+const TEMPLATE_RULES = Object.entries(VI_TEMPLATES).map(([zh, vi]) => {
+  const parts = zh.split(/\{(\d+)\}/);
+  const literals = parts.filter((_, i) => i % 2 === 0);
+  const order = parts.filter((_, i) => i % 2 === 1);
+  // "第{0}胎" counts something: a digit-only slot keeps it from swallowing "第一产程，2 胎".
+  const source = literals.map((lit, i) => lit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    + (i === literals.length - 1 ? '' : lit.endsWith('第') ? '([\\d、,，\\s]+)' : '([^]*?)')).join('');
+  return {
+    re: new RegExp(`^${source}$`),
+    order,
+    vi,
+    probe: literals.reduce((a, b) => (b.length > a.length ? b : a), ''),
+    weight: countCjk(literals.join('')),
+    length: literals.join('').length,
+  };
+}).sort((a, b) => b.weight - a.weight || b.length - a.length);
+
+function applyTemplates(text, minWeight = 0) {
+  for (const rule of TEMPLATE_RULES) {
+    if (rule.weight < minWeight) break; // sorted heaviest first
+    if (!text.includes(rule.probe)) continue;
+    const match = rule.re.exec(text);
+    if (!match) continue;
+    const values = {};
+    rule.order.forEach((id, i) => { values[id] = viText(match[i + 1]); });
+    // Short templates are ambiguous: accept them only when nothing long stays untranslated.
+    const limit = rule.weight < 2 ? 0 : (rule.weight < 5 ? 12 : Infinity);
+    if (Object.values(values).some((value) => countCjk(value) > limit)) continue;
+    return rule.vi.replace(/\{(\d+)\}/g, (whole, id, at) => {
+      const value = values[id] ?? whole;
+      // Chinese runs values together; Vietnamese needs a space between adjacent words.
+      return rule.vi[at - 1] === '}' && /^\p{L}/u.test(value) ? ` ${value}` : value;
+    }).replace(/ {2,}/g, ' ').trim();
+  }
+  return null;
+}
+
+const PHRASES_BY_HEAD = new Map();
+for (const [zh, vi] of EXACT_MAP) {
+  if (!CJK_RE.test(zh) || zh.length < 2 || zh.length > 24) continue;
+  const list = PHRASES_BY_HEAD.get(zh[0]) || [];
+  list.push([zh, vi]);
+  PHRASES_BY_HEAD.set(zh[0], list);
+}
+for (const list of PHRASES_BY_HEAD.values()) list.sort((a, b) => b[0].length - a[0].length);
+const UNITS = new Map([['天', 'ngày'], ['周', 'tuần'], ['胎', 'thai'], ['次', 'lần'], ['颗', 'quả'], ['个', ''], ['条', 'mục'], ['级', 'cấp'], ['与', 'và'], ['和', 'và'], ['的', '']]);
+const PUNCTUATION = new Map([['，', ', '], ['。', '. '], ['：', ': '], ['；', '; '], ['、', ', '], ['（', ' ('], ['）', ') '], ['「', '“'], ['」', '”'], ['！', '! '], ['？', '? '], ['～', '–']]);
+// Multi-sentence notes are assembled at runtime. All-or-nothing, like translateByPhrases.
+function translateSentences(text) {
+  if (text.length > 2000) return null;
+  let parts = text.split(/(?<=[。！？\n])/);
+  if (parts.length < 2) parts = text.split(/(?<=；)/);
+  if (parts.length < 2 && !/[。；！？]$/.test(text)) return null;
+  let out = '';
+  for (const part of parts) {
+    const core = part.trim();
+    if (!core) { out += part; continue; }
+    let vi = core === text ? core : viText(core);
+    if (CJK_RE.test(vi)) {
+      const end = core.at(-1);
+      if (!'。；！？'.includes(end)) return null;
+      vi = viText(core.slice(0, -1));
+      if (CJK_RE.test(vi)) return null;
+      vi += PUNCTUATION.get(end).trim();
+    }
+    out += (out && !/\s$/.test(out) ? ' ' : '') + vi.replace(/；$/, ';') + (part.endsWith('\n') ? '\n' : '');
+  }
+  return out;
+}
+
+const WORD_RE = /[\p{L}\p{N}%”]$/u;
+
+// All-or-nothing: returns null unless every Chinese character is covered, so model-written text is never half translated.
+function translateByPhrases(text) {
+  if (text.length > 200) return null;
+  let out = '';
+  let words = 0;
+  for (let i = 0; i < text.length;) {
+    const ch = text[i];
+    const ordinal = ch === '第' && /^第\s*(\d+)\s*胎/.exec(text.slice(i, i + 12));
+    if (ordinal) {
+      out += `${WORD_RE.test(out) ? ' ' : ''}thai thứ ${ordinal[1]}`;
+      words += 1;
+      i += ordinal[0].length;
+      continue;
+    }
+    const kind = text[i - 1] === '-' && /^[一-鿿]{1,3}/.exec(text.slice(i))?.[0];
+    const kindName = kind && KIND_NAMES_VI[kind];
+    if (kindName) {
+      out = `${out.slice(0, -1)} - ${kindName}`;
+      words += 1;
+      i += kind.length;
+      continue;
+    }
+    if (ch === 'x' && CJK_RE.test(text[i - 1] || '') && CJK_RE.test(text[i + 1] || '')) {
+      out += ' x ';
+      i += 1;
+      continue;
+    }
+    if (!CJK_RE.test(ch)) {
+      const mapped = PUNCTUATION.get(ch);
+      out += mapped ?? (words && /[\p{L}\p{N}]/u.test(ch) && /\p{L}$/u.test(out) && CJK_RE.test(text[i - 1]) ? ` ${ch}` : ch);
+      i += 1;
+      continue;
+    }
+    const hit = PHRASES_BY_HEAD.get(ch)?.find(([zh]) => text.startsWith(zh, i));
+    const vi = hit ? hit[1] : UNITS.get(ch);
+    if (vi === undefined) return null;
+    if (vi) out += (WORD_RE.test(out) ? ' ' : '') + vi;
+    if (hit) words += 1;
+    i += hit ? hit[0].length : 1;
+  }
+  if (!words) return null;
+  return out.replace(/ {2,}/g, ' ').replace(/ ([,.;:)!?])/g, '$1').trim();
+}
+
+// Race sub-types are written "兽耳族-狐"; single characters are only safe to translate in that position.
+const KIND_NAMES_VI = {
+  '狐': 'cáo', '猫': 'mèo', '犬': 'chó', '狗': 'chó', '狼': 'sói', '兔': 'thỏ', '牛': 'bò', '羊': 'dê', '马': 'ngựa',
+  '虎': 'hổ', '豹': 'báo', '狮': 'sư tử', '熊': 'gấu', '鼠': 'chuột', '鹿': 'hươu', '蛇': 'rắn', '猪': 'heo', '猴': 'khỉ',
+  '狸': 'lửng chó', '鼬': 'chồn', '鹰': 'ưng', '乌鸦': 'quạ', '蜘蛛': 'nhện', '鲨鱼': 'cá mập', '鳐鱼': 'cá đuối',
+  '蜥蜴': 'thằn lằn', '鳄鱼': 'cá sấu', '骆驼': 'lạc đà', '鸭嘴兽': 'thú mỏ vịt', '针鼹': 'thú lông nhím', '哨兵': 'Lính Gác', '向导': 'Dẫn Đường',
+};
+
 const CACHE = new Map();
 const MAX_CACHE = 4000;
 
 function cacheSet(k, v) {
   if (CACHE.size >= MAX_CACHE) CACHE.clear();
   CACHE.set(k, v);
+  // The observer sees our own output again; names left in Chinese must not send it through a second pass.
+  CACHE.set(v, v);
   return v;
 }
 
@@ -313,7 +449,19 @@ export function viText(raw) {
     }
   }
 
-  // 3. Pattern rules
+  const sentences = translateSentences(body);
+  if (sentences !== null) return cacheSet(raw, leading + prefix + sentences + trailing);
+
+  // Independent lines (tooltips, calendar summaries): one untranslatable line must not hold back the others.
+  if (body.includes('\n')) {
+    const lines = body.split('\n').map((line) => viText(line));
+    return cacheSet(raw, leading + prefix + lines.join('\n') + trailing);
+  }
+
+  // 3. Specific sentence templates win over the looser hand-written patterns below
+  const specific = applyTemplates(body, 4);
+  if (specific !== null) return cacheSet(raw, leading + prefix + specific + trailing);
+
   for (const [re, rep] of PATTERN_RULES) {
     if (re.test(body)) {
       const replaced = typeof rep === 'function' ? body.replace(re, rep) : body.replace(re, rep);
@@ -323,11 +471,15 @@ export function viText(raw) {
     }
   }
 
+  // 3b. Remaining short templates
+  const templated = applyTemplates(body);
+  if (templated !== null) return cacheSet(raw, leading + prefix + templated + trailing);
+
   // 4. Compound separator split (·, ／, /, 、, ｜, |) for short UI tags/badges/labels
   if (body.length <= 120 && /[·／/、｜|；;：:]/.test(body)) {
     const parts = body.split(/(\s*[·／/、｜|；;：:]\s*)/);
     let changed = false;
-    const mapped = parts.map((seg, i) => {
+    let mapped = parts.map((seg, i) => {
       if (i % 2 === 1) return seg;
       const t = seg.trim();
       if (!t || !CJK_RE.test(t)) return seg;
@@ -346,12 +498,27 @@ export function viText(raw) {
           }
         }
       }
+      const composed = applyTemplates(t) ?? translateByPhrases(t);
+      if (composed !== null) {
+        changed = true;
+        return seg.replace(t, () => composed);
+      }
       return seg;
     });
+    if (mapped.some((seg) => CJK_RE.test(seg))) {
+      const whole = translateByPhrases(body);
+      if (whole !== null) {
+        mapped = [whole];
+        changed = true;
+      }
+    }
     if (changed) {
       return cacheSet(raw, leading + prefix + mapped.join('') + trailing);
     }
   }
+
+  const phrased = translateByPhrases(body);
+  if (phrased !== null) return cacheSet(raw, leading + prefix + phrased + trailing);
 
   // 5. Hybrid race expression e.g. "[血族]精灵25%x人类75%" or "兽耳族-狐"
   if (body.length <= 80 && (body.includes('%') || body.includes('[') || body.includes('-'))) {
@@ -364,6 +531,11 @@ export function viText(raw) {
         if (!CJK_RE.test(out)) break;
       }
     }
+    out = out.replace(/-([一-鿿]{1,3})(?=$|[\d%\]x×])/g, (whole, kind) => {
+      const vi = KIND_NAMES_VI[kind];
+      if (vi) changed = true;
+      return vi ? ` - ${vi}` : whole;
+    });
     if (changed) {
       return cacheSet(raw, leading + prefix + out + trailing);
     }
@@ -383,6 +555,10 @@ function isSkippedElement(el) {
   return false;
 }
 
+function isFormField(el) {
+  return (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && !el.classList?.contains('bs-bt-no-i18n');
+}
+
 function translateNodeTree(root) {
   if (!root) return;
   if (root.nodeType === 3) {
@@ -396,7 +572,9 @@ function translateNodeTree(root) {
     return;
   }
   if (root.nodeType !== 1) return;
-  if (isSkippedElement(root)) return;
+  // Form fields keep their value, but the placeholder and tooltip around it are interface text.
+  const skipped = isSkippedElement(root);
+  if (skipped && !isFormField(root)) return;
 
   for (const attr of TRANSLATABLE_ATTRS) {
     const val = root.getAttribute?.(attr);
@@ -406,6 +584,7 @@ function translateNodeTree(root) {
     }
   }
 
+  if (skipped) return;
   for (let child = root.firstChild; child; child = child.nextSibling) {
     translateNodeTree(child);
   }
@@ -455,7 +634,7 @@ export function installViLocalization() {
         }
       } else if (m.type === 'attributes') {
         const target = m.target;
-        if (target?.nodeType === 1 && !isSkippedElement(target) && target.closest?.(UI_SELECTOR)) {
+        if (target?.nodeType === 1 && (!isSkippedElement(target) || isFormField(target)) && target.closest?.(UI_SELECTOR)) {
           const val = target.getAttribute(m.attributeName);
           if (val && CJK_RE.test(val)) {
             const next = viText(val);

@@ -10277,3 +10277,32 @@
   gap: 4px;
   margin-bottom: 3px;
 }
+
+/* Bản Việt hóa: nhãn tiếng Việt dài hơn nhãn gốc hai chữ, cho phép xuống dòng để các tab không đè lên nhau */
+#bs-biotracker-settings .bs-bt-track-tab,
+#bs-biotracker-settings #bs-bt-register-tabs .bs-bt-track-tab {
+  padding-inline: 2px;
+  white-space: normal;
+}
+
+#bs-biotracker-settings .bs-bt-catalog-options {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+#bs-biotracker-settings .bs-bt-catalog-options label,
+#bs-biotracker-settings .bs-bt-drug-row__summary small {
+  white-space: normal;
+}
+
+#bs-biotracker-settings .bs-bt-track-lineage-row {
+  flex-wrap: wrap;
+}
+
+#bs-biotracker-settings .bs-bt-track-lineage-row > .bs-bt-track-meta-label {
+  flex-shrink: 1;
+  white-space: normal;
+}
+
+#bs-biotracker-settings .bs-bt-track-lineage-row > .bs-bt-lineage-open {
+  flex: 0 0 auto;
+}
