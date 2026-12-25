@@ -1,0 +1,1856 @@
+<div id="bs-biotracker-settings" class="bs-bt-device theme-retro" data-view="home">
+  <div class="bs-bt-hardware-detail bs-bt-metal-corner bs-bt-corner-tl"></div>
+  <div class="bs-bt-hardware-detail bs-bt-metal-corner bs-bt-corner-tr"></div>
+  <div class="bs-bt-hardware-detail bs-bt-screw bs-bt-screw-tl"></div>
+  <div class="bs-bt-hardware-detail bs-bt-screw bs-bt-screw-tr"></div>
+  <div class="bs-bt-hardware-detail bs-bt-screw bs-bt-screw-bl"></div>
+  <div class="bs-bt-hardware-detail bs-bt-screw bs-bt-screw-br"></div>
+
+  <div class="bs-bt-brand" id="bs-bt-brand">Bastneth</div>
+
+  <div class="bs-bt-screen-shell">
+    <div class="bs-bt-screen" id="bs-bt-screen">
+      <div class="bs-bt-screen-header">
+        <span id="bs-bt-time">--:--</span>
+        <span id="bs-bt-title">HOME</span>
+        <div class="bs-bt-header-actions">
+          <button class="bs-bt-help-button" type="button" data-nav-view="help" title="Hướng dẫn sử dụng" aria-label="Mở hướng dẫn sử dụng">?</button>
+          <!-- 讯号格（1.5.4）：SYSTEM 的入口，同时显示连线状态；id 沿用原本底部的齿轮键 -->
+          <button id="bs-bt-system-button" class="bs-bt-signal-button" type="button" data-signal="unknown" title="SYSTEM" aria-label="SYSTEM">
+            <svg viewBox="0 0 20 14" aria-hidden="true">
+              <rect class="bs-bt-signal-bar" x="1" y="10" width="3" height="3" rx="0.6"></rect>
+              <rect class="bs-bt-signal-bar" x="6" y="7" width="3" height="6" rx="0.6"></rect>
+              <rect class="bs-bt-signal-bar" x="11" y="4" width="3" height="9" rx="0.6"></rect>
+              <rect class="bs-bt-signal-bar" x="16" y="1" width="3" height="12" rx="0.6"></rect>
+              <path class="bs-bt-signal-cross" d="M12 2 L19 9 M19 2 L12 9"></path>
+            </svg>
+          </button>
+          <span id="bs-bt-status-icons" class="bs-bt-status-icons" aria-label="battery status" tabindex="0">
+          <svg class="bs-bt-battery-icon" viewBox="0 0 30 14" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <rect x="1" y="1" width="24" height="12" rx="2" stroke="currentColor" stroke-width="2"></rect>
+            <rect id="bs-bt-battery-fill" x="4" y="4" width="18" height="6" rx="1" fill="currentColor"></rect>
+            <rect x="26" y="4" width="3" height="6" rx="1" fill="currentColor"></rect>
+          </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="bs-bt-screen-content" id="bs-bt-viewport">
+        <section id="bs-bt-view-home" class="bs-bt-view is-active" data-view="home">
+          <div class="bs-bt-panel">
+            <div class="bs-bt-menu-grid">
+              <button class="bs-bt-home-tile" type="button" data-nav-view="tracker-preset">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--preset" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Preset</span>
+              </button>
+              <button class="bs-bt-home-tile" type="button" data-nav-view="worldbook-filter">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--filter" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Loại trừ</span>
+              </button>
+              <button class="bs-bt-home-tile" type="button" data-nav-view="register">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--register" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Đăng ký</span>
+              </button>
+              <button class="bs-bt-home-tile" type="button" data-nav-view="skill-catalog">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--skill" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Kỹ năng</span>
+              </button>
+              <button class="bs-bt-home-tile" type="button" data-nav-view="track-list">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--track" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Theo dõi</span>
+              </button>
+              <button class="bs-bt-home-tile" type="button" data-nav-view="wardrobe">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--wardrobe" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Tủ đồ</span>
+              </button>
+              <button class="bs-bt-home-tile" type="button" data-nav-view="story-calendar">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--calendar" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Lịch</span>
+              </button>
+              <button class="bs-bt-home-tile" type="button" data-nav-view="race-encyclopedia">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--dna" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Bách khoa</span>
+              </button>
+              <button class="bs-bt-home-tile" type="button" data-nav-view="theme">
+                <span class="bs-bt-home-tile__icon bs-bt-home-tile__icon--theme" aria-hidden="true"></span>
+                <span class="bs-bt-home-tile__label">Giao diện</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-help" class="bs-bt-view bs-bt-help" data-view="help">
+          <div class="bs-bt-panel">
+            <h2>Hướng dẫn sử dụng</h2>
+            <p>BS BioTracker lưu trạng thái cho các nhân vật đã đăng ký và tự động cập nhật theo diễn biến hội thoại. Lần đầu sử dụng chỉ cần làm theo thứ tự bên dưới.</p>
+            <p>Muốn hiểu đầy đủ trạng thái và cơ chế sinh lý, xem tại <a href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/README.md" target="_blank" rel="noopener noreferrer">Tài liệu cơ chế docs/mechanics</a>。</p>
+
+            <details>
+              <summary>Thiết lập lần đầu</summary>
+              <ol>
+                <li>Bấm biểu tượng cột sóng góc trên bên phải thiết bị để vào SYSTEM, điền API Base URL, API Key và tên mô hình, rồi chọn Định dạng API tương ứng.</li>
+                <li>Có thể bấm「Kết nối & tải mô hình」để chọn; nếu dịch vụ không trả về danh sách, hãy điền thẳng tên mô hình.</li>
+                <li>Đánh dấu「Bật theo dõi trạng thái sinh lý bất đồng bộ」, bấm「Lưu cài đặt」. Mô hình cần xuất kết quả có cấu trúc ổn định.</li>
+              </ol>
+            </details>
+
+            <details>
+              <summary>Đăng ký & Lần theo dõi đầu tiên</summary>
+              <ol>
+                <li>Về trang chủ mở「Đăng ký」, điền tên nhân vật và chủng tộc; có thể bổ sung thiết lập ở thẻ「Đăng ký」rồi tiến hành đăng ký.</li>
+                <li>Nếu muốn xây dựng tâm lý sinh sản riêng cho nhân vật trước, hãy chạy Suy diễn sinh sản ở thẻ「Suy diễn」; đăng ký trực tiếp cũng được.</li>
+                <li>Mở「Theo dõi」, bấm「Phân tích hội thoại hiện tại ngay」để thử một lần. Xong thì chọn nhân vật để xem kết quả.</li>
+              </ol>
+            </details>
+
+            <details>
+              <summary>Xem hằng ngày & Đẩy thời gian</summary>
+              <p>Trang nhân vật trong「Theo dõi」gồm các thẻ: Tổng quan, Mô tả, Thai kỳ, Trải nghiệm và Tâm trạng. Theo dõi bất đồng bộ sẽ phân tích hội thoại mới theo điều kiện cài đặt ở SYSTEM, hoặc bạn có thể bấm phân tích thủ công bất cứ lúc nào.</p>
+              <p>Khi cần đẩy thời gian sinh lý tiến tới, vào cuối trang「Lịch」điền Năm, Tháng, Tuần, Ngày, Giờ, Phút rồi bấm Đẩy thời gian toàn bộ nhân vật. Hãy kiểm tra kỹ khoảng thời gian trước khi thực hiện.</p>
+            </details>
+
+            <details>
+              <summary>Lối vào khác</summary>
+              <ul>
+                <li>「Preset」quản lý preset dùng cho bộ theo dõi;「Loại trừ」kiểm soát các mục Worldbook gửi cho bộ theo dõi.</li>
+                <li>「Kỹ năng」quản lý đồ giám kỹ năng;「Tủ đồ」quản lý y phục và trang phục đang mặc của nhân vật, đồng thời cho phép mô hình tự phối đồ. Cả hai đều có thể tắt hẳn ở trang Hệ thống; khi tắt sẽ ẩn lối vào và LLM cũng không thấy công cụ liên quan.</li>
+                <li>「Lịch」xem chu kỳ và thai kỳ của từng nhân vật (phần sau là dự đoán), cuối trang có thể đẩy nhanh thời gian toàn bộ nhân vật; Biến đầy đủ (trạng thái, lịch sử và công cụ gỡ lỗi) vào từ mục「Biến」của nhân vật ở trang Theo dõi;「Bách khoa」cung cấp tư liệu chủng tộc và máy tính;「Giao diện」điều chỉnh chủ đề hiển thị.</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>Câu hỏi thường gặp</summary>
+              <ul>
+                <li>Không lấy được danh sách mô hình: vào SYSTEM điền tay tên mô hình, đồng thời kiểm tra lại Định dạng API và Base URL.</li>
+                <li>Đăng ký hoặc theo dõi thất bại: kiểm tra API có hoạt động và mô hình có xuất được kết quả có cấu trúc không, rồi xem Lần gọi công cụ mới nhất trong「Theo dõi」.</li>
+                <li>Nâng cấp từ bản 0.x: v1.0.0 không chuyển đổi dữ liệu lưu cũ, vui lòng mở cuộc trò chuyện mới.</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-skill-catalog" class="bs-bt-view" data-view="skill-catalog">
+          <div class="bs-bt-panel">
+            <div id="bs-bt-skill-catalog-overview">
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-card-skills-import" class="menu_button" type="button" hidden>Nhập từ thẻ nhân vật</button>
+                <button id="bs-bt-card-skills-save" class="menu_button" type="button" hidden>Lưu vào thẻ nhân vật</button>
+                <button id="bs-bt-card-skills-remove" class="menu_button" type="button" hidden>Xóa hạt giống kỹ năng của thẻ</button>
+              </div>
+              <div class="settings_section">
+                <div class="bs-bt-section-title">Prompt chuẩn kỹ năng <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/wardrobe-and-skills.md#技能目錄角色技能與天賦" target="_blank" rel="noopener noreferrer" title="Giải thích chuẩn kỹ năng" aria-label="Giải thích chuẩn kỹ năng">?</a></div>
+                <textarea id="bs-bt-skill-baseline-prompt" class="text_pole bs-bt-textarea bs-bt-compact-textarea" rows="3" maxlength="4000" placeholder="Ví dụ: hội thoại này chỉ theo dõi kỹ năng chiến đấu, sinh tồn, thám hiểm, giao thiệp và chuyên môn trong phiêu lưu chính thống; không tạo hoặc nâng kỹ năng điều giáo, tình dục hay khai phá bộ vị."></textarea>
+                <button id="bs-bt-skill-baseline-save" class="menu_button" type="button">Lưu chuẩn kỹ năng</button>
+                <div id="bs-bt-skill-baseline-status" class="bs-bt-inline-status"></div>
+              </div>
+
+              <hr class="sysHR" />
+
+              <div class="settings_section">
+                <div class="bs-bt-section-title">Kỹ năng preset tùy chọn <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/wardrobe-and-skills.md#技能目錄角色技能與天賦" target="_blank" rel="noopener noreferrer" title="Giải thích kỹ năng Preset" aria-label="Giải thích kỹ năng Preset">?</a></div>
+                <div class="bs-bt-skill-preset-grid">
+                  <article class="bs-bt-skill-card">
+                    <div class="bs-bt-skill-card__title">Khai phá bộ vị (8)</div>
+                    <div class="bs-bt-skill-card__description">Khoang miệng, ngực, âm hộ, tử cung, dương vật, bìu, hậu đình, niệu đạo (âm hộ & tử cung cần có tử cung; dương vật & bìu cần có dương vật; Futanari luyện được cả hai)</div>
+                    <button id="bs-bt-skill-preset-development" class="menu_button" type="button">Nhập Khai phá bộ vị</button>
+                  </article>
+                  <article class="bs-bt-skill-card">
+                    <div class="bs-bt-skill-card__title">Hành vi & Khuynh hướng (9)</div>
+                    <div class="bs-bt-skill-card__description">Dạo đầu, hầu hạ, tự sướng, lộ liễu, trói buộc, khuynh hướng M/S, đồ chơi tình thú, hành vi nhiều người (dùng chung hai phía)</div>
+                    <button id="bs-bt-skill-preset-behavior" class="menu_button" type="button">Nhập Hành vi & Khuynh hướng</button>
+                  </article>
+                </div>
+              </div>
+
+              <hr class="sysHR" />
+
+              <div id="bs-bt-skill-catalog-list" class="bs-bt-skill-catalog-list"></div>
+
+              <hr class="sysHR" />
+
+              <div class="settings_section bs-bt-skill-definition-form">
+                <div class="bs-bt-section-title">Thêm kỹ năng</div>
+                <label for="bs-bt-skill-definition-name">Tên kỹ năng</label>
+                <input id="bs-bt-skill-definition-name" class="text_pole" type="text" placeholder="Ví dụ: NTR" />
+                <label for="bs-bt-skill-definition-description">Mô tả định nghĩa</label>
+                <textarea id="bs-bt-skill-definition-description" class="text_pole bs-bt-textarea bs-bt-compact-textarea" rows="2" placeholder="Kỹ năng mới phải có định nghĩa rõ ràng và ổn định."></textarea>
+                <button id="bs-bt-skill-definition-add" class="menu_button" type="button">Thêm kỹ năng</button>
+              </div>
+
+              <div id="bs-bt-skill-catalog-status" class="bs-bt-inline-status"></div>
+            </div>
+
+            <div id="bs-bt-skill-definition-detail" hidden>
+              <div class="settings_section bs-bt-skill-detail-head">
+                <button id="bs-bt-skill-detail-back" class="menu_button" type="button">Quay lại danh sách kỹ năng</button>
+                <div id="bs-bt-skill-detail-title" class="bs-bt-section-title"></div>
+                <label for="bs-bt-skill-detail-name">Tên kỹ năng</label>
+                <input id="bs-bt-skill-detail-name" class="text_pole" type="text" />
+                <label for="bs-bt-skill-detail-body">Cơ thể áp dụng</label>
+                <select id="bs-bt-skill-detail-body" class="text_pole">
+                  <option value="any">Thông dụng</option>
+                  <option value="womb">Riêng Noãn phương (cần có âm đạo, tử cung)</option>
+                  <option value="sword">Riêng Tinh phương (cần có dương vật)</option>
+                </select>
+                <small>Futanari có thể sở hữu cả hai phía; thiên phú không phân biệt cơ thể.</small>
+                <label for="bs-bt-skill-detail-description">Prompt mô tả kỹ năng <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/wardrobe-and-skills.md#技能目錄角色技能與天賦" target="_blank" rel="noopener noreferrer" title="Giải thích mô tả kỹ năng" aria-label="Giải thích mô tả kỹ năng">?</a></label>
+                <textarea id="bs-bt-skill-detail-description" class="text_pole bs-bt-textarea bs-bt-compact-textarea" rows="3"></textarea>
+                <button id="bs-bt-skill-detail-save" class="menu_button" type="button">Lưu định nghĩa kỹ năng</button>
+                <div id="bs-bt-skill-detail-status" class="bs-bt-inline-status"></div>
+              </div>
+              <div id="bs-bt-skill-detail-characters" class="bs-bt-skill-detail-characters"></div>
+              <div id="bs-bt-character-skill-status" class="bs-bt-inline-status"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-theme" class="bs-bt-view" data-view="theme">
+          <div class="bs-bt-panel">
+            <div class="bs-bt-section-title">Kích thước hiển thị</div>
+            <div class="bs-bt-size-options" id="bs-bt-size-options">
+              <button type="button" class="bs-bt-size-option" data-device-size-option="phone">Điện thoại</button>
+              <button type="button" class="bs-bt-size-option" data-device-size-option="tablet">Máy tính bảng</button>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="bs-bt-section-title">Cỡ chữ</div>
+            <div class="bs-bt-size-options" id="bs-bt-font-size-options">
+              <button type="button" class="bs-bt-size-option" data-font-size-option="compact">Nhỏ</button>
+              <button type="button" class="bs-bt-size-option" data-font-size-option="standard">Tiêu chuẩn</button>
+              <button type="button" class="bs-bt-size-option" data-font-size-option="large">Lớn</button>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="bs-bt-section-title">Quả cầu nổi</div>
+            <div class="bs-bt-size-options" id="bs-bt-sphere-size-options">
+              <button type="button" class="bs-bt-size-option" data-sphere-size-option="small">Nhỏ</button>
+              <button type="button" class="bs-bt-size-option" data-sphere-size-option="standard">Tiêu chuẩn</button>
+              <button type="button" class="bs-bt-size-option" data-sphere-size-option="large">Lớn</button>
+            </div>
+            <div class="bs-bt-setting-toggle-row">
+              <input id="bs-bt-sphere-always" type="checkbox" />
+              <label for="bs-bt-sphere-always" title="Khi tắt, cần mở bảng một lần từ menu đũa phép thì quả cầu nổi mới hiện ra">Thường trú (hiện ngay khi vào SillyTavern)</label>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="bs-bt-section-title">Phong cách chủ đề</div>
+            <div class="bs-bt-theme-list" id="bs-bt-theme-list">
+              <button type="button" class="bs-bt-theme-option" data-theme-option="retro">1. Mô phỏng</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="cultivation">2. Tu tiên</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="fantasy">3. Kỳ huyễn</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="cyber-egypt">4. Cyberpunk</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="wasteland">5. Hậu tận thế</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="sakura">6. Hoa anh đào</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="holo">7. Toàn ảnh</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="gothic">8. Gothic</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="steampunk">9. Hơi nước</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="eldritch">10. Cthulhu</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="ink">11. Thủy mặc</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="constructivism">12. Kiến trúc</button>
+              <button type="button" class="bs-bt-theme-option" data-theme-option="iphone">13. Phong cách Apple</button>
+            </div>
+
+            <div id="bs-bt-backlight-panel" class="bs-bt-backlight-panel" hidden>
+              <hr class="sysHR" />
+              <div id="bs-bt-backlight-title" class="bs-bt-section-title">Đèn nền</div>
+              <div class="bs-bt-size-options">
+                <button type="button" class="bs-bt-size-option" data-backlight-option="green">Lục</button>
+                <button type="button" class="bs-bt-size-option" data-backlight-option="blue">Lam</button>
+                <button type="button" class="bs-bt-size-option" data-backlight-option="amber">Hổ phách</button>
+                <button type="button" class="bs-bt-size-option" data-backlight-option="white">Trắng</button>
+              </div>
+            </div>
+
+            <div id="bs-bt-iphone-panel" class="bs-bt-iphone-panel" hidden>
+              <hr class="sysHR" />
+              <div class="bs-bt-section-title">Ngoại hình</div>
+              <div class="bs-bt-size-options">
+                <button type="button" class="bs-bt-size-option" data-iphone-base-option="light">Sáng</button>
+                <button type="button" class="bs-bt-size-option" data-iphone-base-option="dark">Tối</button>
+              </div>
+
+              <div class="bs-bt-section-title">Màu nhấn</div>
+              <div class="bs-bt-accent-row">
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-accent-option="#0a84ff" style="--swatch:#0a84ff" title="Lam"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-accent-option="#30d158" style="--swatch:#30d158" title="Lục"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-accent-option="#ff375f" style="--swatch:#ff375f" title="Đỏ"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-accent-option="#ff9f0a" style="--swatch:#ff9f0a" title="Cam"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-accent-option="#bf5af2" style="--swatch:#bf5af2" title="Tím"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-accent-option="#64d2ff" style="--swatch:#64d2ff" title="Thanh"></button>
+                <input type="color" id="bs-bt-iphone-accent" class="bs-bt-accent-picker" title="Tự chọn màu" />
+              </div>
+
+              <div class="bs-bt-section-title">Màu thân máy</div>
+              <div class="bs-bt-accent-row">
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-case-option="#c8c2b8" style="--swatch:#c8c2b8" title="Titan nguyên bản"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-case-option="#5a6a7d" style="--swatch:#5a6a7d" title="Titan xanh"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-case-option="#e5e3df" style="--swatch:#e5e3df" title="Titan trắng"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-case-option="#3a3a3c" style="--swatch:#3a3a3c" title="Titan đen"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-case-option="#b8a894" style="--swatch:#b8a894" title="Titan sa mạc"></button>
+                <button type="button" class="bs-bt-accent-swatch" data-iphone-case-option="#d6bd97" style="--swatch:#d6bd97" title="Vàng"></button>
+                <input type="color" id="bs-bt-iphone-case" class="bs-bt-accent-picker" title="Tự chọn màu thân máy" />
+              </div>
+
+              <div class="bs-bt-section-title">Phông chữ</div>
+              <select id="bs-bt-iphone-font" class="text_pole">
+                <option value="system">Hệ thống (San Francisco / PingFang)</option>
+                <option value="rounded">Chữ bo tròn (Rounded)</option>
+                <option value="serif">Có chân (Noto Serif)</option>
+                <option value="mono">Đơn cách (Mono)</option>
+                <option value="hand">Viết tay (LXGW WenKai)</option>
+              </select>
+              <small class="bs-bt-inline-status" style="display:block;margin-top:6px;opacity:0.75;">Chỉ áp dụng cho giao diện「Phong cách Apple」; màu sắc và phông chữ của 12 chủ đề còn lại thuộc thiết kế riêng, không bị ảnh hưởng ở đây.</small>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-system" class="bs-bt-view" data-view="system">
+          <div class="bs-bt-panel">
+            <div class="settings_section">
+              <div class="bs-bt-setting-toggle-row">
+                <input type="checkbox" id="bs-bt-enabled" />
+                <label for="bs-bt-enabled">Bật BioTracker</label>
+              </div>
+              <small>Công tắc tổng. Khi tắt sẽ không chèn trạng thái và không theo dõi (kể cả phân tích thủ công), dữ liệu cũ vẫn giữ. Nếu chỉ muốn dừng tự động phân tích, hãy tắt「Tự động theo dõi sau khi AI phản hồi」ở trang Theo dõi.</small>
+            </div>
+
+            <details class="bs-bt-drawer">
+              <summary>Kết nối API & Mô hình</summary>
+              <div class="bs-bt-drawer__body">
+                <div class="settings_section">
+                  <label for="bs-bt-api-profile-select">Nhóm cấu hình kết nối <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#連接設定" target="_blank" rel="noopener noreferrer" title="Giải thích nhóm cấu hình kết nối" aria-label="Giải thích nhóm cấu hình kết nối">?</a></label>
+                  <select id="bs-bt-api-profile-select" class="text_pole">
+                    <option value="">Chưa lưu nhóm cấu hình</option>
+                  </select>
+                  <div class="bs-bt-api-profile-row">
+                    <input id="bs-bt-api-profile-name" class="text_pole" type="text" maxlength="40" placeholder="Tên nhóm cấu hình" />
+                    <button id="bs-bt-api-profile-save" class="menu_button" type="button">Lưu</button>
+                    <button id="bs-bt-api-profile-delete" class="menu_button" type="button">Xóa</button>
+                  </div>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-api-url">API Base URL</label>
+                  <input id="bs-bt-api-url" class="text_pole" type="text" placeholder="https://api.example.com/v1 (Google AI Studio có thể để trống)" />
+                  <small id="bs-bt-api-endpoint-preview" class="bs-bt-inline-status" style="display:block;margin-top:4px;opacity:0.85;">Xem trước Endpoint:<code id="bs-bt-api-endpoint-preview-code">—</code></small>
+                  <small style="display:block;margin-top:4px;opacity:0.75;">Khi chọn「Google AI Studio」, để trống sẽ dùng máy chủ chính thức, điền máy chủ proxy sẽ đi qua proxy; URL đã sẵn có <code>/v1</code> hoặc <code>/v1beta</code> cũng được nhận diện.</small>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-api-format">Định dạng API</label>
+                  <select id="bs-bt-api-format" class="text_pole">
+                    <option value="openai_compat">Thông dụng (tương thích OpenAI) /chat/completions</option>
+                    <option value="openai_responses">Tùy chỉnh (tương thích OpenAI Responses) /responses</option>
+                    <option value="claude_messages">Tùy chỉnh (tương thích Claude Messages) /messages</option>
+                    <option value="gemini_interactions">Tùy chỉnh (tương thích Gemini Interactions) /interactions</option>
+                    <option value="gemini_generate_content">Google AI Studio (Gemini gốc) /v1beta/models/{model}:generateContent</option>
+                    <option value="follow_host">Theo cài đặt SillyTavern</option>
+                  </select>
+                  <div class="bs-bt-setting-toggle-row" style="margin-top:6px;">
+                    <input type="checkbox" id="bs-bt-host-fallback" />
+                    <label for="bs-bt-host-fallback">Chuyển sang dùng kết nối của SillyTavern khi kết nối chính thất bại</label>
+                  </div>
+                  <small style="display:block;margin-top:2px;opacity:0.75;">Mặc định tắt. Khi kết nối chính thất bại hoàn toàn, sẽ mượn mô hình đang dùng ở chat chính của SillyTavern chạy lại một lần; sẽ tiêu tốn hạn mức bên đó mà không hỏi trước, bật khi cần.</small>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-api-key">API Key</label>
+                  <input id="bs-bt-api-key" class="text_pole" type="password" placeholder="sk-... hoặc mã AIza... của Google" />
+                </div>
+
+                <div class="settings_section flex-container gap8 bs-bt-connect-row">
+                  <button id="bs-bt-connect" class="menu_button" type="button">Kết nối & tải mô hình</button>
+                  <div id="bs-bt-connect-status" class="bs-bt-connect-status">Chưa kết nối</div>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-model-list">Danh sách mô hình</label>
+                  <select id="bs-bt-model-list" class="text_pole">
+                    <option value="">Vui lòng kết nối và tải danh sách mô hình trước</option>
+                  </select>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-model">Tên mô hình</label>
+                  <input id="bs-bt-model" class="text_pole" type="text" placeholder="gpt-4.1-mini" />
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-temperature-mode">Nhiệt độ (Temperature) <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#溫度與思考強度" target="_blank" rel="noopener noreferrer" title="Giải thích nhiệt độ" aria-label="Giải thích nhiệt độ">?</a></label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <select id="bs-bt-temperature-mode" class="text_pole">
+                      <option value="legacy">Giữ hành vi cũ</option>
+                      <option value="omit">Không truyền tham số</option>
+                      <option value="manual">Chỉ định thủ công</option>
+                    </select>
+                    <input id="bs-bt-temperature" class="text_pole" type="number" min="0" max="2" step="0.1" placeholder="default" />
+                  </div>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-reasoning-effort">Cường độ suy luận <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#溫度與思考強度" target="_blank" rel="noopener noreferrer" title="Giải thích cường độ suy luận" aria-label="Giải thích cường độ suy luận">?</a></label>
+                  <select id="bs-bt-reasoning-effort" class="text_pole">
+                    <option value="minimal">Minimal</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="xhigh">XHigh</option>
+                    <option value="ultra">Ultra</option>
+                    <option value="max">Max</option>
+                    <option value="auto">Auto (Tự động)</option>
+                  </select>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-reply-format">Định dạng phản hồi <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#回覆格式" target="_blank" rel="noopener noreferrer" title="Tool Calling hữu ích với các mô hình mới; các trạm công ích cấm mục đích code vui lòng không chọn Tool Calling" aria-label="Giải thích định dạng phản hồi">?</a></label>
+                  <select id="bs-bt-reply-format" class="text_pole">
+                    <option value="plain">Tin nhắn hội thoại gốc</option>
+                    <option value="formatted">Xuất có cấu trúc</option>
+                    <option value="tools">Tool Calling lùi về tin nhắn gốc</option>
+                    <option value="tools_formatted">Tool Calling lùi về xuất có cấu trúc</option>
+                  </select>
+                </div>
+
+                <details class="bs-bt-drawer bs-bt-drawer--nested bs-bt-decision-api">
+                  <summary>API mô hình phán đoán (tùy chọn)</summary>
+                  <div class="bs-bt-drawer__body">
+                    <small>Chỉ trả lời lựa chọn định sẵn kèm xác suất, không sinh văn bản nên rất rẻ. Định dạng API là /v1/systemone, khác với API chat bên trên nên cần điền riêng. Hiện dùng cho「Phán đoán theo dõi lại sau khi sửa」.</small>
+                    <div id="bs-bt-decision-api-status" class="bs-bt-inline-status" hidden></div>
+                    <label for="bs-bt-edit-gate-url">Địa chỉ API phán đoán</label>
+                    <input id="bs-bt-edit-gate-url" class="text_pole" type="text" placeholder="https://example.com/v1/systemone" />
+                    <small>Điền URL đầy đủ và phải cho phép trình duyệt truy cập trực tiếp (CORS).</small>
+                    <label for="bs-bt-edit-gate-key">API Key</label>
+                    <input id="bs-bt-edit-gate-key" class="text_pole" type="password" placeholder="sk-..." />
+                    <label for="bs-bt-edit-gate-model">Tên mô hình</label>
+                    <input id="bs-bt-edit-gate-model" class="text_pole" type="text" placeholder="Tên mô hình phán đoán" />
+                    <div class="bs-bt-action-row">
+                      <button id="bs-bt-edit-gate-test" class="menu_button" type="button">Thử API phán đoán</button>
+                    </div>
+                    <small>Gửi thử một đoạn sửa mẫu (đổi「bắn vào trong」thành「bắn lên bụng dưới」) để kiểm tra API có hoạt động và nhận biết cần theo dõi lại hay không.</small>
+                    <div id="bs-bt-edit-gate-test-status" class="bs-bt-inline-status"></div>
+                  </div>
+                </details>
+              </div>
+            </details>
+
+            <details class="bs-bt-drawer">
+              <summary>Nhịp theo dõi & Ngữ cảnh</summary>
+              <div class="bs-bt-drawer__body">
+                <div class="settings_section">
+                  <label for="bs-bt-mainflow-copy-char-limit">Giới hạn ký tự sao chép tuyến chính</label>
+                  <input id="bs-bt-mainflow-copy-char-limit" class="text_pole" type="number" min="0" step="10000" />
+                  <small>Ở「Chế độ chính tuyến」, bộ theo dõi sẽ sao chép ngữ cảnh tuyến chính; nếu vượt quá giới hạn ký tự này sẽ bỏ bớt tin nhắn cũ trước, rồi mới cắt bớt tin nhắn hệ thống. Đăng ký nhân vật cũng chịu giới hạn này: lược bỏ hội thoại cũ trước, sau đó bỏ dần mục Worldbook từ cuối. 0 là không giới hạn, lưu theo nhóm cấu hình API.</small>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-poll-ms">Chu kỳ thăm dò (mili-giây)</label>
+                  <input id="bs-bt-poll-ms" class="text_pole" type="number" min="800" step="100" />
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-auto-track-every">Chu kỳ theo dõi (tự động theo dõi mỗi N phản hồi AI)</label>
+                  <input id="bs-bt-auto-track-every" class="text_pole" type="number" min="1" max="20" step="1" />
+                  <small>Đủ số phản hồi AI mới này mới theo dõi một lần, vẫn phân tích từng tầng và số lượt gọi không đổi. Mặc định 1: cập nhật sau mỗi phản hồi.「Phân tích hội thoại hiện tại ngay」không bị giới hạn.</small>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-api-timeout-sec">Thời gian chờ yêu cầu (giây, 0 = không giới hạn)</label>
+                  <input id="bs-bt-api-timeout-sec" class="text_pole" type="number" min="0" max="1800" step="10" />
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-context-size">Số tin nhắn gần nhất gửi đi phân tích</label>
+                  <input id="bs-bt-context-size" class="text_pole" type="number" min="2" step="1" />
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-tracker-token-budget">Ngân sách pin chèn vào tuyến chính (mặc định 8192 token, chỉ hiển thị) <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#追蹤節奏" target="_blank" rel="noopener noreferrer" title="Giải thích ngân sách chú ý" aria-label="Giải thích ngân sách chú ý">?</a></label>
+                  <input id="bs-bt-tracker-token-budget" class="text_pole" type="number" min="500" max="100000" step="1" placeholder="8192" />
+                </div>
+
+                <div class="settings_section">
+                  <button id="bs-bt-open-api-log" class="menu_button" type="button">Nhật ký API</button>
+                  <small>Yêu cầu và phản hồi gốc của 20 lần gọi API gần nhất; khi theo dõi hoặc đăng ký gặp lỗi có thể xem mô hình trả về gì hoặc xuất gửi tác giả. Chỉ lưu tạm trên thẻ này, tải lại trang sẽ xóa sạch.</small>
+                </div>
+              </div>
+            </details>
+
+            <details class="bs-bt-drawer">
+              <summary>Đạo diễn & Thể hiện trần thuật</summary>
+              <div class="bs-bt-drawer__body">
+                <div class="settings_section">
+                  <label for="bs-bt-narrative-perspective">Góc nhìn trần thuật <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#敘事視角" target="_blank" rel="noopener noreferrer" title="Giải thích góc nhìn trần thuật" aria-label="Giải thích góc nhìn trần thuật">?</a></label>
+                  <select id="bs-bt-narrative-perspective" class="text_pole">
+                    <option value="gm">GM Toàn tri (Mặc định)</option>
+                    <option value="character">Góc nhìn nhân vật (chủ quan, tránh lộ trước)</option>
+                  </select>
+                  <small>Độc lập với mật độ miêu tả sinh lý. GM Toàn tri gửi trạng thái khách quan và phân tách rạch ròi giữa nhận thức riêng tư, lời công khai, hiểu biết của người khác và sự thật GM; Góc nhìn nhân vật chỉ gửi nhận thức chủ quan, manh mối cảm nhận được và thông tin công khai để tránh lộ trước thai thật/giả, số thai ẩn hay cha ruột.</small>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-narrative-density">Mật độ miêu tả sinh lý</label>
+                  <select id="bs-bt-narrative-density" class="text_pole">
+                    <option value="story">Ưu tiên cốt truyện</option>
+                    <option value="balanced">Cân bằng (Mặc định)</option>
+                    <option value="immersive">Nhập tâm</option>
+                  </select>
+                  <small>Chỉ chỉnh việc có đưa nhu cầu vào cốt truyện hay không, không đổi tốc độ tích lũy. Ưu tiên cốt truyện / Cân bằng: ăn uống vệ sinh thường ngày tự xử lý ngoài khung hình, chính văn chỉ viết khi nhịn hoặc tới giới hạn; Nhập tâm: viết đủ từng nhu cầu.</small>
+                </div>
+
+                <div class="settings_section">
+                  <label for="bs-bt-narrative-style">Văn phong đạo diễn</label>
+                  <textarea id="bs-bt-narrative-style" class="text_pole bs-bt-textarea" rows="3" maxlength="500" placeholder="Chỉ định hướng cách viết gợi ý sinh lý, không quyết định có viết hay không. Ví dụ: miêu tả ướt át trực diện, nhấn mạnh mùi hương và xúc giác; hoặc chỉ gợi ý bóng gió, không gọi tên cơ quan. Để trống nếu không thêm."></textarea>
+                  <small>Gửi kèm gợi ý sinh lý của tầng hiện tại vào tuyến chính; tầng đó không có gợi ý thì không gửi. Các quy định bắt buộc của hệ thống vẫn được ưu tiên.</small>
+                </div>
+
+                <div class="settings_section">
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-genital-detail" type="checkbox" />
+                    <label for="bs-bt-genital-detail">Chi tiết cơ quan sinh dục</label>
+                  </div>
+                  <small>Mặc định tắt. Khi bật mới có: thẻ âm hộ & màng trinh trong sơ đồ tử cung, gửi bố cục ngoại khẩu & hình dáng Kiếm vào Prompt, hậu môn / song huyệt / 3P và khóa sau khi xuất tinh. Khi tắt, hành vi xâm nhập chỉ tính đường sinh, giao diện và Prompt đều không nhắc dáng vẻ cơ quan sinh dục.</small>
+                </div>
+              </div>
+            </details>
+
+            <details class="bs-bt-drawer">
+              <summary>Công tắc tính năng & giao diện</summary>
+              <div class="bs-bt-drawer__body">
+                <div class="settings_section">
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-womb-animation" type="checkbox" />
+                    <label for="bs-bt-womb-animation">Hoạt ảnh chờ của sơ đồ tử cung</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#功能開關" target="_blank" rel="noopener noreferrer" title="Giải thích hoạt ảnh chờ" aria-label="Giải thích hoạt ảnh chờ">?</a>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-belly-closeup" type="checkbox" />
+                    <label for="bs-bt-belly-closeup">Cận cảnh thân thể mang thai (tranh pixel góc nghiêng)</label>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-couvade-enabled" type="checkbox" />
+                    <label for="bs-bt-couvade-enabled">Phản ứng bạn thai (Couvade)</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#功能開關" target="_blank" rel="noopener noreferrer" title="Giải thích công tắc phản ứng bạn thai" aria-label="Giải thích công tắc phản ứng bạn thai">?</a>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-wardrobe-system-enabled" type="checkbox" />
+                    <label for="bs-bt-wardrobe-system-enabled">Hệ thống trang phục</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#功能開關" target="_blank" rel="noopener noreferrer" title="Giải thích công tắc hệ thống trang phục" aria-label="Giải thích công tắc hệ thống trang phục">?</a>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-pseudo-pregnancy-enabled" type="checkbox" />
+                    <label for="bs-bt-pseudo-pregnancy-enabled" title="Sau khi tắt sẽ không còn tự nhiên kích phát hay cưỡng chế vào giả thai; giả thai hiện có vẫn hết hạn bình thường hoặc kết thúc thủ công.">Phản ứng giả thai</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#功能開關" target="_blank" rel="noopener noreferrer" aria-label="Giải thích công tắc phản ứng giả thai">?</a>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-skill-system-enabled" type="checkbox" />
+                    <label for="bs-bt-skill-system-enabled">Hệ thống kỹ năng</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#功能開關" target="_blank" rel="noopener noreferrer" title="Giải thích công tắc hệ thống kỹ năng" aria-label="Giải thích công tắc hệ thống kỹ năng">?</a>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-luker-multi-agent-manual-only" type="checkbox" />
+                    <label for="bs-bt-luker-multi-agent-manual-only">Chế độ an toàn đa tác tử Luker</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#功能開關" target="_blank" rel="noopener noreferrer" title="Giải thích chế độ an toàn Luker" aria-label="Giải thích chế độ an toàn Luker">?</a>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="bs-bt-drawer">
+              <summary>Giới hạn Prompt nhật ký & ghi chép</summary>
+              <div class="bs-bt-drawer__body">
+                <div class="settings_section">
+                  <label for="bs-bt-diary-recent-limit">Số nhật ký gần nhất của mỗi nhân vật gửi đi phân tích (đặt 0 để tắt hệ thống nhật ký)</label>
+                  <input id="bs-bt-diary-recent-limit" class="text_pole" type="number" min="0" max="20" step="1" />
+                </div>
+                <div id="bs-bt-record-limit-controls" class="bs-bt-reproductive-controls"></div>
+              </div>
+            </details>
+
+            <div class="settings_section flex-container gap8">
+              <button id="bs-bt-save" class="menu_button" type="button">Lưu cài đặt</button>
+            </div>
+
+            <details class="bs-bt-drawer bs-bt-drawer--danger">
+              <summary>Xóa trạng thái theo dõi</summary>
+              <div class="bs-bt-drawer__body">
+                <div class="bs-bt-action-row">
+                  <button id="bs-bt-clear" class="menu_button" type="button">Xóa trạng thái hội thoại hiện tại</button>
+                  <button id="bs-bt-clear-all-chats" class="menu_button" type="button">Xóa sạch trạng thái theo dõi mọi hội thoại</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-tracker-preset" class="bs-bt-view" data-view="tracker-preset">
+          <div class="bs-bt-panel">
+            <div class="settings_section">
+              <label for="bs-bt-tracker-preset-list">Preset riêng cho Tracker</label>
+              <select id="bs-bt-tracker-preset-list" class="text_pole">
+                <option value="__bsbt_no_preset__">Yêu cầu trần (không áp dụng Preset)</option>
+              </select>
+            </div>
+            <div id="bs-bt-prompt-toggles" class="bs-bt-prompt-toggles" style="display:none;"></div>
+            <div class="settings_section bs-bt-action-row">
+              <button id="bs-bt-refresh-presets" class="menu_button" type="button">Làm mới danh sách Preset</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-register" class="bs-bt-view" data-view="register">
+          <div class="bs-bt-panel">
+            <div class="settings_section bs-bt-register-source-section">
+              <label for="bs-bt-register-source">Nguồn đăng ký</label>
+              <select id="bs-bt-register-source" class="text_pole">
+                <option value="">Nhân vật mới</option>
+              </select>
+              <div id="bs-bt-register-source-summary" class="bs-bt-inline-status">Đăng ký nhân vật mới trực tiếp.</div>
+            </div>
+
+            <div class="settings_section bs-bt-library-section">
+              <label for="bs-bt-library-select">Kho nhân vật</label>
+              <select id="bs-bt-library-select" class="text_pole">
+                <option value="">(Kho nhân vật đang trống)</option>
+              </select>
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-library-import" class="menu_button" type="button" title="Đưa cả Noãn phương và Tinh phương của mục này vào hội thoại; phần nào đã trùng tên trong hội thoại sẽ không nhập đè">Đưa vào hội thoại này</button>
+                <button id="bs-bt-library-delete" class="menu_button" type="button">Xóa khỏi kho nhân vật</button>
+              </div>
+              <div id="bs-bt-library-status" class="bs-bt-inline-status">Ở mục「Huyết thống」của Noãn phương hoặc Tinh phương tại trang Theo dõi, bấm「Lưu vào kho nhân vật」để mang sang hội thoại khác không cần đăng ký lại. Chỉ mang tư liệu cơ bản; tiến độ mang thai, kinh nguyệt sẽ tính lại từ đầu ở hội thoại mới.</div>
+            </div>
+
+            <div class="settings_section">
+              <label for="bs-bt-register-name">Tên nhân vật đăng ký</label>
+              <input id="bs-bt-register-name" class="text_pole" type="text" placeholder="Ruby" />
+            </div>
+
+            <div class="settings_section">
+              <label for="bs-bt-register-race">Chủng tộc đăng ký</label>
+              <div class="bs-bt-race-picker-wrap">
+                <div class="bs-bt-race-input-row">
+                  <input id="bs-bt-register-race" class="text_pole" type="text" value="人类"
+                    placeholder="Nhân tộc / Tinh Linh 25% x Nhân tộc 75% / [Huyết Tộc] Tinh Linh" aria-describedby="bs-bt-register-bloodline-help" />
+                  <button type="button" class="bs-bt-race-picker-button" data-race-picker-target="bs-bt-register-race"
+                    title="Bảng phối chủng tộc" aria-label="Bảng phối chủng tộc">☥</button>
+                </div>
+                <div id="bs-bt-register-race-palette-anchor" data-race-palette-anchor></div>
+                <small id="bs-bt-register-bloodline-help">Bấm bảng phối để chỉnh tỷ lệ bằng thanh trượt hoặc nhập số, các chủng tộc khác sẽ tự bù đủ 100%. Cũng có thể nhập dạng 1/4精灵x3/4人类; loại phái sinh không chiếm tỷ lệ.</small>
+              </div>
+            </div>
+
+            <div class="settings_section">
+              <div class="bs-bt-track-tabs" id="bs-bt-register-tabs">
+                <button type="button" class="bs-bt-track-tab is-active" data-register-tab="inference">Suy diễn</button>
+                <button type="button" class="bs-bt-track-tab" data-register-tab="registry">Đăng ký</button>
+                <button type="button" class="bs-bt-track-tab" data-register-tab="sire">Tinh phương</button>
+                <button type="button" class="bs-bt-track-tab" data-register-tab="outfit">Trang phục</button>
+                <button type="button" class="bs-bt-track-tab" data-register-tab="diary">Nhật ký</button>
+                <button type="button" class="bs-bt-track-tab" data-register-tab="skills">Kỹ năng</button>
+              </div>
+            </div>
+
+            <div class="bs-bt-register-page is-active" data-register-page="inference">
+              <div id="bs-bt-breeding-inference-target" class="bs-bt-inference-target" hidden></div>
+              <div class="settings_section">
+                <label for="bs-bt-breeding-inference-prompt">Gợi ý suy diễn bổ sung</label>
+                <textarea id="bs-bt-breeding-inference-prompt" class="text_pole bs-bt-textarea" rows="4" placeholder="Chỉ ảnh hưởng lần suy diễn sinh sản này. Có thể ghi hướng tâm lý cần chú trọng, quá khứ, cách lý giải quan hệ, hay nên thiên về tâm lý kinh nguyệt / thai kỳ..."></textarea>
+              </div>
+
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-breeding-inference-run" class="menu_button" type="button">Suy diễn sinh sản</button>
+                <button id="bs-bt-breeding-inference-apply" class="menu_button" type="button">Áp dụng cho nhân vật đã đăng ký</button>
+              </div>
+
+              <hr class="sysHR" />
+
+              <div class="settings_section">
+                <label for="bs-bt-breeding-inference-status">Suy diễn sinh sản</label>
+                <textarea id="bs-bt-breeding-inference-status" class="text_pole bs-bt-textarea bs-bt-status-box"
+                  rows="14">Chưa chạy suy diễn sinh sản. Đăng ký trực tiếp sẽ không tạo thiết lập tâm lý sinh sản.</textarea>
+                <div id="bs-bt-breeding-inference-message" class="bs-bt-inline-status"></div>
+              </div>
+            </div>
+
+            <div class="bs-bt-register-page" data-register-page="registry" hidden>
+              <div class="settings_section">
+                <label for="bs-bt-register-custom-notes">Thiết lập bổ sung nhân vật</label>
+                <textarea id="bs-bt-register-custom-notes" class="text_pole bs-bt-textarea" rows="3"
+                  placeholder="Chỉ dùng cho lần đăng ký nhân vật này. Ví dụ: màng ối - màng đệm dạng MCMA, thể chất thường xuyên tiết sữa, thiết lập sinh sản đặc biệt..."></textarea>
+              </div>
+
+              <details class="settings_section bs-bt-register-body">
+                <summary>Vóc dáng & Vỏ (chỉ định thủ công)</summary>
+                <p class="bs-bt-hint">Không chọn sẽ giao mô hình phán đoán theo thẻ nhân vật; khuynh hướng mẫu thể và xu hướng tăng ngực/hông không ghi trên thẻ sẽ do hệ thống lấy mẫu ngẫu nhiên. Chỉ ảnh hưởng ngoại hình, độ vừa y phục và ảnh pixel; kích cỡ ngực không liên quan lượng sữa.</p>
+                <div id="bs-bt-register-sheath" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Độ lệch Vỏ cá nhân, biểu thị độ sâu thoải mái thực tế: tử cung ngả sau, cổ tử cung thấp hoặc nông thì nghiêng âm, sâu thì nghiêng dương. Không chọn sẽ giao mô hình phán đoán theo thẻ (không ghi là 0)">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công độ lệch Vỏ</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="-1" max="1" step="0.25" value="0" disabled aria-label="Chỉ định thủ công độ lệch Vỏ" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Nông −1</span><span>0</span><span>Sâu +1</span></div>
+                </div>
+                <div class="settings_section" title="Đường sinh nối ra từ lỗ nào. Có thể chọn bố cục theo chủng tộc hoặc 2 dạng bố cục nam mang thai; khi chọn bố cục nam mang thai sẽ tự động lập thêm hồ sơ Tinh phương cùng tên.">
+                  <label for="bs-bt-register-outlet">Bố cục ngoại khẩu</label>
+                  <select id="bs-bt-register-outlet" class="text_pole" aria-describedby="bs-bt-register-outlet-help"></select>
+                  <small id="bs-bt-register-outlet-help">Có thể chọn thủ công bố cục ngoại khẩu (gồm niệu-sinh dục chung đường, lỗ huyệt... tùy chủng tộc và đường sinh nam mang thai); chọn đường sinh nam mang thai sẽ đồng thời lập hồ sơ Tinh phương cùng tên.</small>
+                </div>
+                <div class="settings_section" title="Túi ấp ở bụng dưới: khi con non ở trong túi trong kỳ hồi phục hậu sản, bụng dưới sẽ nhô lên. Khóa sau khi đăng ký">
+                  <label for="bs-bt-register-pouch">Túi ấp</label>
+                  <select id="bs-bt-register-pouch" class="text_pole"></select>
+                </div>
+                <div class="settings_section" title="Túi trữ tinh: có thể lưu trữ tinh trùng rồi giải phóng vào tử cung thụ tinh sau. Có = theo chu kỳ bán rã của chủng tộc (chủng tộc vốn không có thì khoảng 30 ngày); Không = không thể trữ tinh">
+                  <label for="bs-bt-register-sperm-storage">Túi trữ tinh</label>
+                  <select id="bs-bt-register-sperm-storage" class="text_pole"></select>
+                </div>
+                <div id="bs-bt-register-egg-quality" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="log2" title="Chuẩn phẩm chất noãn cá nhân: mỗi chu kỳ mới sẽ tung ngẫu nhiên quanh mức này; phẩm chất quyết định khả năng làm tổ, sức khỏe & cân nặng thai ban đầu, độ ổn định chu kỳ. Không chọn sẽ giao mô hình phán đoán theo thẻ (không ghi sẽ theo bậc sinh lực)">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công phẩm chất noãn</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="-2" max="2" step="0.25" value="0" disabled aria-label="Chỉ định thủ công phẩm chất noãn" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Rất kém ×0.25</span><span>Thường ×1</span><span>Tuyệt hảo ×4</span></div>
+                </div>
+                <div id="bs-bt-register-birthday" class="settings_section bs-bt-gestation-slider bs-bt-birthday-picker" data-birthday-picker hidden title="Sinh nhật (chỉ có khi đã đặt Lịch pháp hội thoại): không chọn sẽ theo thẻ nhân vật, nếu thẻ không ghi hệ thống tự chọn ngẫu nhiên một ngày; chọn sẽ điền sẵn một ngày tung ra, có thể tung lại hoặc tự sửa">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công ngày sinh</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <div class="bs-bt-birthday-row">
+                    <select data-role="month" class="text_pole" disabled aria-label="Tháng sinh"></select>
+                    <input data-role="day" class="text_pole" type="number" min="1" step="1" value="1" disabled aria-label="Ngày sinh" />
+                    <span>Ngày</span>
+                    <button data-role="roll" class="menu_button" type="button" disabled title="Tung lại sinh nhật" aria-label="Tung lại sinh nhật">⚄ Tung lại</button>
+                  </div>
+                </div>
+                <div id="bs-bt-register-build" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Tỷ lệ thể trọng: lượng cơ thể, là mỡ mềm hay cơ bắp tùy thuộc bậc sinh lực">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công tỷ lệ thể trọng</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="100" step="5" value="50" disabled aria-label="Chỉ định thủ công tỷ lệ thể trọng" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Mảnh mai 0</span><span>Cân đối 50</span><span>Đầy đặn 100</span></div>
+                </div>
+                <div id="bs-bt-register-bust" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Độ đầy đặn vòng ngực: mỗi 10 điểm là 1 cúp, 0 = AAA, 40 = C, 100 = I">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công vòng ngực</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="100" step="5" value="40" disabled aria-label="Chỉ định thủ công vòng ngực" />
+                  <div class="bs-bt-gestation-slider-scale"><span>AAA</span><span>D</span><span>I</span></div>
+                </div>
+                <div id="bs-bt-register-hip" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Độ đầy đặn vòng hông: gồm xương chậu và mông">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công vòng hông</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="100" step="5" value="50" disabled aria-label="Chỉ định thủ công vòng hông" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Hẹp 0</span><span>Vừa phải 50</span><span>Nở nang 100</span></div>
+                </div>
+                <div id="bs-bt-register-allocation" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Khuynh hướng mẫu thể: khi mang thai dưỡng chất thiên về bản thân hay thai nhi. Thiên dưỡng mẫu sẽ đẫy đà, hông đùi đầy đặn; thiên dưỡng thai thì thai lớn nhanh, mẫu thể gầy đi">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công khuynh hướng mẫu thể</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="-1" max="1" step="0.1" value="0" disabled aria-label="Chỉ định thủ công khuynh hướng mẫu thể" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Thiên dưỡng mẫu −1</span><span>Cân bằng</span><span>Thiên dưỡng thai +1</span></div>
+                </div>
+                <div id="bs-bt-register-bust-gain" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Xu hướng tăng ngực: ở mức cân bằng, đơn thai đủ tháng ngực tăng mấy cúp (do thể chất nội tiết, không liên quan khuynh hướng mẫu thể)">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công xu hướng tăng ngực</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="3" step="0.25" value="1.5" disabled aria-label="Chỉ định thủ công xu hướng tăng ngực" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Không đổi 0</span><span>1.5</span><span>3 cúp ngực</span></div>
+                </div>
+                <div id="bs-bt-register-hip-gain" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Xu hướng tăng hông: ở mức cân bằng, đơn thai đủ tháng xương chậu và hông mở rộng mấy bậc (mỗi bậc 10 điểm)">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công xu hướng tăng hông</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="2" step="0.25" value="0.5" disabled aria-label="Chỉ định thủ công xu hướng tăng hông" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Không đổi 0</span><span>1</span><span>2 bậc</span></div>
+                </div>
+              </details>
+
+              <details class="settings_section">
+                <summary>Ghi nhận nhận thức ban đầu (tùy chọn)</summary>
+                <p>Điền những gì nàng biết, suy đoán hoặc hiểu lầm lúc mở đầu; tách biệt với trạng thái sinh lý thật. Để trống vẫn đăng ký bình thường.</p>
+                <div id="bs-bt-initial-cognition-rows"></div>
+                <button id="bs-bt-initial-cognition-add" class="menu_button" type="button">Thêm một mục</button>
+              </details>
+
+              <details class="settings_section">
+                <summary>Biến tốc cơ thể (tùy chọn)</summary>
+                <div class="bs-bt-setting-toggle-row">
+                  <input id="bs-bt-register-gestation-modifier" type="checkbox" />
+                  <label for="bs-bt-register-gestation-modifier">Nhân vật này dùng biến tốc thai kỳ</label>
+                  <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/registration.md#開局已懷孕與特殊效果" target="_blank" rel="noopener noreferrer" title="Giải thích biến tốc thai kỳ" aria-label="Giải thích biến tốc thai kỳ">?</a>
+                </div>
+                <div id="bs-bt-register-gestation-slider" hidden></div>
+                <div id="bs-bt-register-gestation-days-row" hidden>
+                  <label for="bs-bt-register-gestation-days">Hoặc điền thẳng tổng số ngày cả thai kỳ (điền vào sẽ bỏ qua thanh trượt trên)</label>
+                  <input id="bs-bt-register-gestation-days" class="text_pole" type="number" min="1" max="9333" step="any" placeholder="Ví dụ: mang thai 10 ngày đủ tháng điền 10, hoài thai 3 năm 6 tháng điền 1277" />
+                </div>
+                <label for="bs-bt-register-labor-speed">Bội số sinh nở & hồi phục (0～24)</label>
+                <input id="bs-bt-register-labor-speed" class="text_pole" type="number" min="0" max="24" step="any" placeholder="Để trống = giữ nguyên, nhân vật mới mặc định là 1" />
+                <label for="bs-bt-register-need-speed">Bội số nhu cầu (0～10)</label>
+                <input id="bs-bt-register-need-speed" class="text_pole" type="number" min="0" max="10" step="any" placeholder="Để trống = giữ nguyên, nhân vật mới mặc định là 1" />
+              </details>
+
+              <details class="settings_section bs-bt-special-fetus">
+                <summary>Nguồn gốc thai nhi đặc biệt (tùy chọn) <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/registration.md#開局已懷孕與特殊效果" target="_blank" rel="noopener noreferrer" title="Giải thích nguồn gốc thai nhi đặc biệt" aria-label="Giải thích nguồn gốc thai nhi đặc biệt">?</a></summary>
+                <div class="bs-bt-special-list">
+                  <div class="bs-bt-special-item">
+                    <label class="bs-bt-special-head">
+                      <input id="bs-bt-special-toggle-rebirth" type="checkbox" data-special-toggle="rebirth" />
+                      <span class="bs-bt-special-name">Thai nội hồi quy</span>
+                      <span class="bs-bt-special-mode" data-mode="hard">Ghi trực tiếp</span>
+                    </label>
+                    <div class="bs-bt-special-body" data-special-body="rebirth" hidden>
+                      <small>Nhân vật đã chào đời quay ngược vào tử cung trở thành một thai nhi.</small>
+                      <input id="bs-bt-special-rebirth" class="text_pole" type="text"
+                        placeholder="Người quay lại tử cung (có thể điền tên user)" />
+                    </div>
+                  </div>
+
+                  <div class="bs-bt-special-item">
+                    <label class="bs-bt-special-head">
+                      <input id="bs-bt-special-toggle-surrogacy" type="checkbox" data-special-toggle="surrogacy" />
+                      <span class="bs-bt-special-name">Mang thai hộ / Ký noãn</span>
+                      <span class="bs-bt-special-mode" data-mode="hard">Ghi trực tiếp</span>
+                    </label>
+                    <div class="bs-bt-special-body" data-special-body="surrogacy" hidden>
+                      <small>Noãn đến từ người khác, người mang thai chỉ cung cấp tử cung, không phải mẹ di truyền.</small>
+                      <input id="bs-bt-special-surrogacy" class="text_pole" type="text"
+                        placeholder="Người cung cấp noãn" />
+                    </div>
+                  </div>
+
+                  <div class="bs-bt-special-item">
+                    <label class="bs-bt-special-head">
+                      <input id="bs-bt-special-chimera" type="checkbox" data-special-toggle="chimera" data-special-hint="chimera" />
+                      <span class="bs-bt-special-name">Thể khảm (Chimera)</span>
+                      <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
+                    </label>
+                    <div class="bs-bt-special-body" data-special-body="chimera" hidden>
+                      <small>Nhiều trứng thụ tinh hợp nhất thành một cá thể.</small>
+                    </div>
+                  </div>
+
+                  <div class="bs-bt-special-item">
+                    <label class="bs-bt-special-head">
+                      <input id="bs-bt-special-identical" type="checkbox" data-special-toggle="identical" data-special-hint="identical" />
+                      <span class="bs-bt-special-name">Đa thai cùng trứng</span>
+                      <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
+                    </label>
+                    <div class="bs-bt-special-body" data-special-body="identical" hidden>
+                      <small>Một trứng thụ tinh phân tách thành 2–4 thai. Muốn mấy nhóm, mỗi nhóm mấy thai hãy ghi trong Thiết lập bổ sung nhân vật, ví dụ:「Hai trứng thụ tinh, lần lượt phân tách thành tứ thai nam và tam thai nữ」.</small>
+                    </div>
+                  </div>
+
+                  <div class="bs-bt-special-item">
+                    <label class="bs-bt-special-head">
+                      <input id="bs-bt-special-superfetation" type="checkbox" data-special-toggle="superfetation" data-special-hint="superfetation" />
+                      <span class="bs-bt-special-name">Dị kỳ phục thai (Bội thụ thai)</span>
+                      <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
+                    </label>
+                    <div class="bs-bt-special-body" data-special-body="superfetation" hidden>
+                      <small>Đã mang thai lại thụ tinh thêm lần nữa, thai đến sau phát triển chậm hơn.</small>
+                    </div>
+                  </div>
+
+                  <div class="bs-bt-special-item">
+                    <label class="bs-bt-special-head">
+                      <input id="bs-bt-special-nested" type="checkbox" data-special-toggle="nested" data-special-hint="nested" />
+                      <span class="bs-bt-special-name">Thai trong thai</span>
+                      <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
+                    </label>
+                    <div class="bs-bt-special-body" data-special-body="nested" hidden>
+                      <small>Một thai nhi phát triển bên trong cơ thể một thai nhi khác.</small>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="settings_section bs-bt-register-fold">
+                <summary title="Quy tắc viết mặc định cho normalDescription khi đăng ký">Quy tắc mô tả cơ bản <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/character-systems.md" target="_blank" rel="noopener noreferrer" title="Giải thích quy tắc mô tả (trước tên trường có dấu * là trạng thái tức thời)" aria-label="Giải thích quy tắc mô tả">?</a></summary>
+                <textarea id="bs-bt-registry-normal-description" class="text_pole bs-bt-textarea" rows="7" aria-label="Quy tắc normalDescription mặc định khi đăng ký"></textarea>
+              </details>
+
+              <details class="settings_section bs-bt-register-fold">
+                <summary title="Quy tắc viết mặc định cho pregnantDescription khi đăng ký">Quy tắc mô tả thai thái</summary>
+                <textarea id="bs-bt-registry-pregnant-description" class="text_pole bs-bt-textarea" rows="8" aria-label="Quy tắc pregnantDescription mặc định khi đăng ký"></textarea>
+              </details>
+
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-register-run" class="menu_button" type="button">Đăng ký nhân vật hiện tại</button>
+                <button id="bs-bt-register-run-bundle" class="menu_button" type="button">Đăng ký một lần (gồm nhật ký, kỹ năng)</button>
+                <button id="bs-bt-register-run-body" class="menu_button" type="button" title="Nhân vật đã đăng ký sẽ được phán đoán lại thể trọng, ngực, hông, khuynh hướng mẫu thể và xu hướng tăng ngực/hông theo thẻ nhân vật; chỉ sửa các mục này, tư liệu khác giữ nguyên. Thanh trượt vóc dáng nào được đánh dấu sẽ lấy theo thanh trượt">Chỉ bổ sung vóc dáng</button>
+              </div>
+              <small><span id="bs-bt-register-bundle-note"></span> <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/registration.md#註冊頁的幾條路徑" target="_blank" rel="noopener noreferrer" title="Giải thích đăng ký gộp một lần" aria-label="Giải thích đăng ký gộp một lần">?</a></small>
+
+              <hr class="sysHR" />
+
+              <div class="settings_section">
+                <div class="bs-bt-status-title">Trạng thái đăng ký</div>
+                <pre id="bs-bt-register-status"
+                  class="bs-bt-status-box">Nhập tên và quy tắc Description rồi gửi yêu cầu đăng ký; sau khi hoàn tất có thể xem biến trạng thái nhân vật tại「Biến đầy đủ」.</pre>
+              </div>
+            </div>
+            <div class="bs-bt-register-page" data-register-page="sire" hidden>
+              <div class="settings_section">
+                <label for="bs-bt-sire-select">Hồ sơ Tinh phương <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/registration.md#精方檔案" target="_blank" rel="noopener noreferrer" title="Giải thích Tinh phương" aria-label="Giải thích Tinh phương">?</a></label>
+                <select id="bs-bt-sire-select" class="text_pole">
+                  <option value="">Tinh phương mới</option>
+                </select>
+              </div>
+
+              <div id="bs-bt-sire-futa-note" class="bs-bt-inline-status" hidden>Noãn phương cùng tên đã đăng ký (Futanari): chỉ lưu phẩm chất tinh trùng, phần còn lại đọc từ Noãn phương.</div>
+
+              <div class="settings_section">
+                <label for="bs-bt-sire-custom-notes">Thiết lập bổ sung nhân vật</label>
+                <textarea id="bs-bt-sire-custom-notes" class="text_pole bs-bt-textarea" rows="3"
+                  placeholder="Có thể để trống. Ví dụ: hắn là nam chính trong thẻ, ngoài ba mươi tuổi, cao 195 cm"></textarea>
+              </div>
+
+              <div id="bs-bt-sire-quality" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="log2" title="Phẩm chất tinh trùng trên hồ sơ, ảnh hưởng thụ thai, lưu giữ và bài xuất; lúc xuất tinh còn nhân thêm mùa, chu kỳ sinh lực, trữ lượng và thời gian kiêng cữ. Không chọn sẽ giao mô hình phán đoán (thường là 1)">
+                <div class="bs-bt-gestation-slider-head">
+                  <span class="bs-bt-slider-title"><label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công phẩm chất tinh trùng</label> <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/registration.md#精方檔案" target="_blank" rel="noopener noreferrer" title="Giải thích phẩm chất tinh trùng" aria-label="Giải thích phẩm chất tinh trùng">?</a></span>
+                  <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                </div>
+                <input type="range" data-role="range" min="-2" max="2" step="0.25" value="0" disabled aria-label="Chỉ định thủ công phẩm chất tinh trùng" />
+                <div class="bs-bt-gestation-slider-scale"><span>Loãng ×0.25</span><span>Thường ×1</span><span>Cực vượng ×4</span></div>
+              </div>
+
+              <div id="bs-bt-sire-sword" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Kiếm = Thể hình + Độ lệch: lớn hoặc nhỏ hơn mấy bậc so với người cùng thể hình. Không chọn sẽ giao mô hình phán đoán theo thẻ nhân vật (thường là 0)">
+                <div class="bs-bt-gestation-slider-head">
+                  <span class="bs-bt-slider-title"><label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công độ lệch Kiếm</label> <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/registration.md#精方檔案" target="_blank" rel="noopener noreferrer" title="Giải thích độ lệch Kiếm" aria-label="Giải thích độ lệch Kiếm">?</a></span>
+                  <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                </div>
+                <input type="range" data-role="range" min="-2" max="2" step="0.5" value="0" disabled aria-label="Chỉ định thủ công độ lệch Kiếm" />
+                <div class="bs-bt-gestation-slider-scale"><span>Nhỏ −2</span><span>0</span><span>Lớn +2</span></div>
+              </div>
+
+              <div class="settings_section" title="Lượng xuất tinh mỗi lần gấp mấy lần người cùng thể hình (thể hình lớn vốn đã xuất nhiều hơn). Mô hình xuất lượng như thường, hệ thống sẽ nhân với bội số này; sau có thể sửa ở trang Biến số">
+                <label for="bs-bt-sire-volume">Lượng tinh</label>
+                <select id="bs-bt-sire-volume" class="text_pole">
+                  <option value="">Giao cho mô hình</option>
+                  <option value="0.5">Ít ×0.5</option>
+                  <option value="1">Thường ×1</option>
+                  <option value="2">Nhiều ×2</option>
+                  <option value="4">Rất nhiều ×4</option>
+                  <option value="8">Cực đại ×8</option>
+                </select>
+              </div>
+
+              <div id="bs-bt-sire-birthday" class="settings_section bs-bt-gestation-slider bs-bt-birthday-picker" data-birthday-picker hidden title="Sinh nhật (chỉ có khi đã đặt Lịch pháp hội thoại): không chọn sẽ theo thẻ nhân vật, nếu thẻ không ghi hệ thống tự chọn ngẫu nhiên một ngày; chọn sẽ điền sẵn một ngày tung ra, có thể tung lại hoặc tự sửa; sinh nhật của Futanari nằm bên hồ sơ Noãn phương">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công ngày sinh</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <div class="bs-bt-birthday-row">
+                    <select data-role="month" class="text_pole" disabled aria-label="Tháng sinh"></select>
+                    <input data-role="day" class="text_pole" type="number" min="1" step="1" value="1" disabled aria-label="Ngày sinh" />
+                    <span>Ngày</span>
+                    <button data-role="roll" class="menu_button" type="button" disabled title="Tung lại sinh nhật" aria-label="Tung lại sinh nhật">⚄ Tung lại</button>
+                  </div>
+                </div>
+
+              <details class="settings_section bs-bt-register-fold">
+                <summary title="Quy tắc viết mặc định cho normalDescription khi đăng ký Tinh phương">Quy tắc mô tả Tinh phương</summary>
+                <textarea id="bs-bt-registry-sire-description" class="text_pole bs-bt-textarea" rows="5" aria-label="Quy tắc mô tả Tinh phương"></textarea>
+              </details>
+
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-sire-register" class="menu_button" type="button">Đăng ký Tinh phương</button>
+                <button id="bs-bt-sire-delete" class="menu_button" type="button" disabled>Xóa Tinh phương</button>
+              </div>
+              <div id="bs-bt-sire-status" class="bs-bt-inline-status"></div>
+            </div>
+
+            <div class="bs-bt-register-page" data-register-page="outfit" hidden>
+              <div class="settings_section">
+                <label for="bs-bt-register-outfit-prompt">Quy tắc chi tiết trang phục khởi đầu</label>
+                <textarea id="bs-bt-register-outfit-prompt" class="text_pole bs-bt-textarea" rows="5"
+                  placeholder="Ví dụ: thai kỳ cuối vẫn cố mặc chiếc váy bó từ trước khi mang thai, eo bụng căng chặt; chân mang tất lụa đen."></textarea>
+              </div>
+
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-register-outfit-generate" class="menu_button" type="button">Tạo trang phục</button>
+                <button id="bs-bt-register-outfit-write" class="menu_button" type="button">Ghi trang phục</button>
+              </div>
+
+              <hr class="sysHR" />
+
+              <div class="settings_section">
+                <label for="bs-bt-register-outfit-result">Xem trước trang phục</label>
+                <textarea id="bs-bt-register-outfit-result" class="text_pole bs-bt-textarea" rows="14"
+                  placeholder="Kết quả tạo sẽ hiện dưới dạng JSON; xác nhận hoặc chỉnh sửa rồi mới ghi."></textarea>
+                <div id="bs-bt-register-outfit-status" class="bs-bt-inline-status">Nhân vật phải đăng ký trước. Khi ghi sẽ cất bộ này vào tủ đồ và đặt làm trang phục đang mặc.</div>
+              </div>
+            </div>
+            <div class="bs-bt-register-page" data-register-page="diary" hidden>
+              <div class="settings_section">
+                <label for="bs-bt-diary-writing-prompt">Quy tắc viết nhật ký</label>
+                <textarea id="bs-bt-diary-writing-prompt" class="text_pole bs-bt-textarea" rows="5"
+                  placeholder="Ví dụ: nhật ký có cảm giác hồi tưởng sau sự việc, ít nhất hai đoạn; gồm sự kiện, cảm giác cơ thể, tự lý giải và dư âm cảm xúc, không viết kiểu độc thoại tức thời."></textarea>
+              </div>
+              <div class="settings_section">
+                <label for="bs-bt-diary-date">Ngày tháng (tùy chọn)</label>
+                <input id="bs-bt-diary-date" class="text_pole" type="text"
+                  placeholder="Để trống sẽ do AI tự điền theo ngữ cảnh truyện" />
+              </div>
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-diary-generate" class="menu_button" type="button">Tạo nhật ký</button>
+                <button id="bs-bt-diary-apply" class="menu_button" type="button">Ghi nhật ký</button>
+              </div>
+              <div class="settings_section">
+                <label for="bs-bt-diary-result">Xem trước nhật ký</label>
+                <textarea id="bs-bt-diary-result" class="text_pole bs-bt-textarea" rows="14"
+                  placeholder="Kết quả tạo sẽ hiện dưới dạng JSON, có thể sửa time và content rồi mới ghi."></textarea>
+                <div id="bs-bt-diary-status" class="bs-bt-inline-status">Nhân vật phải đã đăng ký và chưa viết nhật ký trong cùng ngày truyện.</div>
+              </div>
+            </div>
+            <div class="bs-bt-register-page" data-register-page="skills" hidden>
+              <div class="settings_section">
+                <label for="bs-bt-register-skill-prompt">Gợi ý kỹ năng / thiên phú bổ sung</label>
+                <textarea id="bs-bt-register-skill-prompt" class="text_pole bs-bt-textarea" rows="5"
+                  placeholder="Ví dụ: nàng được rèn luyện kiếm thuật từ nhỏ, khởi đầu Kiếm thuật Lv2; có thiên phú cảm nhận ma lực nhưng chưa thức tỉnh kỹ năng liên quan."></textarea>
+              </div>
+
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-register-skill-generate" class="menu_button" type="button">Tạo kỹ năng / thiên phú</button>
+                <button id="bs-bt-register-skill-write" class="menu_button" type="button">Ghi kỹ năng / thiên phú</button>
+              </div>
+
+              <hr class="sysHR" />
+
+              <div class="settings_section">
+                <label for="bs-bt-register-skill-result">Xem trước kỹ năng / thiên phú</label>
+                <textarea id="bs-bt-register-skill-result" class="text_pole bs-bt-textarea" rows="14"
+                  placeholder="Kết quả tạo sẽ hiện dưới dạng JSON; xác nhận hoặc chỉnh sửa rồi mới ghi vào nhân vật."></textarea>
+                <div id="bs-bt-register-skill-status" class="bs-bt-inline-status">Nhân vật phải đăng ký trước mới có thể tạo và ghi kỹ năng / thiên phú khởi đầu.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-track-list" class="bs-bt-view" data-view="track-list">
+          <div class="bs-bt-panel">
+            <div class="settings_section">
+              <div class="bs-bt-track-tabs bs-bt-track-kind-tabs" id="bs-bt-track-kind-tabs">
+                <button type="button" class="bs-bt-track-tab is-active" data-track-kind="female">Noãn phương</button>
+                <button type="button" class="bs-bt-track-tab" data-track-kind="sire">Tinh phương</button>
+              </div>
+              <div id="bs-bt-track-character-list" class="bs-bt-track-character-list"></div>
+            </div>
+
+            <div class="settings_section">
+              <div class="bs-bt-status-title bs-bt-status-title--with-action">Lần gọi công cụ mới nhất<button id="bs-bt-track-open-api-log" class="menu_button bs-bt-api-log-link" type="button" title="Xem phản hồi gốc của các yêu cầu API gần đây">Nhật ký API</button></div>
+              <div id="bs-bt-track-poll-wait" class="bs-bt-inline-status"></div>
+              <div id="bs-bt-track-last-call" class="bs-bt-status-box">Chưa có dữ liệu</div>
+            </div>
+
+            <div class="settings_section bs-bt-action-row">
+              <button id="bs-bt-run" class="menu_button" type="button">Phân tích hội thoại hiện tại ngay</button>
+              <div class="bs-bt-setting-toggle-row">
+                <input type="checkbox" id="bs-bt-auto-track" />
+                <label for="bs-bt-auto-track">Tự động theo dõi sau khi AI phản hồi</label>
+              </div>
+              <small>Sau khi tắt, tạo lại phản hồi sẽ không tự động phân tích nữa, muốn phân tích hãy bấm nút bên trên; phần chèn trạng thái vẫn hoạt động bình thường.</small>
+              <div class="bs-bt-setting-toggle-row">
+                <input type="checkbox" id="bs-bt-time-flow" />
+                <label for="bs-bt-time-flow">Đẩy thời gian</label>
+              </div>
+              <small>Tắt sẽ đóng băng dòng thời gian: theo dõi không đẩy thời gian, kinh nguyệt, thai kỳ và thụ thai đều dừng lại. Hợp với cốt truyện xuyên không, quay về quá khứ; nút thủ công「Đẩy thời gian toàn bộ nhân vật」không bị ảnh hưởng.</small>
+              <div class="bs-bt-setting-toggle-row">
+                <input type="checkbox" id="bs-bt-track-skip-latest" />
+                <label for="bs-bt-track-skip-latest">Không theo dõi tầng mới nhất</label>
+              </div>
+              <small>Tạm chưa theo dõi phản hồi AI mới nhất, đợi tin tiếp theo mới theo dõi, nhờ đó tạo lại hay sửa bằng bút chì đều không tốn lượt gọi. Đánh đổi là trạng thái ở tuyến chính chậm 1 tầng. Bật mục này sẽ không cần Phán đoán theo dõi lại bên dưới; phân tích thủ công vẫn đuổi tới tầng mới nhất.</small>
+              <div class="bs-bt-setting-toggle-row">
+                <input type="checkbox" id="bs-bt-edit-gate-enabled" />
+                <label for="bs-bt-edit-gate-enabled">Phán đoán theo dõi lại sau khi sửa</label>
+              </div>
+              <small>Sau khi sửa phản hồi AI mới nhất, để mô hình phán đoán xem phần sửa có đụng đến tình dục, thời gian, trang phục hay thể trạng không; nếu không thì giữ kết quả cũ, không phán đoán được thì theo dõi lại như thường.</small>
+              <div id="bs-bt-edit-gate-entry" class="bs-bt-action-row" hidden>
+                <button class="menu_button" type="button" data-nav-view="edit-gate">Cài đặt phán đoán theo dõi lại sau khi sửa</button>
+              </div>
+            </div>
+
+            <div class="bs-bt-track-list-note">Lưu ý: nhân vật vắng mặt sẽ được gửi trạng thái rút gọn cho bộ theo dõi; bấm vào vẫn xem được tư liệu và có thể chuyển lại thành có mặt ở bảng gỡ lỗi.</div>
+
+            <div class="settings_section">
+              <label for="bs-bt-targets">Tên nhân vật ưu tiên theo dõi (cách bằng dấu phẩy hoặc xuống dòng, có thể để trống)</label>
+              <input id="bs-bt-targets" class="text_pole" type="text" placeholder="Alice, Ruby" />
+              <small>Sau khi điền, bộ theo dõi sẽ ưu tiên kiểm tra cốt truyện và trạng thái có mặt của các nhân vật này; để trống sẽ theo dõi bình đẳng tất cả nhân vật đã đăng ký.</small>
+            </div>
+
+            <div class="settings_section" hidden>
+              <label for="bs-bt-system-prompt">Prompt nhân vật / Prompt hệ thống phân tích bất đồng bộ</label>
+              <textarea id="bs-bt-system-prompt" class="text_pole bs-bt-textarea" rows="10"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-edit-gate" class="bs-bt-view" data-view="edit-gate">
+          <div class="bs-bt-panel">
+            <div class="settings_section bs-bt-action-row">
+              <button id="bs-bt-edit-gate-back" class="menu_button" type="button">Quay lại Theo dõi</button>
+            </div>
+
+            <div class="settings_section">
+              <small>Khi sửa phản hồi AI mới nhất bằng bút chì, hệ thống gửi phần khác biệt cho mô hình phán đoán kiểm tra từng hạng mục (tình dục, tránh thai, thời gian trôi qua, trang phục, nhân vật có mặt, kinh nguyệt/mang thai, ăn uống, bài tiết, giấc ngủ, vệ sinh); nếu đều không đổi sẽ giữ nguyên kết quả lần trước. Chỉ xét tầng mới nhất. Chỉ sửa khoảng trắng hay dấu câu (trừ số) sẽ không gọi mô hình; viết nối thêm ở cuối hoặc viết lại đoạn dài vẫn theo dõi lại bình thường. Nếu phán đoán lỗi, quá 20 giây không hồi đáp hoặc chưa điền cấu hình bên dưới, vẫn theo dõi lại như thường.</small>
+              <div id="bs-bt-edit-gate-status" class="bs-bt-inline-status" hidden></div>
+            </div>
+
+            <div class="settings_section">
+              <small>API phán đoán (URL, Key, tên mô hình) cài đặt ở trang Hệ thống, dùng chung cho mọi tính năng cần mô hình phán đoán.</small>
+              <div class="bs-bt-action-row">
+                <button class="menu_button" type="button" data-nav-view="system">Đến trang Hệ thống cài đặt API phán đoán</button>
+              </div>
+            </div>
+
+            <div class="settings_section">
+              <div class="bs-bt-status-title">Tham số nâng cao</div>
+              <label for="bs-bt-edit-gate-keep-floors">Giữ lại nội dung mấy tầng gần nhất</label>
+              <input id="bs-bt-edit-gate-keep-floors" class="text_pole" type="number" min="1" max="10" step="1" />
+              <small>Khi theo dõi sẽ ghi nhớ nội dung mấy tầng phản hồi AI gần nhất (1–10, mặc định 3). Nếu xóa vài tầng cuối rồi sửa tầng mới nhất vẫn phán đoán được; nếu chỉ giữ 1 tầng thì trường hợp đó sẽ theo dõi lại như thường.</small>
+              <label for="bs-bt-edit-gate-threshold">Ngưỡng xác suất cần theo dõi lại (%)</label>
+              <input id="bs-bt-edit-gate-threshold" class="text_pole" type="number" min="1" max="99" step="1" />
+              <small>Khi xác suất bất kỳ mục nào「đã thay đổi」đạt ngưỡng này sẽ theo dõi lại (1–99, mặc định 60). Giảm xuống dễ theo dõi lại hơn, tăng lên dễ giữ kết quả lần trước hơn.</small>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="bs-bt-view-wardrobe" class="bs-bt-view" data-view="wardrobe">
+          <div class="bs-bt-panel">
+            <div id="bs-bt-wardrobe-head" class="settings_section bs-bt-wardrobe-character-title" hidden>
+              <button class="menu_button" type="button" data-wardrobe-back>Quay lại danh sách nhân vật</button>
+              <div id="bs-bt-wardrobe-head-name" class="bs-bt-wardrobe-page-title"></div>
+            </div>
+            <div id="bs-bt-wardrobe-tabs-section" class="settings_section" hidden>
+              <div class="bs-bt-track-tabs bs-bt-wardrobe-tabs" id="bs-bt-wardrobe-tabs">
+                <button type="button" class="bs-bt-track-tab is-active" data-wardrobe-tab="characters">Tủ đồ</button>
+                <button type="button" class="bs-bt-track-tab" data-wardrobe-tab="prep">Chuẩn bị trang phục</button>
+              </div>
+            </div>
+            <div id="bs-bt-wardrobe-characters-page" class="settings_section">
+              <div id="bs-bt-wardrobe-list" class="bs-bt-wardrobe-list"></div>
+            </div>
+            <div id="bs-bt-wardrobe-add-modal" class="bs-bt-race-editor-modal" hidden>
+              <div class="bs-bt-race-editor-dialog">
+                <div class="bs-bt-race-editor-head">
+                  <div id="bs-bt-wardrobe-add-title" class="bs-bt-status-title">Thêm y phục</div>
+                  <button id="bs-bt-wardrobe-add-close" class="bs-bt-race-close-button" type="button" aria-label="Đóng khung thêm y phục">×</button>
+                </div>
+                <div id="bs-bt-wardrobe-add-page"></div>
+              </div>
+            </div>
+            <div id="bs-bt-wardrobe-prep-page" hidden>
+              <div class="settings_section">
+                <small>Để mô hình nhập vai nhân vật này bổ sung hoặc sắp xếp tủ đồ lâu dài. <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/wardrobe-and-skills.md#兩個服裝工具" target="_blank" rel="noopener noreferrer" title="Giải thích chuẩn bị trang phục" aria-label="Giải thích chuẩn bị trang phục">?</a></small>
+              </div>
+
+              <div class="settings_section">
+                <label for="bs-bt-wardrobe-prep-prompt">Yêu cầu chuẩn bị trang phục (tùy chọn)</label>
+                <textarea id="bs-bt-wardrobe-prep-prompt" class="text_pole bs-bt-textarea" rows="5" placeholder="Ví dụ: thêm áo khoác và giày hợp phong cách clockpunk; bụng đã lớn, bỏ đồ bó không mặc vừa và bổ sung hai bộ đồ bầu."></textarea>
+              </div>
+
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-wardrobe-prep-run" class="menu_button" type="button">Tạo trang phục chuẩn bị</button>
+                <button id="bs-bt-wardrobe-prep-apply" class="menu_button" type="button">Áp dụng trang phục chuẩn bị</button>
+              </div>
+
+              <div class="settings_section">
+                <label for="bs-bt-wardrobe-prep-json">JSON trang phục chuẩn bị</label>
+                <textarea id="bs-bt-wardrobe-prep-json" class="text_pole bs-bt-textarea" rows="16" placeholder="items là trang phục cần thêm, remove là trang phục cần bỏ; sau khi tạo có thể chỉnh tay rồi áp dụng."></textarea>
+              </div>
+
+              <div class="settings_section">
+                <div class="bs-bt-status-title">Trạng thái chuẩn bị trang phục</div>
+                <pre id="bs-bt-wardrobe-prep-status" class="bs-bt-status-box">Chuẩn bị trang phục không làm đổi bộ đang mặc; trước khi bỏ đồ có thể xóa bớt món không muốn bỏ trong mục remove của JSON.</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-worldbook-filter" class="bs-bt-view" data-view="worldbook-filter">
+          <div class="bs-bt-panel">
+            <div class="settings_section">
+              <label for="bs-bt-tracker-worldbook-mode">Chế độ truyền tải</label>
+              <select id="bs-bt-tracker-worldbook-mode" class="text_pole">
+                <option value="mainflow">Chế độ chính tuyến: chỉ gửi các mục SillyTavern kích hoạt ngay lúc này, có thể loại trừ thủ công</option>
+                <option value="allowlist_all">Chế độ tham khảo: mặc định loại trừ hết, chỉ gửi các mục chọn thủ công (có thể gồm cả mục disabled)</option>
+              </select>
+            </div>
+
+            <div class="settings_section bs-bt-worldbook-scope-tabs" id="bs-bt-worldbook-scope-tabs">
+              <button class="bs-bt-track-tab is-active" type="button" data-worldbook-scope-tab="character">Worldbook nhân vật (Chính + Đính kèm)</button>
+              <button class="bs-bt-track-tab" type="button" data-worldbook-scope-tab="global">Worldbook toàn cục</button>
+            </div>
+
+            <div class="bs-bt-worldbook-scope-panel is-active" data-worldbook-scope-panel="character">
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-worldbook-clear-all" class="menu_button" type="button">Xóa trắng ô văn bản nhân vật</button>
+              </div>
+
+              <div class="settings_section">
+                <div class="bs-bt-status-title">Mục Worldbook nhân vật (Chính + Đính kèm)</div>
+                <small>Mục sách tri thức đính kèm hiển thị dạng「Tên sách :: Tên mục」.</small>
+                <input id="bs-bt-worldbook-entry-search" class="text_pole" type="text" placeholder="Tìm tên mục / tên sách đính kèm" style="margin-bottom:8px;" />
+                <div id="bs-bt-worldbook-entry-list" class="bs-bt-theme-list"></div>
+              </div>
+
+              <div class="settings_section">
+                <label for="bs-bt-worldbook-filter-input" id="bs-bt-worldbook-filter-input-label">Nhân vật có thể loại trừ</label>
+                <textarea id="bs-bt-worldbook-filter-input" class="text_pole bs-bt-textarea" rows="6" placeholder="Mỗi dòng một tên mục; mục sách đính kèm nên ghi dạng「Tên sách :: Tên mục」. Ở chế độ thường, các mục này sẽ bị loại khỏi gói truyền worldbook."></textarea>
+              </div>
+            </div>
+
+            <div class="bs-bt-worldbook-scope-panel" data-worldbook-scope-panel="global">
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-global-worldbook-clear-all" class="menu_button" type="button">Xóa trắng ô văn bản toàn cục</button>
+              </div>
+
+              <div class="settings_section">
+                <div class="bs-bt-status-title" id="bs-bt-global-worldbook-title">Mục Worldbook toàn cục</div>
+                <input id="bs-bt-global-worldbook-entry-search" class="text_pole" type="text" placeholder="Tìm tên sách hoặc tên mục toàn cục" style="margin-bottom:8px;" />
+                <div id="bs-bt-global-worldbook-entry-list" class="bs-bt-theme-list"></div>
+              </div>
+
+              <div class="settings_section">
+                <label for="bs-bt-global-worldbook-filter-input" id="bs-bt-global-worldbook-filter-input-label">Toàn cục có thể loại trừ</label>
+                <textarea id="bs-bt-global-worldbook-filter-input" class="text_pole bs-bt-textarea" rows="6" placeholder="Mỗi dòng một “Tên sách :: Tên mục”. Ở chế độ thường, các mục toàn cục này sẽ bị loại khỏi gói truyền worldbook."></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-track-sire" class="bs-bt-view" data-view="track-sire">
+          <div class="bs-bt-panel">
+            <div class="settings_section bs-bt-action-row">
+              <button id="bs-bt-track-sire-back" class="menu_button" type="button">Quay lại danh sách nhân vật</button>
+            </div>
+            <div id="bs-bt-track-sire-content" class="settings_section bs-bt-track-content"></div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-track-char" class="bs-bt-view" data-view="track-char">
+          <div class="bs-bt-panel">
+            <div class="settings_section bs-bt-action-row">
+              <button id="bs-bt-track-back" class="menu_button" type="button">Quay lại danh sách nhân vật</button>
+            </div>
+
+            <div class="settings_section">
+              <div class="bs-bt-track-dashboard">
+                <div class="bs-bt-track-tabs" id="bs-bt-track-tabs">
+                  <button type="button" class="bs-bt-track-tab" data-track-tab="overview">Tổng quan</button>
+                  <button type="button" class="bs-bt-track-tab" data-track-tab="description">Mô tả</button>
+                  <button type="button" class="bs-bt-track-tab" data-track-tab="pregnancy">Thai kỳ</button>
+                  <button type="button" class="bs-bt-track-tab" data-track-tab="experience">Trải nghiệm</button>
+                  <button type="button" class="bs-bt-track-tab" data-track-tab="diary">Tâm trạng</button>
+                </div>
+                <div id="bs-bt-track-content" class="bs-bt-track-content"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-story-calendar" class="bs-bt-view" data-view="story-calendar">
+          <div class="bs-bt-panel">
+            <div class="settings_section bs-bt-story-calendar">
+              <div class="bs-bt-story-calendar__head">
+                <button id="bs-bt-story-calendar-prev" class="menu_button" type="button" aria-label="Tháng trước">◂</button>
+                <div class="bs-bt-story-calendar__title">
+                  <div id="bs-bt-story-calendar-title" class="bs-bt-status-title"></div>
+                  <div id="bs-bt-story-calendar-subtitle" class="bs-bt-inline-status"></div>
+                </div>
+                <button id="bs-bt-story-calendar-next" class="menu_button" type="button" aria-label="Tháng sau">▸</button>
+              </div>
+              <details class="bs-bt-story-calendar__picker">
+                <summary id="bs-bt-story-calendar-people-summary">Nhân vật</summary>
+                <div id="bs-bt-story-calendar-people" class="bs-bt-story-calendar__people"></div>
+              </details>
+              <div id="bs-bt-story-calendar-grid" class="bs-bt-story-calendar__grid" role="grid"></div>
+              <div id="bs-bt-story-calendar-legend" class="bs-bt-story-calendar__legend"></div>
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-story-calendar-today" class="menu_button" type="button">Về hôm nay</button>
+                <button id="bs-bt-story-calendar-settings" class="menu_button" type="button">Thiết lập lịch pháp</button>
+                <button id="bs-bt-story-calendar-vars" class="menu_button" type="button">Biến đầy đủ</button>
+              </div>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="settings_section">
+              <div class="bs-bt-status-title">Đẩy thời gian toàn bộ nhân vật</div>
+
+              <div style="display: grid; gap: 8px;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                  <label>
+                    <div style="text-align: center; font-size: 0.85em; margin-bottom: 2px;">Năm</div><input
+                      id="bs-bt-time-year" type="number" class="text_pole" value="0" min="0"
+                      style="text-align: center;" />
+                  </label>
+                  <label>
+                    <div style="text-align: center; font-size: 0.85em; margin-bottom: 2px;">Tháng</div><input
+                      id="bs-bt-time-month" type="number" class="text_pole" value="0" min="0"
+                      style="text-align: center;" />
+                  </label>
+                  <label>
+                    <div style="text-align: center; font-size: 0.85em; margin-bottom: 2px;">Tuần</div><input
+                      id="bs-bt-time-week" type="number" class="text_pole" value="0" min="0"
+                      style="text-align: center;" />
+                  </label>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                  <label>
+                    <div style="text-align: center; font-size: 0.85em; margin-bottom: 2px;">Ngày</div><input
+                      id="bs-bt-time-day" type="number" class="text_pole" value="0" min="0"
+                      style="text-align: center;" />
+                  </label>
+                  <label>
+                    <div style="text-align: center; font-size: 0.85em; margin-bottom: 2px;">Giờ</div><input
+                      id="bs-bt-time-hour" type="number" class="text_pole" value="0" min="0"
+                      style="text-align: center;" />
+                  </label>
+                  <label>
+                    <div style="text-align: center; font-size: 0.85em; margin-bottom: 2px;">Phút</div><input
+                      id="bs-bt-time-minute" type="number" class="text_pole" value="0" min="0"
+                      style="text-align: center;" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="settings_section bs-bt-action-row" style="margin-top:12px;">
+                <button id="bs-bt-time-lapse-submit" class="menu_button" type="button">Đẩy thời gian mọi nhân vật</button>
+              </div>
+
+              <pre id="bs-bt-time-lapse-status" class="bs-bt-status-box"
+                style="margin-top:12px;">Sẵn sàng: mục này sẽ đẩy nhanh thời gian sinh lý của mọi nhân vật đã đăng ký trong hội thoại hiện tại.</pre>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="bs-bt-view-full-state" class="bs-bt-view" data-view="full-state">
+          <div class="bs-bt-panel">
+
+            <div class="settings_section">
+              <div class="bs-bt-status-title">Biến đầy đủ</div>
+              <div id="bs-bt-home-full-state-list" class="bs-bt-theme-list"></div>
+            </div>
+
+            <hr class="sysHR" />
+
+            <div class="settings_section">
+              <div class="bs-bt-track-tabs bs-bt-full-state-tabs" id="bs-bt-full-state-tabs">
+                <button type="button" class="bs-bt-track-tab" data-full-state-tab="variables">Biến số</button>
+                <button type="button" class="bs-bt-track-tab" data-full-state-tab="debug">Gỡ lỗi</button>
+                <button type="button" class="bs-bt-track-tab" data-full-state-tab="history">Bản chụp</button>
+                <button type="button" class="bs-bt-track-tab" data-full-state-tab="appearance">Ngoại hình</button>
+              </div>
+            </div>
+
+            <div id="bs-bt-full-state-vars-panel" class="settings_section">
+              <div class="bs-bt-status-title">Nội dung biến số</div>
+              <textarea id="bs-bt-full-state-output" class="text_pole bs-bt-textarea" rows="18" spellcheck="false">Vui lòng chọn nhân vật để xem biến đầy đủ.</textarea>
+              <div id="bs-bt-full-state-edit-status" class="bs-bt-inline-status">Có thể sửa trực tiếp JSON, hệ thống sẽ kiểm tra định dạng và cấu trúc cơ bản trước khi áp dụng.</div>
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-full-state-apply" class="menu_button" type="button" disabled>Áp dụng thay đổi</button>
+                <button id="bs-bt-full-state-reset" class="menu_button" type="button" disabled>Đặt lại hiển thị</button>
+              </div>
+
+              <div id="bs-bt-child-move-section" class="settings_section" hidden>
+                <div class="bs-bt-status-title">Di chuyển hồ sơ con cái</div>
+                <label for="bs-bt-child-move-source">Đứa trẻ cần di chuyển</label>
+                <select id="bs-bt-child-move-source" class="text_pole"></select>
+                <label for="bs-bt-child-move-target">Chuyển giao cho (chủ sở hữu)</label>
+                <select id="bs-bt-child-move-target" class="text_pole"></select>
+                <div id="bs-bt-child-move-status" class="bs-bt-inline-status">Chỉ có thể chuyển giao cho chủ sở hữu đã đăng ký do provider chỉ định.</div>
+                <div class="settings_section bs-bt-action-row">
+                  <button id="bs-bt-child-move-apply" class="menu_button" type="button">Di chuyển</button>
+                </div>
+              </div>
+
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-full-state-unregister" class="menu_button" type="button" disabled>Hủy đăng ký nhân vật hiện tại</button>
+              </div>
+            </div>
+
+            <div id="bs-bt-full-state-history-panel" class="settings_section" hidden>
+              <div class="bs-bt-status-title">Hồi cứu trạng thái (Chỉ đọc)</div>
+              <label for="bs-bt-history-snapshot">Bản chụp</label>
+              <select id="bs-bt-history-snapshot" class="text_pole"></select>
+              <label class="checkbox_label" for="bs-bt-history-diff-only">
+                <input id="bs-bt-history-diff-only" type="checkbox" />
+                <span>Chỉ xem khác biệt so với hiện tại</span>
+              </label>
+              <pre id="bs-bt-history-output" class="bs-bt-status-box">Vui lòng chọn nhân vật.</pre>
+              <div id="bs-bt-history-status" class="bs-bt-inline-status">Chỉ giữ 24 bản chụp tầng gần nhất, chỉ để xem, không làm thay đổi trạng thái hiện tại.</div>
+            </div>
+
+            <div id="bs-bt-full-state-appearance-panel" class="settings_section" hidden>
+              <div class="bs-bt-status-title">Ngoại hình</div>
+              <div id="bs-bt-full-state-appearance"></div>
+            </div>
+
+            <div id="bs-bt-full-state-debug-section" class="settings_section">
+              <div class="bs-bt-status-title">Công cụ gỡ lỗi</div>
+              <div id="bs-bt-full-state-debug-panel"></div>
+            </div>
+
+            <div id="bs-bt-full-state-confirm" class="settings_section" style="display:none;">
+              <div class="bs-bt-status-title">Xác nhận hủy đăng ký</div>
+              <pre id="bs-bt-full-state-confirm-text" class="bs-bt-status-box">Vui lòng chọn nhân vật.</pre>
+              <div class="settings_section bs-bt-action-row">
+                <button id="bs-bt-full-state-confirm-yes" class="menu_button" type="button">Xác nhận hủy đăng ký</button>
+                <button id="bs-bt-full-state-confirm-no" class="menu_button" type="button">Hủy</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bs-bt-view-race-encyclopedia" class="bs-bt-view" data-view="race-encyclopedia">
+          <div class="bs-bt-panel">
+            <div class="settings_section">
+              <label for="bs-bt-world-setting-target">Phạm vi chỉnh sửa</label>
+              <select id="bs-bt-world-setting-target" class="text_pole">
+                <option value="global">Thiết lập toàn cục</option>
+                <option value="card" hidden>Thẻ nhân vật hiện tại</option>
+              </select>
+              <div id="bs-bt-card-settings-status" class="bs-bt-inline-status"></div>
+            </div>
+            <div class="settings_section">
+              <div id="bs-bt-race-count" class="bs-bt-status-title">Số chủng tộc: 0</div>
+            </div>
+
+            <div class="settings_section">
+              <div class="bs-bt-track-tabs" id="bs-bt-encyclopedia-tabs">
+                <button type="button" class="bs-bt-track-tab is-active" data-encyclopedia-tab="race">Chủng tộc</button>
+                <button type="button" class="bs-bt-track-tab" data-encyclopedia-tab="world">Chuẩn mực</button>
+                <button type="button" class="bs-bt-track-tab" data-encyclopedia-tab="calendar">Lịch pháp</button>
+                <button type="button" class="bs-bt-track-tab" data-encyclopedia-tab="drugs">Dược phẩm</button>
+                <button type="button" class="bs-bt-track-tab" data-encyclopedia-tab="calculator">Tính toán</button>
+              </div>
+            </div>
+
+            <div class="bs-bt-encyclopedia-page is-active" data-encyclopedia-page="race">
+
+            <div class="settings_section">
+              <label for="bs-bt-race-select">Chọn chủng tộc</label>
+              <select id="bs-bt-race-select" class="text_pole">
+                <option value="">Vui lòng chọn chủng tộc</option>
+              </select>
+            </div>
+
+            <details class="bs-bt-drawer bs-bt-custom-race">
+              <summary>Chủng tộc tự định <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#自訂物種" target="_blank" rel="noopener noreferrer" title="Giải thích chủng tộc tự định" aria-label="Giải thích chủng tộc tự định">?</a></summary>
+              <div class="bs-bt-drawer__body bs-bt-custom-race-form">
+                <label for="bs-bt-custom-race-name">Tên</label>
+                <input id="bs-bt-custom-race-name" class="text_pole" type="text" maxlength="12" placeholder="Pokémon" />
+                <label for="bs-bt-custom-race-template">Bản mẫu (sao chép toàn bộ chỉ số của nó)</label>
+                <select id="bs-bt-custom-race-template" class="text_pole"></select>
+                <label for="bs-bt-custom-race-icon">Mượn biểu tượng gia phả</label>
+                <select id="bs-bt-custom-race-icon" class="text_pole"></select>
+                <div class="bs-bt-action-row">
+                  <button id="bs-bt-custom-race-create" class="menu_button" type="button">Thêm chủng tộc</button>
+                </div>
+                <label for="bs-bt-custom-race-json">JSON đơn chủng tộc (xuất để chia sẻ, dán vào để nhập)</label>
+                <textarea id="bs-bt-custom-race-json" class="text_pole bs-bt-textarea bs-bt-compact-textarea" rows="4"></textarea>
+                <div class="bs-bt-action-row">
+                  <button id="bs-bt-custom-race-export" class="menu_button" type="button">Xuất chủng tộc đã chọn</button>
+                  <button id="bs-bt-custom-race-import" class="menu_button" type="button">Nhập vào</button>
+                </div>
+                <div id="bs-bt-custom-race-status" class="bs-bt-inline-status">Lưu vào phạm vi chỉnh sửa đã chọn ở trên (Toàn cục hoặc Thẻ nhân vật).</div>
+              </div>
+            </details>
+
+            <div class="settings_section">
+              <button id="bs-bt-race-open-editor" class="menu_button" type="button">Điều chỉnh tham số</button>
+              <div id="bs-bt-race-editor-modal" class="bs-bt-race-editor-modal" hidden>
+                <div class="bs-bt-race-editor-dialog">
+                  <div class="bs-bt-race-editor-head">
+                    <div id="bs-bt-race-editor-title" class="bs-bt-status-title">Ghi đè tham số chủng tộc</div>
+                    <button id="bs-bt-race-editor-close" class="bs-bt-race-close-button" type="button" aria-label="Đóng ghi đè tham số">×</button>
+                  </div>
+                  <div id="bs-bt-race-editor" class="bs-bt-race-editor"></div>
+                  <label id="bs-bt-race-custom-icon-row" class="bs-bt-race-editor-field bs-bt-race-editor-field-wide" hidden>
+                    <span>Mượn biểu tượng gia phả</span>
+                    <select id="bs-bt-race-custom-icon" class="text_pole"></select>
+                  </label>
+                  <div class="settings_section bs-bt-action-row">
+                    <button id="bs-bt-race-use-human" class="menu_button" type="button">Áp dụng giá trị mặc định Nhân tộc</button>
+                    <button id="bs-bt-race-save-override" class="menu_button" type="button">Lưu ghi đè</button>
+                    <button id="bs-bt-race-reset-override" class="menu_button" type="button">Khôi phục mặc định</button>
+                  </div>
+                  <div id="bs-bt-race-editor-status" class="bs-bt-inline-status">Chỉ lưu các trường khác với giá trị mặc định.</div>
+                </div>
+              </div>
+            </div>
+
+            <details class="bs-bt-drawer" id="bs-bt-override-inventory" hidden>
+              <summary>Bản ghi đè tham số đã lưu <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#物種與衍生類型的參數覆寫" target="_blank" rel="noopener noreferrer" title="Giải thích ghi đè tham số" aria-label="Giải thích ghi đè tham số">?</a></summary>
+              <div class="bs-bt-drawer__body">
+                <div id="bs-bt-override-list" class="bs-bt-override-list"></div>
+                <div class="bs-bt-action-row">
+                  <button id="bs-bt-override-clear-all" class="menu_button" type="button">Xóa toàn bộ ghi đè</button>
+                </div>
+              </div>
+            </details>
+
+            <div class="settings_section">
+              <div id="bs-bt-race-output" class="bs-bt-sheet">Vui lòng chọn chủng tộc để xem tư liệu.</div>
+            </div>
+            </div>
+
+            <div class="bs-bt-encyclopedia-page" data-encyclopedia-page="derived" hidden>
+            <hr class="sysHR" />
+            <div class="settings_section">
+              <label for="bs-bt-derived-select">Chọn phái sinh</label>
+              <select id="bs-bt-derived-select" class="text_pole">
+                <option value="">Vui lòng chọn phái sinh</option>
+              </select>
+            </div>
+
+            <div class="settings_section">
+              <button id="bs-bt-derived-open-editor" class="menu_button" type="button">Điều chỉnh tham số</button>
+              <div id="bs-bt-derived-editor-modal" class="bs-bt-race-editor-modal" hidden>
+                <div class="bs-bt-race-editor-dialog">
+                  <div class="bs-bt-race-editor-head">
+                    <div id="bs-bt-derived-editor-title" class="bs-bt-status-title">Ghi đè tham số phái sinh</div>
+                    <button id="bs-bt-derived-editor-close" class="bs-bt-race-close-button" type="button" aria-label="Đóng ghi đè tham số phái sinh">×</button>
+                  </div>
+                  <div id="bs-bt-derived-editor" class="bs-bt-race-editor"></div>
+                  <div class="settings_section bs-bt-action-row">
+                    <button id="bs-bt-derived-save-override" class="menu_button" type="button">Lưu ghi đè</button>
+                    <button id="bs-bt-derived-reset-override" class="menu_button" type="button">Khôi phục mặc định</button>
+                  </div>
+                  <div id="bs-bt-derived-editor-status" class="bs-bt-inline-status">Chỉ lưu các trường khác với giá trị mặc định.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings_section">
+              <div id="bs-bt-derived-output" class="bs-bt-sheet">Vui lòng chọn phái sinh để xem tư liệu Flux.</div>
+            </div>
+            </div>
+
+            <div class="bs-bt-encyclopedia-page" data-encyclopedia-page="world" hidden>
+              <details class="bs-bt-drawer" open>
+                <summary>Preset thế giới quan & Danh lục Prompt <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#世界基準與提示詞名錄" target="_blank" rel="noopener noreferrer" title="Giải thích danh lục Prompt" aria-label="Giải thích danh lục Prompt">?</a></summary>
+                <div class="bs-bt-drawer__body">
+                  <div id="bs-bt-world-baseline-source" class="bs-bt-inline-status"></div>
+                  <div class="bs-bt-preset-bar" id="bs-bt-world-preset-bar">
+                    <div class="bs-bt-preset-bar__controls">
+                      <select id="bs-bt-world-preset-select" class="text_pole" aria-label="Preset thế giới quan"></select>
+                      <button id="bs-bt-world-preset-apply" class="menu_button" type="button">Áp dụng Preset</button>
+                      <button id="bs-bt-world-preset-append" class="menu_button" type="button">+ Bổ sung</button>
+                    </div>
+                    <label class="bs-bt-preset-sync-drugs">
+                      <input id="bs-bt-world-preset-with-drugs" type="checkbox" checked />
+                      <span>Đồng thời áp dụng dược đơn tương ứng</span>
+                    </label>
+                    <div id="bs-bt-world-preset-hint" class="bs-bt-inline-status"></div>
+                  </div>
+                  <div class="bs-bt-preset-bar__controls">
+                    <button id="bs-bt-race-catalog-select-all" class="menu_button" type="button">Chọn tất cả</button>
+                    <button id="bs-bt-race-catalog-clear-all" class="menu_button" type="button">Xóa sạch tất cả</button>
+                  </div>
+                  <details class="bs-bt-drawer bs-bt-drawer--nested">
+                    <summary>Tinh chỉnh từng mục chủng tộc & phái sinh</summary>
+                    <div class="bs-bt-drawer__body">
+                      <div id="bs-bt-catalog-checklist" class="bs-bt-catalog-checklist"></div>
+                    </div>
+                  </details>
+                </div>
+              </details>
+
+              <details class="bs-bt-drawer">
+                <summary>Chế độ thế giới & Công cụ thai kỳ đặc biệt</summary>
+                <div class="bs-bt-drawer__body">
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-realistic-world" type="checkbox" />
+                    <label for="bs-bt-realistic-world">Thế giới tả thực</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#世界基準與提示詞名錄" target="_blank" rel="noopener noreferrer" title="Giải thích thế giới tả thực" aria-label="Giải thích thế giới tả thực">?</a>
+                  </div>
+                  <div class="bs-bt-inline-status">Chỉ có Nhân tộc: không gửi danh lục chủng tộc, sinh lý chủng tộc, phôi hình và loại phái sinh; chỉ rút gọn Prompt, không đổi công thức tính.</div>
+                  <div class="bs-bt-status-title">Công cụ thai kỳ đặc biệt</div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-special-tool-implantEmbryo" data-special-tool="implantEmbryo" type="checkbox" />
+                    <label for="bs-bt-special-tool-implantEmbryo">Mang thai hộ / Cấy noãn</label>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-special-tool-wombReturn" data-special-tool="wombReturn" type="checkbox" />
+                    <label for="bs-bt-special-tool-wombReturn">Hồi thai</label>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-special-tool-extendPregnancy" data-special-tool="extendPregnancy" type="checkbox" />
+                    <label for="bs-bt-special-tool-extendPregnancy">Diên sản</label>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-special-tool-transformDerivedType" data-special-tool="transformDerivedType" type="checkbox" />
+                    <label for="bs-bt-special-tool-transformDerivedType">Chuyển hóa phái sinh</label>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-special-tool-transformBody" data-special-tool="transformBody" type="checkbox" />
+                    <label for="bs-bt-special-tool-transformBody" title="Chuyển giới: mọc thêm hoặc mất đi dương vật, tử cung">Chuyển hóa cơ thể</label>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-special-tool-reproductiveDrugs" data-special-tool="reproductiveDrugs" type="checkbox" />
+                    <label for="bs-bt-special-tool-reproductiveDrugs" title="Thuốc tránh thai, điều kinh, kích rụng trứng, trợ thai, kích phân tách, kích khảm thể; khi tắt, can thiệp sinh sản chỉ còn chuyển giai đoạn và tránh thai khẩn cấp">Dược phẩm sinh sản</label>
+                  </div>
+                  <div id="bs-bt-world-mode-source" class="bs-bt-inline-status"></div>
+                </div>
+              </details>
+
+              <details class="bs-bt-drawer">
+                <summary>Prompt chuẩn thế giới <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#世界基準與提示詞名錄" target="_blank" rel="noopener noreferrer" title="Giải thích chuẩn thế giới" aria-label="Giải thích chuẩn thế giới">?</a></summary>
+                <div class="bs-bt-drawer__body">
+                  <textarea id="bs-bt-world-baseline-prompt" class="text_pole bs-bt-textarea" rows="5" placeholder="Để trống sẽ dùng thường thức Nhân tộc và xã hội hiện thực; ví dụ: trong thế giới này sinh lý và vai trò nam nữ đảo ngược với hiện thực, mọi nhân vật đều coi là bình thường."></textarea>
+                  <div class="bs-bt-action-row">
+                    <button id="bs-bt-world-baseline-save" class="menu_button" type="button">Lưu chuẩn thế giới</button>
+                    <button id="bs-bt-card-baseline-reset" class="menu_button" type="button" hidden>Xóa ghi đè chuẩn của thẻ</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="bs-bt-drawer">
+                <summary>Chuẩn thế giới sinh sản <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/reproductive-tracking.md#自然線索與遊戲基準" target="_blank" rel="noopener noreferrer" title="Giải thích chuẩn thế giới sinh sản" aria-label="Giải thích chuẩn thế giới sinh sản">?</a></summary>
+                <div class="bs-bt-drawer__body">
+                  <div id="bs-bt-reproductive-controls" class="bs-bt-reproductive-controls"></div>
+                  <button id="bs-bt-reproductive-save" class="menu_button" type="button">Lưu chuẩn sinh sản</button>
+                </div>
+              </details>
+            </div>
+
+            <div class="bs-bt-encyclopedia-page" data-encyclopedia-page="calendar" hidden>
+              <div class="settings_section bs-bt-calendar-editor">
+                <div class="bs-bt-status-title">Lịch pháp hội thoại <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#對話曆法" target="_blank" rel="noopener noreferrer" title="Giải thích lịch pháp hội thoại" aria-label="Giải thích lịch pháp hội thoại">?</a></div>
+                <div class="bs-bt-inline-status">Lịch pháp chỉ quy định cách hiển thị ngày tháng; sinh lý vẫn tính theo thời gian thực (24 giờ/ngày). Sau khi thiết lập, thanh tiêu đề sẽ hiển thị ngày trong truyện, tuổi cũng tính và gửi cho mô hình theo năm của lịch này.</div>
+                <details class="bs-bt-drawer">
+                  <summary>Soạn lịch pháp từ thẻ nhân vật</summary>
+                  <div class="bs-bt-drawer__body">
+                    <label for="bs-bt-calendar-generate-rules" class="bs-bt-calendar-label">Quy tắc bổ sung khi soạn thảo (tùy chọn, gửi cho mô hình)</label>
+                    <textarea id="bs-bt-calendar-generate-rules" class="text_pole bs-bt-textarea" rows="3" placeholder="Ví dụ: một năm 13 tháng, mùa đông thêm 1 tháng; Thú Nhân tộc đều động dục sau trận tuyết đầu mùa; Nguyệt Thố theo trăng tròn; các thứ trong tuần đặt theo tên thần Bắc Âu."></textarea>
+                    <div class="bs-bt-action-row">
+                      <button id="bs-bt-calendar-generate" class="menu_button" type="button">Soạn thảo từ thẻ nhân vật</button>
+                    </div>
+                    <div id="bs-bt-calendar-generate-status" class="bs-bt-inline-status" hidden></div>
+                  </div>
+                </details>
+                <div class="bs-bt-calculator-grid">
+                  <label><span>Lịch pháp</span><select id="bs-bt-calendar-mode" class="text_pole">
+                    <option value="">Không đặt (hiển thị Ngày thứ N)</option>
+                    <option value="gregorian">Dương lịch</option>
+                    <option value="custom">Lịch tự định</option>
+                  </select></label>
+                  <label data-calendar-when="gregorian custom"><span>Niên hiệu (có thể để trống)</span><input id="bs-bt-calendar-era" class="text_pole" type="text" maxlength="24" placeholder="Ví dụ: Đế Quốc Lịch" /></label>
+                </div>
+                <div data-calendar-when="custom">
+                  <label for="bs-bt-calendar-months" class="bs-bt-calendar-label">Tháng (mỗi dòng「Tên tháng Số ngày」, tối đa 24 tháng)</label>
+                  <textarea id="bs-bt-calendar-months" class="text_pole bs-bt-textarea" rows="6" placeholder="Sương Nguyệt 40&#10;Tuyết Nguyệt 40&#10;Manh Nguyệt 45"></textarea>
+                  <div class="bs-bt-calendar-quick">
+                    <span>Tạo nhanh</span>
+                    <input id="bs-bt-calendar-quick-count" class="text_pole" type="number" min="1" max="24" step="1" value="12" aria-label="Số tháng" />
+                    <span>tháng ×</span>
+                    <input id="bs-bt-calendar-quick-days" class="text_pole" type="number" min="1" max="999" step="1" value="30" aria-label="Số ngày mỗi tháng" />
+                    <span>Ngày</span>
+                    <button id="bs-bt-calendar-quick-fill" class="menu_button" type="button">Tạo</button>
+                  </div>
+                  <label for="bs-bt-calendar-weekdays" class="bs-bt-calendar-label">Thứ trong tuần (cách bằng khoảng trắng hoặc dấu phẩy; để trống = không chia tuần)</label>
+                  <input id="bs-bt-calendar-weekdays" class="text_pole" type="text" placeholder="CN T2 T3 T4 T5 T6 T7" />
+                </div>
+                <div data-calendar-when="gregorian custom">
+                  <label class="bs-bt-calendar-label" for="bs-bt-calendar-anchor">Ngày bên dưới là</label>
+                  <select id="bs-bt-calendar-anchor" class="text_pole">
+                    <option value="start">Thời điểm mở đầu câu chuyện</option>
+                    <option value="now">Hiện tại (tiến độ hiện nay của hội thoại)</option>
+                  </select>
+                  <div class="bs-bt-calendar-start">
+                    <label><span>Năm</span><input id="bs-bt-calendar-start-year" class="text_pole" type="number" step="1" /></label>
+                    <label><span>Tháng</span><select id="bs-bt-calendar-start-month" class="text_pole"></select></label>
+                    <label><span>Ngày</span><input id="bs-bt-calendar-start-day" class="text_pole" type="number" min="1" step="1" /></label>
+                    <label><span>Giờ</span><input id="bs-bt-calendar-start-hour" class="text_pole" type="number" min="0" max="23" step="1" /></label>
+                    <label><span>Phút</span><input id="bs-bt-calendar-start-minute" class="text_pole" type="number" min="0" max="59" step="1" /></label>
+                    <label data-calendar-when="custom"><span>Thứ trong tuần</span><select id="bs-bt-calendar-start-weekday" class="text_pole"></select></label>
+                  </div>
+                </div>
+                <div data-calendar-when="gregorian custom">
+                  <label for="bs-bt-calendar-seasons" class="bs-bt-calendar-label">Mùa (mỗi dòng「Tên mùa Tháng Ngày」, tháng ghi số hoặc tên tháng; cố định hằng năm, số mùa và độ dài tự định; để trống = không chia mùa)</label>
+                  <textarea id="bs-bt-calendar-seasons" class="text_pole bs-bt-textarea" rows="4" placeholder="Xuân 3 1&#10;Hạ 6 1&#10;Thu 9 1&#10;Đông 12 1"></textarea>
+                  <details class="bs-bt-calendar-breeding-box">
+                    <summary id="bs-bt-calendar-breeding-summary">Mùa sinh sản</summary>
+                    <div class="bs-bt-inline-status">Liệt kê các chủng tộc có kỳ nghỉ tình trong danh lục Prompt và nhân vật đã đăng ký. Nếu đặt ngày bắt đầu, hằng năm đến ngày đó sẽ vào mùa sinh sản, hết số vòng trong mùa sẽ nghỉ tình đến đúng ngày năm sau (đồng bộ cùng tộc); không đặt mốc sẽ chạy theo số ngày nghỉ tình của chủng tộc.</div>
+                    <div class="bs-bt-calendar-breeding__pick">
+                      <select id="bs-bt-calendar-breeding-bulk" class="text_pole" aria-label="Áp dụng một lần cho toàn bộ chủng tộc"></select>
+                      <button id="bs-bt-calendar-breeding-bulk-apply" class="menu_button" type="button">Áp dụng tất cả</button>
+                    </div>
+                    <div id="bs-bt-calendar-breeding" class="bs-bt-calendar-breeding"></div>
+                  </details>
+                  <details class="bs-bt-calendar-breeding-box">
+                    <summary id="bs-bt-calendar-peaks-summary">Đỉnh sinh lực của phái sinh</summary>
+                    <div class="bs-bt-inline-status">Liệt kê các loại phái sinh có kỳ đỉnh điểm (như kỳ mẫn cảm, kỳ động dục). Nếu đặt ngày bắt đầu, đỉnh sinh lực đổi thành mỗi năm một lần từ ngày đó (đồng bộ cùng loại); không đặt mốc sẽ giữ chu kỳ khoảng 57～71 ngày/vòng (tùy phẩm chất tinh trùng).</div>
+                    <div id="bs-bt-calendar-peaks" class="bs-bt-calendar-breeding"></div>
+                  </details>
+                  <details class="bs-bt-calendar-breeding-box">
+                    <summary id="bs-bt-calendar-diapause-summary">Mùa tỉnh dậy sau đình dục</summary>
+                    <div class="bs-bt-inline-status">Chủng tộc Tinh phương mang Hạt giống ngủ say「tất ngủ」. Nếu đặt ngày tỉnh, phôi sẽ ngủ đến ngày đó mới tỉnh (ít nhất 30 ngày sau); không đặt sẽ ngủ 60～180 ngày.</div>
+                    <div id="bs-bt-calendar-diapause" class="bs-bt-calendar-breeding"></div>
+                  </details>
+                </div>
+                <div id="bs-bt-calendar-preview" class="bs-bt-status-box bs-bt-calendar-preview"></div>
+                <div class="settings_section bs-bt-action-row">
+                  <button id="bs-bt-calendar-save" class="menu_button" type="button">Lưu lịch pháp</button>
+                  <button id="bs-bt-calendar-clear" class="menu_button" type="button">Xóa lịch pháp</button>
+                </div>
+                <div id="bs-bt-calendar-source" class="bs-bt-inline-status"></div>
+              </div>
+            </div>
+
+            <div class="bs-bt-encyclopedia-page" data-encyclopedia-page="drugs" hidden>
+              <div class="settings_section bs-bt-drug-editor">
+                <div class="bs-bt-status-title">Danh lục dược phẩm <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#藥物名錄" target="_blank" rel="noopener noreferrer" title="Giải thích danh lục dược phẩm" aria-label="Giải thích danh lục dược phẩm">?</a></div>
+                <div class="bs-bt-inline-status">Thế giới này có những loại dược phẩm sinh sản (hoặc pháp thuật, bí phương) nào. Mô hình theo dõi chỉ được dùng thuốc có trong danh lục; nếu không đặt sẽ dùng 9 loại thông dụng, hiệu quả khác cần tự định nghĩa trong danh lục.</div>
+                <details class="bs-bt-drawer" open>
+                  <summary>Preset dược đơn theo thế giới quan</summary>
+                  <div class="bs-bt-drawer__body">
+                    <div class="bs-bt-preset-bar" id="bs-bt-drug-preset-bar">
+                      <div class="bs-bt-preset-bar__controls">
+                        <select id="bs-bt-drug-preset-select" class="text_pole" aria-label="Preset dược đơn theo thế giới quan"></select>
+                        <button id="bs-bt-drug-preset-apply" class="menu_button" type="button">Áp dụng dược đơn</button>
+                        <button id="bs-bt-drug-preset-append" class="menu_button" type="button">+ Bổ sung</button>
+                      </div>
+                      <div id="bs-bt-drug-preset-hint" class="bs-bt-inline-status"></div>
+                    </div>
+                  </div>
+                </details>
+                <details class="bs-bt-drawer">
+                  <summary>Soạn dược đơn từ thẻ nhân vật</summary>
+                  <div class="bs-bt-drawer__body">
+                    <label for="bs-bt-drug-generate-rules" class="bs-bt-calendar-label">Quy tắc bổ sung khi soạn thảo (tùy chọn, gửi cho mô hình)</label>
+                    <textarea id="bs-bt-drug-generate-rules" class="text_pole bs-bt-textarea" rows="2" placeholder="Ví dụ: chỉ có ma dược phép thuật, không có thuốc hiện đại; thuốc kích rụng trứng rất đắt và hiếm."></textarea>
+                    <div class="bs-bt-action-row">
+                      <button id="bs-bt-drug-generate" class="menu_button" type="button">Soạn thảo từ thẻ nhân vật</button>
+                    </div>
+                    <div id="bs-bt-drug-generate-status" class="bs-bt-inline-status" hidden></div>
+                  </div>
+                </details>
+                <div id="bs-bt-drug-list" class="bs-bt-drug-list"></div>
+                <div class="settings_section bs-bt-action-row">
+                  <button id="bs-bt-drug-add" class="menu_button" type="button">Thêm dược phẩm</button>
+                  <button id="bs-bt-drug-save" class="menu_button" type="button">Lưu danh lục</button>
+                  <button id="bs-bt-drug-clear" class="menu_button" type="button">Xóa danh lục</button>
+                </div>
+                <div id="bs-bt-drug-source" class="bs-bt-inline-status"></div>
+              </div>
+            </div>
+
+            <div class="bs-bt-encyclopedia-page" data-encyclopedia-page="calculator" hidden>
+              <div class="settings_section">
+                <div class="bs-bt-track-tabs bs-bt-calculator-tabs" id="bs-bt-calculator-tabs">
+                  <button type="button" class="bs-bt-track-tab is-active" data-calculator-tab="fertilization">Thụ tinh tự nhiên</button>
+                  <button type="button" class="bs-bt-track-tab" data-calculator-tab="offspring">Dự đoán hậu duệ</button>
+                  <button type="button" class="bs-bt-track-tab" data-calculator-tab="derived">Di truyền phái sinh</button>
+                </div>
+                <small>Chỉ đọc kết quả suy diễn, không ghi vào nhân vật. <a class="bs-bt-doc-link" href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/settings-and-encyclopedia.md#計算器" target="_blank" rel="noopener noreferrer" title="Giải thích máy tính" aria-label="Giải thích máy tính">?</a></small>
+              </div>
+
+              <div class="bs-bt-calculator-panel" data-calculator-panel="fertilization">
+                <div class="settings_section bs-bt-calculator-card">
+                  <div class="bs-bt-status-title">Thụ tinh tự nhiên</div>
+                  <div class="bs-bt-calculator-grid">
+                    <label><span>Chủng tộc Noãn phương</span><div class="bs-bt-race-picker-wrap"><div class="bs-bt-race-input-row"><input id="bs-bt-calc-fert-egg-race" class="text_pole" type="text" value="人类" /><button type="button" class="bs-bt-race-picker-button" data-race-picker-target="bs-bt-calc-fert-egg-race" title="Bảng phối chủng tộc" aria-label="Bảng phối tỷ lệ chủng tộc Noãn phương">☥</button></div><div id="bs-bt-calc-fert-egg-race-palette-anchor" data-race-palette-anchor></div></div></label>
+                    <label><span>Thời gian phán định (ngày)</span><input id="bs-bt-calc-fert-days" class="text_pole" type="number" min="0" step="0.01" value="1" /></label>
+                  </div>
+                  <div id="bs-bt-calc-sperm-list" class="bs-bt-calculator-sperm-list"></div>
+                  <div class="settings_section bs-bt-action-row">
+                    <button id="bs-bt-calc-sperm-add" class="menu_button" type="button">Thêm nguồn tinh</button>
+                    <button id="bs-bt-calc-fert-run" class="menu_button" type="button">Tính thụ tinh</button>
+                  </div>
+                  <small class="bs-bt-calculator-rule-note">Quy tắc cứng: chỉ phán định khi trong cơ thể Noãn phương có ít nhất 1 noãn khả dụng và giai đoạn hiện tại cho phép thụ tinh tự nhiên.</small>
+                  <pre id="bs-bt-calc-fert-output" class="bs-bt-status-box">Nhập điều kiện rồi tính; các nguồn tinh cùng điều kiện không chịu ảnh hưởng thứ tự sắp xếp.</pre>
+                </div>
+
+              </div>
+
+              <div class="bs-bt-calculator-panel" data-calculator-panel="offspring" hidden>
+                <div class="settings_section bs-bt-calculator-card">
+                  <div class="bs-bt-calculator-grid">
+                    <label><span>Chủng tộc Noãn phương</span><div class="bs-bt-race-picker-wrap"><div class="bs-bt-race-input-row"><input id="bs-bt-calc-offspring-egg-race" class="text_pole" type="text" value="人类" /><button type="button" class="bs-bt-race-picker-button" data-race-picker-target="bs-bt-calc-offspring-egg-race" title="Bảng phối chủng tộc" aria-label="Bảng phối tỷ lệ chủng tộc Noãn phương">☥</button></div><div id="bs-bt-calc-offspring-egg-race-palette-anchor" data-race-palette-anchor></div></div></label>
+                    <label><span>Chủng tộc Tinh phương</span><div class="bs-bt-race-picker-wrap"><div class="bs-bt-race-input-row"><input id="bs-bt-calc-offspring-sperm-race" class="text_pole" type="text" value="人类" /><button type="button" class="bs-bt-race-picker-button" data-race-picker-target="bs-bt-calc-offspring-sperm-race" title="Bảng phối chủng tộc" aria-label="Bảng phối tỷ lệ chủng tộc Tinh phương">☥</button></div><div id="bs-bt-calc-offspring-sperm-race-palette-anchor" data-race-palette-anchor></div></div></label>
+                    <label><span>Lượng tinh dịch</span><input id="bs-bt-calc-offspring-sperm" class="text_pole" type="number" min="0" step="1" value="20" /></label>
+                    <label><span>Giai đoạn thụ tinh</span><select id="bs-bt-calc-offspring-stage" class="text_pole">
+                      <option value="排卵期">Kỳ rụng trứng</option>
+                      <option value="黄体期">Giai đoạn hoàng thể</option>
+                      <option value="卵泡期">Giai đoạn nang noãn</option>
+                      <option value="月经期">Kỳ kinh nguyệt</option>
+                      <option value="乏情期">Kỳ nghỉ tình (kích phát khi dị chủng rót đầy)</option>
+                    </select></label>
+                  </div>
+                  <div class="settings_section bs-bt-action-row">
+                    <button id="bs-bt-calc-offspring-run" class="menu_button" type="button">Dự đoán hậu duệ</button>
+                  </div>
+                  <pre id="bs-bt-calc-offspring-output" class="bs-bt-status-box">Hiển thị quy tắc nhân di truyền, chủng tộc hậu duệ, nguồn phôi hình; chủng tộc có noãn kèm sẽ hiện thêm phạm vi noãn kèm.</pre>
+                </div>
+              </div>
+
+              <div class="bs-bt-calculator-panel" data-calculator-panel="derived" hidden>
+                <div class="settings_section bs-bt-calculator-card">
+                  <div class="bs-bt-calculator-grid">
+                    <label><span>Phái sinh Mẫu phương</span><select id="bs-bt-calc-derived-mother" class="text_pole"></select></label>
+                    <label><span>Phái sinh Phụ phương</span><select id="bs-bt-calc-derived-father" class="text_pole"></select></label>
+                    <label><span>Chủng tộc thai nhi</span><div class="bs-bt-race-picker-wrap"><div class="bs-bt-race-input-row"><input id="bs-bt-calc-derived-race" class="text_pole" type="text" value="人类" /><button type="button" class="bs-bt-race-picker-button" data-race-picker-target="bs-bt-calc-derived-race" title="Bảng phối chủng tộc" aria-label="Bảng phối tỷ lệ chủng tộc thai nhi">☥</button></div><div id="bs-bt-calc-derived-race-palette-anchor" data-race-palette-anchor></div></div></label>
+                    <label><span>Độ thân hợp hiện tại</span><input id="bs-bt-calc-derived-affinity" class="text_pole" type="number" min="-50" max="50" step="1" value="0" /></label>
+                    <label><span>Độ tương hợp với cha thai (%)</span><input id="bs-bt-calc-derived-fit" class="text_pole" type="number" min="0" max="100" step="1" value="0" /></label>
+                    <label><span>Trục di truyền hiện tại</span><input id="bs-bt-calc-derived-progress" class="text_pole" type="number" min="-100" max="100" step="1" value="0" /></label>
+                    <label><span>Số ngày trôi qua</span><input id="bs-bt-calc-derived-days" class="text_pole" type="number" min="0" step="0.01" value="140" /></label>
+                  </div>
+                  <div class="settings_section bs-bt-action-row">
+                    <button id="bs-bt-calc-derived-seed" class="menu_button" type="button">Áp dụng giá trị thụ tinh mặc định</button>
+                    <button id="bs-bt-calc-derived-run" class="menu_button" type="button">Tính di truyền</button>
+                  </div>
+                  <pre id="bs-bt-calc-derived-output" class="bs-bt-status-box">Giá trị dương thiên về Mẫu phương, âm thiên về Phụ phương; phải vượt hẳn ±75 mới di truyền. Độ thân mật mẫu-thai kéo về Mẫu phương, độ tương hợp với cha thai kéo về Phụ phương, hướng có thể đảo ngược giữa chừng.</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="bs-bt-doc-viewer" class="bs-bt-doc-viewer" role="dialog" aria-modal="true" aria-label="Giải thích cơ chế" tabindex="-1" hidden>
+        <div class="bs-bt-doc-viewer-head">
+          <button class="bs-bt-race-close-button" type="button" data-doc-viewer-back aria-label="Quay lại bài trước" title="Quay lại bài trước" hidden>‹</button>
+          <span class="bs-bt-doc-viewer-title" data-doc-viewer-title>Giải thích cơ chế</span>
+          <a class="bs-bt-race-close-button bs-bt-doc-viewer-external" data-doc-viewer-external href="https://github.com/Liuuuu54/st_bs_biotracker/blob/main/docs/mechanics/README.md" target="_blank" rel="noopener noreferrer" aria-label="Mở trên GitHub" title="Mở trên GitHub">⇗</a>
+          <button class="bs-bt-race-close-button" type="button" data-doc-viewer-close aria-label="Đóng hướng dẫn" title="Đóng hướng dẫn">×</button>
+        </div>
+        <div class="bs-bt-doc-viewer-body" data-doc-viewer-body></div>
+      </div>
+
+      <div id="bs-bt-race-palette-modal" class="bs-bt-race-screen-modal" role="dialog" aria-modal="true" aria-label="Bảng phối chủng tộc" hidden></div>
+
+      <div id="bs-bt-power-off-screen" class="bs-bt-power-off-overlay">
+        <div>𓃠<br />~nya</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 电源（1.5.4）：机身右侧的侧键；id 沿用原本底部的电源键 -->
+  <button id="bs-bt-close" class="bs-bt-side-key" type="button" title="CLOSE" aria-label="CLOSE"></button>
+  <div class="bs-bt-physical-buttons">
+    <button id="bs-bt-home-button" class="bs-bt-physical-button" type="button" title="HOME" aria-label="HOME">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+    </button>
+  </div>
+</div>
