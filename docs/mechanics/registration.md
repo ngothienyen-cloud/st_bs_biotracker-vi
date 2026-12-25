@@ -32,7 +32,7 @@ Khi thiết lập nhân vật viết rõ người mang thai đồng thời có d
 
 ### Giới hạn số chữ của yêu cầu đăng ký
 
-Yêu cầu đăng ký dùng chung “Giới hạn ký tự sao chép tuyến chính” `mainflowCopyCharLimit` ở trang Hệ thống, mặc định 400 nghìn chữ, đặt 0 thì bỏ qua việc cắt. Chương trình để dành 40 nghìn chữ cho prompt hệ thống và các trường bù vào sau, lấy `max(10,000, giới hạn cài đặt − 40,000)` làm ngân sách chữ của payload ban đầu.
+Yêu cầu đăng ký dùng chung “Giới hạn ký tự sao chép tuyến chính” `mainflowCopyCharLimit` ở trang Hệ thống, mặc định 600 nghìn chữ, đặt 0 thì bỏ qua việc cắt. Chương trình để dành 40 nghìn chữ cho prompt hệ thống và các trường bù vào sau, lấy `max(10,000, giới hạn cài đặt − 40,000)` làm ngân sách chữ của payload ban đầu.
 
 Vượt ngân sách thì lần lượt bỏ tin nhắn trò chuyện từ cũ tới mới (giữ ít nhất 2 tin cuối, vốn chưa đủ 2 thì giữ hết), rồi gỡ World Info toàn cục / đính kèm từng mục từ cuối, sau cùng gỡ World Info nhân vật từ cuối. Tư liệu đăng ký con dùng giới hạn riêng, bước này giữ lại. Khi có cắt hoặc cắt xong vẫn vượt ngân sách, giao diện sẽ bật thông báo. [Cắt và nhắc khi đăng ký](../../scripts/registry.js), [cài đặt giới hạn](settings-and-encyclopedia.md#trang-hệ-thống).
 

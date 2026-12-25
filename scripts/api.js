@@ -536,7 +536,7 @@ function shouldFallbackFromHostProxy(responseText, status) {
     || /cannot\s+post|not\s+found|no\s+route|ENOENT/i.test(String(responseText || ''));
 }
 
-export const DEFAULT_API_TIMEOUT_MS = 180000;
+export const DEFAULT_API_TIMEOUT_MS = 300000;
 export const API_TIMEOUT_MIN_MS = 1000;
 export const API_TIMEOUT_MAX_MS = 1800000;
 const API_TIMEOUT_MARKER = '__bs_biotracker_timeout__';
@@ -1017,7 +1017,7 @@ function resolveMainflowCopyMessageLimit(settings) {
   return Math.max(2, Number(settings?.contextSize) || 12);
 }
 
-export const DEFAULT_MAINFLOW_COPY_CHAR_LIMIT = 400000;
+export const DEFAULT_MAINFLOW_COPY_CHAR_LIMIT = 600000;
 
 /** 主线复制的字数上限；0 表示不限，其余至少 1 万字 */
 export function resolveMainflowCopyCharLimit(settings) {

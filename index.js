@@ -13175,7 +13175,7 @@ function readSettingsFromForm(ctx) {
   const rawApiTimeoutSec = String(getValue('bs-bt-api-timeout-sec')).trim();
   const apiTimeoutSec = rawApiTimeoutSec === '' ? NaN : Number(rawApiTimeoutSec);
   settings.apiTimeoutMs = !Number.isFinite(apiTimeoutSec)
-    ? 180000
+    ? DEFAULT_SETTINGS.apiTimeoutMs
     : (apiTimeoutSec <= 0 ? 0 : Math.max(1, Math.min(1800, Math.floor(apiTimeoutSec))) * 1000);
   settings.contextSize = Math.max(2, Number(getValue('bs-bt-context-size')) || 12);
   settings.mainflowCopyCharLimit = normalizeMainflowCopyCharLimit(getValue('bs-bt-mainflow-copy-char-limit'));
@@ -14437,6 +14437,13 @@ async function ensureModal(ctx) {
     }
   });
   document.getElementById('bs-bt-open-api-log')?.addEventListener('click', () => openApiLogViewer());
+  // Bản Việt hóa: bản đã cài giữ giá trị cũ đã lưu, nút này đưa hai giới hạn về mặc định mới; các mục khác không đổi
+  document.getElementById('bs-bt-apply-recommended')?.addEventListener('click', () => {
+    document.getElementById('bs-bt-mainflow-copy-char-limit').value = String(DEFAULT_SETTINGS.mainflowCopyCharLimit);
+    document.getElementById('bs-bt-api-timeout-sec').value = String(DEFAULT_SETTINGS.apiTimeoutMs / 1000);
+    readSettingsFromForm(ctx);
+    globalThis.toastr?.success?.('[BS BioTracker] Đã áp dụng bộ khuyến nghị');
+  });
   document.getElementById('bs-bt-save')?.addEventListener('click', () => {
     readSettingsFromForm(ctx);
     globalThis.toastr?.success?.('[BS BioTracker] 设置已保存');

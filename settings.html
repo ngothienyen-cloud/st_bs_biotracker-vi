@@ -441,6 +441,11 @@
               <summary>Nhịp theo dõi & Ngữ cảnh</summary>
               <div class="bs-bt-drawer__body">
                 <div class="settings_section">
+                  <button id="bs-bt-apply-recommended" class="menu_button" type="button">Áp dụng bộ khuyến nghị</button>
+                  <small>Đặt giới hạn ký tự sao chép 600000 và thời gian chờ 300 giây. Các mục khác, API Key và dữ liệu nhân vật giữ nguyên.</small>
+                </div>
+
+                <div class="settings_section">
                   <label for="bs-bt-mainflow-copy-char-limit">Giới hạn ký tự sao chép tuyến chính</label>
                   <input id="bs-bt-mainflow-copy-char-limit" class="text_pole" type="number" min="0" step="10000" />
                   <small>Ở「Chế độ chính tuyến」, bộ theo dõi sẽ sao chép ngữ cảnh tuyến chính; nếu vượt quá giới hạn ký tự này sẽ bỏ bớt tin nhắn cũ trước, rồi mới cắt bớt tin nhắn hệ thống. Đăng ký nhân vật cũng chịu giới hạn này: lược bỏ hội thoại cũ trước, sau đó bỏ dần mục Worldbook từ cuối. 0 là không giới hạn, lưu theo nhóm cấu hình API.</small>

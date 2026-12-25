@@ -242,7 +242,7 @@ test('callOpenAICompatible aborts a hanging request instead of waiting forever',
 });
 
 test('resolveApiTimeoutMs clamps input and treats 0 as unlimited', () => {
-  assert.equal(resolveApiTimeoutMs({}), 180000);
+  assert.equal(resolveApiTimeoutMs({}), 300000);
   assert.equal(resolveApiTimeoutMs({ apiTimeoutMs: 0 }), 0);
   assert.equal(resolveApiTimeoutMs({ apiTimeoutMs: 500 }), 1000);
   assert.equal(resolveApiTimeoutMs({ apiTimeoutMs: 99999999 }), 1800000);
@@ -250,10 +250,10 @@ test('resolveApiTimeoutMs clamps input and treats 0 as unlimited', () => {
 
 test('resolveOverallDeadlineMs bounds even an unlimited per-request timeout', () => {
   // 一整轮 = (maxRetries 3 + 1) 次，所以是单次超时的 4 倍
-  assert.equal(resolveOverallDeadlineMs({}), 180000 * 4);
+  assert.equal(resolveOverallDeadlineMs({}), 300000 * 4);
   assert.equal(resolveOverallDeadlineMs({ apiTimeoutMs: 30000 }), 120000);
   // 单次超时设为 0（不限制）时仍有终点，不会永远挂着
-  assert.equal(resolveOverallDeadlineMs({ apiTimeoutMs: 0 }), 180000 * 4);
+  assert.equal(resolveOverallDeadlineMs({ apiTimeoutMs: 0 }), 300000 * 4);
 });
 
 test('the retry counter counts total tries so 3/3 can no longer hide a 4th attempt', async () => {

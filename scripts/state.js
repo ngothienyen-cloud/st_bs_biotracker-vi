@@ -334,11 +334,11 @@ export const DEFAULT_SETTINGS = Object.freeze({
   specialTools: { implantEmbryo: true, wombReturn: true, extendPregnancy: true },
   reproductiveSettings: normalizeReproductiveSettings(),
   pollMs: 1800,
-  apiTimeoutMs: 180000,
+  apiTimeoutMs: 300000,
   contextSize: 12,
   // 追踪周期：每 N 条 AI 回复自动追踪一次（1 = 每条回复后都追踪）
   autoTrackEveryReplies: 1,
-  mainflowCopyCharLimit: 400000,
+  mainflowCopyCharLimit: 600000,
   trackerTokenBudget: 8192,
   wombAnimation: true,
   // 生殖器细节（1.6.0）：外阴分页、处女膜、外口与剑外形的提示词、肛交／双穴／3P 与剑锁住。预设关，系统页打开才有
@@ -1238,11 +1238,11 @@ export function normalizeAutoTrackEveryReplies(value) {
   return Math.min(20, Math.max(1, Math.floor(number)));
 }
 
-/** 主线复制字数上限：缺值用预设 40 万，0 表示不限，其余至少 1 万字（与 api.js 的解析一致） */
+/** 主线复制字数上限：缺值用预设 60 万，0 表示不限，其余至少 1 万字（与 api.js 的解析一致） */
 export function normalizeMainflowCopyCharLimit(value) {
-  if (value === undefined || value === null || value === '') return 400000;
+  if (value === undefined || value === null || value === '') return DEFAULT_SETTINGS.mainflowCopyCharLimit;
   const number = Number(value);
-  if (!Number.isFinite(number)) return 400000;
+  if (!Number.isFinite(number)) return DEFAULT_SETTINGS.mainflowCopyCharLimit;
   return number <= 0 ? 0 : Math.max(10000, Math.floor(number));
 }
 
