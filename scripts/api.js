@@ -42,8 +42,30 @@ export function extractJson(text) {
     try {
       return JSON.parse(String(text).slice(start, end + 1));
     } catch {}
+    return parseJsonWithStrayNewlines(String(text).slice(start, end + 1));
   }
   return null;
+}
+
+/**
+ * Bản Việt hóa: có cổng trung chuyển ghép các mảnh phản hồi bằng dòng trống, nên xuống dòng rơi vào giữa khóa,
+ * con số và chuỗi ("eggQuality⏎⏎": 1.2, 8⏎⏎8). JSON hợp lệ không bao giờ có xuống dòng thô trong chuỗi:
+ * - có dấu vết bị chèn (dòng trống ngoài chuỗi, xuống dòng trong khóa hoặc ngay sau dấu \) → bỏ hết xuống dòng để nối lại;
+ * - không có → mô hình tự xuống dòng trong đoạn văn, đổi thành \n để giữ nguyên đoạn.
+ * Chỉ bỏ xuống dòng, không bỏ khoảng trắng, nên các lỗi JSON khác vẫn bị từ chối.
+ */
+function parseJsonWithStrayNewlines(source) {
+  const parse = (value) => {
+    try { return JSON.parse(value); } catch { return null; }
+  };
+  let injected = /^[^"]*\n\r?\n/.test(source);
+  const escaped = source.replace(/"(?:\\[\s\S]|[^"\\])*"(\s*:)?([^"]*)/g, (whole, colon, outside) => {
+    const quoted = whole.slice(0, whole.length - outside.length - (colon?.length || 0));
+    if (/\n\r?\n/.test((colon || '') + outside) || /\\[\r\n]/.test(quoted) || (colon && /[\r\n]/.test(quoted))) injected = true;
+    return quoted.replace(/\r?\n|\r/g, '\\n') + (colon || '') + outside;
+  });
+  const joined = () => parse(source.replace(/[\r\n]+/g, ''));
+  return injected ? joined() : (parse(escaped) ?? joined());
 }
 
 /**

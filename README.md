@@ -2,7 +2,7 @@
 
 > **Bản Việt hóa không chính thức** của [BS BioTracker](https://github.com/Liuuuu54/st_bs_biotracker) v1.7.6, tác giả gốc: Liuuuu54. Giấy phép Apache 2.0 (xem [LICENSE](LICENSE)).
 >
-> Các tệp đã sửa so với bản gốc: `README.md`, `index.js`, `settings.html`, `style.css`, `docs/guide.md`, `docs/mechanics/*.md`, `tests/doc_viewer.test.mjs`, nhiều tệp trong `scripts/` (`api.js`, `belly_state.js`, `fetal_health.js`, `fetus_tags.js`, `pregnancy_views.js`, `race_config.js`, `record_notes.js`, `registry.js`, `repro_effects.js`, `skill_config.js`, `tools.js`, `wardrobe_config.js`, `world_presets.js`, `prompts/rules.js`) và các tệp kiểm thử tương ứng trong `tests/`. Tệp thêm mới: `scripts/i18n_vi.js`, `scripts/i18n_vi_data.js`, `scripts/prompts/output_language.js`, `tests/output_language_vi.test.mjs`.
+> Các tệp đã sửa so với bản gốc: `README.md`, `index.js`, `settings.html`, `style.css`, `docs/guide.md`, `docs/mechanics/*.md`, `tests/doc_viewer.test.mjs`, nhiều tệp trong `scripts/` (`api.js`, `belly_state.js`, `fetal_health.js`, `fetus_tags.js`, `pregnancy_views.js`, `race_config.js`, `record_notes.js`, `registry.js`, `repro_effects.js`, `skill_config.js`, `tools.js`, `wardrobe_config.js`, `world_presets.js`, `prompts/rules.js`) và các tệp kiểm thử tương ứng trong `tests/`. Tệp thêm mới: `scripts/i18n_vi.js`, `scripts/i18n_vi_data.js`, `scripts/prompts/output_language.js`, `tests/output_language_vi.test.mjs`, `tests/split_reply_vi.test.mjs`.
 >
 > **AI viết tiếng Việt:** mọi yêu cầu gửi AI đều kèm chỉ dẫn viết văn bản tự do (nhật ký, mô tả, tâm trạng, nhận thức…) bằng tiếng Việt; tên chủng tộc, tên giai đoạn và các giá trị cố định vẫn giữ tiếng Trung trong dữ liệu để tiện ích đối chiếu. Muốn đổi câu chữ, sửa `scripts/prompts/output_language.js`.
 >

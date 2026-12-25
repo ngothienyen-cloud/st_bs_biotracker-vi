@@ -1,4 +1,5 @@
 import { toSimplifiedName } from './race_names.js';
+import { viText } from './i18n_vi.js';
 import { setRaceIconAliases } from './race_icons.js';
 import { getDefaultFetalGrowthShape, normalizeFetalGrowthShape } from './fetal_growth.js';
 
@@ -1972,11 +1973,32 @@ export function canonicalizeRaceName(component) {
 }
 
 /**
+ * Bản Việt hóa: mô hình hoặc người dùng có thể viết tên chủng tộc như trên giao diện (Nhân tộc, Huyết Tộc);
+ * đổi về tên chuẩn trước khi tách theo dấu x, vì tên tiếng Việt có thể chứa chữ x.
+ */
+let vietnameseRaceNames = null;
+function restoreVietnameseRaceNames(value) {
+  if (!/[a-zà-ỹ]{2}/i.test(value)) return value;
+  if (!vietnameseRaceNames) {
+    const map = new Map();
+    for (const name of [...ALL_BUILTIN_RACES, ...DERIVED_TYPE_RACES]) {
+      const label = viText(name).normalize('NFC').toLowerCase();
+      if (/[\u4e00-\u9fff]/.test(label)) continue;
+      for (const alias of [label, label.replace(/\s*\(.*\)$/, '')]) if (!map.has(alias)) map.set(alias, name);
+    }
+    const names = [...map.keys()].sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    vietnameseRaceNames = { map, pattern: new RegExp(`(^|[\\[\\]×%\\d]\\s*|\\s[xX]\\s*)(${names.join('|')})(?=$|\\s*[\\]×%\\d-]|\\s+[xX])`, 'giu') };
+  }
+  const { map, pattern } = vietnameseRaceNames;
+  return value.normalize('NFC').replace(pattern, (_, before, name) => before + map.get(name.toLowerCase()));
+}
+
+/**
  * 整串种族描述的规范化：保留 [衍生] 前缀、x 分隔与 1/4、25% 之类的比例写法，只换种族与衍生的名称。
  * 存档迁移与 parseRaceDescriptor 共用。
  */
 export function canonicalizeRaceDescriptor(rawRace) {
-  const value = String(rawRace || '').trim();
+  const value = restoreVietnameseRaceNames(String(rawRace || '').trim());
   if (!value) return value;
   const derivedMatch = value.match(/^\[([^\]]+)\](.*)$/);
   const prefix = derivedMatch ? `[${canonicalizeDerivedTypeName(derivedMatch[1])}]` : '';
