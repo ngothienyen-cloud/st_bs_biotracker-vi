@@ -438,6 +438,43 @@ function cacheSet(k, v) {
  * Translate a single UI text string to Vietnamese (Hán-Việt nhẹ).
  * Fast-paths ASCII/already-Vietnamese strings in O(1).
  */
+/**
+ * Ngày của lịch truyện: 「新历 9年 霜月5日 月曜 20:00」「2026年3月9日」「霜月5日」「9年 霜月」.
+ * Chuỗi gốc dùng chung với prompt nên chỉ đổi lúc hiển thị; tên niên hiệu, tháng, thứ do người dùng đặt thì giữ nguyên.
+ */
+const DATE_NAME = '[^\\n：:，,。；;（）()「」、]+?';
+const DATE_YEAR_RE = new RegExp(`^(?:(${DATE_NAME}) )?(\\d+)年 ?(${DATE_NAME})(\\d+)日(?: (${DATE_NAME}))??(?: (\\d{1,2}:\\d{2}))?$`);
+const DATE_DAY_RE = new RegExp(`^([^\\s・·](?:[^\\n：:，,。；;（）()「」、・·]*?))(\\d+)日$`);
+const DATE_MONTH_RE = new RegExp(`^(?:(${DATE_NAME}) )?(\\d+)年 (${DATE_NAME})$`);
+
+function viMonthName(name) {
+  return viText(name.trim()).replace(/^Tháng(?=\s)/, 'tháng');
+}
+
+function translateCalendarDate(text) {
+  const yearOf = (year, era) => ` năm ${year}${era ? ` ${viText(era)}` : ''}`;
+  let match = text.match(DATE_YEAR_RE);
+  if (match) {
+    const [, era, year, month, day, weekday, time] = match;
+    const tail = [weekday && viText(weekday), time].filter(Boolean).join(' ');
+    return `${day} ${viMonthName(month)}${yearOf(year, era)}${tail ? `, ${tail}` : ''}`;
+  }
+  match = text.match(DATE_MONTH_RE);
+  if (match) {
+    const month = viMonthName(match[3]);
+    return month.charAt(0).toUpperCase() + month.slice(1) + yearOf(match[2], match[1]);
+  }
+  return null;
+}
+
+/** 「霜月5日」. Chạy sau các mẫu câu để 「20 岁・生日 霜月5日」 được tách trước */
+function translateMonthDay(text) {
+  const match = text.match(DATE_DAY_RE);
+  // 「旅途第6日」「约3日」「药效 3日」 là số ngày, không phải ngày trong tháng
+  if (!match || (CJK_RE.test(match[1]) && /[第约]$|\s/.test(match[1]))) return null;
+  return `${match[2]} ${viMonthName(match[1])}`;
+}
+
 export function viText(raw) {
   if (typeof raw !== 'string' || !raw || !CJK_RE.test(raw)) return raw;
   const cached = CACHE.get(raw);
@@ -466,6 +503,9 @@ export function viText(raw) {
     }
   }
 
+  const date = /[年日]/.test(body) ? translateCalendarDate(body) : null;
+  if (date !== null) return cacheSet(raw, leading + prefix + date + trailing);
+
   const sentences = translateSentences(body);
   if (sentences !== null) return cacheSet(raw, leading + prefix + sentences + trailing);
 
@@ -491,6 +531,9 @@ export function viText(raw) {
   // 3b. Remaining short templates
   const templated = applyTemplates(body);
   if (templated !== null) return cacheSet(raw, leading + prefix + templated + trailing);
+
+  const monthDay = translateMonthDay(body);
+  if (monthDay !== null) return cacheSet(raw, leading + prefix + monthDay + trailing);
 
   // 4. Compound separator split (·, ／, /, 、, ｜, |) for short UI tags/badges/labels
   if (body.length <= 120 && /[·／/、｜|；;：:]/.test(body)) {
