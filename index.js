@@ -1,4 +1,5 @@
 import { installViLocalization, viText } from './scripts/i18n_vi.js';
+import { diaryPromptInputText, genderInputText, guideInputText, monthInputText, raceInputText, readDiaryPromptInput, readGenderInput, readGuideInput, readMonthInput, readRaceInput, readTranslatedInput, seasonMonthInputText } from './scripts/vi_fields.js';
 import { getStageProgress, formatProgressDays, formatProgressNumber } from './scripts/stage_progress.js';
 import { normalizeReproductiveSettings, COGNITION_METHODS, psychologySide } from './scripts/reproductive.js';
 import { abortActiveApiRequests, describeHostChatConnection, fetchModelList, isApiUserAbortError, CONNECTION_SIGNAL_EVENT, getConnectionSignal } from './scripts/api.js';
@@ -695,13 +696,15 @@ function restorePendingRegistryOperations() {
   });
 }
 
+const BREEDING_INFERENCE_EMPTY = '尚未执行繁育推演。直接注册不会生成繁育心理人设。';
+
 /** 注册成功后才清掉这份推演草稿与编辑器内容 */
 function clearBreedingInferenceDraftFor(registeredName) {
   const name = String(registeredName || '').trim();
   if (!name || registryBreedingInferenceDraft?.targetName !== name) return;
   registryBreedingInferenceDraft = null;
   registryInferenceResultName = '';
-  setBreedingInferenceEditor('尚未执行繁育推演。直接注册不会生成繁育心理人设。');
+  setBreedingInferenceEditor(BREEDING_INFERENCE_EMPTY);
   setBreedingInferenceTarget('');
   setBreedingInferenceStatus('');
 }
@@ -713,7 +716,7 @@ function resetRegisterPageState() {
   selectedSireName = '';
   setSireStatus('');
   setRegisterTab('inference');
-  setBreedingInferenceEditor('尚未执行繁育推演。直接注册不会生成繁育心理人设。');
+  setBreedingInferenceEditor(BREEDING_INFERENCE_EMPTY);
   setBreedingInferenceTarget('');
   setBreedingInferenceStatus('');
   setWardrobePrepStatus('备装不会改变当前穿着；丢掉衣物前可在 JSON 的 remove 里删掉不想丢的。');
@@ -1323,7 +1326,7 @@ async function generateRegistryDiary(ctx) {
   readSettingsFromForm(ctx);
   const settings = getSettings(ctx);
   const requestedDate = String(document.getElementById('bs-bt-diary-date')?.value || '').trim();
-  const diaryWritingPrompt = String(document.getElementById('bs-bt-diary-writing-prompt')?.value || settings.diaryWritingPrompt || '').trim();
+  const diaryWritingPrompt = readDiaryPromptInput(document.getElementById('bs-bt-diary-writing-prompt')?.value || settings.diaryWritingPrompt);
   beginRegistryOperation('diary', `正在为 ${values.targetName} 生成日记...`);
   try {
     const result = await runRegistryDiaryInference(ctx, { ...values, customNotes: '', skillPrompt: '', requestedDate, diaryWritingPrompt });
@@ -1432,26 +1435,26 @@ function syncRegisterChildSourceFields(ctx) {
     selectedRegisterChildSourceKey = '';
     if (raceInput) {
       raceInput.readOnly = false;
-      raceInput.value = registerManualRaceDraft || '人类';
+      raceInput.value = raceInputText(registerManualRaceDraft || '人类');
     }
     if (pickerButton instanceof HTMLButtonElement) pickerButton.disabled = false;
     if (summary) summary.textContent = '孩子来源已失效，请重新选择。';
     return;
   }
   if (!source) {
-    if (selectedRegisterChildSourceKey && raceInput) raceInput.value = registerManualRaceDraft || '人类';
+    if (selectedRegisterChildSourceKey && raceInput) raceInput.value = raceInputText(registerManualRaceDraft || '人类');
     selectedRegisterChildSourceKey = '';
     if (raceInput) raceInput.readOnly = false;
     if (pickerButton instanceof HTMLButtonElement) pickerButton.disabled = false;
     if (summary) summary.textContent = '直接注册新角色。';
     return;
   }
-  if (!selectedRegisterChildSourceKey && raceInput) registerManualRaceDraft = String(raceInput.value || '人类');
+  if (!selectedRegisterChildSourceKey && raceInput) registerManualRaceDraft = readRaceInput(raceInput.value) || '人类';
   selectedRegisterChildSourceKey = nextKey;
   const child = source.child;
   if (nameInput && child.name) nameInput.value = String(child.name);
   if (raceInput) {
-    raceInput.value = formatRaceLabel(child.race, child.derivedType);
+    raceInput.value = raceInputText(formatRaceLabel(child.race, child.derivedType));
     raceInput.readOnly = true;
   }
   if (pickerButton instanceof HTMLButtonElement) pickerButton.disabled = true;
@@ -1706,7 +1709,7 @@ function loadSireIntoForm(ctx, name, prefill = null) {
   pendingSirePrefill = prefill && name ? { name: String(name), ...prefill } : null;
   const source = record || prefill;
   setInputValue('bs-bt-register-name', String(name || ''));
-  setInputValue('bs-bt-register-race', source ? formatSireRaceDescriptor(source) : '人类');
+  setInputValue('bs-bt-register-race', raceInputText(source ? formatSireRaceDescriptor(source) : '人类'));
   // 已有档案且不是预设值（品质 1、剑偏移 0）时把档案值放上拉杆；其余交给模型
   applySireRecordToControls(record);
   sireControlsName = String(name || '');
@@ -1899,7 +1902,7 @@ async function registerSireFromForm(ctx) {
   readSettingsFromForm(ctx);
   const settings = getSettings(ctx);
   const chatState = getChatState(ctx, settings);
-  const race = String(document.getElementById('bs-bt-register-race')?.value || '').trim() || '人类';
+  const race = readRaceInput(document.getElementById('bs-bt-register-race')?.value) || '人类';
   const typedQuality = readOverrideSlider('bs-bt-sire-quality');
   const typedSword = readOverrideSlider('bs-bt-sire-sword');
   // 精量（1.6.0）：选了就照选的，「交给模型」照模型判断，没判断保留原本的
@@ -2167,7 +2170,7 @@ function getRegisterFormValues(ctx = getContextSafe()) {
   return {
     targetName: resolveRegistryTargetName(ctx, rawTargetName),
     rawTargetName,
-    declaredRace: String(document.getElementById('bs-bt-register-race')?.value || '').trim(),
+    declaredRace: readRaceInput(document.getElementById('bs-bt-register-race')?.value),
     customNotes: String(document.getElementById('bs-bt-register-custom-notes')?.value || '').trim(),
     initialCognitionRecords: readInitialCognitionRows(),
     specialFetus: getSpecialFetusRequest(),
@@ -2200,8 +2203,10 @@ function setBreedingInferenceStatus(message, isError = false) {
 function setBreedingInferenceEditor(message, isError = false) {
   const el = document.getElementById('bs-bt-breeding-inference-status');
   if (!el) return;
-  if ('value' in el) el.value = message;
-  else el.textContent = message;
+  // Bản Việt hóa: câu báo thì dịch, JSON kết quả suy diễn giữ nguyên
+  const shown = /^\s*\{/.test(message) ? message : viText(message);
+  if ('value' in el) el.value = shown;
+  else el.textContent = shown;
   el.dataset.state = isError ? 'error' : 'normal';
 }
 
@@ -2230,7 +2235,7 @@ function getApplicableBreedingInferenceDraft(values) {
   if (draft.sourceChildKey !== values.sourceChildKey) return null;
   const editor = document.getElementById('bs-bt-breeding-inference-status');
   const raw = String((editor && 'value' in editor ? editor.value : editor?.textContent) || '').trim();
-  if (!raw || raw === '尚未执行繁育推演。直接注册不会生成繁育心理人设。') return draft.result;
+  if (!raw || [BREEDING_INFERENCE_EMPTY, viText(BREEDING_INFERENCE_EMPTY)].includes(raw)) return draft.result;
   try {
     const edited = JSON.parse(raw);
     if (!edited || typeof edited !== 'object' || Array.isArray(edited)) throw new Error('繁育推演 JSON 必须是对象');
@@ -2924,7 +2929,7 @@ const splitCalendarNames = (value) => String(value || '').split(/[\s,，、;；]
 function parseCalendarMonthLines(value) {
   return String(value || '').split(/\n/).map((line) => line.trim()).filter(Boolean).map((line, index) => {
     const match = line.match(/^(.*?)[\s:：,，]*(\d+)\s*天?$/);
-    return match ? { name: match[1].trim() || `${index + 1}月`, days: Number(match[2]) } : { name: line, days: NaN };
+    return match ? { name: readMonthInput(match[1].trim()) || `${index + 1}月`, days: Number(match[2]) } : { name: line, days: NaN };
   });
 }
 
@@ -3193,7 +3198,7 @@ function renderCalendarEditor(ctx, globalSettings, settings) {
     modeNode.value = calendar?.mode || '';
     calendarField('era').value = calendar?.era || '';
     if (calendar?.mode === 'custom') {
-      calendarField('months').value = calendar.months.map((item) => `${item.name} ${item.days}`).join('\n');
+      calendarField('months').value = calendar.months.map((item) => `${monthInputText(item.name)} ${item.days}`).join('\n');
       calendarField('weekdays').value = calendar.weekdays.join(' ');
     }
     calendarField('anchor').value = 'start';
@@ -3205,7 +3210,7 @@ function renderCalendarEditor(ctx, globalSettings, settings) {
     syncCalendarFormChoices();
     calendarField('start-month').value = String(start.month);
     calendarField('start-weekday').value = String(start.weekday || 0);
-    calendarField('seasons').value = (calendar?.seasons || []).map((item) => `${item.name} ${monthName(calendar, item.month)} ${item.day} ${SEASON_HEATS_VI[item.heat]}`).join('\n');
+    calendarField('seasons').value = (calendar?.seasons || []).map((item) => `${item.name} ${seasonMonthInputText(monthName(calendar, item.month), item.month)} ${item.day} ${SEASON_HEATS_VI[item.heat]}`).join('\n');
     renderCalendarBreedingRows(ctx, settings, calendar?.breedingSeasons || {});
     renderCalendarPeakRows(ctx, settings, calendar?.derivedPeaks || {});
     renderCalendarDiapauseRows(ctx, settings, calendar?.diapauseWakes || {});
@@ -3225,10 +3230,10 @@ function applyCalendarDraft(ctx, draft) {
   calendarField('mode').value = calendar.mode;
   calendarField('era').value = calendar.era || '';
   if (calendar.mode === 'custom') {
-    calendarField('months').value = calendar.months.map((item) => `${item.name} ${item.days}`).join('\n');
+    calendarField('months').value = calendar.months.map((item) => `${monthInputText(item.name)} ${item.days}`).join('\n');
     calendarField('weekdays').value = calendar.weekdays.join(' ');
   }
-  calendarField('seasons').value = (calendar.seasons || []).map((item) => `${item.name} ${monthName(calendar, item.month)} ${item.day} ${SEASON_HEATS_VI[item.heat]}`).join('\n');
+  calendarField('seasons').value = (calendar.seasons || []).map((item) => `${item.name} ${seasonMonthInputText(monthName(calendar, item.month), item.month)} ${item.day} ${SEASON_HEATS_VI[item.heat]}`).join('\n');
   calendarField('anchor').value = draft?.anchor === 'now' ? 'now' : 'start';
   calendarField('start-year').value = String(calendar.start.year);
   calendarField('start-day').value = String(calendar.start.day);
@@ -3331,7 +3336,7 @@ function bindCalendarEditor(ctx) {
   calendarField('quick-fill')?.addEventListener('click', () => {
     const count = Math.max(1, Math.min(24, Math.round(Number(calendarField('quick-count')?.value) || 12)));
     const days = Math.max(1, Math.min(999, Math.round(Number(calendarField('quick-days')?.value) || 30)));
-    calendarField('months').value = Array.from({ length: count }, (_, i) => `${i + 1}月 ${days}`).join('\n');
+    calendarField('months').value = Array.from({ length: count }, (_, i) => `${monthInputText(`${i + 1}月`)} ${days}`).join('\n');
     onChange();
   });
   calendarField('save')?.addEventListener('click', () => runWorldSettingAction(ctx, async () => {
@@ -3369,8 +3374,8 @@ function describeDrugSummary(drug = {}) {
 function readDrugRow(row) {
   const reliability = String(row.querySelector('[data-drug-reliability]')?.value ?? '').trim();
   return {
-    name: row.querySelector('[data-drug-name]')?.value || '',
-    description: row.querySelector('[data-drug-description]')?.value || '',
+    name: readTranslatedInput(row.querySelector('[data-drug-name]')?.value, row.dataset.drugSourceName),
+    description: readTranslatedInput(row.querySelector('[data-drug-description]')?.value, row.dataset.drugSourceDescription),
     days: Number(row.querySelector('[data-drug-days]')?.value) || 0,
     ...(reliability && Number.isFinite(Number(reliability)) ? { reliability: Math.max(0, Math.min(100, Number(reliability))) / 100 } : {}),
     effects: [...row.querySelectorAll('[data-drug-effect]')].filter((input) => input.checked).map((input) => {
@@ -3393,15 +3398,15 @@ function renderDrugRow(drug = {}, { open = false } = {}) {
       ${key === 'phase' ? `<select class="text_pole" data-drug-stage>${PHASE_STAGE_OPTIONS.map((stage) => `<option value="${stage}"${stage === (entry?.stage || '月经期') ? ' selected' : ''}>${stage}</option>`).join('')}</select>` : ''}
     </label>`;
   }).join('');
-  return `<details class="bs-bt-drug-row" data-drug-row${open ? ' open' : ''}>
+  return `<details class="bs-bt-drug-row" data-drug-row data-drug-source-name="${escapeHtml(drug.name || '')}" data-drug-source-description="${escapeHtml(drug.description || '')}"${open ? ' open' : ''}>
     <summary class="bs-bt-drug-row__summary"><span data-drug-summary-name>${escapeHtml(summary.name)}</span><small data-drug-summary-detail>${escapeHtml(summary.detail)}</small></summary>
     <div class="bs-bt-drug-row__head">
-      <input class="text_pole" type="text" maxlength="60" data-drug-name placeholder="药名" value="${escapeHtml(drug.name || '')}" />
+      <input class="text_pole" type="text" maxlength="60" data-drug-name placeholder="药名" value="${escapeHtml(viText(drug.name || ''))}" />
       <label class="bs-bt-drug-days"><input class="text_pole" type="number" min="0" max="365" step="0.25" data-drug-days value="${Number(drug.days) || 0}" />天</label>
       <label class="bs-bt-drug-days" title="吃了有没有效（看体质）；避孕药与事后药就是成功率。留空：事后药 80%、避孕药 99%、其他 100%">可靠度<input class="text_pole" type="number" min="0" max="100" step="any" data-drug-reliability placeholder="预设" value="${drug.reliability === undefined ? '' : Math.round(drug.reliability * 1000) / 10}" />%</label>
       <button type="button" class="menu_button" data-drug-remove title="删除这种药">删除</button>
     </div>
-    <textarea class="text_pole bs-bt-textarea" rows="2" maxlength="1000" data-drug-description placeholder="给追踪模型看的说明：是什么、怎么用、代价">${escapeHtml(drug.description || '')}</textarea>
+    <textarea class="text_pole bs-bt-textarea" rows="2" maxlength="1000" data-drug-description placeholder="给追踪模型看的说明：是什么、怎么用、代价">${escapeHtml(viText(drug.description || ''))}</textarea>
     <div class="bs-bt-drug-effects">${effectInputs}</div>
   </details>`;
 }
@@ -8659,16 +8664,16 @@ function renderTrackDebug(viewModel, fetalTalentHtml = '', sireCheatHtml = '') {
     `<option value="${key}"${conceptionMode === key ? ' selected' : ''}${item.available ? '' : ' disabled'}>${escapeHtml(item.label)}${item.available ? '' : '（当前不可用）'}</option>`
   ).join('');
   const fatherValue = escapeHtml(debugInjectDraft.father || defaultFather);
-  const raceValue = escapeHtml(debugInjectDraft.race || '人类');
+  const raceValue = escapeHtml(raceInputText(debugInjectDraft.race || '人类'));
   const countValue = escapeHtml(debugInjectDraft.fetusCount || '1');
-  const gendersValue = escapeHtml(debugInjectDraft.genders || '女');
+  const gendersValue = escapeHtml(genderInputText(debugInjectDraft.genders || '女'));
   const daysValue = escapeHtml(debugInjectDraft.equivalentDays || '0');
   const providerValue = escapeHtml(debugInjectDraft.provider || '');
-  const providerRaceValue = escapeHtml(debugInjectDraft.providerRace || '');
+  const providerRaceValue = escapeHtml(raceInputText(debugInjectDraft.providerRace || ''));
   const secondaryProviderValue = escapeHtml(debugInjectDraft.secondaryProvider || '');
-  const secondaryProviderRaceValue = escapeHtml(debugInjectDraft.secondaryProviderRace || '');
+  const secondaryProviderRaceValue = escapeHtml(raceInputText(debugInjectDraft.secondaryProviderRace || ''));
   const returnerValue = escapeHtml(debugInjectDraft.returner || '');
-  const returnerRaceValue = escapeHtml(debugInjectDraft.returnerRace || '');
+  const returnerRaceValue = escapeHtml(raceInputText(debugInjectDraft.returnerRace || ''));
   const selectedHostIndex = nestedHostFetuses.some((fetus) => String(fetus.index) === String(debugInjectDraft.hostFetusIndex))
     ? String(debugInjectDraft.hostFetusIndex)
     : String(nestedHostFetuses[0]?.index ?? '');
@@ -9516,16 +9521,16 @@ function injectSelectedTrackPregnancy(ctx) {
     owner: selectedTrackName,
     mode: String(document.getElementById('bs-bt-debug-conception-mode')?.value || debugInjectDraft.mode || 'normal'),
     father: String(document.getElementById('bs-bt-debug-father')?.value ?? debugInjectDraft.father ?? '').trim(),
-    race: String(document.getElementById('bs-bt-debug-race')?.value ?? debugInjectDraft.race ?? '人类').trim() || '人类',
+    race: readRaceInput(document.getElementById('bs-bt-debug-race')?.value ?? debugInjectDraft.race) || '人类',
     fetusCount: String(document.getElementById('bs-bt-debug-count')?.value ?? debugInjectDraft.fetusCount ?? '1'),
-    genders: String(document.getElementById('bs-bt-debug-genders')?.value ?? debugInjectDraft.genders ?? '').trim(),
+    genders: readGenderInput(document.getElementById('bs-bt-debug-genders')?.value ?? debugInjectDraft.genders),
     equivalentDays: String(document.getElementById('bs-bt-debug-days')?.value ?? debugInjectDraft.equivalentDays ?? '0'),
     provider: String(document.getElementById('bs-bt-debug-provider')?.value ?? debugInjectDraft.provider ?? '').trim(),
-    providerRace: String(document.getElementById('bs-bt-debug-provider-race')?.value ?? debugInjectDraft.providerRace ?? '').trim(),
+    providerRace: readRaceInput(document.getElementById('bs-bt-debug-provider-race')?.value ?? debugInjectDraft.providerRace),
     secondaryProvider: String(document.getElementById('bs-bt-debug-secondary-provider')?.value ?? debugInjectDraft.secondaryProvider ?? '').trim(),
-    secondaryProviderRace: String(document.getElementById('bs-bt-debug-secondary-provider-race')?.value ?? debugInjectDraft.secondaryProviderRace ?? '').trim(),
+    secondaryProviderRace: readRaceInput(document.getElementById('bs-bt-debug-secondary-provider-race')?.value ?? debugInjectDraft.secondaryProviderRace),
     returner: String(document.getElementById('bs-bt-debug-returner')?.value ?? debugInjectDraft.returner ?? '').trim(),
-    returnerRace: String(document.getElementById('bs-bt-debug-returner-race')?.value ?? debugInjectDraft.returnerRace ?? '').trim(),
+    returnerRace: readRaceInput(document.getElementById('bs-bt-debug-returner-race')?.value ?? debugInjectDraft.returnerRace),
     hostFetusIndex: String(document.getElementById('bs-bt-debug-host-fetus')?.value ?? debugInjectDraft.hostFetusIndex ?? ''),
     forceIdentical: Boolean(document.getElementById('bs-bt-debug-force-identical')?.checked),
     identicalSizes: String(document.getElementById('bs-bt-debug-identical-sizes')?.value ?? debugInjectDraft.identicalSizes ?? '').trim(),
@@ -9568,9 +9573,9 @@ function injectSelectedTrackPregnancy(ctx) {
 }
 
 function bindDebugPregnancyDraftControls(root, refresh) {
-  const bindText = (selector, key, fallback = '') => {
+  const bindText = (selector, key, fallback = '', read = String) => {
     root.querySelector(selector)?.addEventListener('input', (event) => {
-      debugInjectDraft[key] = String(event.target?.value ?? fallback);
+      debugInjectDraft[key] = read(event.target?.value ?? fallback);
     });
   };
   root.querySelector('#bs-bt-debug-conception-mode')?.addEventListener('change', (event) => {
@@ -9579,16 +9584,16 @@ function bindDebugPregnancyDraftControls(root, refresh) {
     refresh();
   });
   bindText('#bs-bt-debug-father', 'father');
-  bindText('#bs-bt-debug-race', 'race', '人类');
+  bindText('#bs-bt-debug-race', 'race', '人类', readRaceInput);
   bindText('#bs-bt-debug-count', 'fetusCount', '1');
-  bindText('#bs-bt-debug-genders', 'genders');
+  bindText('#bs-bt-debug-genders', 'genders', '', readGenderInput);
   bindText('#bs-bt-debug-days', 'equivalentDays', '0');
   bindText('#bs-bt-debug-provider', 'provider');
-  bindText('#bs-bt-debug-provider-race', 'providerRace');
+  bindText('#bs-bt-debug-provider-race', 'providerRace', '', readRaceInput);
   bindText('#bs-bt-debug-secondary-provider', 'secondaryProvider');
-  bindText('#bs-bt-debug-secondary-provider-race', 'secondaryProviderRace');
+  bindText('#bs-bt-debug-secondary-provider-race', 'secondaryProviderRace', '', readRaceInput);
   bindText('#bs-bt-debug-returner', 'returner');
-  bindText('#bs-bt-debug-returner-race', 'returnerRace');
+  bindText('#bs-bt-debug-returner-race', 'returnerRace', '', readRaceInput);
   bindText('#bs-bt-debug-identical-sizes', 'identicalSizes');
   root.querySelector('#bs-bt-debug-host-fetus')?.addEventListener('change', (event) => {
     debugInjectDraft.hostFetusIndex = String(event.target?.value || '');
@@ -9692,7 +9697,7 @@ function setGestationSliderSpeciesSpeed(root, speciesSpeed) {
 }
 
 function getRegisterRaceSpeciesSpeed() {
-  const race = String(document.getElementById('bs-bt-register-race')?.value || '').trim() || '人类';
+  const race = readRaceInput(document.getElementById('bs-bt-register-race')?.value) || '人类';
   return Number(getMergedRacePhysiologyProfile(race)?.gestationSpeciesSpeed) || 1;
 }
 
@@ -9735,7 +9740,7 @@ function setupRegisterOutletSelects() {
   outlet.dataset.ready = 'true';
   const raceInput = document.getElementById('bs-bt-register-race');
   const sync = () => {
-    const race = String(raceInput?.value || '').trim() || '人类';
+    const race = readRaceInput(raceInput?.value) || '人类';
     const options = getRegistryOutletOptions(race);
     const keep = outlet.value;
     outlet.innerHTML = [`<option value="">交给模型（种族预设：${escapeHtml(OUTLET_LAYOUT_LABELS[options[0]])}）</option>`,
@@ -10253,8 +10258,8 @@ function bindDebugPanelControls(ctx, root, refresh = () => renderFullStatePage(c
     }
     const target = document.getElementById(racePaletteState.targetInputId);
     if (!target) return;
-    const current = String(target.value || '').trim();
-    target.value = isRegisterRaceTarget(racePaletteState.targetInputId) ? descriptor : (current ? `${current},${descriptor}` : descriptor);
+    const current = readRaceInput(target.value);
+    target.value = raceInputText(isRegisterRaceTarget(racePaletteState.targetInputId) ? descriptor : (current ? `${current},${descriptor}` : descriptor));
     // 注册页的外口、育儿袋与剑外形选单照种族重列
     if (isRegisterRaceTarget(racePaletteState.targetInputId)) target.dispatchEvent(new Event('change', { bubbles: true }));
     const draftRaceKey = {
@@ -10263,7 +10268,7 @@ function bindDebugPanelControls(ctx, root, refresh = () => renderFullStatePage(c
       'bs-bt-debug-secondary-provider-race': 'secondaryProviderRace',
       'bs-bt-debug-returner-race': 'returnerRace',
     }[racePaletteState.targetInputId];
-    if (draftRaceKey) debugInjectDraft[draftRaceKey] = target.value;
+    if (draftRaceKey) debugInjectDraft[draftRaceKey] = readRaceInput(target.value);
     closeRacePalettePopover();
     refresh();
     refreshRegisterRacePalette();
@@ -10272,7 +10277,7 @@ function bindDebugPanelControls(ctx, root, refresh = () => renderFullStatePage(c
 
 function openRacePalettePopover(targetInputId) {
   const editsExistingValue = isRegisterRaceTarget(targetInputId) || isCalculatorRaceTarget(targetInputId);
-  const selection = createRacePaletteSelection(editsExistingValue ? document.getElementById(targetInputId)?.value : '');
+  const selection = createRacePaletteSelection(editsExistingValue ? readRaceInput(document.getElementById(targetInputId)?.value) : '');
   racePaletteState = {
     targetInputId,
     isOpen: true,
@@ -10375,8 +10380,8 @@ function bindRacePaletteModal(ctx) {
       if (!(input instanceof HTMLInputElement)) return;
       const replacesValue = isRegisterRaceTarget(racePaletteState.targetInputId)
         || isCalculatorRaceTarget(racePaletteState.targetInputId);
-      const current = String(input.value || '').trim();
-      input.value = replacesValue ? descriptor : (current ? `${current},${descriptor}` : descriptor);
+      const current = readRaceInput(input.value);
+      input.value = raceInputText(replacesValue ? descriptor : (current ? `${current},${descriptor}` : descriptor));
       input.dispatchEvent(new Event('input', { bubbles: true }));
       input.dispatchEvent(new Event('change', { bubbles: true }));
       const draftRaceKey = {
@@ -10385,7 +10390,7 @@ function bindRacePaletteModal(ctx) {
         'bs-bt-debug-secondary-provider-race': 'secondaryProviderRace',
         'bs-bt-debug-returner-race': 'returnerRace',
       }[racePaletteState.targetInputId];
-      if (draftRaceKey) debugInjectDraft[draftRaceKey] = input.value;
+      if (draftRaceKey) debugInjectDraft[draftRaceKey] = readRaceInput(input.value);
       closeRacePalettePopover();
       if (draftRaceKey && ctx) renderStatusPanel(ctx);
     }
@@ -11071,8 +11076,8 @@ function renderStatusPanel(ctx) {
     }
     const target = document.getElementById(racePaletteState.targetInputId);
     if (!target) return;
-    const current = String(target.value || '').trim();
-    target.value = isRegisterRaceTarget(racePaletteState.targetInputId) ? descriptor : (current ? `${current},${descriptor}` : descriptor);
+    const current = readRaceInput(target.value);
+    target.value = raceInputText(isRegisterRaceTarget(racePaletteState.targetInputId) ? descriptor : (current ? `${current},${descriptor}` : descriptor));
     // 注册页的外口、育儿袋与剑外形选单照种族重列
     if (isRegisterRaceTarget(racePaletteState.targetInputId)) target.dispatchEvent(new Event('change', { bubbles: true }));
     const draftRaceKey = {
@@ -11081,7 +11086,7 @@ function renderStatusPanel(ctx) {
       'bs-bt-debug-secondary-provider-race': 'secondaryProviderRace',
       'bs-bt-debug-returner-race': 'returnerRace',
     }[racePaletteState.targetInputId];
-    if (draftRaceKey) debugInjectDraft[draftRaceKey] = target.value;
+    if (draftRaceKey) debugInjectDraft[draftRaceKey] = readRaceInput(target.value);
     closeRacePalettePopover();
     renderStatusPanel(ctx);
     refreshRegisterRacePalette();
@@ -11345,7 +11350,7 @@ function renderSelectedFullStateEditor(ctx) {
     output.value = getFullStateEditorText(selected);
     setFullStateEditStatus('可直接编辑 JSON，应用前会检查格式与基础结构。外口布局与育儿袋注册后锁住，改了不算数。');
   } else {
-    output.value = '请选择角色查看完整变量。';
+    output.value = viText('请选择角色查看完整变量。');
     setFullStateEditStatus('请选择角色后再编辑。');
   }
   renderChildMoveControls(ctx);
@@ -12271,7 +12276,7 @@ function renderFullStatePage(ctx) {
     empty.textContent = '当前聊天没有已注册角色';
     list.appendChild(empty);
     selectedFullStateName = '';
-    output.value = '请选择角色查看完整变量。';
+    output.value = viText('请选择角色查看完整变量。');
     setFullStateEditStatus('请选择角色后再编辑。');
     if (debugPanel) debugPanel.innerHTML = '<div class="bs-bt-connect-status">请选择角色后使用调试工具。</div>';
     updateFullStateControls(ctx);
@@ -12341,7 +12346,7 @@ function renderFullStatePage(ctx) {
     }
     renderFullStateAppearance(ctx, selectedFullStateName, current);
   } else {
-    output.value = '请选择角色查看完整变量。';
+    output.value = viText('请选择角色查看完整变量。');
     setFullStateEditStatus('请选择角色后再编辑。');
     if (debugPanel) debugPanel.innerHTML = '<div class="bs-bt-connect-status">请选择角色后使用调试工具。</div>';
   }
@@ -12824,11 +12829,11 @@ function applySettingsToForm(ctx) {
   setValue('bs-bt-register-skill-prompt', settings.registrySkillPrompt);
   setValue('bs-bt-register-outfit-prompt', settings.registryOutfitPrompt);
   // 预设规则是程式里的模板字串，开头有空行、每行有缩排；编辑框里拿掉
-  setValue('bs-bt-registry-normal-description', formatGuideForEditor(settings.registryDescriptionGuides?.normalDescription));
-  setValue('bs-bt-registry-pregnant-description', formatGuideForEditor(settings.registryDescriptionGuides?.pregnantDescription));
-  setValue('bs-bt-registry-sire-description', formatGuideForEditor(settings.registryDescriptionGuides?.sireDescription));
+  setValue('bs-bt-registry-normal-description', guideInputText(formatGuideForEditor(settings.registryDescriptionGuides?.normalDescription)));
+  setValue('bs-bt-registry-pregnant-description', guideInputText(formatGuideForEditor(settings.registryDescriptionGuides?.pregnantDescription)));
+  setValue('bs-bt-registry-sire-description', guideInputText(formatGuideForEditor(settings.registryDescriptionGuides?.sireDescription)));
   setValue('bs-bt-sire-custom-notes', settings.registrySireCustomNotes);
-  setValue('bs-bt-diary-writing-prompt', settings.diaryWritingPrompt);
+  setValue('bs-bt-diary-writing-prompt', diaryPromptInputText(settings.diaryWritingPrompt));
   setValue('bs-bt-wardrobe-prep-prompt', settings.wardrobePrepPrompt);
   populateModelList(settings);
   setConnectStatus(settings.modelOptions.length > 0 ? `已缓存 ${settings.modelOptions.length} 个模型` : '尚未连接');
@@ -13426,7 +13431,7 @@ function readSettingsFromForm(ctx) {
   settings.diaryRecentLimit = Math.max(0, Math.min(20, Math.floor(Number(getValue('bs-bt-diary-recent-limit')) || 0)));
   readRecordLimitControlsInto(settings);
   applyExtensionSystemVisibility(settings);
-  settings.diaryWritingPrompt = String(getValue('bs-bt-diary-writing-prompt')).trim();
+  settings.diaryWritingPrompt = readDiaryPromptInput(getValue('bs-bt-diary-writing-prompt'));
   settings.wardrobePrepPrompt = String(getValue('bs-bt-wardrobe-prep-prompt')).trim();
   settings.targetNames = String(getValue('bs-bt-targets')).trim();
   settings.trackerWorldbookMode = normalizeWorldbookMode(getValue('bs-bt-tracker-worldbook-mode'));
@@ -13442,9 +13447,9 @@ function readSettingsFromForm(ctx) {
   settings.registrySkillPrompt = String(getValue('bs-bt-register-skill-prompt')).trim();
   settings.registryOutfitPrompt = String(getValue('bs-bt-register-outfit-prompt')).trim();
   settings.registryDescriptionGuides = {
-    normalDescription: String(getValue('bs-bt-registry-normal-description')).trim(),
-    pregnantDescription: String(getValue('bs-bt-registry-pregnant-description')).trim(),
-    sireDescription: String(getValue('bs-bt-registry-sire-description')).trim(),
+    normalDescription: readGuideInput(getValue('bs-bt-registry-normal-description')),
+    pregnantDescription: readGuideInput(getValue('bs-bt-registry-pregnant-description')),
+    sireDescription: readGuideInput(getValue('bs-bt-registry-sire-description')),
   };
   syncRacePhysiologyOverrides(settings);
   if (couvadeBefore !== settings.couvadeEnabled) {
@@ -14882,7 +14887,7 @@ async function ensureModal(ctx) {
     const currentName = resolveRegistryTargetName(ctx, document.getElementById('bs-bt-register-name')?.value || '');
     if (registryInferenceResultName === currentName) return;
     registryBreedingInferenceDraft = null;
-    setBreedingInferenceEditor('尚未执行繁育推演。直接注册不会生成繁育心理人设。');
+    setBreedingInferenceEditor(BREEDING_INFERENCE_EMPTY);
     setBreedingInferenceTarget('');
     setBreedingInferenceStatus('角色名已变更，先前的繁育推演结果已清除。');
   });
@@ -14933,7 +14938,7 @@ async function ensureModal(ctx) {
       console.error('[BS BioTracker] runRegistryBreedingInference failed', error);
       const message = String(error?.message || error);
       // 失败后编辑器要回到空态，不能留下任何看似「本次结果」的内容
-      setBreedingInferenceEditor('尚未执行繁育推演。直接注册不会生成繁育心理人设。');
+      setBreedingInferenceEditor(BREEDING_INFERENCE_EMPTY);
       setBreedingInferenceTarget('');
       setBreedingInferenceStatus(message, true);
       toastOperationFailure(error);
@@ -15036,7 +15041,7 @@ async function ensureModal(ctx) {
     // 一次注册：着衣页的细则、日记页的写作规则与日期、技能页的额外提示随同这次请求送出
     const bundleOptions = bundle ? {
       outfitPrompt: String(document.getElementById('bs-bt-register-outfit-prompt')?.value || '').trim(),
-      diaryWritingPrompt: String(document.getElementById('bs-bt-diary-writing-prompt')?.value || '').trim(),
+      diaryWritingPrompt: readDiaryPromptInput(document.getElementById('bs-bt-diary-writing-prompt')?.value),
       requestedDate: String(document.getElementById('bs-bt-diary-date')?.value || '').trim(),
       skillPrompt: String(document.getElementById('bs-bt-register-skill-prompt')?.value || '').trim(),
     } : null;
@@ -15146,7 +15151,7 @@ async function ensureModal(ctx) {
         return;
       }
       const input = document.getElementById('bs-bt-register-race');
-      if (input) { input.value = descriptor; input.dispatchEvent(new Event('change', { bubbles: true })); }
+      if (input) { input.value = raceInputText(descriptor); input.dispatchEvent(new Event('change', { bubbles: true })); }
       closeRacePalettePopover();
       refreshRegisterRacePalette();
     }

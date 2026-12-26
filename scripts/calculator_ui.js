@@ -11,6 +11,7 @@ import {
   getMergedRacePhysiologyProfile,
 } from './race_config.js';
 import { getUterusVolumeFactor } from './body_size.js';
+import { raceInputText, readRaceInput } from './vi_fields.js';
 
 let nextSpermRowId = 1;
 
@@ -85,7 +86,7 @@ function createSpermRow(race = '人类', value = 20) {
   raceInput.id = raceInputId;
   raceInput.className = 'text_pole';
   raceInput.type = 'text';
-  raceInput.value = String(race || '人类');
+  raceInput.value = raceInputText(race || '人类');
   raceInput.dataset.calcSpermRace = '';
   raceInput.setAttribute('aria-label', '精源种族');
   const raceButton = document.createElement('button');
@@ -145,10 +146,10 @@ function setCalculatorTab(tab) {
 }
 
 function calculateFertilization() {
-  const eggRace = selectedValue('bs-bt-calc-fert-egg-race', '人类');
+  const eggRace = readRaceInput(selectedValue('bs-bt-calc-fert-egg-race', '人类'));
   const spermSources = [...document.querySelectorAll('#bs-bt-calc-sperm-list .bs-bt-calculator-sperm-row')]
     .map((row) => ({
-      race: String(row.querySelector('[data-calc-sperm-race]')?.value || '人类'),
+      race: readRaceInput(row.querySelector('[data-calc-sperm-race]')?.value) || '人类',
       value: Number(row.querySelector('[data-calc-sperm-value]')?.value) || 0,
     }));
   const result = calculateFertilizationPreview({
@@ -178,8 +179,8 @@ function calculateFertilization() {
 
 function calculateOffspring() {
   const result = calculateOffspringPreview({
-    eggRace: selectedValue('bs-bt-calc-offspring-egg-race', '人类'),
-    spermRace: selectedValue('bs-bt-calc-offspring-sperm-race', '人类'),
+    eggRace: readRaceInput(selectedValue('bs-bt-calc-offspring-egg-race', '人类')),
+    spermRace: readRaceInput(selectedValue('bs-bt-calc-offspring-sperm-race', '人类')),
     spermValue: numberValue('bs-bt-calc-offspring-sperm', 20),
     conceptionStage: selectedValue('bs-bt-calc-offspring-stage', '排卵期'),
   });
@@ -229,7 +230,7 @@ function calculateDerived() {
   const options = {
     motherDerivedType: selectedValue('bs-bt-calc-derived-mother') || null,
     fatherDerivedType: selectedValue('bs-bt-calc-derived-father') || null,
-    fetusRace: selectedValue('bs-bt-calc-derived-race', '人类'),
+    fetusRace: readRaceInput(selectedValue('bs-bt-calc-derived-race', '人类')),
     affinity: numberValue('bs-bt-calc-derived-affinity', 0),
     paternalFit: Math.max(0, Math.min(100, numberValue('bs-bt-calc-derived-fit', 0))) / 100,
     currentProgress: numberValue('bs-bt-calc-derived-progress', 0),
