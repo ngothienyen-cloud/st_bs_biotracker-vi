@@ -94,3 +94,9 @@ test('ngày của lịch truyện hiện tiếng Việt, chuỗi gốc cho promp
   for (const text of ['旅途第6日', '约3日', '药效 3日']) assert.equal(viText(text), text);
   assert.equal(viText('1年2月'), '1 năm 2 tháng');
 });
+
+test('đồng hồ dương lịch ghi ngày/tháng', () => {
+  const source = fs.readFileSync(new URL('../index.js', import.meta.url), 'utf8');
+  assert.ok(source.includes('`${date.day}/${date.month}`'));
+  assert.ok(!source.includes('`${date.month}/${date.day}`'));
+});

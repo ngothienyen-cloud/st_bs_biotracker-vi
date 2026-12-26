@@ -12436,7 +12436,7 @@ function updateClock(settings) {
   timeEl.title = '';
   if (calendar) {
     const date = dateAt(calendar, totalMins);
-    timeEl.textContent = calendar.mode === 'custom' ? `${date.monthName}${date.day}日` : `${date.month}/${date.day}`;
+    timeEl.textContent = calendar.mode === 'custom' ? `${date.monthName}${date.day}日` : `${date.day}/${date.month}`;
     timeEl.title = `${formatCalendarDate(calendar, date, { withTime: true, withWeekday: true })}（故事第 ${Math.floor(totalMins / 1440) + 1} 天）`;
     return;
   }
