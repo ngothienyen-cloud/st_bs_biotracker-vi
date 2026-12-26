@@ -59,11 +59,19 @@ Muốn đối chiếu vì sao một lần gọi của mô hình có hiệu lực
 
 Vào `Biến số`, ở `Đẩy thời gian toàn bộ nhân vật` nhập năm, tháng, tuần, ngày, giờ, phút rồi thực hiện. Việc này tác động đồng thời lên các nhân vật đã đăng ký trong cuộc trò chuyện hiện tại, hãy kiểm tra khoảng thời gian trước.
 
-> Ghi chú của bản dịch: ở phiên bản 1.7.6, ô đẩy thời gian nằm ở cuối trang `Lịch`.
+> Ghi chú của bản dịch: ở phiên bản 1.8.1, ô đẩy thời gian nằm ở cuối trang `Lịch`.
 
 Cùng lối vào đó cũng xem được `Nội dung biến số`, `Bản chụp` và `Gỡ lỗi` của từng nhân vật. Thao tác gỡ lỗi thay đổi trạng thái trực tiếp, hợp với việc hiệu chỉnh dữ liệu hoặc thử thiết lập.
 
 Đẩy thời gian ảnh hưởng thế nào đến chu kỳ, thụ thai và chuyển dạ, xem [Thời gian, chu kỳ và thụ thai](mechanics/cycles-and-conception.md) và [Thai kỳ, nuôi dưỡng và sinh nở](mechanics/pregnancy-and-labor.md).
+
+### Sau khi đẻ trứng
+
+Cứ đẩy thời gian như thường, mỗi quả trứng tự tính giờ, không phải đợi người mẹ hồi phục. Muốn nhờ người khác ấp thay thì viết rõ trong truyện quả nào giao cho ai, ấp ôm hay đặt vào túi ấp. Nếu màng trong rách mà ấu thể chưa rời vỏ được, thời gian sẽ dừng ở tiến độ vỡ màng của quả trứng đó, đợi truyện cho biết bảo dưỡng hay từ bỏ. Các trứng khác vẫn ấp tiếp. [Xem ấp trứng và bảo dưỡng](mechanics/pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể)
+
+### Thử thai và dùng thuốc
+
+Ở `Chuẩn mực` của `Bách khoa`, đặt trong thế giới có tự thử thai được hay không. Thử quá sớm có thể không ra, tự thử cũng không biết số thai. Muốn tra độ tin cậy của thuốc thì tới `Dược phẩm` mở tên thuốc, thuốc tránh thai và thuốc tránh thai khẩn cấp đều đặt ở đây. [Tự thử thai](mechanics/reproductive-tracking.md#tự-thử-thai) · [Độ tin cậy của thuốc](mechanics/settings-and-encyclopedia.md#độ-tin-cậy-của-thuốc)
 
 ## Các trang khác
 

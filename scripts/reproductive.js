@@ -1,5 +1,6 @@
 // Shared reproductive data contracts. Beliefs never overwrite physiological facts.
 import { RECORD_LIMIT_DEFAULTS, normalizeRecordLimits, compactCognitionRecords } from './fetal_health.js';
+import { findMostReliableDrug, getDrugReliability } from './repro_effects.js';
 import { applyBeliefPatch, hasRealPregnancy, refreshCycleBelief, syncBeliefFathers, PSEUDO_KNOWN_DAYS } from './cognition.js';
 
 // experience（1.3.0）：让她心境改变的经历，不限于怀孕（性爱里的主导或被迫、看到别人的孩子、爱人的话、失去孩子的阴影），心理变化多半挂在这里
@@ -11,9 +12,10 @@ export const PRENATAL_CARE_KEYS = Object.freeze(['abusive', 'neglect', 'unaware'
 const PSY_SHIFT_PATTERN = /^(slight|significant|severe)_(increase|decrease)$/;
 export const REPRODUCTIVE_DEFAULTS = Object.freeze({
   condomCapacity: 50, condomReliability: 0.95,
-  emergencyEffectiveness: 0.8,
-  // 生殖药物（1.5.3）：避孕药可靠度、促排卵最多多排几颗、促分裂与促嵌合的最高倍率
-  pillReliability: 0.99, ovulationExtraEggsMax: 2, twinningMaxMultiplier: 3, chimeraMaxMultiplier: 5,
+  // 生殖药物（1.5.3）：促排卵最多多排几颗、促分裂与促嵌合的最高倍率；避孕药与事后药的成功率写在药物名录（1.8.0）
+  ovulationExtraEggsMax: 2, twinningMaxMultiplier: 3, chimeraMaxMultiplier: 5,
+  // 自行验孕（1.8.0）：-1 不指定、0 没有、1 不太准、2 可靠，见 self_test.js
+  selfTestLevel: -1,
   noticeBaseDays: 42, noticeMinDays: 28, noticeMaxDays: 280, noticeSpread: 0.6,
   noticeFetalWeight: 0.15, experienceCap: 10,
   noticeExperienceH: 0, noticeExperienceM: 0, noticeExperienceA: 0, noticeExperienceU: 0,
@@ -36,9 +38,10 @@ export function normalizeReproductiveSettings(value = {}) {
     const n = value[key];
     if (typeof n === 'number' && Number.isFinite(n)) result[key] = n;
   }
-  for (const key of ['condomReliability', 'emergencyEffectiveness', 'pillReliability', 'diapauseRate']) result[key] = Math.max(0, Math.min(1, result[key]));
+  for (const key of ['condomReliability', 'diapauseRate']) result[key] = Math.max(0, Math.min(1, result[key]));
   result.ovulationExtraEggsMax = Math.max(0, Math.min(9, Math.floor(result.ovulationExtraEggsMax)));
   for (const key of ['twinningMaxMultiplier', 'chimeraMaxMultiplier']) result[key] = Math.max(1, Math.min(50, result[key]));
+  result.selfTestLevel = Math.max(-1, Math.min(2, Math.round(result.selfTestLevel)));
   for (const key of ['condomCapacity', 'noticeFetalWeight']) result[key] = Math.max(0, result[key]);
   for (const key of ['noticeSpread', 'experienceCap']) result[key] = Math.max(0.001, result[key]);
   result.intimacyHalfLifeDays = Math.max(1, result.intimacyHalfLifeDays);
@@ -58,12 +61,18 @@ export function normalizeReproductiveSettings(value = {}) {
 }
 
 // 可靠度只给模型分级、不给数字：它要知道这个世界的套子牢不牢、有没有事后药，但不该自己去算成败。0 即本世界没有这种手段
-export function contraceptionLevels(value = {}) {
+// 避孕药与事后药看药物名录里最可靠的那一种，名录里没有就是本世界没有
+export function contraceptionLevels(value = {}, drugs = []) {
+  const rateOf = (effect) => {
+    const drug = findMostReliableDrug(drugs, effect);
+    return drug ? getDrugReliability(drug) : 0;
+  };
   const config = normalizeReproductiveSettings(value);
   const grade = (rate, [poor, unreliable]) => (rate <= 0 ? 'none' : rate >= 1 ? 'certain' : rate < poor ? 'poor' : rate < unreliable ? 'unreliable' : 'reliable');
   return {
     condom: grade(config.condomReliability, [0.5, 0.9]),
-    emergency: grade(config.emergencyEffectiveness, [0.4, 0.7]),
+    emergency: grade(rateOf('emergency'), [0.3, 0.6]),
+    pill: grade(rateOf('pill'), [0.3, 0.6]),
   };
 }
 
@@ -82,6 +91,42 @@ export function normalizeExperience(value = {}) {
   result.miscarriageExperience += Math.max(0, Math.floor(Number(value.unclassifiedLossExperience) || 0));
   delete result.unclassifiedLossExperience;
   return result;
+}
+
+const RELATION_ACTIONS = Object.freeze(['date', 'breakup', 'marry', 'divorce']);
+
+/** 关系更新一人；没有变动回传 null。卵方的 experience 与纯精方的档案共用 */
+function updateMates(holder, action, partner) {
+  const field = ['date', 'breakup'].includes(action) ? 'emotionalMates' : 'marriageMates';
+  const add = ['date', 'marry'].includes(action);
+  const mates = normalizeMateList(holder?.[field]);
+  if (mates.includes(partner) === add) return null;
+  return { ...holder, [field]: add ? [...mates, partner] : mates.filter((x) => x !== partner) };
+}
+
+/** 改名单里的一方：卵方（含扶她）写 profile.experience，纯精方写精方档案；没有档案或没有变动回 false */
+function updateMatesOf(chatState, name, action, partner) {
+  if (Object.hasOwn(chatState.characters || {}, name)) {
+    const character = chatState.characters[name];
+    const updated = updateMates(normalizeExperience(character.profile?.experience), action, partner);
+    if (!updated) return false;
+    chatState.characters[name] = { ...character, profile: { ...character.profile, experience: updated } };
+    return true;
+  }
+  if (!Object.hasOwn(chatState.sires || {}, name)) return false;
+  const updated = updateMates(chatState.sires[name], action, partner);
+  if (!updated) return false;
+  for (const field of ['emotionalMates', 'marriageMates']) if (!updated[field]?.length) delete updated[field];
+  chatState.sires[name] = updated;
+  return true;
+}
+
+/** 交往与婚姻是两个人的事（1.8.1）：对方也有档案就一起改；先前只记了一方的，再记一次会补齐 */
+function updateRelation(chatState, name, action, partner) {
+  const own = updateMatesOf(chatState, name, action, partner);
+  const other = partner !== name && updateMatesOf(chatState, partner, action, name);
+  if (!own && !other) return { applied: false, unchanged: true, message: '关系未变更。' };
+  return { applied: true, message: other ? `关系已更新，${partner}那一方也已同步。` : '关系已更新。' };
 }
 
 export function normalizeCognitionRecords(value) {
@@ -153,8 +198,16 @@ export function recordExperience(chatState, args, source = '', { resolveFetus = 
   if (typeof args?.female !== 'string' || !args.female.trim()) return fail('female 必填。');
   const female = args.female.trim();
   const character = Object.hasOwn(chatState.characters || {}, female) ? chatState.characters[female] : null;
-  if (!character) return fail('未知角色。');
   const { action, time } = args;
+  if (!character) {
+    // 纯精方（1.8.1）：只有关系四项；认知、孩子、胎父认定都是卵方的纪录
+    if (!Object.hasOwn(chatState.sires || {}, female)) return fail('未知角色。');
+    if (!RELATION_ACTIONS.includes(action)) return fail(`${female}是精方，只能记 ${RELATION_ACTIONS.join('、')}。`);
+    if (typeof time !== 'string' || !time.trim()) return fail('action 或 time 无效。');
+    if (Object.keys(args).some((x) => !['female', 'action', 'time', 'partner'].includes(x))) return fail('含不属于该 action 的参数。');
+    if (typeof args.partner !== 'string' || !args.partner.trim()) return fail('partner 必填。');
+    return updateRelation(chatState, female, action, args.partner.trim());
+  }
   if (!EXPERIENCE_ACTIONS.includes(action)) return fail('action 或 time 无效。');
   if (action !== 'child' && (typeof time !== 'string' || !time.trim())) return fail('action 或 time 无效。');
   const fields = action === 'cognition' ? ['method', 'content', 'pin', 'prenatalCare', 'psychology', 'belief']
@@ -251,19 +304,13 @@ export function recordExperience(chatState, args, source = '', { resolveFetus = 
     if (!recordPaternityClaim(target, args, time.trim(), source, minutesPassed)) return { applied: false, unchanged: true, message: '认定来源已记录。' };
     syncBeliefFathers(profile);
   } else {
-    profile.experience = normalizeExperience(profile.experience);
-    const field = ['date', 'breakup'].includes(action) ? 'emotionalMates' : 'marriageMates';
-    const add = ['date', 'marry'].includes(action);
-    const partner = args.partner.trim();
-    const present = profile.experience[field].includes(partner);
-    if (present === add) return { applied: false, unchanged: true, message: '关系未变更。' };
-    profile.experience[field] = add ? [...profile.experience[field], partner] : profile.experience[field].filter((x) => x !== partner);
+    return updateRelation(chatState, female, action, args.partner.trim());
   }
   chatState.characters[female] = next;
   const psychologyText = Object.keys(psychologyEffects).length > 0
     ? `心理变化：${Object.entries(psychologyEffects).map(([field, delta]) => `${field} ${delta > 0 ? '+' : ''}${delta}`).join('、')}。` : '';
   return { applied: true, message: action === 'cognition' ? `认知已记录；不代表内容客观正确。${careSkipped ? '目前没有已着床的胎儿，prenatalCare 没有记下。' : ''}${psychologyText}${psychologyNotes.length > 0 ? `心理没有套用：${psychologyNotes.join('；')}。` : ''}` : action === 'child' ? '孩子资料已更新。'
-    : action === 'claim' ? '胎父认定已记录；不改遗传父方，也不代表任何人知道真相。' : '关系已更新。' };
+    : '胎父认定已记录；不改遗传父方，也不代表任何人知道真相。' };
 }
 
 export function syncPsychologyLifecycle(profile, previousStage, menstrualEntry = false) {

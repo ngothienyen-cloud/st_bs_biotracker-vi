@@ -170,7 +170,7 @@ test('v17 迁移：旧孩子从孕期摘要补出生健康；技能图鉴的预�
   chatState.schemaVersion = 16;
   settings.chatStates.v17 = chatState;
   const migrated = state.getChatState(ctx, settings);
-  assert.equal(migrated.schemaVersion, 26);
+  assert.equal(migrated.schemaVersion, 27);
   assert.deepEqual(migrated.characters.A.profile.children[0].birth, { healthRatio: 0.7 });
   assert.deepEqual(migrated.skillCatalog.map((item) => item.body), ['womb', 'any']);
 });
@@ -214,7 +214,8 @@ test('孩子注册时附上父母（不管在不在场）：已注册的卵方�
 
 test('生蛋的第二产程拖长：不伤胎儿健康，改扣那颗蛋的蛋壳（卵黄器官的 integrity），出生纪录记蛋壳受损', () => {
   Math.random = () => 0.99;
-  const chatState = setup('第二产程', [fetus(1, { embryoType: '卵生', descentStage: 1, amnionDurability: 0 })], {
+  // 已经下降 1 小时，这次再下降约 2 小时才走完，合计超过预期的 2 倍
+  const chatState = setup('第二产程', [fetus(1, { embryoType: '卵生', descentStage: 1, amnionDurability: 0, laborRecord: { complications: [], injuries: [], descentHours: 1 } })], {
     pregnant: { laborPhase: '胎体下降', laborBirthNumber: 1, presentingEmbryoId: 1 }, realistic: true, base: { uterinePressure: 5 },
   });
   reconcileNourishment(P(chatState));

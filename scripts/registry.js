@@ -19,7 +19,7 @@ import { clampIndividualBodySize, getExpectedBodySize, normalizeSheathOffset, no
 import { findSeasonReference } from './season_phase.js';
 import { BUST_GAIN_MAX, HIP_GAIN_MAX, sampleBodyTraits } from './maternal_body.js';
 import { descriptionListToObject, normalizeDescriptionList } from './descriptions.js';
-import { SEMEN_VOLUMES, SWORD_SHAFTS, SWORD_TIPS, getSireRecord, normalizeSpermQuality, pruneFutaSireRecord, upsertSireRecord } from './sires.js';
+import { SEMEN_VOLUMES, SWORD_SHAFTS, SWORD_TIPS, getSireRecord, normalizeSireExperience, normalizeSpermQuality, pruneFutaSireRecord, upsertSireRecord } from './sires.js';
 import {
   buildEmptyPsychologyGroup,
   normalizePsychologyGroup,
@@ -42,6 +42,8 @@ import {
   getRaceDescriptorComponents,
   getRegistryOutletOptions,
   getRaceSwordSuggestion,
+  ANAL_BIRTH_CANAL_LAYOUTS,
+  getCharacterOutletLayout,
   parseRaceDescriptor,
   rollCompanionEggCount,
   SPERM_STORAGE_DAYS_MAX,
@@ -84,6 +86,7 @@ import {
   normalizeWorldbookMode,
 } from './state.js';
 import { sanitizeFetusTagList } from './fetus_tags.js';
+import { getDisclosedFetusSex, isSexSetByHeat } from './egg_incubation.js';
 import { MAX_IDENTICAL_SPLIT, normalizeIdenticalSplit, reconcileNourishment } from './nourishment.js';
 import { canLoadHostWorldInfo, getHostChat, getHostWorldBook, loadHostWorldInfo } from './host.js';
 import {
@@ -706,6 +709,8 @@ export function sanitizeSireExtractionResult(result) {
     // 剑的外形与锁住（1.6.0）：只收设定写到的项，没写的留给档案原本的值
     sword: sanitizeSwordExtraction(value.sword),
     isHere: value.isHere !== false,
+    // 经历与关系（1.8.1）：写「童贞」才是没有过，null 是设定没提到（未记录）
+    ...normalizeSireExperience({ ...value, virginity: ((text) => (text === '童贞' ? null : text))(String(value.virginity ?? '').trim()) }),
     // 初始契合度（1.6.2）：[{ female, level }]，名字对不上已注册卵方的在套用时略过
     bodyFamiliarity: normalizeIntimacySeeds((Array.isArray(value.bodyFamiliarity) ? value.bodyFamiliarity : []).map((item) => ({ partner: item?.female, level: item?.level }))),
     descriptions,
@@ -910,6 +915,7 @@ export async function inferPendingPsychology(ctx, settings, chatState, isCurrent
 
 const EXPERIENCE_FIELDS = [
   'virginity',
+  'analVirginity',
   'latestSexPartner',
   'emotionalMates',
   'marriageMates',
@@ -1309,16 +1315,21 @@ const FETUS_GENDERS = Object.freeze(['男', '女', '双', '无']);
  * 没补的话孩子出生后性别一直是「未知」。同卵的几胎共用一个（已有性别的成员优先）。
  */
 function fillRegisteredFetusGenders(fetuses) {
+  const fixedGroups = new Set();
   const byGroup = new Map();
   const groupOf = (fetus) => (fetus?.identicalGroup === undefined || fetus?.identicalGroup === null ? null : String(fetus.identicalGroup));
   for (const fetus of fetuses) {
     const group = groupOf(fetus);
-    if (group !== null && FETUS_GENDERS.includes(fetus.gender) && !byGroup.has(group)) byGroup.set(group, fetus.gender);
+    if (group !== null && FETUS_GENDERS.includes(fetus.gender) && !byGroup.has(group)) { byGroup.set(group, fetus.gender); fixedGroups.add(group); }
   }
   for (const fetus of fetuses) {
-    if (FETUS_GENDERS.includes(fetus.gender)) continue;
+    if (FETUS_GENDERS.includes(fetus.gender)) {
+      if (isSexSetByHeat(fetus)) fetus.sexFixed = true; // 资料写明的性别，孵化温度不再改
+      continue;
+    }
     const group = groupOf(fetus);
     fetus.gender = group !== null && byGroup.has(group) ? byGroup.get(group) : deriveFetusGender(fetus.race, fetus.bloodline);
+    if (fixedGroups.has(group) && isSexSetByHeat(fetus)) fetus.sexFixed = true;
     if (group !== null && !byGroup.has(group)) byGroup.set(group, fetus.gender);
   }
 }
@@ -1615,6 +1626,18 @@ function sanitizeRegistryProfile(profile, baseProfile, nowMinutes = 0, { previou
 }
 
 /**
+ * 肛门初次（1.8.1）：只有肛门与产道分开的身体才记；泄殖腔与肛门分娩的肛门就是产道，只看 virginity。
+ * 第一次注册、生殖器细节开着而模型没写，就是没有过；其余没写的留着未记录。
+ */
+function resolveRegisteredExperience(sanitizedProfile, previousProfile, chatState, initialized) {
+  const { analVirginity: given, ...experience } = sanitizedProfile.experience || {};
+  const layout = getCharacterOutletLayout({ ...(previousProfile?.base || {}), ...(sanitizedProfile.base || {}) });
+  if (ANAL_BIRTH_CANAL_LAYOUTS.has(layout)) return experience;
+  if (given !== undefined) return { ...experience, analVirginity: String(given ?? '').trim() || null };
+  return !initialized && chatState.genitalDetail === true ? { ...experience, analVirginity: null } : experience;
+}
+
+/**
  * 注册时先按单胎定一个产后恢复天数；真正的分娩／流产会按当下重算。
  * 注册在产后恢复中的角色，最近那一次分娩不算「之前的分娩」。
  */
@@ -1768,7 +1791,7 @@ export function applyRegistryResult(chatState, result, { allowBreedingPsychology
       },
       experience: {
         ...base.profile.experience,
-        ...(sanitizedProfile.experience || {}),
+        ...resolveRegisteredExperience(sanitizedProfile, base.profile, chatState, Boolean(current?.initialized)),
       },
       cognitionRecords: seededRecords ?? base.profile.cognitionRecords ?? [],
       diary: (allowDiary ? sanitizedProfile.diary : undefined) ?? base.profile.diary,
@@ -1936,7 +1959,7 @@ export async function runRegistrySkillInference(ctx, options = {}) {
   if (visibleFetuses.length > 0) {
     payload.target_fetuses = visibleFetuses.map((fetus, fetusIndex) => ({
       fetusIndex,
-      gender: fetus.gender || null,
+      gender: getDisclosedFetusSex(fetus) || null,
       race: fetus.race || null,
       fathers: fetus.fathers || null,
       fatherRace: fetus.fatherRace || null,
@@ -2764,13 +2787,13 @@ export async function runCalendarInference(ctx, options = {}) {
     '- 设定写明的照写（月名、每月天数、纪年、星期、季节、故事日期）；没写的照世界观自行补完，合理、好用即可，不要留空。',
     '- 现代或现实背景用公历（mode "gregorian"，不必写 months）；架空世界用自订历（mode "custom"，1～24 个月、每月 1～999 天）。',
     '- weekdays 是星期名称（自订历用；不分周给 []）；公历不必写。',
-    '- seasons 是每年固定的季节：[{ "name", "month", "day" }]，month 从 1 起算，季数照世界观（可以 2～8 季，不一定四季）；季节不规律、没有季节的世界给 []。',
+    '- seasons 是每年固定的季节：[{ "name", "month", "day", "heat" }]，heat 是这一季的冷热 "cool"（冷）、"mild"（适中）、"hot"（热），照当地气候判断，不靠季名猜；month 从 1 起算，季数照世界观（可以 2～8 季，不一定四季）；季节不规律、没有季节的世界给 []。',
     '- 开始日期：设定写明故事开始的日期就给 anchor "start" 与那天；对话已经进行（story_days_passed > 0）且对话里看得出今天是哪天，给 anchor "now" 与今天的日期；都没有就自己定一个合理的开始日，anchor "start"。',
     '- breedingSeasons：只能用 breeding_races 里的物种（这些物种有乏情期，每年发情一季；nature 是这族的短叙述，seasonDays 是季内大约几天）。每一族都要给，照这族的天性与栖地各自挑：设定写了何时发情照写；寒地、冰雪系偏冬末或早春，植物、花妖系随花期，喜热、火系、沙漠系偏夏，靠秋收、迁徙、储粮的偏秋，夜行或月相相关的可挑特定日子，水族随雨季或汛期。不要整批放同一季，同季的也可以错开日子（给 { "month", "day" }）。有季节就优先给 { "season": "季名" } 或季内的月日。',
     '- diapauseWakes：只能用 diapause_races 里的种族（这些精方留下的胚胎会先睡、到某个时节才醒来着床；nature 是这族的短叙述）。每一族都给，照天性挑：冬眠、寒地系挑春天或回暖时，孢子、种子、菌类挑雨季或湿润的季节，沙漠系挑雨季，水族随汛期；格式同 breedingSeasons，有季节就优先给 { "season": "季名" }。diapause_races 是空的就不写。',
     '- derivedPeaks：只能用 peak_derived_types 里的衍生类型（它们有易感期、发情期这类短高峰）。设定写明它每年固定某季或某日发作才写，格式同 breedingSeasons；没写就不写（照旧约两个月一轮）。',
     '- existing_calendar 是使用者目前的历法（可能是 null），在它上面修正与补完。',
-    '只输出 JSON：{"mode":"gregorian|custom","era":"纪年，可空","months":[{"name":"","days":30}],"weekdays":[],"seasons":[{"name":"","month":1,"day":1}],"anchor":"start|now","start":{"year":1,"month":1,"day":1,"hour":8,"minute":0,"weekday":0},"breedingSeasons":{"种族":{"season":"季名"}},"derivedPeaks":{},"diapauseWakes":{},"notes":"一两句：哪些照设定、哪些是补的"}',
+    '只输出 JSON：{"mode":"gregorian|custom","era":"纪年，可空","months":[{"name":"","days":30}],"weekdays":[],"seasons":[{"name":"","month":1,"day":1,"heat":"cool|mild|hot"}],"anchor":"start|now","start":{"year":1,"month":1,"day":1,"hour":8,"minute":0,"weekday":0},"breedingSeasons":{"种族":{"season":"季名"}},"derivedPeaks":{},"diapauseWakes":{},"notes":"一两句：哪些照设定、哪些是补的"}',
   ].join('\n');
   // 使用者的补充规矩放进系统提示词最后、单独一段：只放在 payload 里会被整份角色卡与世界书盖过（实测星期名照旧）
   const rules = String(options.userInstruction || '').trim();
@@ -2810,9 +2833,10 @@ export async function runDrugCatalogInference(ctx, options = {}) {
     '- 只列世界观里存在或合理的；现代背景照现实（避孕药、事后避孕药、促排卵药、调经药），奇幻背景照设定的药草、魔药、法术取名与描述。设定没写的照世界观补完，通常 3～8 种。',
     '- 每种药：name（剧情里的名字，24 字内）、description（一两句给追踪模型看的说明：是什么、怎么用、副作用或代价）、effects（一到多个效果）、days（服用一次生效几天，事后避孕这类立即生效的给 0）。',
     '- effect 只能用 payload.allowed_effects 里的：phase 切换月经阶段（要给 stage：卵泡期、排卵期、黄体期、月经期、乏情期、产后恢复、假孕期；例如催经药 stage=月经期）、emergency 事后避孕、pill 避孕药、regulate 调经、ovulation 促排卵、fertility 助孕（受孕难度降低、卵子品质提高：更容易受精、着床更稳）、twinning 促分裂（同卵多胞胎；副作用：同卵较常共胎盘、共羊膜囊）、chimera 促嵌合（副作用：胎盘容易着床偏低，低置、前置变多）、amnion 保胎（孕期中护住羊膜与胎盘、延后发动，防早产；只撑到 42 周）、ovumBond 融卵（百合妊娠：吃药的卵方射出的爱液带着她的卵，能让另一位卵方怀上两人的女儿；只在世界观有这种药或法术时才列）、abortifacient 堕胎（只对已着床的妊娠，每胎各自掷成败，失败的胎儿受伤、她多半以为流掉了；days 给 0）、induce 催产（孕晚期起，掷会不会发动，未足月就是早产；days 给 0）、gain 增重、lose 减重（日常的体重药，怀孕时照母胎分配也改胎儿的胎重；days 是疗程，常见 30）。堕胎、催产在很多世界观是禁忌或秘传，设定里没有就别补。',
-    '- strength：light、normal、strong。一种药可以带多个效果（例如促排卵＋促嵌合）。',
+    '- strength：light、normal、strong，是有效时效果多大；避孕药与事后避孕只有成败，不看 strength。一种药可以带多个效果（例如促排卵＋促嵌合）。',
+    '- reliability：0～1，吃了有没有效的机率（看体质）；避孕药与事后避孕就是成功率。强效但不一定有用的药就给 strong 配低 reliability。大致都有效的可以省略。',
     '- existing_drug_catalog 是使用者目前的名录（可能是空的），在它上面修正与补完。',
-    '只输出 JSON：{"drugs":[{"name":"","description":"","effects":[{"effect":"pill","strength":"normal"}],"days":30}],"notes":"一两句：哪些照设定、哪些是补的"}',
+    '只输出 JSON：{"drugs":[{"name":"","description":"","effects":[{"effect":"pill","strength":"normal"}],"days":30,"reliability":0.95}],"notes":"一两句：哪些照设定、哪些是补的"}',
   ];
   const rules = String(options.userInstruction || '').trim();
   const systemPrompt = rules

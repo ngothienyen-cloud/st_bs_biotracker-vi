@@ -89,6 +89,7 @@ import {
   validateRaceDisplayName,
   OUTLET_LAYOUTS,
   OUTLET_LAYOUT_LABELS,
+  ANAL_BIRTH_CANAL_LAYOUTS,
   getCharacterOutletLayout,
   getRaceOutletLayout,
   getRegistryOutletOptions,
@@ -130,16 +131,19 @@ import {
   isFetusKnownToCharacter,
   getFetusGrowthShape,
   describeBirthRecord,
+  describeFrailChild,
   getAvailableNeedBoonKeys,
   listActiveSymptomBadges,
   listCouvadeBadges,
   setPregnancyBoon,
 } from './scripts/tools.js';
+import { isProlapseEnabled, setProlapseEnabled } from './scripts/prolapse.js';
+import { isAnalProlapseEnabled, listAnalSymptomBadges, setAnalProlapseEnabled } from './scripts/anal_prolapse.js';
 import { getBoonConflictKeys } from './scripts/pregnancy_boons.js';
 import { renderGestationPanel, renderFluidDebug, renderAfterbirthDebug, readAfterbirthEdit, renderFetusGestationRows, renderOrganTab, buildOrganEntries, pickWombCardsTab, renderWombCardsTabs, isMilkFed } from './scripts/gestation_panel.js';
 import { getFluidRoundSummary } from './scripts/tools.js';
 import { applyToolCall, describeBroodCrisis, describeFetusSupply, removeReproEffects, resolvePersonNameField, syncSymptomFlavorIdentity, writeDiaryEntry } from './scripts/tools.js';
-import { getStageLimit, HOLDABLE_NEEDS, SELF_CARE_LEVELS, getSelfCareLevel, isNeedHeld, isSpermStoreOpen, setNeedHolding } from './scripts/tools.js';
+import { HOLDABLE_NEEDS, reconcileEggCare, SELF_CARE_LEVELS, getSelfCareLevel, isNeedHeld, isSpermStoreOpen, setNeedHolding } from './scripts/tools.js';
 import { describeOrganForTracker, getOrganOfFetus, getSacId, reconcileNourishment } from './scripts/nourishment.js';
 import { getFetusRow, hasWombSlot, reconcileWombSlots } from './scripts/womb_space.js';
 import { getFetalGrowthLag, getFetalSizeTier } from './scripts/fetal_size.js';
@@ -147,7 +151,7 @@ import { describeStoredAge, getSpermStorageDays, getSpermStoreCapacity, getSperm
 import { DIAPAUSE_MODES, getRaceDiapauseMode } from './scripts/diapause.js';
 import { getIntimacyLevel, getIntimacyRanking, getSheathStretch, INTIMACY_SEED_FITS, seedIntimacy } from './scripts/intimacy.js';
 import { deleteLibraryEntry, importLibraryEntry, listLibraryEntries, saveEggToLibrary, saveSireToLibrary } from './scripts/character_library.js';
-import { LOCKED_SIRE_FIELDS, SEMEN_VOLUMES, SEMEN_VOLUME_LABELS, normalizeSemenVolume, deleteSireRecord, describeSireCondition, describeSireSword, keepLockedFields, describeSpermQuality, formatSireRaceDescriptor, getGuardingSire, getSireQualityState, getSpermCycleFactor, getSpermQualityTier, getSireRecord, normalizeSireRecord, upsertSireRecord } from './scripts/sires.js';
+import { FIRST_PARTNER_UNKNOWN, describeFirstPartner, getSireExperience, LOCKED_SIRE_FIELDS, SEMEN_VOLUMES, SEMEN_VOLUME_LABELS, normalizeSemenVolume, deleteSireRecord, describeSireCondition, describeSireSword, keepLockedFields, describeSpermQuality, formatSireRaceDescriptor, getGuardingSire, getSireQualityState, getSpermCycleFactor, getSpermQualityTier, getSireRecord, normalizeSireRecord, upsertSireRecord } from './scripts/sires.js';
 import { buildRaceCatalogHint, describeRaceFieldValue } from './scripts/prompts/rules.js';
 import { getAllocationAlpha, getAllocationText, getBodyBaseline, getBuildText, getCupLabel, getHipText, hasHumanFigure, shiftCareTarget } from './scripts/maternal_body.js';
 import { applyPaceAction, bindPacePanel, buildPaceView, renderPacePanel } from './scripts/pace_panel.js';
@@ -164,13 +168,16 @@ import { loadBellyData } from './scripts/belly_data.js';
 import { createBellyLayout } from './scripts/belly_layout.js';
 import { getPouchDefault, getPouchView, hasPouch } from './scripts/belly_pouch.js';
 import { BELLY_THEME_MODES, applyBellyInkBrush, compactBellyWaistRows, createBellyPainter, createBellyThemePalette, halfTint } from './scripts/belly_render.js';
+import { buildBellySurfaceConfig } from './scripts/belly_surface.js';
 import { describeDerivedTransform, normalizeDerivedTransformLog } from './scripts/derived_transform.js';
 import { DISPLAY_NAVELS, DISPLAY_NAVEL_SIZES, DISPLAY_NIPPLE_PRESETS, DISPLAY_ANUS_SHAPES, DISPLAY_NIPPLE_SIZES, DISPLAY_SKIN_PRESETS, DISPLAY_VULVA_SCALES, DISPLAY_STRETCH_MARKS, normalizeDisplay, normalizeDisplayColor } from './scripts/display_colors.js';
-import { averageYearDays, birthdayOf, dateAt, earthAgeForBirthday, formatBirthday, formatCalendarDate, getActiveCalendar, legalAge, minutesAtDate, nextBirthdayMinutes, monthCount, monthDays, monthName, normalizeCalendar, randomBirthday, setCalendarProvider, toLocalYears } from './scripts/calendar.js';
+import { SEASON_HEATS, SEASON_HEATS_VI, averageYearDays, birthdayOf, dateAt, earthAgeForBirthday, formatBirthday, formatCalendarDate, getActiveCalendar, legalAge, minutesAtDate, nextBirthdayMinutes, monthCount, monthDays, monthName, normalizeCalendar, randomBirthday, setCalendarProvider, toLocalYears } from './scripts/calendar.js';
 import { CALENDAR_STAGE_GROUPS, buildStageTimeline, stageOnDay } from './scripts/story_calendar.js';
 import { getEggQualityTier } from './scripts/egg_quality.js';
-import { DEFAULT_DRUG_CATALOG, REPRO_EFFECTS, REPRO_EFFECT_KEYS, REPRO_STRENGTHS, REPRO_STRENGTH_LABELS, describeReproEffects, getActiveDrugCatalog, normalizeDrugCatalog, normalizeReproEffects, setDrugCatalogProvider } from './scripts/repro_effects.js';
-import { WORLD_PRESETS, applyDrugCatalogPreset, applyRaceCatalogPreset, getWorldPreset } from './scripts/world_presets.js';
+import { SELF_TEST_LEVELS } from './scripts/self_test.js';
+import { countPouchedEggs, describeEggCare, describeEggStatus, getDisclosedFetusSex, hasEggTiming, isHatchableEgg, listRescueStates } from './scripts/egg_incubation.js';
+import { DEFAULT_DRUG_CATALOG, RELIABILITY_ONLY_EFFECTS, getDrugReliability, REPRO_EFFECTS, REPRO_EFFECT_KEYS, REPRO_STRENGTHS, REPRO_STRENGTH_LABELS, describeReproEffects, getActiveDrugCatalog, normalizeDrugCatalog, normalizeReproEffects, setDrugCatalogProvider } from './scripts/repro_effects.js';
+import { WORLD_PRESETS, applyDrugCatalogPreset, applyRaceCatalogPreset, applyReproductiveSettingsPreset, getWorldPreset } from './scripts/world_presets.js';
 import { getAllowedReproEffects } from './scripts/tracker.js';
 import { getFetalDailyActivity } from './scripts/fetal_activity.js';
 import { getPsyStressInitByLevel, listSnapshotCharacterTimeline, normalizeNarrativeDensity, normalizeNarrativeStyle } from './scripts/state.js';
@@ -300,6 +307,7 @@ const APP_READY_HANDLER_KEY = '__bs_biotracker_app_ready_handler__';
 const CHAT_DELETED_HANDLER_KEY = '__bs_biotracker_chat_deleted_handler__';
 const GROUP_CHAT_DELETED_HANDLER_KEY = '__bs_biotracker_group_chat_deleted_handler__';
 const CHAT_RENAMED_HANDLER_KEY = '__bs_biotracker_chat_renamed_handler__';
+const MESSAGE_SENT_HANDLER_KEY = '__bs_biotracker_message_sent_handler__';
 const CHARACTER_RENAMED_HANDLER_KEY = '__bs_biotracker_character_renamed_handler__';
 /** 已改名、旧聊天键还没清的角色卡：宿主切到新卡名后才清（见 copyCharacterChatStates） */
 const renamedAvatars = new Set();
@@ -1459,6 +1467,7 @@ function syncRegisterChildSourceFields(ctx) {
       Number(child.birthCompanionEggCount) > 0 ? `出生伴生卵 ${Math.round(Number(child.birthCompanionEggCount))}枚` : '',
       Number.isFinite(Number(child.birthAffinity)) ? `出生亲和 ${formatIntegerDisplay(child.birthAffinity)}` : '',
       child.birth ? `出生：${describeBirthRecord(child.birth)}` : '',
+      describeFrailChild(child),
       child.prenatalSummary ? `孕期：${describePrenatalSummary(child.prenatalSummary)}` : '',
     ].filter(Boolean);
     summary.textContent = `${source.motherName}的孩子 ${source.childIndex + 1}；${[...birthInfo, `天赋：${talentNames.join('、') || '无'}`].join('；')}`;
@@ -1941,6 +1950,11 @@ async function registerSireFromForm(ctx) {
       ...(current ? {} : getRaceSwordSuggestion(race)),
       ...(extracted.sword || {}),
       isHere: extracted.isHere,
+      // 经历与关系（1.8.1）：已经记录的不被重新推估盖掉；初次只知道「不明」时，模型给得出名字就补上
+      ...(current?.virginity === undefined || (current.virginity === FIRST_PARTNER_UNKNOWN && extracted.virginity) ? { virginity: extracted.virginity } : {}),
+      ...(current?.latestSexPartner ? {} : { latestSexPartner: extracted.latestSexPartner }),
+      ...(current?.emotionalMates ? {} : { emotionalMates: extracted.emotionalMates }),
+      ...(current?.marriageMates ? {} : { marriageMates: extracted.marriageMates }),
       // 天赋与技能：技能系统关着时模型不判断（null），保留原本的
       ...(extracted.talents !== null ? { talents: extracted.talents } : {}),
       ...(extracted.skills !== null && extracted.skills !== undefined ? { skills: extracted.skills } : {}),
@@ -2077,7 +2091,7 @@ function addInitialCognitionRow() {
 
 function readReproductiveControls(settings) {
   const next = { ...normalizeReproductiveSettings(settings.reproductiveSettings) };
-  for (const key of REPRODUCTIVE_EDITOR_FIELDS.map(([fieldKey]) => fieldKey)) {
+  for (const key of [...REPRODUCTIVE_EDITOR_FIELDS.map(([fieldKey]) => fieldKey), 'selfTestLevel']) {
     const node = document.getElementById(`bs-bt-reproductive-${key}`);
     if (!node) continue;
     const value = Number(node.value);
@@ -2091,11 +2105,9 @@ function readReproductiveControls(settings) {
 const REPRODUCTIVE_EDITOR_FIELDS = Object.freeze([
   ['condomCapacity', '套子容量（与精液量同单位）', false],
   ['condomReliability', '套子可靠度（0～1）', true],
-  ['emergencyEffectiveness', '即时事后避孕成功率（0～1）', true],
-  ['pillReliability', '避孕药可靠度（0～1，生效期间压住排卵的机率）', true],
-  ['ovulationExtraEggsMax', '促排卵最多多排几颗（0～9）', false],
-  ['twinningMaxMultiplier', '促分裂最高倍率（同卵机率乘几倍，1～50）', false],
-  ['chimeraMaxMultiplier', '促嵌合最高倍率（融合机率乘几倍，1～50）', false],
+  ['ovulationExtraEggsMax', '世界上限：促排卵最多多排几颗（0～9）', false],
+  ['twinningMaxMultiplier', '世界上限：促分裂最高倍率（同卵机率乘几倍，1～50）', false],
+  ['chimeraMaxMultiplier', '世界上限：促嵌合最高倍率（融合机率乘几倍，1～50）', false],
   ['intimacyHalfLifeDays', '契合度半衰期（天）', false],
   ['intimacyBaseline', '契合度基准值（还不熟悉的身体，越大越难熟）', false],
   ['intimacyDedupeHours', '同一场插入的去重间隔（小时）', false],
@@ -2117,7 +2129,8 @@ function renderReproductiveControls(settings) {
   const node = document.getElementById('bs-bt-reproductive-controls');
   if (!node) return;
   const c = normalizeReproductiveSettings(settings.reproductiveSettings);
-  node.innerHTML = REPRODUCTIVE_EDITOR_FIELDS.map(([key, label, isRate]) => `<label><span class="bs-bt-reproductive-head"><span>${label}</span><span class="bs-bt-race-editor-badge">${escapeHtml(getEditorFieldSource('reproductiveSettings', undefined, key))}</span></span><input id="bs-bt-reproductive-${key}" class="text_pole" type="number" step="any" min="0"${isRate ? ' max="1"' : ''} value="${c[key]}" /></label>`).join('');
+  node.innerHTML = REPRODUCTIVE_EDITOR_FIELDS.map(([key, label, isRate]) => `<label><span class="bs-bt-reproductive-head"><span>${label}</span><span class="bs-bt-race-editor-badge">${escapeHtml(getEditorFieldSource('reproductiveSettings', undefined, key))}</span></span><input id="bs-bt-reproductive-${key}" class="text_pole" type="number" step="any" min="0"${isRate ? ' max="1"' : ''} value="${c[key]}" /></label>`).join('')
+    + `<label><span class="bs-bt-reproductive-head"><span>自行验孕（验孕棒、试纸或等效手段；与产检无关）</span><span class="bs-bt-race-editor-badge">${escapeHtml(getEditorFieldSource('reproductiveSettings', undefined, 'selfTestLevel'))}</span></span><select id="bs-bt-reproductive-selfTestLevel" class="text_pole">${SELF_TEST_LEVELS.map(([value, text]) => `<option value="${value}"${value === c.selfTestLevel ? ' selected' : ''}>${text}</option>`).join('')}</select></label>`;
   node.dataset.initialized = 'true';
 }
 
@@ -2802,8 +2815,13 @@ function updateWorldPresetHints() {
   const worldHint = document.getElementById('bs-bt-world-preset-hint');
   if (worldSelect instanceof HTMLSelectElement && worldHint) {
     const preset = getWorldPreset(worldSelect.value);
+    const repro = preset?.reproductiveSettings;
+    const condomText = !repro ? '' : (repro.condomReliability <= 0 ? '无保险套' : `套子可靠度 ${Math.round(repro.condomReliability * 100)}%`);
+    const drugLabel = !preset ? '' : (preset.drugs.length === 0 ? '无药单' : `${preset.drugs.length} 种药`);
     worldHint.textContent = preset
-      ? `${preset.summary}（${preset.races.length} 族＋${preset.derivedTypes.length} 衍生＋${preset.drugs.length} 种药）`
+      ? (preset.realisticWorld
+        ? `${preset.summary}（写实世界＋${drugLabel}｜${condomText}）`
+        : `${preset.summary}（${preset.races.length} 族＋${preset.derivedTypes.length} 衍生＋${drugLabel}｜${condomText}）`)
       : '';
   }
   const drugSelect = document.getElementById('bs-bt-drug-preset-select');
@@ -2811,7 +2829,9 @@ function updateWorldPresetHints() {
   if (drugSelect instanceof HTMLSelectElement && drugHint) {
     const preset = getWorldPreset(drugSelect.value);
     drugHint.textContent = preset
-      ? `${preset.summary}（含 ${preset.drugs.length} 种药：${preset.drugs.map((d) => d.name).join('、')}）`
+      ? (preset.drugs.length === 0
+        ? `${preset.summary}（空药单：无任何有效生殖药物）`
+        : `${preset.summary}（含 ${preset.drugs.length} 种药：${preset.drugs.map((d) => d.name).join('、')}）`)
       : '';
   }
 }
@@ -2825,8 +2845,10 @@ function renderWorldPresetSelects() {
       const option = document.createElement('option');
       option.value = preset.id;
       option.textContent = id === 'bs-bt-drug-preset-select'
-        ? `${preset.label}（${preset.drugs.length} 种药）`
-        : `${preset.label}（${preset.races.length} 族 / ${preset.derivedTypes.length} 衍生）`;
+        ? `${preset.label}（${preset.drugs.length === 0 ? '无药单' : `${preset.drugs.length} 种药`}）`
+        : (preset.realisticWorld
+          ? `${preset.label}（写实世界${preset.drugs.length === 0 ? '・无药' : ''}）`
+          : `${preset.label}（${preset.races.length} 族 / ${preset.derivedTypes.length} 衍生）`);
       select.appendChild(option);
     }
   }
@@ -2872,11 +2894,8 @@ function renderWorldModeControls(ctx, globalSettings, settings) {
   if (selectAll) selectAll.disabled = realistic;
   const clearAll = document.getElementById('bs-bt-race-catalog-clear-all');
   if (clearAll) clearAll.disabled = realistic;
-  const presetBar = document.getElementById('bs-bt-world-preset-bar');
-  if (presetBar) {
-    presetBar.classList.toggle('is-disabled', realistic);
-    presetBar.querySelectorAll('select, input, button').forEach((node) => { node.disabled = realistic; });
-  }
+  const appendPreset = document.getElementById('bs-bt-world-preset-append');
+  if (appendPreset) appendPreset.disabled = realistic;
   const source = document.getElementById('bs-bt-world-mode-source');
   if (source) source.textContent = `写实世界来源：${getSettingSource(ctx, globalSettings, 'realisticWorld')}；特殊工具来源：${getSettingSource(ctx, globalSettings, 'specialTools')}。${realistic ? '名录在写实世界下不会送出。' : ''}`;
 }
@@ -2937,17 +2956,20 @@ function getCalendarFormMonthNames() {
     : Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
 }
 
-/** 季节栏：每行「季名 月 日」，月可写数字、月名或「3月」 */
+/** 季节栏：每行「季名 月 日 冷热」，月可写数字、月名或「3月」；冷热可省略 */
 function parseCalendarSeasonLines(value) {
   const names = getCalendarFormMonthNames();
   return String(value || '').split(/\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
     const parts = line.split(/[\s,，、:：]+/).filter(Boolean);
+    const heatText = parts.length >= 3 ? parts.at(-1).normalize('NFC').toLowerCase().replace('熱', '热').replace('適', '适') : '';
+    const heat = Object.keys(SEASON_HEATS).find((key) => heatText && (SEASON_HEATS[key] === heatText || SEASON_HEATS_VI[key] === heatText));
+    if (heat) parts.pop();
     if (parts.length < 2) return null;
     const day = parts.length >= 3 ? Number(String(parts[parts.length - 1]).replace(/日$/, '')) : 1;
     const token = parts.length >= 3 ? parts[parts.length - 2] : parts[1];
     const byName = names.indexOf(token);
     const month = byName >= 0 ? byName + 1 : Number(String(token).replace(/月$/, ''));
-    return { name: parts.slice(0, parts.length >= 3 ? parts.length - 2 : 1).join(' '), month, day };
+    return { name: parts.slice(0, parts.length >= 3 ? parts.length - 2 : 1).join(' '), month, day, ...(heat ? { heat } : {}) };
   }).filter((item) => item && item.name && Number.isFinite(item.month) && Number.isFinite(item.day));
 }
 
@@ -2971,7 +2993,11 @@ function getCalendarPeakTypes(ctx, settings) {
   for (const item of Object.values(chatState?.characters || {})) if (item?.profile?.base?.derivedType) types.add(String(item.profile.base.derivedType));
   for (const item of Object.values(chatState?.sires || {})) if (item?.derivedType) types.add(String(item.derivedType));
   return [...new Set([...types].map((type) => getBaseDerivedTypeName(type) || type))]
-    .filter((type) => Number(getDerivedTypeSireCycleProfile(type)?.sireCyclePeakDays) > 0);
+    // 照个人生日的不吃历法定锚（1.8.1）
+    .filter((type) => {
+      const profile = getDerivedTypeSireCycleProfile(type);
+      return Number(profile?.sireCyclePeakDays) > 0 && profile.sireCycleAnchor !== 'birthday';
+    });
 }
 
 /** 滞育醒来季列（1.6.4）：名录、已注册角色与精方档案里带必睡型沉睡之种的种族 */
@@ -3050,7 +3076,7 @@ function renderCalendarPeakRows(ctx, settings, stored = {}) {
   const months = getCalendarFormMonthNames();
   node.innerHTML = types.map((type) => {
     const profile = getDerivedTypeSireCycleProfile(type);
-    return renderCalendarAnchorRow('data-peak-type', type, `高峰约 ${profile.sireCyclePeakDays} 天、品质最高 ×${(1 + Number(profile.sireCycleAmplitude || 0)).toFixed(2)}`, stored?.[type], seasons, months);
+    return renderCalendarAnchorRow('data-peak-type', type, `${profile.sireCycleAmplitude < 0 ? '低谷' : '高峰'}约 ${profile.sireCyclePeakDays} 天、品质${profile.sireCycleAmplitude < 0 ? '最低' : '最高'} ×${(1 + Number(profile.sireCycleAmplitude || 0)).toFixed(2)}`, stored?.[type], seasons, months);
   }).join('');
 }
 
@@ -3179,7 +3205,7 @@ function renderCalendarEditor(ctx, globalSettings, settings) {
     syncCalendarFormChoices();
     calendarField('start-month').value = String(start.month);
     calendarField('start-weekday').value = String(start.weekday || 0);
-    calendarField('seasons').value = (calendar?.seasons || []).map((item) => `${item.name} ${monthName(calendar, item.month)} ${item.day}`).join('\n');
+    calendarField('seasons').value = (calendar?.seasons || []).map((item) => `${item.name} ${monthName(calendar, item.month)} ${item.day} ${SEASON_HEATS_VI[item.heat]}`).join('\n');
     renderCalendarBreedingRows(ctx, settings, calendar?.breedingSeasons || {});
     renderCalendarPeakRows(ctx, settings, calendar?.derivedPeaks || {});
     renderCalendarDiapauseRows(ctx, settings, calendar?.diapauseWakes || {});
@@ -3202,7 +3228,7 @@ function applyCalendarDraft(ctx, draft) {
     calendarField('months').value = calendar.months.map((item) => `${item.name} ${item.days}`).join('\n');
     calendarField('weekdays').value = calendar.weekdays.join(' ');
   }
-  calendarField('seasons').value = (calendar.seasons || []).map((item) => `${item.name} ${monthName(calendar, item.month)} ${item.day}`).join('\n');
+  calendarField('seasons').value = (calendar.seasons || []).map((item) => `${item.name} ${monthName(calendar, item.month)} ${item.day} ${SEASON_HEATS_VI[item.heat]}`).join('\n');
   calendarField('anchor').value = draft?.anchor === 'now' ? 'now' : 'start';
   calendarField('start-year').value = String(calendar.start.year);
   calendarField('start-day').value = String(calendar.start.day);
@@ -3332,19 +3358,21 @@ const PHASE_STAGE_OPTIONS = ['卵泡期', '排卵期', '黄体期', '月经期',
 
 /** 药物列的摘要（折叠时那一行）：「月神露　助孕·强、促排卵｜7 天」 */
 function describeDrugSummary(drug = {}) {
-  const effects = (drug.effects || []).map((entry) => `${REPRO_EFFECTS[entry.effect]?.label || entry.effect}${entry.strength && entry.strength !== 'normal' ? `·${REPRO_STRENGTH_LABELS[entry.strength] || ''}` : ''}${entry.effect === 'phase' && entry.stage ? `（${entry.stage}）` : ''}`);
+  const effects = (drug.effects || []).map((entry) => `${REPRO_EFFECTS[entry.effect]?.label || entry.effect}${entry.strength && entry.strength !== 'normal' && !RELIABILITY_ONLY_EFFECTS.includes(entry.effect) ? `·${REPRO_STRENGTH_LABELS[entry.strength] || ''}` : ''}${entry.effect === 'phase' && entry.stage ? `（${entry.stage}）` : ''}`);
   const days = Number(drug.days) || 0;
   return {
     name: String(drug.name || '').trim() || '（未命名）',
-    detail: `${effects.length ? effects.join('、') : '还没选效果'}${days > 0 ? `｜${days} 天` : ''}`,
+    detail: `${effects.length ? effects.join('、') : '还没选效果'}${days > 0 ? `｜${days} 天` : ''}${effects.length && getDrugReliability(drug) < 1 ? `｜可靠度 ${Math.round(getDrugReliability(drug) * 1000) / 10}%` : ''}`,
   };
 }
 
 function readDrugRow(row) {
+  const reliability = String(row.querySelector('[data-drug-reliability]')?.value ?? '').trim();
   return {
     name: row.querySelector('[data-drug-name]')?.value || '',
     description: row.querySelector('[data-drug-description]')?.value || '',
     days: Number(row.querySelector('[data-drug-days]')?.value) || 0,
+    ...(reliability && Number.isFinite(Number(reliability)) ? { reliability: Math.max(0, Math.min(100, Number(reliability))) / 100 } : {}),
     effects: [...row.querySelectorAll('[data-drug-effect]')].filter((input) => input.checked).map((input) => {
       const effect = input.getAttribute('data-drug-effect');
       return { effect, strength: row.querySelector(`[data-drug-strength="${effect}"]`)?.value || 'normal', ...(effect === 'phase' ? { stage: row.querySelector('[data-drug-stage]')?.value || '月经期' } : {}) };
@@ -3361,7 +3389,7 @@ function renderDrugRow(drug = {}, { open = false } = {}) {
     const strength = entry?.strength || 'normal';
     return `<label class="bs-bt-drug-effect">
       <input type="checkbox" data-drug-effect="${key}"${entry ? ' checked' : ''} />${escapeHtml(REPRO_EFFECTS[key].label)}
-      <select class="text_pole" data-drug-strength="${key}">${REPRO_STRENGTHS.map((value) => `<option value="${value}"${value === strength ? ' selected' : ''}>${REPRO_STRENGTH_LABELS[value]}</option>`).join('')}</select>
+      ${RELIABILITY_ONLY_EFFECTS.includes(key) ? '' : `<select class="text_pole" data-drug-strength="${key}">${REPRO_STRENGTHS.map((value) => `<option value="${value}"${value === strength ? ' selected' : ''}>${REPRO_STRENGTH_LABELS[value]}</option>`).join('')}</select>`}
       ${key === 'phase' ? `<select class="text_pole" data-drug-stage>${PHASE_STAGE_OPTIONS.map((stage) => `<option value="${stage}"${stage === (entry?.stage || '月经期') ? ' selected' : ''}>${stage}</option>`).join('')}</select>` : ''}
     </label>`;
   }).join('');
@@ -3370,6 +3398,7 @@ function renderDrugRow(drug = {}, { open = false } = {}) {
     <div class="bs-bt-drug-row__head">
       <input class="text_pole" type="text" maxlength="60" data-drug-name placeholder="药名" value="${escapeHtml(drug.name || '')}" />
       <label class="bs-bt-drug-days"><input class="text_pole" type="number" min="0" max="365" step="0.25" data-drug-days value="${Number(drug.days) || 0}" />天</label>
+      <label class="bs-bt-drug-days" title="吃了有没有效（看体质）；避孕药与事后药就是成功率。留空：事后药 80%、避孕药 99%、其他 100%">可靠度<input class="text_pole" type="number" min="0" max="100" step="any" data-drug-reliability placeholder="预设" value="${drug.reliability === undefined ? '' : Math.round(drug.reliability * 1000) / 10}" />%</label>
       <button type="button" class="menu_button" data-drug-remove title="删除这种药">删除</button>
     </div>
     <textarea class="text_pole bs-bt-textarea" rows="2" maxlength="1000" data-drug-description placeholder="给追踪模型看的说明：是什么、怎么用、代价">${escapeHtml(drug.description || '')}</textarea>
@@ -4341,10 +4370,13 @@ function renderDerivedTypeEditor(derivedType) {
     '<label class="bs-bt-race-editor-field bs-bt-race-editor-field-wide"><span>衍生短敘述</span><textarea id="bs-bt-derived-introduction-line" class="text_pole bs-bt-race-introduction-input">' + escapeHtml(introductionLine) + '</textarea></label>' +
     '<label class="bs-bt-race-editor-field bs-bt-race-editor-field-wide"><span>Flux 描述</span><textarea id="bs-bt-derived-flux-definition" class="text_pole bs-bt-race-introduction-input">' + escapeHtml(flux.fluxDefinition || '') + '</textarea></label>' +
     '<label class="bs-bt-race-editor-field"><span>遗传速度</span><input id="bs-bt-derived-inheritance-speed" class="text_pole" type="number" min="0" step="0.01" value="' + escapeHtml(inheritance.inheritanceSpeed) + '" /></label>' +
-    '<label class="bs-bt-race-editor-field" title="精方精力周期的起伏：波峰品质 ×(1＋幅度)。填 0 没有周期，默认 0.1"><span>精力周期幅度</span><input id="bs-bt-derived-sire-cycle-amplitude" class="text_pole" type="number" min="0" max="3" step="0.05" value="' + escapeHtml(cycle.sireCycleAmplitude ?? 0.1) + '" /></label>' +
+    '<label class="bs-bt-race-editor-field" title="极性需求累积的快慢：1 是 48 小时从 0 到 100，越大越急。可填 0.05–5"><span>极性步调</span><input id="bs-bt-derived-flux-pace" class="text_pole" type="number" min="0.05" max="5" step="0.05" value="' + escapeHtml(flux.fluxPace ?? 1) + '" /></label>' +
+    '<label class="bs-bt-race-editor-field" title="个人生日：每年以自己的生日为中心，要设历法并填年龄才生效"><span>精力周期定锚</span><select id="bs-bt-derived-sire-cycle-anchor" class="text_pole">'
+      + [['default', '各自周期／历法'], ['birthday', '个人生日']].map(([value, label]) => `<option value="${value}"${value === (cycle.sireCycleAnchor || 'default') ? ' selected' : ''}>${label}</option>`).join('') + '</select></label>' +
+    '<label class="bs-bt-race-editor-field" title="精方精力周期的起伏：波峰品质 ×(1＋幅度)。填 0 没有周期，默认 0.1；负值是峰期那几天变弱（最低 −0.8），峰期要大于 0"><span>精力周期幅度</span><input id="bs-bt-derived-sire-cycle-amplitude" class="text_pole" type="number" min="-0.8" max="3" step="0.05" value="' + escapeHtml(cycle.sireCycleAmplitude ?? 0.1) + '" /></label>' +
     '<label class="bs-bt-race-editor-field" title="填 0 是平滑起伏；填几天就平时持平，每轮只有这几天冲高（易感期、发情期）"><span>精力周期峰期（天）</span><input id="bs-bt-derived-sire-cycle-peak" class="text_pole" type="number" min="0" max="60" step="1" value="' + escapeHtml(cycle.sireCyclePeakDays ?? 0) + '" /></label>' +
     '<label class="bs-bt-race-editor-field bs-bt-race-editor-field-wide" title="精方冲到高峰时，摘要行写给模型的状态。留空就写通用的「正值精力高峰，精液浓稠量多」"><span>精力周期短叙述</span><textarea id="bs-bt-derived-sire-cycle-prompt" class="text_pole bs-bt-race-introduction-input" placeholder="例：正值易感期：信息素浓烈失控……">' + escapeHtml(cycle.sireCyclePrompt || '') + '</textarea></label>';
-  const fields = ['displayName', 'introductionLine', 'fluxDefinition', 'inheritanceSpeed', 'sireCycleAmplitude', 'sireCyclePeakDays', 'sireCyclePrompt'];
+  const fields = ['displayName', 'introductionLine', 'fluxDefinition', 'inheritanceSpeed', 'fluxPace', 'sireCycleAnchor', 'sireCycleAmplitude', 'sireCyclePeakDays', 'sireCyclePrompt'];
   editor.querySelectorAll('label').forEach((label, index) => {
     const badge = document.createElement('span');
     badge.className = 'bs-bt-race-editor-badge';
@@ -4373,13 +4405,17 @@ function collectDerivedTypeEditorOverride(derivedType) {
   if (introductionLine && introductionLine !== (globalOverride.introductionLine || DERIVED_TYPE_INTRODUCTION_LINES[derivedType] || '')) result.introductionLine = introductionLine;
   if (fluxDefinition && fluxDefinition !== (globalOverride.fluxDefinition || builtinFlux.fluxDefinition)) result.fluxDefinition = fluxDefinition;
   if (Number.isFinite(speed) && speed >= 0 && Math.abs(speed - (globalOverride.inheritanceSpeed ?? builtinInheritance.inheritanceSpeed)) > 0.0001) result.inheritanceSpeed = speed;
+  const fluxPace = Number(document.getElementById('bs-bt-derived-flux-pace')?.value);
+  if (Number.isFinite(fluxPace) && fluxPace > 0 && Math.abs(fluxPace - (globalOverride.fluxPace ?? builtinFlux.fluxPace ?? 1)) > 0.0001) result.fluxPace = fluxPace;
   // 精力周期：与（全域覆写或内建）不同才存；短叙述可以清空，代表这个衍生不写高峰叙述
   const builtinCycle = DERIVED_TYPE_SIRE_CYCLE_PROFILES[derivedType] || {};
   const baseCycle = { ...builtinCycle, ...globalOverride };
   const amplitude = Number(document.getElementById('bs-bt-derived-sire-cycle-amplitude')?.value);
   const peakDays = Number(document.getElementById('bs-bt-derived-sire-cycle-peak')?.value);
   const cyclePrompt = String(document.getElementById('bs-bt-derived-sire-cycle-prompt')?.value ?? '').trim();
-  if (Number.isFinite(amplitude) && amplitude >= 0 && Math.abs(amplitude - (baseCycle.sireCycleAmplitude ?? 0.1)) > 0.0001) result.sireCycleAmplitude = amplitude;
+  const cycleAnchor = String(document.getElementById('bs-bt-derived-sire-cycle-anchor')?.value || 'default');
+  if (cycleAnchor !== (baseCycle.sireCycleAnchor || 'default')) result.sireCycleAnchor = cycleAnchor;
+  if (Number.isFinite(amplitude) && amplitude >= -0.8 && Math.abs(amplitude - (baseCycle.sireCycleAmplitude ?? 0.1)) > 0.0001) result.sireCycleAmplitude = amplitude;
   if (Number.isFinite(peakDays) && peakDays >= 0 && Math.abs(peakDays - (baseCycle.sireCyclePeakDays ?? 0)) > 0.0001) result.sireCyclePeakDays = peakDays;
   if (cyclePrompt !== String(baseCycle.sireCyclePrompt || '').trim()) result.sireCyclePrompt = cyclePrompt;
   return result;
@@ -4579,11 +4615,16 @@ function renderRaceEncyclopediaPage(ctx = null) {
   const fluxDefinition = String(fluxProfile?.fluxDefinition || '').trim();
   const exemptions = getDerivedTypeMetabolismExemptions(selectedDerivedEncyclopedia);
   const inheritanceSpeed = Number(getDerivedTypeInheritanceProfile(selectedDerivedEncyclopedia)?.inheritanceSpeed);
+  const fluxPace = Number(getDerivedTypeFluxProfile(selectedDerivedEncyclopedia)?.fluxPace) || 1;
   const sireCycle = getDerivedTypeSireCycleProfile(selectedDerivedEncyclopedia);
-  const sireCycleLine = !(sireCycle.sireCycleAmplitude > 0)
+  const cycleBirthday = sireCycle.sireCycleAnchor === 'birthday';
+  const cycleWeak = sireCycle.sireCycleAmplitude < 0;
+  // 平滑起伏没有变弱，负幅度没峰期等于没有周期
+  const cycleActive = sireCycle.sireCycleAmplitude > 0 || (cycleWeak && sireCycle.sireCyclePeakDays > 0);
+  const sireCycleLine = !cycleActive
     ? '无（品质恒定）'
     : sireCycle.sireCyclePeakDays > 0
-      ? `每轮约 ${sireCycle.sireCyclePeakDays} 天冲高，最高 ×${(1 + sireCycle.sireCycleAmplitude).toFixed(2)}`
+      ? `${cycleBirthday ? '每年以个人生日为中心' : '每轮'}约 ${sireCycle.sireCyclePeakDays} 天${cycleWeak ? '变弱，最低' : '冲高，最高'} ×${(1 + sireCycle.sireCycleAmplitude).toFixed(2)}${cycleBirthday ? '；设历法与年龄后生效' : ''}`
       : `平滑起伏 ±${Math.round(sireCycle.sireCycleAmplitude * 100)}%`;
   const derivedDisplay = getDerivedTypeDisplayName(selectedDerivedEncyclopedia);
   derivedOutputNode.innerHTML = renderSheetHtml({
@@ -4594,9 +4635,10 @@ function renderRaceEncyclopediaPage(ctx = null) {
       title: '衍生参数',
       rows: [
         { label: 'Flux', value: fluxName, note: fluxDefinition || '暂无额外说明。' },
+        { label: '极性步调', value: `×${fluxPace}`, note: `没有解放时约 ${Math.round(480 / fluxPace) / 10} 小时从 0 偏到 100；照常生活约 ${Math.round(240 / fluxPace) / 10} 小时解放一次。` },
         { label: '代谢抵免', value: exemptions.length > 0 ? exemptions.join('、') : '无', note: exemptions.length > 0 ? '这些需求不会累积。' : '需求照原种族累积。' },
         { label: '遗传速度', value: Number.isFinite(inheritanceSpeed) ? `×${inheritanceSpeed}` : '未知', note: '孕期中衍生特征往孩子身上推进的快慢。' },
-        { label: '精方精力周期', value: sireCycle.sireCycleAmplitude > 0 ? (sireCycle.sireCyclePeakDays > 0 ? `每 ${sireCycle.sireCyclePeakDays} 天冲高` : '平滑起伏') : '无', note: `${sireCycleLine}${sireCycle.sireCyclePrompt && sireCycle.sireCycleAmplitude > 0 ? `；高峰时：${sireCycle.sireCyclePrompt}` : ''}` },
+        { label: '精方精力周期', value: cycleActive ? (cycleBirthday ? `生日前后${cycleWeak ? '变弱' : '变强'}` : sireCycle.sireCyclePeakDays > 0 ? `每轮 ${sireCycle.sireCyclePeakDays} 天${cycleWeak ? '变弱' : '冲高'}` : '平滑起伏') : '无', note: `${sireCycleLine}${sireCycle.sireCyclePrompt && cycleActive ? `；${cycleWeak ? '低谷' : '高峰'}时：${sireCycle.sireCyclePrompt}` : ''}` },
       ],
     }],
   });
@@ -5997,7 +6039,7 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
       // 状态值标题旁的药效小圆饼（1.5.4）：每种生效中的药一个，照剩余时间递减
       drugPies: buildDrugPies(profile, Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0),
       // 独立症状区块的图标（1.6.7）：汇总 somatic、经前与阻塞／快积／增益；不受代谢免疫区块折叠影响
-      symptomBadges: [...listActiveSymptomBadges(profile), ...(chatState ? listCouvadeBadges(chatState, character.name) : [])],
+      symptomBadges: [...listActiveSymptomBadges(profile), ...listAnalSymptomBadges(profile, Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0), ...(chatState ? listCouvadeBadges(chatState, character.name) : [])],
       bodySizeLabel: formatCharacterBodySizeLabel(base),
       altFormBodySizeLabel: formatAltFormBodySizeLabel(base),
       sheathLabel: formatSheathLabel(base, profile.experience || {}),
@@ -6145,12 +6187,17 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
       // 孕体特写的输入：身体量一律用既有函式的结果，换算在 belly_state.js
       closeup: {
         drawable: hasHumanFigure(base),
+        race: base.race || '人类',
+        bloodline: base.bloodline || null,
+        derivedType: base.derivedType || null,
+        flux: Number(profile.metabolism?.flux) || 0,
+        tie: base,
         // 外观（乳晕大小、肚脐、妊娠纹；颜色另走色表）
         display: normalizeDisplay(profile.display),
         // 上一次生下的胎量（妊娠纹的旧纹照它）
         pastBulk: Number(base.postpartumBulk) || 0,
         // 育儿袋（注册时决定，预设照种族）与袋里的幼体（产后恢复期）
-        pouch: getPouchView(base),
+        pouch: getPouchView(base, countPouchedEggs((chatState || runtimeChatState)?.characters, character?.name || '')),
         // 体型等级（量尺旁的数字）；可变或未知时没有
         bodySizeValue: (() => { const resolved = resolveBodySize({ race: base.race, bloodline: base.bloodline, bodySize: base.bodySize }); return resolved.kind === 'fixed' ? resolved.size : null; })(),
         sigma: getBodySizeSigma(base),
@@ -6216,6 +6263,8 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
     experience: {
       items: [
         ['初次对象', experience.virginity ?? '无'],
+        ...(runtimeSettings?.genitalDetail === true && !ANAL_BIRTH_CANAL_LAYOUTS.has(getCharacterOutletLayout(base))
+          ? [['肛门初次', describeFirstPartner(experience.analVirginity, '无')]] : []),
         ['最近对象', experience.latestSexPartner ?? '无'],
         ['情感对象', (experience.emotionalMates || []).join('、') || '无'],
         ['婚姻对象', (experience.marriageMates || []).join('、') || '无'],
@@ -6224,15 +6273,18 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
         ['手术产', `${Number(experience.surgicalBirthExperience) || 0}次`],
         ['流产', `${Number(experience.miscarriageExperience) || 0}次`],
         ['堕胎', `${Number(experience.abortionExperience) || 0}次`],
+        ...(profile.lostEggs?.length ? [['未能孵化', `${profile.lostEggs.length}名`]] : []),
       ],
       // 只取展示所需信息。整枚蛋保留一行，不并入已出生子女。
-      hatchTiming: stage === '产后恢复'
-        ? `恢复结束破壳 · 约剩 ${Math.ceil(Math.max(0, getStageLimit(profile, stage) - (Number(profile.base.days) || 0)))} 天`
-        : LABOR_STAGES.includes(stage) ? '分娩后开始孵化，产后恢复结束时破壳' : '下次推进时间时自动破壳',
       hatchingEggs: (Array.isArray(profile.hatchingEggs) ? profile.hatchingEggs : []).map(egg => {
+        const now = Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0;
         const members = Array.isArray(egg?.members) ? egg.members : [];
         const races = [...new Set(members.map(member => String(member?.race || '').trim()).filter(Boolean))];
-        return { count: members.length, races };
+        const status = describeEggStatus(egg, now);
+        const id = typeof egg?.id === 'string' && egg.id.trim() ? egg.id.trim() : null;
+        const breach = Boolean(egg?.breach && id && isHatchableEgg(egg) && hasEggTiming(egg));
+        const rescueStates = breach ? listRescueStates(egg, now) : [];
+        return { id, count: members.length, races, timing: hasEggTiming(egg) ? `${describeEggCare(egg)} · ${status}` : status, breach, rescueStates };
       }),
       children: Array.isArray(profile.children) ? profile.children.map((child) => ({
         ...child,
@@ -6290,7 +6342,7 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
         embryoId: fetus?.embryoId ?? null,
         fathers: String(fetus?.fathers || '未知'),
         race: String(fetus?.race || '未知'),
-        gender: String(fetus?.gender || '未知'),
+        gender: String(getDisclosedFetusSex(fetus) || '未知'),
         pendingImplantation: Boolean(fetus?.pendingImplantation),
         canHostNested: canHostNestedPregnancy(fetus),
         embryoType: String(fetus?.embryoType || '胎生'),
@@ -7028,7 +7080,7 @@ function renderWombFetusCard(item, index, data) {
   const ownAge = Math.max(0, (Number(data.effectivePregnantDays) || 0) - Math.max(0, Number(item?.conceivedAtDays) || 0));
   const sprite = drawn?.sprite || inner?.sprite || getFetusSpriteSpec(item, ownAge);
   // 胚前期（自身孕龄 5 周内）性腺还没分化，性别先不显示，进孕早期才看得到
-  const gender = ownAge < PREGNANCY_STAGE_DAYS.胚前期 ? '未分化' : String(item?.gender || '').trim() || '无';
+  const gender = ownAge < PREGNANCY_STAGE_DAYS.胚前期 ? '未分化' : String(getDisclosedFetusSex(item) || '').trim() || '无';
   const talents = Array.isArray(item?.talents) ? item.talents : [];
   const id = String(item.embryoId);
   // 百合妊娠（1.6.5）：fathers 是另一位母亲
@@ -7194,11 +7246,11 @@ function setWombCardsOpen(host, open) {
 }
 
 /** 当下主题的萤幕、文字与边框色，子宫图的配色从这里调出来（深浅模式各自取） */
-function readWombThemeColors(themeName) {
+function readWombThemeColors(themeName, realistic = false) {
   const root = document.getElementById('bs-biotracker-settings');
   const style = root ? getComputedStyle(root) : null;
   const read = (name) => String(style?.getPropertyValue(name) || '').trim();
-  return { name: String(themeName || 'retro'), screen: read('--bsbt-lcd-bg'), text: read('--bsbt-lcd-text'), border: read('--bsbt-border-color') };
+  return { name: String(themeName || 'retro'), screen: read('--bsbt-lcd-bg'), text: read('--bsbt-lcd-text'), border: read('--bsbt-border-color'), realistic: Boolean(realistic) };
 }
 
 function drawWombThumb(node, emote = null) {
@@ -7387,9 +7439,26 @@ function mountBellyView(ctx, content, viewModel) {
   if (!host) return;
   const settings = getSettings(ctx);
   bellyAnimated = settings.wombAnimation !== false;
-  // 特写的胎位与前壁胎盘照子宫图的位置（同一份 computeUterusLayout）
+  // 特写的胎位与前壁胎盘照子宫图的位置（同一份 computeUterusLayout）；180 族表面材质与 13 衍生极性光晕依主题模式换算
   const closeup = viewModel.pregnancy?.closeup;
-  bellyState = buildBellyCloseupState(closeup ? { ...closeup, womb: viewModel.pregnancy?.womb || null } : null);
+  const keepOriginalColors = settings.keepOriginalColors === true;
+  const themeColors = readWombThemeColors(settings.theme, keepOriginalColors);
+  const wombPalette = getUterusPalette(themeColors);
+  const colors = viewModel.pregnancy?.displayColors || {};
+  const surface = closeup
+    ? buildBellySurfaceConfig({
+      race: closeup.race,
+      bloodline: closeup.bloodline,
+      tie: closeup.tie,
+      derivedType: closeup.derivedType,
+      flux: closeup.flux,
+      customSkin: colors.skinColor || null,
+      theme: themeColors.name,
+      wombWall: wombPalette.wall,
+      realistic: keepOriginalColors,
+    })
+    : null;
+  bellyState = buildBellyCloseupState(closeup ? { ...closeup, surface, womb: viewModel.pregnancy?.womb || null } : null);
   bellyFit = viewModel.pregnancy?.womb?.penetrationFit || null;
   if (!bellyState) return;
   if (!bellyCanvas) {
@@ -7410,10 +7479,9 @@ function mountBellyView(ctx, content, viewModel) {
   if (slot) slot.replaceWith(bellyCanvas);
   else host.prepend(bellyCanvas);
   // 色表跟着主题：单色、半彩（照子宫图的专属配色）或全彩（写实肤色），分类见 belly_render.js 的 BELLY_THEME_MODES
-  const themeColors = readWombThemeColors(settings.theme);
-  const colors = viewModel.pregnancy?.displayColors || {};
-  const paletteKey = JSON.stringify([themeColors, colors.skinColor || null, colors.nippleColor || null]);
-  if (paletteKey !== bellyPaletteKey) { bellyPaletteKey = paletteKey; const womb = getUterusPalette(themeColors); bellyPalette = createBellyThemePalette(womb, { theme: themeColors.name, skin: colors.skinColor || null, nipple: colors.nippleColor || null }); document.getElementById('bs-biotracker-settings')?.style.setProperty('--bsbt-gauge-color', getGaugeLabelColor(womb.tick, womb.bg)); bellyTick = hexToPixel(womb.tick); bellyBackground = hexToPixel(bellyPalette.bg); }
+  const effectiveSkin = surface?.skin || colors.skinColor || null;
+  const paletteKey = JSON.stringify([themeColors, effectiveSkin, colors.nippleColor || null]);
+  if (paletteKey !== bellyPaletteKey) { bellyPaletteKey = paletteKey; bellyPalette = createBellyThemePalette(wombPalette, { theme: themeColors.name, realistic: keepOriginalColors, skin: effectiveSkin, nipple: colors.nippleColor || null }); document.getElementById('bs-biotracker-settings')?.style.setProperty('--bsbt-gauge-color', getGaugeLabelColor(wombPalette.tick, wombPalette.bg)); bellyTick = hexToPixel(wombPalette.tick); bellyBackground = hexToPixel(bellyPalette.bg); }
   const state = bellyState;
   loadBellyEngine().then((engine) => {
     if (state !== bellyState) return;   // 等资料的时候页面又重绘过
@@ -7442,14 +7510,14 @@ let wombArt = null;
 
 function vulvaThemeFor(themeColors) {
   const womb = getUterusPalette(themeColors);
-  return buildVulvaTheme(womb, { theme: themeColors.name, modes: BELLY_THEME_MODES, tint: halfTint(womb.wall), rampThemes: VULVA_RAMP_THEMES });
+  return buildVulvaTheme(womb, { theme: themeColors.name, modes: BELLY_THEME_MODES, tint: halfTint(womb.wall), rampThemes: VULVA_RAMP_THEMES, realistic: Boolean(themeColors?.realistic) });
 }
 
-/** 种族外观的颜色照主题换：单色主题卵巢用肉色、不叠色；半彩打色光；全彩照种族 */
+/** 种族外观的颜色照主题换：单色主题卵巢用肉色、不叠色；半彩打色光；全彩或开启保留原色照种族 */
 function themeWombAppearance(layout, themeColors) {
   const appearance = layout?.appearance;
   if (!appearance) return layout;
-  const mode = BELLY_THEME_MODES[themeColors.name] || 'half';
+  const mode = themeColors?.realistic ? 'full' : (BELLY_THEME_MODES[themeColors.name] || 'half');
   const recolor = (color) => (color ? vulvaThemeFor(themeColors).recolor({ skin: color }).skin : null);
   return {
     ...layout,
@@ -7538,8 +7606,9 @@ function mountVulvaView(ctx, host, viewModel, animated) {
   try {
     const chatState = getChatState(ctx, getSettings(ctx));
     // 配色跟主题走：与子宫图、孕体特写同一套（全彩、半彩、单色）
-    const theme = buildVulvaTheme(getUterusPalette(wombThemeColors), {
-      theme: wombThemeColors.name, modes: BELLY_THEME_MODES, tint: halfTint(getUterusPalette(wombThemeColors).wall), rampThemes: VULVA_RAMP_THEMES,
+    const wombForVulva = getUterusPalette(wombThemeColors);
+    const theme = buildVulvaTheme(wombForVulva, {
+      theme: wombThemeColors.name, modes: BELLY_THEME_MODES, tint: halfTint(wombForVulva.wall), rampThemes: VULVA_RAMP_THEMES, realistic: Boolean(wombThemeColors?.realistic),
     });
     vulvaRenderer.setPalette(theme.palette);
     vulvaRenderer.setLiquids(theme.liquids || {});
@@ -7571,7 +7640,7 @@ function mountWombView(ctx, content, viewModel) {
   const host = content.querySelector('[data-womb-host]');
   if (!host) return;
   const settings = getSettings(ctx);
-  const themeColors = readWombThemeColors(settings.theme);
+  const themeColors = readWombThemeColors(settings.theme, settings.keepOriginalColors === true);
   const theme = JSON.stringify(themeColors);
   const animated = settings.wombAnimation !== false;
   syncStaticMotionClass(animated);
@@ -7969,19 +8038,81 @@ function renderTrackIntimacySection(viewModel) {
     </div>`;
 }
 
-function renderHatchingEggs(eggs, timing) {
+function renderHatchingEggActions(egg) {
+  if (!egg?.breach || !egg.id || !Array.isArray(egg.rescueStates) || !egg.rescueStates.length) return '';
+  const multi = egg.rescueStates.length > 1;
+  const rows = egg.rescueStates.map((state) => {
+    const memberAttr = `data-egg-id="${escapeHtml(egg.id)}" data-egg-member="${escapeHtml(String(state.memberId))}"`;
+    const label = multi ? `<span class="bs-bt-egg-member-tag">${escapeHtml(`${state.memberId}号${state.inCare ? '（保育中）' : ''}`)}</span>` : '';
+    const rescueTitle = state.canLive ? `开始保育，约 ${state.daysLeft} 天可离壳` : '保育额度已不足，仍可尝试保育';
+    const rescueBtn = state.inCare
+      ? ''
+      : `<button type="button" class="menu_button bs-bt-egg-btn bs-bt-egg-btn--rescue" data-egg-action="rescue" ${memberAttr} title="${escapeHtml(rescueTitle)}">保育</button>`;
+    const declineBtn = `<button type="button" class="menu_button bs-bt-egg-btn bs-bt-egg-btn--decline" data-egg-action="decline" ${memberAttr} title="放弃这名未离壳的幼体（无法复原）">放弃</button>`;
+    return `<div class="bs-bt-egg-action-row">${label}${rescueBtn}${declineBtn}</div>`;
+  }).join('');
+  return `<div class="bs-bt-egg-actions">${rows}</div>`;
+}
+
+function renderHatchingEggs(eggs) {
   if (!eggs?.length) return '';
   const total = eggs.every(egg => egg.count) ? eggs.reduce((sum, egg) => sum + egg.count, 0) : 0;
   const badge = `${eggs.length} 枚${total ? ` · 共 ${total} 胎` : ''}`;
   return `<section class="bs-bt-track-section bs-bt-hatching-eggs" aria-label="待孵蛋">
     <div class="bs-bt-track-section-title">${renderTrackTitle('待孵蛋', badge)}</div>
-    <div>${escapeHtml(timing)}</div>
-    <ol>${eggs.map(({count, races}, i) => `<li>
+    <div>每枚各自孵化，到期破壳</div>
+    <ol>${eggs.map((egg, i) => `<li>
       <span class="bs-bt-egg-index">第 ${i + 1} 枚</span>
-      <span>${escapeHtml(races.join('、') || '种族未记录')}</span>
-      <strong>${count > 1 ? '同壳 ' : ''}${count ? `${count} 胎` : '胎数未记录'}</strong>
+      <span>${escapeHtml(egg.races.join('、') || '种族未记录')}</span>
+      <strong>${egg.count > 1 ? '同壳 ' : ''}${egg.count ? `${egg.count} 胎` : '胎数未记录'}</strong>
+      <span class="bs-bt-egg-timing">${escapeHtml(egg.timing)}</span>
+      ${renderHatchingEggActions(egg)}
     </li>`).join('')}</ol>
+    <div class="bs-bt-egg-feedback" data-egg-feedback role="alert" hidden></div>
   </section>`;
+}
+
+function applyManualEggAction(ctx, { eggId, action, memberId = null, feedbackNode = null } = {}) {
+  const id = String(eggId || '').trim();
+  if (!id || !['rescue', 'decline'].includes(action)) return { applied: false, message: '无效的孵蛋操作。' };
+  const hasMember = Number.isInteger(memberId);
+  if (action === 'decline') {
+    const prompt = hasMember
+      ? `确定放弃 ${memberId}号幼体吗？放弃后无法复原。`
+      : '确定放弃这枚蛋里尚未离壳的幼体吗？放弃后无法复原。';
+    if (typeof globalThis.confirm !== 'function' || !globalThis.confirm(viText(prompt))) {
+      return { applied: false, cancelled: true, message: '已取消放弃。' };
+    }
+  }
+  const settings = getSettings(ctx);
+  const chatState = getChatState(ctx, settings);
+  const args = {
+    eggIds: [id],
+    [action]: true,
+    ...(hasMember ? { memberIds: [memberId] } : {}),
+  };
+  const result = applyToolCall(chatState, { name: 'bsIncubateEgg', arguments: args });
+  if (!result?.applied) {
+    const reason = String(result?.message || '操作未生效').replace(/^bsIncubateEgg skipped:\s*/, '');
+    if (feedbackNode) {
+      feedbackNode.textContent = reason;
+      feedbackNode.hidden = false;
+    }
+    globalThis.toastr?.warning?.(reason, '[BS BioTracker]');
+    return result || { applied: false, message: reason };
+  }
+  if (feedbackNode) {
+    feedbackNode.textContent = '';
+    feedbackNode.hidden = true;
+  }
+  recordChatStateSnapshot(ctx, chatState, { reason: `manual_egg_${action}` });
+  saveSettings(ctx);
+  renderStatusPanel(ctx);
+  renderFullStatePage(ctx);
+  updateMainFlowPrompt(ctx);
+  const summary = String(result.message || '').replace(/^bsIncubateEgg applied:\s*/, '').replace(/\.$/, '');
+  globalThis.toastr?.success?.(`[BS BioTracker] ${summary || (action === 'rescue' ? '已开始保育' : '已放弃')}`);
+  return result;
 }
 
 function renderTrackExperience(viewModel) {
@@ -7997,7 +8128,7 @@ function renderTrackExperience(viewModel) {
       .join('')}
       </div>
     </div>
-    ${renderHatchingEggs(viewModel.experience.hatchingEggs, viewModel.experience.hatchTiming)}
+    ${renderHatchingEggs(viewModel.experience.hatchingEggs)}
     ${renderTrackIntimacySection(viewModel)}
     ${renderTrackSkillSection(viewModel)}
     ${renderTrackLineageEntry(viewModel)}
@@ -8011,7 +8142,8 @@ function renderTrackExperience(viewModel) {
 function renderTrackLineageEntry(viewModel) {
   const children = Array.isArray(viewModel?.experience?.children) ? viewModel.experience.children : [];
   const name = String(viewModel?.name || '').trim();
-  const summary = children.length ? `共 ${children.length} 名子女`
+  const frail = children.filter((child) => describeFrailChild(child)).length;
+  const summary = children.length ? `共 ${children.length} 名子女${frail ? `（${frail} 名还体弱）` : ''}`
     : viewModel?.experience?.hatchingEggs?.length ? '待孵蛋尚未计入子女' : '暂无子女记录';
   return `
     <div class="bs-bt-track-section">
@@ -8438,8 +8570,8 @@ function renderTrackDebug(viewModel, fetalTalentHtml = '', sireCheatHtml = '') {
   const currentAccelerationKey = String(viewModel.debug?.acceleration?.key || '');
   const boons = viewModel.debug?.boons || {};
   const blockageExemptions = derivedType ? new Set(getDerivedTypeMetabolismExemptions(derivedType)) : new Set();
-  // 泄意、食意的症状落在底下的池（1.5.4）：每种症状只列它能落的池（快积没有便意）
-  const SYMPTOM_POOLS = { blockage: ['stool', 'urine', 'food'], acceleration: ['urine', 'thirst', 'food'] };
+  // 泄意、食意的症状落在底下的池（1.5.4）；1.8.1 起四池都能落
+  const SYMPTOM_POOLS = { blockage: ['stool', 'urine', 'food', 'thirst'], acceleration: ['urine', 'stool', 'thirst', 'food'] };
   const POOL_PARENTS = { urine: 'excretion', stool: 'excretion', food: 'hunger', thirst: 'hunger' };
   const symptomKeysFor = (type) => {
     const keys = [
@@ -8584,10 +8716,10 @@ function renderTrackDebug(viewModel, fetalTalentHtml = '', sireCheatHtml = '') {
           <span class="bs-bt-track-debug-title">产乳体质</span>
           <span class="bs-bt-track-debug-state">${immune.lactating ? 'ON' : 'OFF'}</span>
         </button>
-        <button type="button" class="bs-bt-track-debug-button${immune.prolapse ? ' is-active' : ''}" data-debug-immune="prolapse" title="宫脱免疫：宫压、产程、插入、剧情都不会让子宫脱垂；已经脱的照常回复">
+        ${(isProlapseEnabled() || isAnalProlapseEnabled()) ? `<button type="button" class="bs-bt-track-debug-button${immune.prolapse ? ' is-active' : ''}" data-debug-immune="prolapse" title="宫脱免疫：宫压、产程、插入、剧情都不会让子宫脱垂，也不会脱肛、肛裂；已经有的照常回复">
           <span class="bs-bt-track-debug-title">宫脱免疫</span>
           <span class="bs-bt-track-debug-state">${immune.prolapse ? 'ON' : 'OFF'}</span>
-        </button>
+        </button>` : ''}
         <button type="button" class="bs-bt-track-debug-button${isHere ? ' is-active' : ''}" data-debug-action="toggle-presence">
           <span class="bs-bt-track-debug-title">在场</span>
           <span class="bs-bt-track-debug-state">${isHere ? 'ON' : 'OFF'}</span>
@@ -8982,6 +9114,9 @@ const SYMPTOM_ICON_PATHS = Object.freeze({
   // ---- 八意阻塞／快积／增益／经前专用 ----
   nausea: '<path d="M4 13c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 2.5 1.5 2.5 0"/><path d="M6.5 8c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0"/><path d="M8 18h8"/>',
   blockedDrop: '<path d="M12 3.5C8.5 8 6.5 11 6.5 14a5.5 5.5 0 0 0 11 0c0-3-2-6-5.5-10.5Z"/><line x1="7" y1="17" x2="17" y2="7"/>',
+  looseStool: '<path d="M4 8c2-2 4-2 6 0s4 2 6 0 3-2 4-1"/><path d="M4 13c2-2 4-2 6 0s4 2 6 0 3-2 4-1"/><path d="M12 17v4m-3-3 3 3 3-3"/>',
+  // 坐垫圈：脱肛、肛裂用的小标，只表示坐着不舒服
+  cushion: '<ellipse cx="12" cy="13" rx="9" ry="6"/><ellipse cx="12" cy="12" rx="3.2" ry="1.8"/><path d="M8 4v2m4-3v2m4-1v2"/>',
   constipation: '<path d="M7 7h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/><line x1="15" y1="4.5" x2="9" y2="19.5"/>',
   tenderChest: '<path d="M5 13a7 7 0 0 0 14 0"/><circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none"/><path d="M7 7l1.5 2M17 7l-1.5 2M12 5v2.5"/>',
   insomnia: '<path d="M3.5 12s3.5-5 8.5-5 8.5 5 8.5 5-3.5 5-8.5 5-8.5-5-8.5-5Z"/><circle cx="12" cy="12" r="2.2"/>',
@@ -9031,6 +9166,7 @@ const SYMPTOM_ID_TO_ICON = Object.freeze({
   'blockage:food': 'nausea',
   'blockage:urine': 'blockedDrop',
   'blockage:stool': 'constipation',
+  'blockage:thirst': 'thirst',
   'blockage:milk': 'tenderChest',
   'blockage:sleep': 'insomnia',
   'blockage:odor': 'secretion',
@@ -9038,6 +9174,7 @@ const SYMPTOM_ID_TO_ICON = Object.freeze({
   'blockage:fluxPositive': 'fluxBlock',
   'blockage:fluxNegative': 'fluxBlock',
   'acceleration:urine': 'frequentUrine',
+  'acceleration:stool': 'looseStool',
   'acceleration:thirst': 'thirst',
   'acceleration:food': 'hungry',
   'acceleration:milk': 'fastMilk',
@@ -9056,6 +9193,7 @@ const SYMPTOM_ID_TO_ICON = Object.freeze({
   'somatic:cravingFood': 'cravingFood',
   'somatic:cravingDrink': 'cravingDrink',
   'somatic:gasBloat': 'gasBloat',
+  'anal:prolapse': 'cushion',
   'pms:breast': 'tenderChest',
   'pms:cravings': 'cravingFood',
   'pms:bloating': 'gasBloat',
@@ -10466,6 +10604,7 @@ function renderTrackSirePage(chatState) {
     ].join('')),
     // 转化中（1.5.1）：与卵方同一条独立进度条
     !isFuta && record.transforming ? `<div class="bs-bt-track-section bs-bt-track-stage-progress"><div class="bs-bt-track-section-title">转化</div>${renderProgressList(getTransformProgressItems({ base: { transforming: record.transforming } }, minutesPassed))}</div>` : '',
+    section('经历与关系', renderSireExperienceRows(chatState, name, metaRow, isFuta)),
     renderSireCycleSections(chatState, name),
     !isFuta && listCouvadeBadges(chatState, name).length ? `<div class="bs-bt-track-section"><div class="bs-bt-symptom-bar"><span class="bs-bt-symptom-bar-label">症状</span>${renderSymptomBadges(listCouvadeBadges(chatState, name))}</div></div>` : '',
     isFuta
@@ -10497,6 +10636,19 @@ function renderTrackSirePage(chatState) {
   bindSymptomBadges(content, isFuta ? [] : listCouvadeBadges(chatState, name));
 }
 
+/** 经历与关系（1.8.1）：初次是插入别人的初次；扶她的最近对象与关系在卵方经历页，这里只列初次 */
+function renderSireExperienceRows(chatState, name, metaRow, isFuta) {
+  const experience = getSireExperience(chatState, name);
+  const first = metaRow('初次对象', describeFirstPartner(experience.virginity, '无（童贞）'), '插入别人的初次。未记录：旧档案没有记过，不等于童贞；到变量页的调试分页修改');
+  if (isFuta) return `${first}${metaRow('对象与关系', '同名卵方已注册（扶她），见卵方的经历页')}`;
+  return [
+    first,
+    metaRow('最近对象', experience.latestSexPartner || '无'),
+    metaRow('情感对象', experience.emotionalMates.join('、') || '无'),
+    metaRow('婚姻对象', experience.marriageMates.join('、') || '无'),
+  ].join('');
+}
+
 /** 扶她卵方页的「精方」段：精子品质、剑、胎儿守护与精力周期；不是扶她回传空字串 */
 function renderFutaSireSection(chatState, name) {
   if (!name || !Object.prototype.hasOwnProperty.call(chatState?.characters || {}, name)) return '';
@@ -10508,6 +10660,7 @@ function renderFutaSireSection(chatState, name) {
   const rows = [
     ...renderSireQualityRows(chatState, name, record, metaRow),
     ...(sword ? [metaRow('剑', sword.value, sword.title)] : []),
+    metaRow('插入方初次', describeFirstPartner(record.virginity, '无（童贞）'), '她用自己的剑插入别人的初次，与被插入的「初次对象」分开'),
     ...(record.fetalGuard ? [metaRow('胎儿守护', '作弊开启')] : []),
   ].join('');
   return `<div class="bs-bt-track-section"><div class="bs-bt-track-section-title">精方（扶她）</div><div class="bs-bt-track-meta">${rows}</div></div>${renderSireCycleSections(chatState, name)}`;
@@ -10588,24 +10741,28 @@ function renderSireCycleSections(chatState, name) {
   const peakMode = state.cycleShape.peakDays > 0;
   const trend = state.cycle >= 1.3 ? '高峰' : state.cycle >= 1.03 ? '偏高' : state.cycle <= 0.97 ? '偏低' : '平稳';
   const amplitudePct = Math.round(state.cycleShape.amplitude * 100);
+  const weak = state.cycleShape.amplitude < 0;
+  const peakWord = weak ? '低谷' : '高峰';
   // 尖峰型（易感期这类）报倒数：还有几天进入高峰、高峰还剩几天
   const peakStart = (state.cycleDays - state.cycleShape.peakDays) / 2;
   const peakEnd = peakStart + state.cycleShape.peakDays;
   const peakNote = state.cycleDay >= peakStart && state.cycleDay < peakEnd
-    ? `高峰中·约 ${Math.max(1, Math.ceil(peakEnd - state.cycleDay))} 天后退`
-    : `约 ${Math.max(1, Math.ceil(((peakStart - state.cycleDay) % state.cycleDays + state.cycleDays) % state.cycleDays))} 天后高峰`;
+    ? `${peakWord}中·约 ${Math.max(1, Math.ceil(peakEnd - state.cycleDay))} 天后退`
+    : `约 ${Math.max(1, Math.ceil(((peakStart - state.cycleDay) % state.cycleDays + state.cycleDays) % state.cycleDays))} 天后${peakWord}`;
   gauges.push(gauge(
     '精力周期',
-    peakMode ? peakNote : amplitudePct > 0 ? `${trend}·第 ${Math.floor(state.cycleDay) + 1}／${Math.round(state.cycleDays)} 天` : '无精力周期·恒定',
+    peakMode ? peakNote : amplitudePct > 0 ? `${trend}·第 ${Math.floor(state.cycleDay) + 1}／${Math.round(state.cycleDays)} 天` : state.cycleBirthdayMissing ? '恒定·设历法与年龄后生效' : '无精力周期·恒定',
     `<div class="bs-bt-sire-wave">
         <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="${wave}" /></svg>
         <div class="bs-bt-sire-wave-dot" style="left:${pct(cyclePos)};top:${(toY(state.cycle) / 24 * 100).toFixed(1)}%;"></div>
       </div>`,
     peakMode
-      ? `${state.cycleAnchored ? `照历法每年一轮（${Math.round(state.cycleDays)} 天），从定好的那天起高峰，同型一起` : `这位约 ${Math.round(state.cycleDays)} 天一轮（照精子品质与经期倍率）`}；平时持平，中间约 ${state.cycleShape.peakDays} 天冲高，最高品质 ×${(1 + state.cycleShape.amplitude).toFixed(2)}（看衍生类型，百科可调）`
+      ? `${state.cycleBirthday ? `以这位的生日为中心，每年一轮（${Math.round(state.cycleDays)} 天）` : state.cycleAnchored ? `照历法每年一轮（${Math.round(state.cycleDays)} 天），从定好的那天起${peakWord}，同型一起` : `这位约 ${Math.round(state.cycleDays)} 天一轮（照精子品质与经期倍率）`}；平时持平，中间约 ${state.cycleShape.peakDays} 天${weak ? '变弱，最低' : '冲高，最高'}品质 ×${(1 + state.cycleShape.amplitude).toFixed(2)}（看衍生类型，百科可调）`
       : amplitudePct > 0
         ? `这位约 ${Math.round(state.cycleDays)} 天一轮（照精子品质与经期倍率），品质随之起伏约 ±${amplitudePct}%（看衍生类型，百科可调）`
-        : '这个衍生类型没有精力周期，品质恒定（百科可调）',
+        : state.cycleBirthdayMissing
+          ? `这个衍生类型照个人生日变化，还缺${state.cycleBirthdayMissing === 'calendar' ? '历法' : '这位的年龄'}，目前品质恒定`
+          : '这个衍生类型没有精力周期，品质恒定（百科可调）',
   ));
 
   // 存量：十格，射过之后精液变稀，标出品质掉了多少
@@ -10975,9 +11132,23 @@ function renderFullStateAppearance(ctx, name, character) {
   if (!host) return;
   const colors = normalizeDisplay(character?.profile?.display);
   const settings = getSettings(ctx);
-  const themeColors = readWombThemeColors(settings.theme);
-  const palette = createBellyThemePalette(getUterusPalette(themeColors), { theme: themeColors.name, skin: colors.skinColor, nipple: colors.nippleColor });
-  const mono = BELLY_THEME_MODES[themeColors.name] === 'mono';
+  const keepOriginalColors = settings.keepOriginalColors === true;
+  const themeColors = readWombThemeColors(settings.theme, keepOriginalColors);
+  const wombPalette = getUterusPalette(themeColors);
+  const base = character?.profile?.base || {};
+  const surfacePreview = buildBellySurfaceConfig({
+    race: base.race || '人类',
+    bloodline: base.bloodline || null,
+    tie: base,
+    derivedType: base.derivedType || null,
+    flux: Number(character?.profile?.metabolism?.flux) || 0,
+    customSkin: colors.skinColor || null,
+    theme: themeColors.name,
+    wombWall: wombPalette.wall,
+    realistic: keepOriginalColors,
+  });
+  const palette = createBellyThemePalette(wombPalette, { theme: themeColors.name, realistic: keepOriginalColors, skin: surfacePreview.skin || colors.skinColor, nipple: colors.nippleColor });
+  const mono = !keepOriginalColors && BELLY_THEME_MODES[themeColors.name] === 'mono';
   const group = (key, title, presets) => {
     const current = colors[key];
     const chips = presets.map(({ color, label }) => {
@@ -11019,7 +11190,7 @@ function renderFullStateAppearance(ctx, name, character) {
       <div class="bs-bt-color-title">目前主题的实际颜色</div>
       <div class="bs-bt-color-strip">${strip(palette.skin)}<span class="bs-bt-color-gap"></span>${strip([...palette.areolaPale, ...palette.areolaDark])}</div>
     </div>
-    <div class="bs-bt-inline-status">只用于孕体特写与外阴分页的画面，不会送进提示词。颜色：全彩主题照所选颜色；半彩主题是所选颜色打上主题的色光（色相往主题色靠七成、明暗照所选）${mono ? '；目前是单色主题，整张一个色调，不套自订色' : '；单色主题不套自订色'}。乳晕、乳头怀孕时照常变深。</div>`;
+    <div class="bs-bt-inline-status">只用于孕体特写与外阴分页的画面，不会送进提示词。${keepOriginalColors ? '目前已开启「身体与内视图保留原色」，维持所选原色。' : `颜色：全彩主题照所选颜色；半彩主题是所选颜色打上柔和的主题色光（色相往主题色轻偏、明暗照所选）${mono ? '；目前是单色主题，整张一个色调，不套自订色（可在系统页开启「身体与内视图保留原色」）' : '；单色主题不套自订色'}。`}乳晕、乳头怀孕时照常变深。</div>`;
   host.querySelectorAll('button[data-display-key]').forEach((node) => node.addEventListener('click', () => setDisplayColor(ctx, name, node.dataset.displayKey, node.dataset.displayColor || null)));
   host.querySelectorAll('input[type="color"][data-display-key]').forEach((node) => node.addEventListener('change', () => setDisplayColor(ctx, name, node.dataset.displayKey, node.value)));
   host.querySelectorAll('input[data-display-scale]').forEach((node) => node.addEventListener('change', () => setDisplayColor(ctx, name, node.dataset.displayScale, Number(node.value))));
@@ -11490,7 +11661,7 @@ function renderFutaSireCheats(record) {
         </button>`).join('');
   return `<div class="bs-bt-track-debug-subtitle">精方（扶她）</div>
       <div class="bs-bt-track-debug-list">${buttons}
-      </div>${renderSireVolumeChips(record)}`;
+      </div>${renderSireVolumeChips(record)}${renderSireExperienceEditor(record, true)}`;
 }
 
 function renderSireDebug(record) {
@@ -11505,7 +11676,51 @@ function renderSireDebug(record) {
       <div class="bs-bt-track-debug-list">${buttons}
       </div>
       ${renderSireVolumeChips(record)}
+      ${renderSireExperienceEditor(record)}
     </div>`;
+}
+
+/** 调试页的经历与关系（1.8.1）；扶她只有插入方的初次，其余在卵方变量里 */
+function renderSireExperienceEditor(record, isFuta = false) {
+  if (!record) return '';
+  const { virginity } = record;
+  const state = virginity === undefined ? 'unrecorded' : virginity === null ? 'never' : 'had';
+  const options = [['unrecorded', '未记录'], ['never', '童贞'], ['had', '有过']]
+    .map(([value, label]) => `<option value="${value}"${value === state ? ' selected' : ''}>${label}</option>`).join('');
+  const field = (label, key, value, placeholder) => `<label class="bs-bt-track-debug-field"><span class="bs-bt-track-debug-label">${label}</span><input class="text_pole" type="text" data-sire-experience="${key}" value="${escapeHtml(value)}" placeholder="${placeholder}"></label>`;
+  return `<div class="bs-bt-track-debug-subtitle">${isFuta ? '插入方的初次' : '经历与关系'}</div>
+      <div class="bs-bt-track-debug-form">
+        <label class="bs-bt-track-debug-field"><span class="bs-bt-track-debug-label">初次</span><select class="text_pole" data-sire-experience="state">${options}</select></label>
+        ${field('初次对象', 'first', virginity && virginity !== FIRST_PARTNER_UNKNOWN ? virginity : '', '选「有过」时填，留空为不明')}
+        ${isFuta ? '' : `${field('最近对象', 'latest', record.latestSexPartner || '', '留空为无')}
+        ${field('情感对象', 'lovers', (record.emotionalMates || []).join('、'), '多人用、分开')}
+        ${field('婚姻对象', 'spouses', (record.marriageMates || []).join('、'), '多人用、分开')}`}
+        <button type="button" class="menu_button bs-bt-inline-button" data-sire-experience-apply>套用</button>
+      </div>`;
+}
+
+/** 表单值 → 精方档案栏位；没有的栏位（扶她）不动 */
+function applySireExperience(ctx, name, root) {
+  const chatState = getChatState(ctx, getSettings(ctx));
+  const record = getSireRecord(chatState, name);
+  if (!record) return;
+  const read = (key) => root.querySelector(`[data-sire-experience="${key}"]`)?.value;
+  const first = String(read('first') || '').trim();
+  const state = read('state');
+  const list = (value) => String(value).split(/[、,，\n]/).map((item) => item.trim()).filter(Boolean);
+  chatState.sires[name] = normalizeSireRecord({
+    ...record,
+    virginity: state === 'never' ? null : state === 'had' ? first || FIRST_PARTNER_UNKNOWN : undefined,
+    ...(read('latest') !== undefined ? { latestSexPartner: read('latest') } : {}),
+    ...(read('lovers') !== undefined ? { emotionalMates: list(read('lovers')) } : {}),
+    ...(read('spouses') !== undefined ? { marriageMates: list(read('spouses')) } : {}),
+  }, Number(chatState.minutesPassed) || 0);
+  recordChatStateSnapshot(ctx, chatState, { reason: 'debug_sire_experience' });
+  saveSettings(ctx);
+  renderStatusPanel(ctx);
+  renderFullStatePage(ctx);
+  updateMainFlowPrompt(ctx);
+  globalThis.toastr?.success?.(`[BS BioTracker] 已更新 ${name} 的经历`);
 }
 
 /** 精量（1.6.0）：每次射精量的倍率，口味设定、不影响身体构造，所以调试页随时可改 */
@@ -11658,6 +11873,7 @@ async function unregisterCharacter(ctx, name) {
   const chatKey = getChatKey(ctx);
   const previousChatState = cloneValue(chatState);
   delete chatState.characters[name];
+  reconcileEggCare(chatState);
   for (const character of Object.values(chatState.characters || {})) {
     for (const child of (Array.isArray(character?.profile?.children) ? character.profile.children : [])) {
       if (String(child?.registeredAs || '') === name) delete child.registeredAs;
@@ -11749,7 +11965,7 @@ function renderFetalTalentDebugEditor(chatState, character) {
     </div>`;
   }
   const fetusOptions = selection.fetuses.map((fetus, index) => {
-    const details = [fetus?.gender, fetus?.race].map((value) => String(value || '').trim()).filter(Boolean).join('／');
+    const details = [getDisclosedFetusSex(fetus), fetus?.race].map((value) => String(value || '').trim()).filter(Boolean).join('／');
     return `<option value="${index}"${index === selection.fetusIndex ? ' selected' : ''}>胎儿 ${index + 1}${details ? `（${escapeHtml(details)}）` : ''}</option>`;
   }).join('');
   const skillOptions = selection.catalog.map((definition) => `<option value="${escapeHtml(definition.id)}"${Number(definition.id) === selection.skillId ? ' selected' : ''}>#${escapeHtml(definition.id)} ${escapeHtml(definition.name)}</option>`).join('');
@@ -12104,6 +12320,7 @@ function renderFullStatePage(ctx) {
         node.addEventListener('click', () => toggleSireCheat(ctx, sireName, String(node.dataset.debugSireCheat || ''))));
       debugPanel.querySelectorAll('[data-debug-sire-volume]').forEach((node) =>
         node.addEventListener('click', () => setSireVolume(ctx, sireName, node.dataset.debugSireVolume)));
+      debugPanel.querySelector('[data-sire-experience-apply]')?.addEventListener('click', () => applySireExperience(ctx, sireName, debugPanel));
     }
   } else if (selectedFullStateName && chatState.characters[selectedFullStateName]) {
     const current = chatState.characters[selectedFullStateName];
@@ -12118,6 +12335,7 @@ function renderFullStatePage(ctx) {
         node.addEventListener('click', () => toggleSireCheat(ctx, futaName, String(node.dataset.debugSireCheat || ''))));
       debugPanel.querySelectorAll('[data-debug-sire-volume]').forEach((node) =>
         node.addEventListener('click', () => setSireVolume(ctx, futaName, node.dataset.debugSireVolume)));
+      debugPanel.querySelector('[data-sire-experience-apply]')?.addEventListener('click', () => applySireExperience(ctx, futaName, debugPanel));
       bindFetalTalentDebugControls(ctx, debugPanel);
       bindDebugPanelControls(ctx, debugPanel, () => renderFullStatePage(ctx));
     }
@@ -12586,10 +12804,13 @@ function applySettingsToForm(ctx) {
   setValue('bs-bt-narrative-density', normalizeNarrativeDensity(settings.narrativeDensity));
   setValue('bs-bt-narrative-style', normalizeNarrativeStyle(settings.narrativeStyle));
   setValue('bs-bt-belly-closeup', settings.bellyCloseup !== false);
+  setValue('bs-bt-keep-original-colors', settings.keepOriginalColors === true);
   setValue('bs-bt-couvade-enabled', settings.couvadeEnabled !== false);
   bellyCloseupEnabled = settings.bellyCloseup !== false;
   setValue('bs-bt-wardrobe-system-enabled', isWardrobeSystemEnabled(settings));
   setValue('bs-bt-pseudo-pregnancy-enabled', settings.pseudoPregnancyEnabled !== false);
+  setValue('bs-bt-prolapse-enabled', settings.prolapseEnabled !== false);
+  setValue('bs-bt-anal-prolapse-enabled', settings.analProlapseEnabled !== false);
   setValue('bs-bt-skill-system-enabled', isSkillSystemEnabled(settings));
   applyExtensionSystemVisibility(settings);
   setValue('bs-bt-diary-recent-limit', settings.diaryRecentLimit);
@@ -13189,10 +13410,18 @@ function readSettingsFromForm(ctx) {
   settings.narrativeStyle = normalizeNarrativeStyle(document.getElementById('bs-bt-narrative-style')?.value);
   settings.bellyCloseup = document.getElementById('bs-bt-belly-closeup') ? Boolean(document.getElementById('bs-bt-belly-closeup').checked) : settings.bellyCloseup !== false;
   bellyCloseupEnabled = settings.bellyCloseup !== false;
+  const keepOriginalBefore = settings.keepOriginalColors === true;
+  settings.keepOriginalColors = document.getElementById('bs-bt-keep-original-colors') ? Boolean(document.getElementById('bs-bt-keep-original-colors').checked) : settings.keepOriginalColors === true;
   const couvadeBefore = settings.couvadeEnabled !== false;
   settings.couvadeEnabled = document.getElementById('bs-bt-couvade-enabled') ? Boolean(document.getElementById('bs-bt-couvade-enabled').checked) : settings.couvadeEnabled !== false;
   settings.wardrobeSystemEnabled = Boolean(document.getElementById('bs-bt-wardrobe-system-enabled')?.checked);
   settings.pseudoPregnancyEnabled = document.getElementById('bs-bt-pseudo-pregnancy-enabled')?.checked ?? (settings.pseudoPregnancyEnabled !== false);
+  const prolapseBefore = settings.prolapseEnabled !== false;
+  settings.prolapseEnabled = document.getElementById('bs-bt-prolapse-enabled')?.checked ?? (settings.prolapseEnabled !== false);
+  const analProlapseBefore = settings.analProlapseEnabled !== false;
+  settings.analProlapseEnabled = document.getElementById('bs-bt-anal-prolapse-enabled')?.checked ?? (settings.analProlapseEnabled !== false);
+  setProlapseEnabled(settings.prolapseEnabled);
+  setAnalProlapseEnabled(settings.analProlapseEnabled);
   settings.skillSystemEnabled = Boolean(document.getElementById('bs-bt-skill-system-enabled')?.checked);
   settings.diaryRecentLimit = Math.max(0, Math.min(20, Math.floor(Number(getValue('bs-bt-diary-recent-limit')) || 0)));
   readRecordLimitControlsInto(settings);
@@ -13222,6 +13451,10 @@ function readSettingsFromForm(ctx) {
     // 读一次聊天状态就会套上开关：收掉等着送的伴孕提示，或从现在接着走
     getChatState(ctx, settings);
     renderStatusPanel(ctx);
+  }
+  if (keepOriginalBefore !== settings.keepOriginalColors || prolapseBefore !== settings.prolapseEnabled || analProlapseBefore !== settings.analProlapseEnabled) {
+    renderStatusPanel(ctx);
+    renderFullStatePage(ctx);
   }
   saveSettings(ctx);
   updateMainFlowPrompt(ctx);
@@ -13981,6 +14214,20 @@ async function ensureModal(ctx) {
   document.getElementById('bs-bt-track-sire-back')?.addEventListener('click', () => setView('track-list'));
   // 卵方概览底部的「变量」：与精方单页一样跳到完整变量页（追踪页整段重绘，用委派）
   document.getElementById('bs-bt-track-content')?.addEventListener('click', (event) => {
+    const eggButton = event.target?.closest?.('[data-egg-action]');
+    if (eggButton) {
+      event.preventDefault();
+      const rawMember = eggButton.getAttribute('data-egg-member');
+      const parsedMember = rawMember !== null && rawMember !== '' ? Number(rawMember) : null;
+      const feedbackNode = eggButton.closest('.bs-bt-hatching-eggs')?.querySelector('[data-egg-feedback]') || null;
+      applyManualEggAction(ctx, {
+        eggId: eggButton.getAttribute('data-egg-id'),
+        action: eggButton.getAttribute('data-egg-action'),
+        memberId: Number.isInteger(parsedMember) ? parsedMember : null,
+        feedbackNode,
+      });
+      return;
+    }
     const button = event.target?.closest?.('[data-character-full-state]');
     if (button) showFullState(ctx, button.dataset.characterFullState);
     const sireButton = event.target?.closest?.('[data-fetus-sire]');
@@ -14197,6 +14444,7 @@ async function ensureModal(ctx) {
     const withDrugs = document.getElementById('bs-bt-world-preset-with-drugs');
     const syncDrugs = !(withDrugs instanceof HTMLInputElement) || withDrugs.checked;
     const patch = { raceCatalogSelection: nextSelection };
+    if (mode !== 'append') patch.realisticWorld = preset.realisticWorld === true;
     let drugCount = 0;
     if (syncDrugs) {
       const baseDrugs = Array.isArray(settings?.drugCatalog) ? settings.drugCatalog : DEFAULT_DRUG_CATALOG;
@@ -14206,10 +14454,21 @@ async function ensureModal(ctx) {
         drugCount = nextDrugs.length;
         drugEditorDirty = false;
       }
+      if (mode !== 'append') {
+        const nextRepro = applyReproductiveSettingsPreset(settings?.reproductiveSettings, preset.id);
+        if (nextRepro) patch.reproductiveSettings = nextRepro;
+        patch.specialTools = {
+          ...normalizeSpecialTools(settings?.specialTools),
+          reproductiveDrugs: preset.reproductiveDrugs !== false,
+        };
+      }
     }
     await saveEncyclopediaPatch(ctx, patch);
+    const drugToast = syncDrugs
+      ? `、${drugCount === 0 ? '无药单（禁用生殖药物）' : `${drugCount} 种药`}${mode !== 'append' ? '与避孕／魔药基准' : ''}`
+      : '';
     globalThis.toastr?.success?.(
-      `[BS BioTracker] 已${mode === 'append' ? '追加' : '套用'}「${preset.label}」：${nextSelection.races.length} 族、${nextSelection.derivedTypes.length} 衍生${syncDrugs ? `、${drugCount} 种药` : ''}。`,
+      `[BS BioTracker] 已${mode === 'append' ? '追加' : '套用'}「${preset.label}」：${preset.realisticWorld && mode !== 'append' ? '写实世界' : `${nextSelection.races.length} 族、${nextSelection.derivedTypes.length} 衍生`}${drugToast}。`,
     );
   });
   document.getElementById('bs-bt-world-preset-select')?.addEventListener('change', updateWorldPresetHints);
@@ -15559,6 +15818,13 @@ async function bootstrap() {
         renderStatusPanel(ctx);
         updateMainFlowPrompt(ctx);
       },
+    );
+    // 使用者送出的话要赶在这一轮生成前算进主线提示（自行验孕的结果看最近两则讯息）：宿主把讯息放进聊天后才发、会等处理完才组提示
+    globalThis[MESSAGE_SENT_HANDLER_KEY] = replaceHostEventSubscription(
+      ctx,
+      'messageSent',
+      globalThis[MESSAGE_SENT_HANDLER_KEY],
+      () => updateMainFlowPrompt(getContextSafe() || ctx),
     );
     globalThis[CHARACTER_RENAMED_HANDLER_KEY] = replaceHostEventSubscription(
       ctx,

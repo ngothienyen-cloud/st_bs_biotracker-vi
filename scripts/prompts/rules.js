@@ -19,12 +19,14 @@ import { deriveFetusTags, describeFetusTags } from '../fetus_tags.js';
 import { FETAL_GROWTH_SHAPE_HINTS, FETAL_GROWTH_SHAPE_LABELS, normalizeFetalGrowthShape } from '../fetal_growth.js';
 import { GESTATION_SPEED_MAX, GESTATION_SPEED_MIN, LABOR_STAGES, MENSTRUAL_STAGES, PREGNANCY_STAGES } from '../stage_config.js';
 import { parseDescriptionGuideFields, stripDescriptionGuideStars } from '../descriptions.js';
+import { isProlapseEnabled } from '../prolapse.js';
 import { CROSS_RACE_DIFFICULTY_MULTIPLIER, EMBRYO_TYPE_MISMATCH_MULTIPLIER, calculateImplantationDays } from '../calculator.js';
 import { isRealisticWorld } from '../world_mode.js';
 import { normalizeTargetDays } from '../speed_states.js';
 import { DIAPAUSE_MODES, getRaceDiapauseMode } from '../diapause.js';
 import { getBaseRaceName } from '../race_config.js';
 import { calculatePregnancyPhysiology, isFetusKnownToCharacter } from '../maternal_body.js';
+import { describeEggCare, getEggCare } from '../egg_incubation.js';
 import { getMainlinePlacentaNote } from '../nourishment.js';
 import { getActiveCalendar } from '../calendar.js';
 import {
@@ -81,7 +83,7 @@ export const DEFAULT_SYSTEM_PROMPT = [
   '如果对话明确发生了时间流逝，优先调用 bsPassedTime。',
   '如果只是活力、情压、性欲、宫压波动，使用 bsUpdateCharacterStatus。',
   '心理数值与主观认知由 bsRecordExperience（action=cognition）记录：用 belief 做局部更新（省略不变、null 清空），并在 psychology 给变化程度；没有独立的心理工具。',
-  '剧情出现生殖或产前检查（验孕、把脉、超声、法术探查、触诊等）时，用 bsReproductiveExam 记录本次检查经过与口头诊断（checkup）及 GM 客观对照（truth）；纯检查不掷骰、不自动改认知、不产生健康增益，角色被告知或相信另用 bsRecordExperience(action=cognition)。',
+  '剧情出现别人替她做的生殖或产前检查（把脉、超声、法术探查、触诊等；自己验孕不算）时，用 bsReproductiveExam 记录本次检查经过与口头诊断（checkup）及 GM 客观对照（truth）；纯检查不掷骰、不自动改认知、不产生健康增益，角色被告知或相信另用 bsRecordExperience(action=cognition)。',
   '血脉／衍生转化、身体转化（长出或失去阴茎／子宫）、胎儿性转与身体步调具名状态统一使用 bsPhysiology（action=derived / body / fetus / state），不要再用 bsRecordExperience。',
   '如果只是描述文字变化，使用 bsSetDescription。',
   '剧情中出现穿上、脱下、更衣、借穿、被脱除、淋湿更换、洗浴后重新着装等衣着变化时，必须用 bsChangeOutfit 同步当前穿着；只更新衣着描述文字而不换装是错误的。角色获得新长期衣物用 bsAddWardrobeItem，永久失去衣物用 bsChangeOutfit 的 discardItemIds。',
@@ -109,7 +111,7 @@ const EMERGENCY_LEVEL_TEXT = {
 };
 
 /**
- * 百科的套子可靠度与事后避孕成功率换成分级描述；0 是本世界没有这种手段，主流与追踪都要知道。
+ * 百科的套子可靠度、药物名录里避孕药与事后药的可靠度换成分级描述；0 是本世界没有这种手段，主流与追踪都要知道。
  * 成败一律由系统结算：主流知道「很不牢靠」后曾在同一轮自己写出滑脱、漏出，追踪再照正文改记没戴套，
  * 可靠度抽签根本没发生；所以主流要等下一轮的结果，追踪照实记戴套。
  */
@@ -121,7 +123,26 @@ function buildContraceptionBlock(levels, forTracker) {
   const emergency = levels.emergency === 'none'
     ? `- 事后避孕（避孕药，或药草、魔法等等效手段）：本世界不存在，剧情不得出现${forTracker ? '；不得调用 bsReproductiveIntervention effect=emergency' : ''}。`
     : EMERGENCY_LEVEL_TEXT[levels.emergency] ? `- 事后避孕（避孕药或世界观中的等效手段）：${EMERGENCY_LEVEL_TEXT[levels.emergency]}；越晚使用效果越差，着床后无效。${forTracker ? '' : '有没有效由系统结算，角色当下不会知道，正文不要写成已经确定。'}` : '';
-  return condom || emergency ? ['[本世界的避孕手段]', condom, emergency].filter(Boolean).join('\n') : '';
+  const pill = levels.pill === 'none'
+    ? `- 平日服用的避孕药（或药草、魔法等等效手段）：本世界不存在，剧情不得出现${forTracker ? '；不得调用 bsReproductiveIntervention effect=pill' : ''}。` : '';
+  return condom || emergency || pill ? ['[本世界的避孕手段]', condom, emergency, pill].filter(Boolean).join('\n') : '';
+}
+
+const SELF_TEST_TEXT = {
+  auto: '有没有照世界观判断，没有的世界不要写出来；有的话',
+  unreliable: '有，但不太准；',
+  reliable: '有，大致可靠；',
+};
+
+/** 自行验孕（1.8.0）：自己就能做的，与别人做的产检分开 */
+function buildSelfTestBlock(key, forTracker, results = null) {
+  if (key === 'none') return '[本世界的自行验孕]\n- 验孕棒、试纸，或自己能做的药草、法术检测：本世界不存在，剧情不得出现；只能靠身体变化，或找人诊察。';
+  if (!SELF_TEST_TEXT[key]) return '';
+  const lines = ['[本世界的自行验孕]', `- 验孕棒、试纸，或自己能做的药草、法术检测：${SELF_TEST_TEXT[key]}只看得出有没有怀孕，看不出胎数、孕周、父亲与健康，太早验会验不出来。`];
+  if (forTracker) lines.push('- 正文自己验了，用 bsRecordExperience action=cognition、method=test 照正文记她看到的结果与她信不信；这不是产检，不要用 bsReproductiveExam。');
+  else if (results) lines.push(`- 现在验会看到：${Object.entries(results).map(([name, result]) => `${name} ${result}`).join('；')}。只有剧情里真的动手验的那位才写出结果，没验的不要提。`);
+  else lines.push('- 结果由系统给：这一轮才刚拿出来验的，写到动手、等待为止，不要自己写出结果。');
+  return lines.join('\n');
 }
 
 /** 本轮 payload 里真的出现过的胎儿标签；没出现的标签不必浪费 token 去解释 */
@@ -197,7 +218,7 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- fertilizationDays: 受精后、着床前已经过的天数；着床等待期以 6 天为基础，并随角色实际月经周期长度等比缩放。',
   '- latestSexDays: 距最近一次性行为经过的天数；超过一个周期后通常会失效。',
   '- penetrationState / penetrationSource 是当前可受孕生殖道的插入状态与来源；只按剧情事件用 bsAddSperm 更新，插入不等于射精。',
-  '- penetrationFit: 本次插入的体型契合（label、gap、text 与是否变化态、sizeBridge），由 bsAddSperm insert 结算，拔出后清除；只影响叙述，不限制交合与受孕。',
+  '- penetrationFit: 本次插入的体型契合（label、gap、text 与是否变化态、sizeBridge），由 bsAddSperm insert 结算，拔出后清除；不限制交合与受孕，剑明显比鞘大时做得越久、越激烈越容易宫脱。',
   '- age: 角色年龄，单位为年。',
   '- bodySize: 角色常态（人态）的个体体型，1–7 级，人类为 4；缺省时按种族平均。变化态体型由系统按种族推算。',
   '- sheath: 鞘（阴道）实际舒适的深度与同体型的人相比（偏浅、很浅、偏深、很深），只读；没有这栏代表适中。',
@@ -222,7 +243,7 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- psyStress: 情压/精神压力。',
   '- vitalityLevel / psyStressLevel: 分别表示长期的基础体能与情绪反应强度，决定对应数值上限。当前体力与情压看 vitality / psyStress。',
   '- vitalityLevelText / psyStressLevelText: 系统附带的体质倾向说明。',
-  '- base.activeDrugs: 身上生效中的药（药名、效果·强度、还剩多久），到期自动消失。同一种效果只取最强的那笔、不叠加；不同效果并存；避孕药压住排卵时，促排卵多排的卵也一起被压住。剧情写到她停药，用 bsReproductiveIntervention 的 stop 提早结束那一笔；吃了解药一类的东西照名录用 cleanse。',
+  '- base.activeDrugs: 身上生效中的药（药名、效果·强度、还剩多久），到期自动消失。同一种效果只取最强的那笔、不叠加；不同效果并存；避孕药压住排卵时，促排卵多排的卵也一起被压住。剧情写到她停药，用 bsReproductiveIntervention 的 stop 提早结束那一笔；吃了解药一类的东西照名录用 cleanse。标「吃了没什么起色」的是体质不合、没有作用，照她感觉得到的写，不要当成有效。',
   '- base.fertility / base.cycleCondition（卵子品质的文字）：fertility 是天生的生育力（一般的不写），cycleCondition 是这一轮与平常不同之处与月经准不准；eggQuality／cycleEggQuality 是对应的数值（0.25–4，1 为一般），由系统按周期掷出，不要用工具改。',
   '',
   '[pregnant]',
@@ -264,7 +285,7 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- base.bloodline / fetuses[*].bloodline: 各种族的血脉份额（0到1），合计1；比例由系统遗传计算，不能用字串去重后的种族数重新均分。bloodlineSource=estimated 表示旧资料缺少比例，属于推定。',
   '- fetuses[*].fatherDerivedType: 父方衍生类型；若没有则为 null。',
   '- fetuses[*].fatherBodySize: 父方的个体体型（受孕当下精液纪录所载）；没有则为未记录。',
-  '- fetuses[*].gender: 胎儿性别。',
+  '- fetuses[*].gender: 胎儿性别。「未定」表示这一族的性别由体外孵化时的冷热决定，破壳才知道，不要替它指定。',
   '- fetuses[*].embryoType: 胚胎型态，如 胎生、卵生、卵胎生、胎转卵生、不定型。',
   '- fetuses[*].companionEggCount: 这一胎伴随的背景卵数量（伴生卵），为 0 时不出现。出生时会随这一胎一起排出，可描写成产下整群卵，但只有这一胎会写入族谱；绝不能按伴生卵自行增加 fetusesCount、胎儿卡或孩子。',
   '- base.transforming: 她正在转化（血脉、衍生类型，或身体：长出／失去阴茎、子宫），写着转化成什么、约剩几小时；期间剧情照转化写（昏睡、发热、闭关…），时间到系统自己完成，不要再呼叫转化。',
@@ -275,7 +296,7 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- pain: 生殖刺激的强度 0-10 与来源（分娩、月经、胎动、假宫缩、产后宫缩等）。有「痛即为爽」时，这些刺激在她主观上是快感，按等级写快感的强弱。抑制因这份刺激而痛苦、痛得冒冷汗或因痛求饶等描写。宫缩、压迫、喘息和用力后的疲劳可按身体状态描写；性欲照状态，M 倾向按技能另行判断。没有此标记时，按等级写疼痛。',
   '- pregnant.fetalMovementFelt: 系统按胎量判定她现在感觉不感觉得到胎动（人类型约孕 18–20 周起，物种生长型早熟的更早、晚成或胎儿份量小的更晚）；false 时剧情不写她感到胎动、踢动。',
   '- pregnant.movementCue: 每一胎今天的动静（感觉得到胎动时才有）；写到胎动时照它（哪一胎好动、往哪侧踢），不写数字；只是参考，不要求每轮都写（需要正文带一笔时，本楼生理提示会另外说）。角色还不知道怀孕或拒绝承认时，照认知规则写成胀气、肠胃蠕动。',
-  '- fetuses[*].tendencyAngle: 胎位角度，0/360=头位，180=臀位，90或270=横位，禁止反写；影响第二产程的难度。若 notify 发出难产警示，应优先考虑 bsChildbirth 手术产。',
+  '- fetuses[*].tendencyAngle: 胎位角度，0/360=头位，180=臀位，90或270=横位，禁止反写；身体长轴偏离产道越多，第二产程越痛、越累、越伤子宫，也稍微拖长。若 notify 发出难产警示，应优先考虑 bsChildbirth 手术产。',
   '- fetuses[*].tendencyAngleText: 系统额外附带的胎位文字说明，如 头位(头朝下)/臀位(臀部朝下)/横位/斜位。',
   '- fetuses[*].positionText: 这一胎在子宫里的深度，由系统的胎动与产程自动结算：顶到宫顶／宫中／子宫低位／入盆／进入产道／着冠／先露部已出；卡住时会写明（如 与另一胎在入口互锁、肩部卡住、在宿主胎儿体内）。描写胎儿位置、腹部下沉、入盆时须与它一致，不要自行改写。',
   '- fetuses[*].placenta: 这一胎的胎盘（或不定型共生核）长在哪、跟谁共用、分得多少、有没有被别的胎儿压住，由系统结算；「同羊膜囊」是几胎挤在同一个囊里。多胎时 placenta 写出各胎的胎盘位置与分配，可用来写胎儿之间争抢、挤占；单胎只在值得写进剧情时出现（前壁胎动较闷、低置、前置）。写「完全前置，不能顺产」时不能让她顺产，要生须用 bsChildbirth 手术产。',
@@ -339,7 +360,7 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- children[*].derivedType: 孩子继承到的衍生类型；没有则为 null。',
   '- children[*].age: 孩子年龄，单位为年，会随时间推进。',
   '- children[*].tags / identicalGroup: 孩子的来历标签与同卵组别，意义同 fetuses。',
-  '- children[*].birthNote: 出生概况一句（足月或早产、生产方式、多胞胎中第几个出生）。孕周、难产、产伤、出生胎重、孕期经历与天赋这些细节不在这里，只在注册该孩子为角色时提供；不要凭空补写。',
+  '- children[*].birthNote: 出生概况一句（足月或早产、生产方式、多胞胎中第几个出生）。孕周、难产、产伤、出生胎重、孕期经历与天赋这些细节不在这里，只在注册该孩子为角色时提供；不要凭空补写。children[*].frail 是没孵满就离壳的孩子现在仍体弱：照它写得比同龄小、怕冷、易累，天数到了这一栏会消失，在那之前不要写成已经健壮；系统不会让孩子因此死去。',
   '',
   '[diary]',
   '- diary 是角色主观日记，保存为数组；existing_state 中只会发送最近几笔，前端完整变量仍会保留全量。',
@@ -365,14 +386,15 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- pregnant.symptoms 是当日妊娠症状（文字），由系统掷出；阻塞、快积、慢积不会同时落在同一项需求上。阻塞会降低对应需求的解除效果，快积会加快累积、也让刚缓解的需求较快回升，增益是好的变化，一次持续几天。各症状的意思：',
   '- 阻塞：',
   '  - 便秘（便意）：上了厕所也只清得掉一部分；尿不干净（尿意）：总有残尿感。',
-  '  - 孕吐、消化不良（饿）：吃了也不太解饿。',
+  '  - 孕吐、消化不良（饿）：吃了也不太解饿；口干（渴）：喝了也不太解渴。',
   '  - milk: 乳房胀痛、敏感。',
   '  - sleep: 失眠。',
   '  - odor: 阴道分泌物增生。',
   '  - companionship: 社交回避。',
   '- 快积：',
   '  - 频尿（尿意）。另外孕期宫压越高越撑不住（忍着的需求撑到极限的时间越短）。',
-  '  - 口渴、一直想喝水（渴）；容易饿（饿）。',
+  '  - 口渴、一直想喝水（渴）；容易饿（饿）；腹泻（便意）：老想跑厕所，更憋不住。',
+  '  - 腹泻、口干各阶段都可能抽到，起因（吃坏、紧张、水土不服、体质、这一族的特性……）照当下剧情自然解释，不当成要生了或生病的证据，也不自行下诊断。',
   '  - milk: 乳意快升；孕晚期以前是乳房胀痛、敏感加剧，孕晚期起才可能溢出初乳。',
   '  - sleep: 晕眩、嗜睡。',
   '  - odor: 体温升高、容易排汗。',
@@ -682,7 +704,7 @@ function buildSireTrackerBlock(payload, descriptionGuides) {
     return [
       '[已注册精方]',
       '- payload.registered_sires 是已建档的精方，都不在场，只是本轮相关者的摘要（当前胎儿的父亲或认定父亲，或最近讯息提到）。',
-      '- 他们在新讯息里登场时用 bsSetCharacterPresence {"female":"精方名字","isPresent":true}；bsAddSperm 的 male 写精方名字即可，种族与体型由档案带入。不要为精方调用其他工具。',
+      '- 他们在新讯息里登场时用 bsSetCharacterPresence {"female":"精方名字","isPresent":true}；bsAddSperm 的 male 写精方名字即可，种族与体型由档案带入。他的交往与婚姻变动用 bsRecordExperience 的 date／breakup／marry／divorce（对象也有档案时 female 填任一方，记一次双方同步；否则填精方名字）；不要为精方调用其他工具。',
     ].join('\n');
   }
   return [
@@ -691,7 +713,8 @@ function buildSireTrackerBlock(payload, descriptionGuides) {
     '- bsAddSperm 的 male 写精方名字时，种族、衍生类型、体型与精子品质由档案带入：race 照填档案种族，maleBodySize 省略；传了不同的 race 也以档案为准。',
     '- virility 是精方天生的体质（精力与繁殖力），condition 是他此刻的状态（刚射过存量偏低、繁殖季与否、精力高峰），都只供叙事参考；精液此刻的稀稠与多寡以 condition 为准，没有 condition 就照常；condition 写存量偏低或很低时，这次射精的 bsAddSperm amount 要比他平时少（偏低约七成、很低约一半），描写也写成较稀；没有这些栏代表一般。sword 是阳物与同体型的人相比（偏大、硕大、偏小、短小；没有这栏代表与体型相称）与外形，体型契合由系统按剑对鞘计算；sword 里的「精量多／很多…」是他每次射得比一般人多几倍，描写照它，bsAddSperm 的 amount 仍照平常给（系统会乘）。',
     `- 在场精方的描述用 bsSetDescription（female 填精方名字，只有 normalDescription），只传剧情影响到的字段${fieldNames.length > 0 ? `；描述还空着时按这些字段名建立：${fieldNames.join('、')}` : ''}。`,
-    '- 精方进出场景照样用 bsSetCharacterPresence（female 填精方名字）：isHere=true 的精方在新讯息里出门、告别或已不在这一幕，就传 {"female":"精方名字","isPresent":false}；在场精方的完整档案每轮都会送，离场不切会一直占用提示词。精方不追踪生理需求、经期或妊娠，不要为精方调用其他工具。',
+    '- 精方进出场景照样用 bsSetCharacterPresence（female 填精方名字）：isHere=true 的精方在新讯息里出门、告别或已不在这一幕，就传 {"female":"精方名字","isPresent":false}；在场精方的完整档案每轮都会送，离场不切会一直占用提示词。精方不追踪生理需求、经期或妊娠；他的交往与婚姻变动用 bsRecordExperience 的 date／breakup／marry／divorce（对象也有档案时 female 填任一方，记一次双方同步；否则填精方名字），其余工具不要为精方调用。',
+    ...(sires.some(hasSireExperience) ? [`- ${SIRE_EXPERIENCE_NOTE}初次与最近对象由系统照 bsAddSperm 记录。`] : []),
   ].join('\n');
 }
 
@@ -736,6 +759,12 @@ function dropUnavailableToolMentions(prompt, payload) {
   return experience?.input_schema?.properties?.psychology ? text : text.replace('，并在 psychology 给变化程度；没有独立的心理工具。', '；没有独立的心理工具。');
 }
 
+/** 宫脱关着（1.8.0，系统页）：预设文字里提到宫脱的两处拿掉；使用者改写过的对不上就照送 */
+const PROLAPSE_MENTIONS = ['处理宫脱（加重、推回、托住、修复），', '，剑明显比鞘大时做得越久、越激烈越容易宫脱'];
+function dropProlapseMentions(prompt) {
+  return isProlapseEnabled() ? prompt : PROLAPSE_MENTIONS.reduce((text, mention) => text.replaceAll(mention, ''), prompt);
+}
+
 export function buildTrackerSystemPrompt(basePrompt = '', descriptionGuides = null, payload = null) {
   const diaryEnabled = payload?.diary_enabled !== false;
   const metabolismGuide = buildTrackerMetabolismGuide(payload);
@@ -764,6 +793,7 @@ export function buildTrackerSystemPrompt(basePrompt = '', descriptionGuides = nu
     buildWorldBaselineBlock(payload?.world_baseline_prompt),
     buildCalendarBlock(payload?.calendar_rules, true),
     buildContraceptionBlock(payload?.contraception_levels, true),
+    buildSelfTestBlock(payload?.self_test, true),
     metabolismGuide,
     // 名录只给名字：模型写 bsAddSperm.race 时需要词汇表，但每轮都发，不附辨识提示
     // 写实世界只有人类，不需要名录
@@ -872,7 +902,7 @@ export function buildTrackerSystemPrompt(basePrompt = '', descriptionGuides = nu
     ].join('\n'));
   }
 
-  return parts.filter(Boolean).join('\n\n');
+  return dropProlapseMentions(parts.filter(Boolean).join('\n\n'));
 }
 
 /**
@@ -888,6 +918,7 @@ const BASE_FIELD_NOTES = Object.freeze([
   ['analSemen', 'analSemen 肛内残精（几小时内慢慢流出，排便时一起排出）'],
   ['spermStore', 'spermStore 储精囊（她能把精子存起来，之后用 bsDrainSperm mode=release 放出来受精；mode=store 主动收进去；加 male 只收／只放那位的。每次排卵囊里会自己漏出约两成）'],
   ['prolapse', 'prolapse 宫脱（几度、怎么描写、有没有托住）'],
+  ['analProlapse', 'analProlapse 脱肛（痔疮）与肛裂的程度，写坐立、排便与肛交时照它'],
   ['penetrationLocked', 'penetrationLocked 为 true 表示精方的剑射精后锁住了（结住），消退前拔不出来、精液排不出来、别人也插不进来'],
   ['sword', 'sword 是她自己（扶她、孕夫）的剑'],
   ['outletLayout', 'outletLayout 外口布局（没送就是阴道、尿道、肛门分开）：尿生殖共道是尿道与阴道共用一个非管状外口、外部没有独立可见的尿道口（体内可有尿道），肛门仍独立分开；泄殖腔只有一个外口、没有独立的肛门，她若兼有阴茎，那是收在泄殖腔旁鞘里的鞘内剑，只在插入别人时整根翻出，被插入时收着；管状是产道末端的一根管，生产也从管口出，兼有阴茎时同一根管既是产道也是剑，不另长阴茎；阴茎分娩是孕夫从阴茎的尿道口生；肛门分娩是孕夫的肛门就是产道'],
@@ -895,6 +926,19 @@ const BASE_FIELD_NOTES = Object.freeze([
   ['outletLook', 'outletLook 外口的样子（口缘、口上方与外缘的鳞、羽、软褶等），写到外阴照它'],
   ['pouch', 'pouch 育儿袋：下腹有袋口、没有肚脐，产后恢复期写着袋里有几个幼体或蛋时，下腹是鼓的，描写照它'],
 ]);
+/** 精方的经历与关系（1.8.1）：有送才说明 */
+const SIRE_EXPERIENCE_NOTE = 'virginity 是他插入别人的初次给了谁（童贞＝还没有过；没有这栏是未记录，不等于童贞），latestSexPartner 最近的性对象，emotionalMates 交往对象，marriageMates 配偶。';
+const hasSireExperience = (sire) => ['virginity', 'latestSexPartner', 'emotionalMates', 'marriageMates'].some((key) => sire?.[key] !== undefined);
+
+/** 卵方的肛门初次与插入方的初次（1.8.1）：有送才说明 */
+function firstTimeNotes(profiles) {
+  const notes = [
+    ['analVirginity', 'analVirginity 是肛门的初次给了谁，与 virginity（产道）各自独立'],
+    ['swordVirginity', 'swordVirginity 是她用自己的剑插入别人的初次给了谁，与她被插入的 virginity 各自独立'],
+  ].filter(([key]) => profiles.some((profile) => profile.experience?.[key] !== undefined)).map(([, text]) => text);
+  return notes.length ? [`- experience：${notes.join('；')}。`] : [];
+}
+
 function baseFieldNotes(bases) {
   const notes = BASE_FIELD_NOTES.filter(([key]) => bases.some((base) => base && base[key] !== undefined && base[key] !== null && base[key] !== '')).map(([, text]) => text);
   return notes.length ? `，${notes.join('；')}` : '';
@@ -911,6 +955,7 @@ function buildMainFlowFieldNotes(existingState = {}, density = 'balanced', { per
       '- profile.belief 与 cognitionRecords / cognitionEarlier 仅是该角色本人当下的主观信念与回忆，允许错算孕龄、漏胎、认错爹、误诊或陈旧（belief.stale）；其他角色无法读心，只有对外公开说法（paternityClaims）或明确对话才算他人知情。检查中本人实际听见或相信的内容已体现在认知里，角色视角不另送 lastExam。',
       ...(profiles.some((profile) => profile.bodyFamiliarity) ? ['- bodyFamiliarity 是身体对各性伴的熟悉度：只描述身体的记忆与反应，不代表感情或爱意。'] : []),
       `- base：vitality 活力、psyStress 情压、libido 性欲、uterinePressure 宫压都已按她自己的上限换成文字；vitalityLevelText 与 psyStressLevelText 分别描述长期体能与情绪反应强度；activeDrugs 身上生效中的药与还剩多久；figure 当下身材（胸部大小与奶量无关）；penetrationState 为 idle 未插入／inserted 插入中／spent 已射精${baseFieldNotes(bases)}。描写照这些文字，不写数字。`,
+      ...firstTimeNotes(profiles),
     ];
     if (profiles.some((profile) => profile.metabolism)) {
       lines.push('- metabolism：excretion 泄意、hunger 食意、sleep 困意、milk 乳意、odor 臭意、companionship 伴意，flux 为衍生种族的正负极需求；分级为 低／中／高／满／爆（没列的就是没有）。需求高时可自然体现身体状态，何时处理由剧情决定。');
@@ -925,7 +970,7 @@ function buildMainFlowFieldNotes(existingState = {}, density = 'balanced', { per
       lines.push('- pain：生殖刺激的强度与来源。标有「痛即为爽」的角色把这份刺激体验为快感，按等级写快感强弱；其余角色按等级写疼痛。');
     }
     if (profiles.some((profile) => profile.hatchingEggs)) {
-      lines.push('- hatchingEggs 是已产出、可见的待孵蛋，未计入 children，不要重复描写分娩或自行判定孵化。');
+      lines.push('- hatchingEggs 是已产出、可见的待孵蛋，未计入 children，不要重复描写分娩或自行判定孵化。写明由谁抱孵或袋孵的，蛋就在那人身上。');
     }
     if (profiles.some((profile) => profile.outfit)) {
       lines.push('- outfit.currentWearText 是当前穿着；mainItemId=null 表示衣着未记录，不代表裸体。pregFit.gap 低于 0 表示衣物已吃紧，只写成体感，不写数字。');
@@ -943,6 +988,7 @@ function buildMainFlowFieldNotes(existingState = {}, density = 'balanced', { per
     ...(profiles.some((profile) => profile.bodyFamiliarity) ? ['- bodyFamiliarity 是身体对各性伴的熟悉度（系统按次数、体型相容与时间算出，前三名）：只描述身体的记忆与反应，例如对谁的触碰更快有反应，不代表感情或爱意。'] : []),
     ...(profiles.some((profile) => profile.lastCondomResult || profile.lastEmergencyResult) ? ['- lastCondomResult/lastEmergencyResult 只在结算后的下一次叙事出现：是系统结果，不等于角色察觉；可据此描写合理可见的后果，不要求本轮处理。'] : []),
     `- base：vitality 活力、psyStress 情压、libido 性欲、uterinePressure 宫压都已按她自己的上限换成文字（宫压在产程中表示宫缩强弱）；vitalityLevelText 与 psyStressLevelText 分别描述长期的基础体能与情绪反应强度；activeDrugs 身上生效中的药与还剩多久；fertility 天生的生育力、cycleCondition 这一轮的状态（她自己察觉得到的只有月经准不准，其余是体质，角色不会知道自己的卵好不好）；figure 当下身材（含孕期变化，胸部大小与奶量无关）；sperms 为体内残留精液（value 是多寡），每天自然衰减；penetrationState 为 idle 未插入／inserted 插入中／spent 已射精${baseFieldNotes(bases)}。描写照这些文字，不写数字。`,
+    ...firstTimeNotes(profiles),
   ];
   if (profiles.some((profile) => profile.metabolism)) {
     lines.push('- metabolism：excretion 泄意、hunger 食意、sleep 困意、milk 乳意（孕晚期以前是乳房胀痛敏感，孕晚期起才可能溢乳）、odor 臭意、companionship 伴意，flux 为衍生种族的正负极需求；分级为 低／中／高／满／爆（没列的就是没有）；泄意、食意后面的括号是比较急的那一种（尿意／便意、饿意／渴意），写剧情照它分小便、大号、吃东西、喝水。pregnant.symptoms 是当天的妊娠症状（便秘、频尿、胀气、怪口味……）与孕期增益（精力旺盛、孕期体香、孕期光环……，是好的变化），可以自然带进身体描写；孕期光环只写她的感受，不拿来推断或暗示孩子的父亲是谁。需求高时可自然体现身体状态，何时处理由剧情决定，不要求每轮安排。');
@@ -968,7 +1014,7 @@ function buildMainFlowFieldNotes(existingState = {}, density = 'balanced', { per
     lines.push('- physiology 是她身体步调与平常不同的地方（妊娠、分娩、需求各自独立）与由来：用体感和旁人看得到的变化写，不报倍率。角色知不知道原因照剧情，不自动知情。刚结束的状态只写身体慢慢回到平常。');
   }
   if (profiles.some(p => p.hatchingEggs)) {
-    lines.push('- hatchingEggs 是已娩出、尚未孵化的整蛋；同壳多胎共用一枚。本次产后恢复结束时由系统统一孵化。它们不在宫内，也未计入 children，不要重复描写分娩或自行判定孵化。');
+    lines.push('- hatchingEggs 是已娩出、尚未孵化的整蛋；同壳多胎共用一枚。每枚按自己的种族与产下时刻各自计时，到期由系统孵化，与母体恢复无关。它们不在宫内，也未计入 children，不要重复描写分娩或自行判定孵化。写明由谁抱孵或袋孵的，蛋就在那人身上。');
   }
   if (profiles.some((profile) => profile.base?.stage === '胚前期')) {
     lines.push('- 胚前期：怀孕 5 周内，受精卵刚着床。没有孕吐、乳房胀痛、频尿等任何症状，肚子毫无变化，月经可能才刚迟到；除非验孕或世界观里的诊察手段，本人与旁人都察觉不到怀孕。胎儿性别还看不出来（fetuses 不带性别），不要写出性别。');
@@ -1085,6 +1131,7 @@ export function buildMainFlowStatePrompt(payload = {}) {
     buildWorldBaselineBlock(payload?.world_baseline_prompt),
     buildCalendarBlock(payload?.calendar_note, false),
     buildContraceptionBlock(payload?.contraception_levels, false),
+    buildSelfTestBlock(payload?.self_test, false, payload?.self_test_results),
     buildMainFlowDrugBlock(payload),
     racePhysiologyPrompt,
     '<bs_biotracker>',
@@ -1112,7 +1159,7 @@ export function buildMainFlowStatePrompt(payload = {}) {
       '每笔只是 holder 自己对 subject 是否怀孕、孕龄、胎数等的看法，可能有误；只用来写 holder 的言行，不得当成事实，也不代表 subject 本人或其他人知道。没列出的看法一律视为未知。',
       serializeStateForPrompt(views),
     ] : []),
-    ...(presentSires.length > 0 ? ['[在场精方]', '已建档的精方（精液提供者）；只读，描写须与描述一致。virility 是天生的精力与繁殖力，condition 是此刻的状态（存量、繁殖季、精力高峰；存量偏低时射精较稀、量较少），精液的稀稠多寡以 condition 为准；sword 是阳物与同体型的人相比（偏大、硕大、偏小、短小）；没有这些栏代表一般、与体型相称。', serializeStateForPrompt(presentSires)] : []),
+    ...(presentSires.length > 0 ? ['[在场精方]', '已建档的精方（精液提供者）；只读，描写须与描述一致。virility 是天生的精力与繁殖力，condition 是此刻的状态（存量、繁殖季、精力高峰；存量偏低时射精较稀、量较少），精液的稀稠多寡以 condition 为准；sword 是阳物与同体型的人相比（偏大、硕大、偏小、短小）；没有这些栏代表一般、与体型相称。', ...(presentSires.some(hasSireExperience) ? [SIRE_EXPERIENCE_NOTE] : []), serializeStateForPrompt(presentSires)] : []),
     ...(!isCharacterMode && payload.recent_operation_results?.length ? ['[上轮已结算的生殖操作结果]', '可据此描写合理可见的后果（例如破套可能当场被发现），不要求本轮处理；这不是角色已知的事实，不得让角色无依据得知受孕、胎数或胎父，也不能自动写入认知。', serializeStateForPrompt(payload.recent_operation_results.map(({ name, applied, message }) => ({ name, applied, message })))] : []),
     fetusTagBlock,
     '</bs_biotracker>',
@@ -1158,12 +1205,16 @@ export function buildMainFlowCueBlock(cuesInput, styleInput = '', options = {}) 
 }
 
 export function projectHatchingEggs(profile) {
+  delete profile.lostEggs; // 只是纪录，发生当下已另外通知
   if (typeof profile.hatchingEggs === 'string') return;
   // 待孵蛋交接含原始记忆、编号与壳膜数值，提示只需要知道有几枚、各有几胎。
   const eggs = profile.hatchingEggs;
   if (Array.isArray(eggs) && eggs.length) {
     const counts = eggs.map(egg => egg?.members?.length ? `${egg.members.length}胎` : '胎数未知');
-    profile.hatchingEggs = `待孵蛋${eggs.length}枚（${counts.join('、')}）`;
+    const cared = new Map();
+    for (const egg of eggs) if (egg?.care && getEggCare(egg).site !== 'environment') cared.set(describeEggCare(egg), (cared.get(describeEggCare(egg)) || 0) + 1);
+    const breached = eggs.filter((egg) => egg?.breach).length;
+    profile.hatchingEggs = `待孵蛋${eggs.length}枚（${counts.join('、')}）${[...cared].map(([text, count]) => `；${text}${count}枚`).join('')}${breached ? `；${breached}枚内膜已破，幼体还不能离壳，等人保育` : ''}`;
   } else {
     delete profile.hatchingEggs;
   }
@@ -1171,6 +1222,7 @@ export function projectHatchingEggs(profile) {
 
 // 仅处理提示词副本。直接组装主线时也可能收到尚未投影的胎儿。
 export function stripFetalInternals(view) {
+  delete view.sexFixed;
   delete view.fluidVolume;
   delete view.nestedInEmbryoId;
   delete view.nestedReleased;
@@ -2272,7 +2324,7 @@ export function buildRegistryRacePhysiologyPrompt(payload = {}, { selection = nu
 // 注册和百科共用各型说明。运行时只按本轮可见胎儿选取，不从亲属或种族反推。
 const EMBRYO_TYPE_REFERENCE = {
   胎生: '胎生\n-胎盘供养，羊膜保护。共用胎盘可分配不均，不等于共用羊膜囊。前壁可能使胎动较闷，低置不等于完全前置。敲击或压迫可影响供养，按实际胎位、膜况与产程描写。',
-  卵生: '卵生\n-逐步积累卵黄并结壳。敲壳不等于破壳。外壳与内膜分开判定，失壳或成熟不足时直接出生，内膜完整可带膜。同壳多胎整枚娩出，按总重过产道。合格整蛋于产后恢复结束时孵化。',
+  卵生: '卵生\n-逐步积累卵黄并结壳。敲壳不等于破壳。外壳与内膜分开判定，失壳或成熟不足时直接出生，内膜完整可带膜。同壳多胎整枚娩出，按总重过产道。合格整蛋产下后在体外各自计时孵化，天数看种族，与母体恢复无关。',
   卵胎生: '卵胎生\n-先耗卵黄，宫内破壳后靠子宫乳。敲壁可索乳或刺激宫缩，不保证催产。断供时可吃可及的伴生卵。未破壳早产可带膜出生，同壳按整枚通过产道，无须体外孵化。不得自行判定同胞相残，快进与幕外禁止发生。',
   胎转卵生: '胎转卵生\n-蓄养型胎盘可增强供养。生胎或转卵依实际结算，转卵时机随生长需求和储备变化。离壁转卵后继承储备，以卵黄供养并结壳，按卵生方式娩出。锁定生胎后维持胎盘供养，临产不能自行改判。',
   不定型: '不定型\n-共生核可漂移、扎根或寄附取养，跨排仍是同一颗核。合流与分裂改变供养关系，不改变胎数。溃散时供养受阻，健康可能下降，仍可重新凝聚。敲击可引起共鸣或反哺，结果以结算为准。',
@@ -2482,6 +2534,8 @@ export function buildSireExtractionSystemPrompt(settings, options = {}) {
     '- bodyFamiliarity（选填）: 已注册的卵方里，谁的身体和此人已经很熟，[{"female":"名字","level":"初识|熟悉|默契|刻骨"}]；名字只能用 payload.registered_females 里的。只在设定写明有长期的性关系时给：交往后有过几次给熟悉、多年夫妻或长期情人给默契、身体完全被对方调教熟透给刻骨；只是认识、没有过性关系的不给（例如青梅竹马）。看的是现在还有的性生活，不看名分：公关夫妇、形式婚姻、协议婚姻没有真的同床的不给，夫妻但已经很久没做（分居、冷战多年、无性婚姻）的也不给。这是身体的记忆，不是感情。',
     ...(options.withTalents ? ['- talents: 此人的天赋（资质），阵列 [{"skill":"技能名","level":整数}]，level 为 -5～5，正为擅长、负为苦手；技能名只能用 payload.skill_catalog 里的。天赋是与生俱来的资质，会有一部分遗传给孩子；只写设定里明确的长处或短处，没有就给空阵列。',
       '- skills: 此人后天练成的技能，阵列 [{"skill":"技能名","level":1～10}]；只能用 payload.skill_catalog 里 body 为 any 或 sword 的（精方没有子宫，body 为 womb 的不能有）。只写设定里明确练过、熟练的，没有就给空阵列；精方之后不会自动成长，只能手动改。'] : []),
+    '- virginity: 此人插入别人的初次给了谁：写初次对象的名字；有过经验但不知道是谁写「不明」；设定写明或明显没有过性经验才写「童贞」；看不出来填 null（null 是没提到，不会当成童贞）。',
+    '- latestSexPartner: 最近一次性对象的名字，看不出来填 null。emotionalMates: 正在交往的对象名单；marriageMates: 配偶名单；没有就给空阵列，单方面的暗恋不算。',
     '- payload.father_snapshot 若有，是这人当年在子女或胎儿记录里留下的父方资料（种族、血脉、体型），可作体型参考，以角色卡与设定为准。',
     '- payload.source_child 若有，这个精方是由已有角色的孩子长大后注册的：种族、血脉、衍生与天赋由系统照孩子继承，不必再判断 talents（给空阵列即可）。' + CHILD_SOURCE_BACKGROUND_RULE,
     '- swordOffset: 剑（阳物）的个人偏移，−2～+2，步长 0.5，一般为 0。剑的大小 ＝ 体型 ＋ 偏移，体型已由 bodySize 决定，这里只写比同体型的人大或小多少：设定写明阳物特别粗大（小个子巨根）约 +1～+2，偏小约 −0.5～−1。设定没有着墨填 null。要与描述里性器的写法一致。',
@@ -2492,7 +2546,7 @@ export function buildSireExtractionSystemPrompt(settings, options = {}) {
     '[描述规则]',
     guide,
     ...(instruction ? ['[使用者补充]', sanitizePromptText(instruction)] : []),
-    `只输出 JSON：{"age":数字或null,"bodySize":数字或null,"swordOffset":数字或null,"spermQuality":数字或null,"semenVolume":数字或null,"sword":{"tip":"tapered","knot":true,"lock":true}或null,"isHere":true,"bodyFamiliarity":[],${options.withTalents ? '"talents":[],"skills":[],' : ''}"descriptions":{"字段名":"内容"}}`,
+    `只输出 JSON：{"age":数字或null,"bodySize":数字或null,"swordOffset":数字或null,"spermQuality":数字或null,"semenVolume":数字或null,"sword":{"tip":"tapered","knot":true,"lock":true}或null,"isHere":true,"virginity":"名字、不明、童贞或null","latestSexPartner":"名字或null","emotionalMates":[],"marriageMates":[],"bodyFamiliarity":[],${options.withTalents ? '"talents":[],"skills":[],' : ''}"descriptions":{"字段名":"内容"}}`,
   ].join('\n');
 }
 
@@ -2608,6 +2662,7 @@ export function buildRegistrySystemPrompt(settings, options = {}) {
     '【2. 情感与妊娠经验】',
     '参数说明：',
     '- virginity: 初次性对象名称，处女时为 null；不是处女但不知道初次对象是谁（角色卡只写有过经验、经验丰富、风尘出身…）时写「不明」，不要留 null（null 会被当成处女，画面上处女膜还在）',
+    ...(settings?.genitalDetail === true ? ['- analVirginity: 肛门的初次对象名称，没有过肛交时为 null；有过但不知道是谁写「不明」。与 virginity 各自独立；泄殖腔、肛门分娩的身体肛门就是产道，不要填。'] : []),
     '- latestSexPartner: 最新性对象，仅在最近一月经周期(ex: 人类28天)内仍有意义，否则可为 null',
     '- 若填写 latestSexPartner，最好同时填写 base.latestSexDays，表示距离最近一次性行为过去了几天',
     '- emotionalMates: 多人交往名单，无则 []',
@@ -2650,6 +2705,7 @@ export function buildRegistrySystemPrompt(settings, options = {}) {
     '- pregnant.extensionCount: 只在资料明确写角色已过预产期、正被某种手段（医疗、法术、契约等）延后生产时填，表示已经延产几次（≥1）；gestationalAgeDays 应至少 294（42 周），写得不足时系统会当作刚满 42 周。没有延产就省略。单纯过了预产期还没生是逾期，不要填。',
     '- base.uterineAtony: 子宫乏力级数，反复延产留下的后遗症；只在资料明确描写多次延产导致子宫松弛无力时填，省略时系统按延产次数推定（次数减 1）。',
     '- pregnant.fetusesCount: 这次怀孕的怀胎数',
+    '- 卵生的龟族、怪爬虫类、蜥蜴人、怪鱼类，性别由体外孵化时的冷热决定：资料没写明就让 gender 为 null，写明了才照填。',
     '- pregnant.fetuses: 每个胎儿包含 fathers、provider、race、gender、embryoType；也可填写 companionEggCount、weight、tendencyAngle、backSide、affinity',
     '- companionEggCount: 这一胎伴随的背景卵数量（伴生卵），它们不会发育，也不建立胎儿卡或孩子；不是 fetusesCount。一整群十枚卵、只有一名能长大时，就是一张胎儿卡加 9 枚伴生卵。不确定时省略，由系统依种族抽取。胎生与胎转卵生恒为 0。',
     '- 胎儿可带 tags 标注特殊来历，只接受这几个：identical（同卵）、superfetation（异期复孕）、nested（孕中孕）、rebirth（胎内回归）。代孕不必标——给了 provider 就会自动识别。写不出对应支撑栏位的标签会被撤销，宁可不标也不要留一个指向虚空的关系。',
@@ -2758,6 +2814,7 @@ export function buildRegistrySystemPrompt(settings, options = {}) {
     '    },',
     '    "experience": {',
     '      "virginity": "string|null",',
+    ...(settings?.genitalDetail === true ? ['      "analVirginity": "string|null",'] : []),
     '      "latestSexPartner": "string|null",',
     '      "emotionalMates": ["string"],',
     '      "marriageMates": ["string"],',
@@ -3143,6 +3200,8 @@ export function buildSymptomFlavorSystemPrompt({ maxChars = 40 } = {}) {
     '- 非人类：从这一族最有辨识度的特点写进症状：魔力、元素、灵力、特殊器官、鳞羽角尾、植物或矿物的身体、算力与投影、与自然或星辰的连结等。例：龙族孕吐写成「喉头发烫、吐出火星，看到肉就反胃」；精灵孕吐写成「体内魔力被往里牵，施法时指尖的光散掉，闻到甜味就反胃」；宝石人孕晚躯体症状可写成 title「晶面起雾」、desc「腹侧晶体表面蒙上细密白雾，受压处微微发颤」、icon「shell」。人类那层感受可以留着当底，但要让人一看就知道是这一族。',
     '- 人类：先看世界基准与她的设定里有没有魔力、信仰、灵力、改造或别的非日常的东西，有就照它写（例：会魔法的人类孕吐写成「一施法就反胃，咒文念到一半要停下来干呕」）；都没有就写成她这个人的样子，具体到习惯、口味、时间与小动作，不要写成教科书症状（例：嘴馋写成「半夜翻柜子找辣条，吃完又想喝冰的」）。',
     '孕期与产后症状另看 stage（当前阶段）与 stage_hint（这一阶段的体感重点），让表现贴合当下阶段：孕早／假孕偏向荷尔蒙敏感与害喜，孕晚／临产偏向大肚子压迫顶胃、压膀胱与吃重，逾期／延产偏向超期滞留的沉重紧绷，产后恢复偏向产后宫缩、泌乳与虚弱，不要拿错阶段的写法。',
+    'stage_hint 与 plain 是照人体写的，只取轻重与作用：race_intro 或 appearance 写明她没有的器官或构造（骨骼、骨盆、胃、膀胱、乳房等），换成她这一族相应的部位与感受（例：没有骨骼的写成身体撑不住形、往下淌；没有乳房的写成分泌养分的地方发胀）；没写明没有的照常可用。',
+    'embryo_types（若有）是这一胎实际的胚型，只用来决定体感（蛋是硬的、沉的，活胎时有起伏顶撞，不定型会聚散牵引）；她未必知道自己怀着什么，写身体的感受就好，不要直接点出「怀的是蛋」「胎儿」。',
     '孕期症状另看 fetus_races（这一胎的种族）与 fetus_race_intro：胎儿是别的种族时，写成那一族的胎在她身上造成的反应（例：人类怀了龙胎，孕吐写成「胃里发烫，打嗝带着硫磺味」；精灵怀了人类的胎，可以写成魔力被一个不会魔法的小东西吸走）。胎儿与她同族就照她这一族写。经前与产后症状只看她自己，不看胎儿。',
     'somatic_pool 的 icon 必须严格从 payload.somatic_band_need.icon_choices 里挑一个：pain(痛/抽紧)、pressure(坠重/压迫)、breath(气喘/换气)、dizzy(晕眩/失衡)、weak(虚软/疲乏)、fluid(水肿/盗汗/黏液/晕墨)、shell(鳞羽角尾/甲壳/晶裂/外装)、spore(花粉/孢子/根芽/结茧)、heat(发热/火星/过热)、cold(发寒/结霜/僵硬)、shock(雷电/静电/痉挛)、glow(发光/畏光/投影闪烁)、magic(魔力/灵气/神力紊乱)、curse(死气/怨念/契约反噬)、signal(算力卡顿/杂讯/蜂群共鸣)、sense(嗅听/信息素/感官过敏)、instinct(筑巢/囤物/躁动/变形不稳)。',
     `names 的每一句与 somatic_pool 的每一条 desc 不超过 ${maxChars} 字，title 为 2～6 字短名（不超过 12 字），不写数字、不加引号与标点以外的符号；names 不改 plain 原本的作用。`,

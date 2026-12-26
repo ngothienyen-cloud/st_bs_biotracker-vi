@@ -536,6 +536,10 @@
                     <label for="bs-bt-belly-closeup">Cận cảnh thân thể mang thai (tranh pixel góc nghiêng)</label>
                   </div>
                   <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-keep-original-colors" type="checkbox" />
+                    <label for="bs-bt-keep-original-colors" title="Bật lên thì dù đổi sang chủ đề nào (kể cả xanh lục giả lập, thủy mặc, phế thổ và bán màu), hình cận cảnh thân thể mang thai, mặt trước âm hộ và mặt cắt tử cung đều giữ màu da / màu thịt gốc của chủng tộc và màu tự định, chỉ có nền theo chủ đề.">Giữ nguyên màu cho hình cơ thể và nội thị</label>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
                     <input id="bs-bt-couvade-enabled" type="checkbox" />
                     <label for="bs-bt-couvade-enabled">Phản ứng bạn thai (Couvade)</label>
                     <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/settings-and-encyclopedia.md#công-tắc-chức-năng" target="_blank" rel="noopener noreferrer" title="Giải thích công tắc phản ứng bạn thai" aria-label="Giải thích công tắc phản ứng bạn thai">?</a>
@@ -549,6 +553,15 @@
                     <input id="bs-bt-pseudo-pregnancy-enabled" type="checkbox" />
                     <label for="bs-bt-pseudo-pregnancy-enabled" title="Sau khi tắt sẽ không còn tự nhiên kích phát hay cưỡng chế vào giả thai; giả thai hiện có vẫn hết hạn bình thường hoặc kết thúc thủ công.">Phản ứng giả thai</label>
                     <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/settings-and-encyclopedia.md#công-tắc-chức-năng" target="_blank" rel="noopener noreferrer" aria-label="Giải thích công tắc phản ứng giả thai">?</a>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-prolapse-enabled" type="checkbox" />
+                    <label for="bs-bt-prolapse-enabled" title="Tắt đi thì tình dục, sinh nở và cốt truyện đều không gây sa tử cung, hình ảnh và prompt cũng không nhắc tới. Mức độ đã có vẫn giữ, bật lại thì tính tiếp.">Sa tử cung</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/settings-and-encyclopedia.md#công-tắc-chức-năng" target="_blank" rel="noopener noreferrer" title="Giải thích công tắc sa tử cung" aria-label="Giải thích công tắc sa tử cung">?</a>
+                  </div>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-anal-prolapse-enabled" type="checkbox" />
+                    <label for="bs-bt-anal-prolapse-enabled" title="Tắt đi thì tình dục, sinh nở, táo bón và cốt truyện đều không gây sa hậu môn (trĩ) và nứt hậu môn, hình ảnh và prompt cũng không nhắc tới. Mức độ đã có vẫn giữ, bật lại thì tính tiếp.">Sa hậu môn (gồm trĩ và nứt hậu môn)</label>
                   </div>
                   <div class="bs-bt-setting-toggle-row">
                     <input id="bs-bt-skill-system-enabled" type="checkbox" />
@@ -1560,7 +1573,7 @@
                     </div>
                     <label class="bs-bt-preset-sync-drugs">
                       <input id="bs-bt-world-preset-with-drugs" type="checkbox" checked />
-                      <span>Đồng thời áp dụng dược đơn tương ứng</span>
+                      <span>Đồng thời áp dụng dược đơn và chuẩn tránh thai / ma dược tương ứng</span>
                     </label>
                     <div id="bs-bt-world-preset-hint" class="bs-bt-inline-status"></div>
                   </div>
@@ -1688,8 +1701,8 @@
                   </div>
                 </div>
                 <div data-calendar-when="gregorian custom">
-                  <label for="bs-bt-calendar-seasons" class="bs-bt-calendar-label">Mùa (mỗi dòng「Tên mùa Tháng Ngày」, tháng ghi số hoặc tên tháng; cố định hằng năm, số mùa và độ dài tự định; để trống = không chia mùa)</label>
-                  <textarea id="bs-bt-calendar-seasons" class="text_pole bs-bt-textarea" rows="4" placeholder="Xuân 3 1&#10;Hạ 6 1&#10;Thu 9 1&#10;Đông 12 1"></textarea>
+                  <label for="bs-bt-calendar-seasons" class="bs-bt-calendar-label">Mùa (mỗi dòng「Tên mùa Tháng Ngày Nóng/lạnh」, tháng ghi số hoặc tên tháng, nóng/lạnh ghi lạnh, vừa hoặc nóng; bỏ trống thì xuân hạ thu đông tự phán, mùa khác tính là vừa; cố định hằng năm, số mùa và độ dài tự định; để trống = không chia mùa)</label>
+                  <textarea id="bs-bt-calendar-seasons" class="text_pole bs-bt-textarea" rows="4" placeholder="Xuân 3 1 vừa&#10;Hạ 6 1 nóng&#10;Thu 9 1 vừa&#10;Đông 12 1 lạnh"></textarea>
                   <details class="bs-bt-calendar-breeding-box">
                     <summary id="bs-bt-calendar-breeding-summary">Mùa sinh sản</summary>
                     <div class="bs-bt-inline-status">Liệt kê các chủng tộc có kỳ nghỉ tình trong danh lục Prompt và nhân vật đã đăng ký. Nếu đặt ngày bắt đầu, hằng năm đến ngày đó sẽ vào mùa sinh sản, hết số vòng trong mùa sẽ nghỉ tình đến đúng ngày năm sau (đồng bộ cùng tộc); không đặt mốc sẽ chạy theo số ngày nghỉ tình của chủng tộc.</div>
@@ -1722,7 +1735,7 @@
             <div class="bs-bt-encyclopedia-page" data-encyclopedia-page="drugs" hidden>
               <div class="settings_section bs-bt-drug-editor">
                 <div class="bs-bt-status-title">Danh lục dược phẩm <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/settings-and-encyclopedia.md#danh-lục-dược-phẩm" target="_blank" rel="noopener noreferrer" title="Giải thích danh lục dược phẩm" aria-label="Giải thích danh lục dược phẩm">?</a></div>
-                <div class="bs-bt-inline-status">Thế giới này có những loại dược phẩm sinh sản (hoặc pháp thuật, bí phương) nào. Mô hình theo dõi chỉ được dùng thuốc có trong danh lục; nếu không đặt sẽ dùng 9 loại thông dụng, hiệu quả khác cần tự định nghĩa trong danh lục.</div>
+                <div class="bs-bt-inline-status">Thế giới này có những loại dược phẩm sinh sản (hoặc pháp thuật, bí phương) nào. Mô hình theo dõi chỉ được dùng thuốc có trong danh lục; nếu không đặt sẽ dùng 9 loại thông dụng, hiệu quả khác cần tự định nghĩa trong danh lục. Danh lục không có thuốc tránh thai hay thuốc tránh thai khẩn cấp thì thế giới này không có.<br />Cường độ là hiệu quả lớn bao nhiêu khi có tác dụng; độ tin cậy là uống vào có tác dụng hay không, tùy thể chất, trong cùng một lần mang thai hoặc cùng một chu kỳ thì kết quả cố định.</div>
                 <details class="bs-bt-drawer" open>
                   <summary>Preset dược đơn theo thế giới quan</summary>
                   <div class="bs-bt-drawer__body">

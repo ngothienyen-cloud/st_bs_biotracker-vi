@@ -14,7 +14,7 @@ const GRADES = Object.freeze(['slight_increase', 'significant_increase', 'severe
 export const REPRO_EFFECT_TOOL_TEXT = Object.freeze({
   phase: 'phase 切换月经相关阶段（stage 只接受卵泡期、排卵期、黄体期、月经期、乏情期、产后恢复；外力催经、封印进乏情，或正文写她来月经了而状态不符时对齐；已有胎儿或受精进行中、真妊娠、回归期、产兆前驱、产程时会被拒绝）',
   emergency: 'emergency 事后避孕（仅着床前、处理服药前已有的接触；越晚越差、着床后无效；服药不等于成功，结果由系统结算，下一次叙事才提示）',
-  pill: 'pill 避孕药（女方抑制排卵；男方每次射精照可靠度让精液失去活性；照世界基准的可靠度）',
+  pill: 'pill 避孕药（女方抑制排卵；男方每次射精照可靠度让精液失去活性；可靠度照名录，不看强度）',
   regulate: 'regulate 调经（这一轮起周期规律）',
   ovulation: 'ovulation 促排卵（下一次排卵多排卵，strong 在卵泡期时直接催到排卵期）',
   fertility: 'fertility 助孕（女方受孕难度降低、这一轮卵子品质提高：更容易受精、着床更稳、胎儿起点更好，只在着床前有意义，保胎不是这个工具，走 bsFetalEvent；男方是强精：当下精子品质提高、剑暂时变大）',
@@ -36,7 +36,7 @@ export function describeReproductiveInterventionTool(allowed = Object.keys(REPRO
   return '生殖干预：剧情里吃了药、用了法术或外力改变生殖状态，或照正文对齐月经阶段时调用。只有世界观里存在、剧情确实使用了才调用，不得引入世界观没有的药或手段。'
     + '药不分男女：female 填谁吃的药，可以是已注册的卵方，也可以是精方档案的名字；避孕、助孕、催情对男方也有作用，其他效果只作用在女方，扶她两侧都套。'
     + 'stop=true 是停药：剧情写到她停了某种药，drug 填药名（或 effect 填效果）就提早结束那一笔；不算药，随时可用。'
-    + 'payload.drug_catalog 有列药时，drug 只能填名录里的药名，效果照名录（不必再给 effect）；直接切换阶段或事后避孕不受名录限制。其他效果只在名录为空时直接给 effect。'
+    + 'payload.drug_catalog 有列药时，drug 只能填名录里的药名，效果照名录（不必再给 effect）；直接切换阶段不受名录限制。其他效果只在名录为空时直接给 effect。药对她有没有效看体质，由系统结算：回传写没有作用时，照她觉得没什么起色写，不要重复调用。'
     + `\neffect：${keys.map((key) => REPRO_EFFECT_TOOL_TEXT[key]).join('；')}。`
     + (keys.includes('phase') && pseudoEnabled ? '剧情明确导致强制假孕时用 effect=phase、stage=假孕期，days 填 1～84 整天（默认 84，不填 hours），重复调用会重新计时。仅怀疑怀孕或伴孕不调用。' : '')
     + (keys.includes('phase') ? '结束已有假孕用 effect=phase、stage=月经期。' : '')
@@ -247,9 +247,9 @@ export const TOOL_DEFINITIONS = Object.freeze([
   {
     name: 'bsRecordExperience',
     description: '记录单一角色的认知或更新长期关系/孩子。各 action 参数互斥，纪录跨周期长期保留。系统结果不等于角色知情；尚未结算的操作不得预写亲历结果，下一轮依实际结果与剧情补记。'
-      + '\ncognition：需 method、content，记角色感知、猜测、被告知或检查解读，也记她对生殖、性与母职的心境转变（附 psychology），允许错误与矛盾，不执行检查、不改真实胎父/胎数/孕程。content 一两句说清楚，约 100 字内，先写结论。她对怀孕、孕龄、胎数、胎儿、预产期、周期或避孕的看法变了，同一条附 belief。检查本身用 bsReproductiveExam，她听见并相信了结果才另记；养胎的整体态度用 bsReproductiveCare target=policy。'
+      + '\ncognition：需 method、content，记角色感知、猜测、被告知或检查解读，也记她对生殖、性与母职的心境转变（附 psychology），允许错误与矛盾，不执行检查、不改真实胎父/胎数/孕程。content 一两句说清楚，约 100 字内，先写结论。她对怀孕、孕龄、胎数、胎儿、预产期、周期或避孕的看法变了，同一条附 belief。别人做的检查本身用 bsReproductiveExam，她听见并相信了结果才另记；养胎的整体态度用 bsReproductiveCare target=policy。'
       + '她得知、怀疑或误会另一个人怀孕：female 写形成看法的那个人（纯精方也可以），subject 写被认为怀孕的那位，两人不必是伴侣；belief 只给 pregnancyBelief、gestationDays、fetusCount、dueDate、pregnancyHealth、fetuses，不给 psychology；不改 subject 自己的认知，也不会传给别人。'
-      + '\ndate/breakup/marry/divorce：需 partner，一次一人，不连带修改其他关系。'
+      + '\ndate/breakup/marry/divorce：需 partner，一次一人，不连带修改其他关系。female 也可以是已注册的精方（纯精方只收这四项）；双方都有档案时会一起改，同一件事记一次即可；只写双方确实成立或结束的关系，单方面的暗恋不算。'
       + '\nchild：只改名，需已存在的 childIndex（从0起）及 name。'
       + '\nclaim：记胎父认定，fetusIndex（胎儿，从0起，按本轮开始时的可见顺序，勿自行重排）或 childIndex（已出生的孩子）二择一，content 必填，用一句白描写角色认定孩子是谁的、为什么；若告诉了谁、对方相信、怀疑、否认还是认领，也写进这句，不必一定有告知对象。selectedFather 为她自己心里认定的父亲，可以是未注册人物，null 取消，省略保留；认定可以与真相不符。对外说法与心里认定不同时（谎称、隐瞒），selectedFather 仍记心里的认定，对外怎么说写进 content，例如「她心里认定是乙的，却对甲谎称是甲的」；心里认定改变（独自想通、起疑、改认）也用 claim 记，不改用 cognition。不改遗传父方，也不代表任何人知道真相；之后再变就再记一笔，不改旧纪录。'
       + '\ncompanion 记伴侣与怀孕（含假孕）的她：female=怀孕的人，partner=已注册的伴侣（不分卵方精方），content 写剧情依据，bond 只给剧情明写的那几项；payload.pregnancy_companions 没列的就是没写过；真孕还是假孕、几胎、怀多久这些具体看法改用 cognition 的 subject 记，不用再写 knows。她自己知情、伴侣是孩子的父亲、两人同场，都不等于伴侣知情，没明写就不要记。',
@@ -259,7 +259,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
         female: { type: 'string', minLength: 1 },
         action: { type: 'string', enum: ['cognition', 'date', 'breakup', 'marry', 'divorce', 'child', 'claim', 'companion'] },
         time: { type: 'string', minLength: 1 },
-        method: { type: 'string', enum: ['perception', 'guess', 'informed', 'test', 'prenatal', 'experience'], description: 'perception 亲历或身体自觉；guess 猜测或自行推算；informed 被他人告知；test 借助检测手段（验孕棒、药草、占卜、魔法等，只用世界观里已有的手段）；prenatal 由专业者诊察（医师、产婆、祭司、治疗师等）；experience 让她心境改变的经历，不限于怀孕（性爱里的主导或被迫、看到别人的孩子、爱人的话、失去孩子的阴影），心理变化多半记在这里。不得引入世界观没有的器具。' },
+        method: { type: 'string', enum: ['perception', 'guess', 'informed', 'test', 'prenatal', 'experience'], description: 'perception 亲历或身体自觉；guess 猜测或自行推算；informed 被他人告知；test 自己检测（验孕棒、药草、占卜、魔法等，只用世界观里已有的手段）；prenatal 由专业者诊察（医师、产婆、祭司、治疗师等）；experience 让她心境改变的经历，不限于怀孕（性爱里的主导或被迫、看到别人的孩子、爱人的话、失去孩子的阴影），心理变化多半记在这里。不得引入世界观没有的器具。' },
         content: { type: 'string', minLength: 1 }, partner: { type: 'string', minLength: 1 },
         childIndex: { type: 'integer', minimum: 0 }, fetusIndex: { type: 'integer', minimum: 0 }, name: { type: 'string', minLength: 1 },
         selectedFather: { type: ['string', 'null'], minLength: 1 },
@@ -316,7 +316,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
   },
   {
     name: 'bsReproductiveExam',
-    description: '剧情里做了生殖或产前检查（验孕、把脉、触诊、超声、占卜、法术探查……，只用世界观里有的手段）时记一次，没怀孕、假孕也能用；只留最近一次。四项都要写成文字：checkup 写怎么检查、当场说了什么诊断，可以误诊、含糊或骗人；truth 照系统状态写实际情况给旁白对照（看不出的写看不出），不代表检查的人、她或任何人知道。检查不会改变身体，也不会改变她的想法：她听见、相信、怀疑结果，另用 bsRecordExperience cognition；检查时顺手做的治疗另用 bsFetalEvent、bsReproductiveCare 或 bsReproductiveIntervention。',
+    description: '剧情里由别人替她做了生殖或产前检查（把脉、触诊、超声、占卜、法术探查……，只用世界观里有的手段）时记一次，没怀孕、假孕也能用；只留最近一次。她自己验孕（验孕棒、试纸之类）不记这里，用 bsRecordExperience cognition 的 method=test。四项都要写成文字：checkup 写怎么检查、当场说了什么诊断，可以误诊、含糊或骗人；truth 照系统状态写实际情况给旁白对照（看不出的写看不出），不代表检查的人、她或任何人知道。检查不会改变身体，也不会改变她的想法：她听见、相信、怀疑结果，另用 bsRecordExperience cognition；检查时顺手做的治疗另用 bsFetalEvent、bsReproductiveCare 或 bsReproductiveIntervention。',
     input_schema: {
       type: 'object',
       properties: {
@@ -394,13 +394,13 @@ export const TOOL_DEFINITIONS = Object.freeze([
   },
   {
     name: 'bsAddSperm',
-    description: '记录生殖道或肛门内的插入、精液沉积与拔出；口交、体外射精、手淫或单纯体表接触一律不要调用。肛交照样用本工具，insert 时给 channel=anal：射进直肠不会受孕，只有约 1% 从体外流进产道（套子照挡），肛内残精约 3 小时减半、排便时一起排出；肛交的剑太大不算宫脱，也不算破处。戴套生殖道行为仍用本工具，hasCondom 决定本次 deposit 是否阻隔；省略沿用本次 insert 的设置，旧调用默认未戴套。'
+    description: '记录生殖道或肛门内的插入、精液沉积与拔出；口交、体外射精、手淫或单纯体表接触一律不要调用。肛交照样用本工具，insert 时给 channel=anal：射进直肠不会受孕，只有约 1% 从体外流进产道（套子照挡），肛内残精约 3 小时减半、排便时一起排出；肛交的剑太大算脱肛、不算宫脱，也不算破处。戴套生殖道行为仍用本工具，hasCondom 决定本次 deposit 是否阻隔；省略沿用本次 insert 的设置，旧调用默认未戴套。'
       + 'action=insert／withdraw 时 amount=0；只有 insert 后才能以 action=deposit 沉积正数精液，沉积后若要再次射精须重新 insert。同一格不同来源 insert 会直接交棒；但精方的剑射精后锁住时那一格别人插不进来，要先 withdraw（锁只锁他插着的那一格：产道被锁，肛门照样能插）。一个精方同时插好几个人（双剑两处、触手怪不限）各自调用，每次一位 female。'
       + 'amount 以人类精方 10-30 为准，按精方体型每级翻倍（体型 5 约 20-60、6 约 40-120、7 约 80-240、3 约 5-15、2 约 2.5-7.5），精方以变化态进行时按变化态的体型；残留每天自动衰减，人类女方每天 10、同样按女方体型每级翻倍，所以同体型的一次射精约 1-3 天内自然消失；剧情写得特别多或特别少时可以偏离；精方的 sword 写着「精量多／很多…」时照平常给，系统会自动乘上那个倍率，不要自己再加。给过大的值会让正文连续多日描写残留。排出既有精液用 bsDrainSperm。'
       + '百合妊娠（1.6.5）：两位卵方磨蹭、交换爱液平常不调用；其中一位吃了融卵药（bsReproductiveIntervention 记过）时，male 填她的名字照常 insert → deposit → withdraw：没有剑是贴合，不看体型、不算破处；deposit 射出的是带着她一颗卵的卵液，量由系统照她的体型与药效算，amount 随便给个正数、不影响；她排卵后有几颗卵就能射几次，没卵就被拒绝。她子宫里别人的精液不会跟着射出去，剧情写到也流过去另用 bsDrainSperm mode=transfer。扶她吃了融卵药照常插入射精，同一次会多带出一份卵液。'
       + 'race 使用 [derivedType-装饰子项]race-装饰子项 格式，混血种族以 X 分隔；父系 derivedType 直接从这个字符串解析。'
       + 'male 是已注册精方或同名卵方（扶她）时，种族、血脉、衍生类型、体型与精子品质一律以档案为准，race 照填档案种族、maleBodySize 省略。'
-      + 'insert 会按双方体型结算体型契合（只影响叙述，不限制交合与受孕）。'
+      + 'insert 会按双方体型结算体型契合（不限制交合与受孕）；剑明显比鞘大时会加重宫脱，抽送越久、越激烈（minutes、vigor）越重。'
       + '产兆前驱与产程中插入产道会顶到最前面的胎儿：前驱时把领头胎儿往上顶、延后前驱；第二产程把产道里的先露胎往回顶、产程进度倒退，着冠时倒退更多且可能顶破胎膜；第一产程只会痛。被顶的胎儿亲和下降。产兆前驱中射精则会缩短前驱。结果写在回传讯息里，供下一次回复承接，不要求重写当轮正文。',
     input_schema: {
       type: 'object',
@@ -410,9 +410,11 @@ export const TOOL_DEFINITIONS = Object.freeze([
         race: { type: 'string' },
         bloodline: { type: 'object', additionalProperties: { type: 'number' }, description: '已知血脉比例，键为race中的成分，值为0到1；不明时省略，不猜比例。race也可写精灵25%x人类75%。' },
         action: { type: 'string', enum: ['insert', 'deposit', 'withdraw'] },
-        forced: { type: 'boolean', description: 'withdraw 专用：精方的剑射精后锁住了（penetrationLocked），还没消退就硬拔时给 true，会拉伤（产道加重宫脱、肛门拉伤）；消退后正常拔出省略。' },
+        forced: { type: 'boolean', description: 'withdraw 专用：精方的剑射精后锁住了（penetrationLocked），还没消退就硬拔时给 true，会拉伤（产道加重宫脱、肛门脱肛与撕裂）；消退后正常拔出省略。' },
         channel: { type: 'string', enum: ['vaginal', 'anal', 'both'], description: '插入哪里：vaginal 产道（省略即是）、anal 肛门、both 双剑一根插产道一根插肛门（只给双剑的精方，精液各一半）。肛门是独立的一格：产道与肛门可以同时是两个人（3P），各自 insert／deposit／withdraw，肛门那边都给 channel=anal。泄殖腔（只有一个外口）与孕夫（肛门分娩，肛门就是产道）给 anal 也照产道算，只有一格。' },
         hasCondom: { type: 'boolean', description: '本次是否使用屏障式避孕（套子，或世界观中的等效手段，如羊肠套、魔法屏障）；只有剧情确实使用时才为 true，不得引入世界观没有的器具。insert 设置、deposit 可显式更新、省略沿用，withdraw 不结算。' },
+        vigor: { type: 'string', enum: ['gentle', 'normal', 'rough'], description: '抽送的激烈程度：gentle 温和、normal 一般（省略即是）、rough 粗暴猛烈。insert 时给；中途变了就在 deposit／withdraw 给新的。剑明显比鞘大时，做得越久、越激烈越容易宫脱；肛门则是脱肛。' },
+        minutes: { type: 'number', minimum: 0, description: '只给 deposit／withdraw：从这次 insert 到现在实际抽送的总分钟数，照剧情估（停下来插着不动不算）。正文写到做了多久就一定要给；本轮的 bsPassedTime 排在 insert 之前或拔出之后时，不给就整段漏算。插着时用 bsPassedTime 推进过的由系统扣掉，多给不会重复算。' },
         amount: { type: 'number', description: 'insert／withdraw 必须为 0；deposit 必须为正数。' },
         maleBodySize: { type: 'number', description: '精方常态（人态）的个体体型，1–7 级（人类 4，可带小数，约 120 cm＝2.5、150 cm＝3.5、170 cm＝4、190 cm＝4.5、220 cm＝5、250 cm＝5.5、4 m＝6、6 m 以上＝7）。insert 时给出。精方是已注册角色时省略；种族为依个体（名单见追踪提示的 [体型参数] 段）或未收录的自订种族时必须按剧情填写，例如一人高的大蟑螂填 4；其余种族只在剧情写明对方比同族明显高大或矮小时填写。' },
         femaleAltForm: { type: 'boolean', description: '本次卵方以变化态进行（龙的真身、妖精以魔法变成人类大小、人鱼化出人腿等）；只有该种族有变化态、剧情确实变身时才为 true。insert 设置，deposit 沿用：射精当下的子宫容量按变化态体型算，变回常态后装不下的会在下次时间推进时流出。' },
@@ -616,7 +618,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
       + '\ndescend：往下推送一格；产兆前驱推送领头胎儿会缩短前驱，归零即进入第一产程；正式产程中不能用。'
       + '\nrupture：破水（每一胎有各自的羊膜，同卵共囊一起破）。只有产兆前驱且宫压已达上限的 66%，或第一／第二产程时才会生效；产兆前驱破水直接进入第一产程。剧情写到羊水流出、破水时必须调用，系统未确认前不要描写破水。孕中孕内胎的胎膜破了代表它被宿主在宫内生出来，不算母亲破水。'
       + '\nextract：第二产程把正在下降或娩出的先露单位助产拉出（普通胎囊未破会先破，同壳整颗娩出，保留现有卵膜与蛋壳），肩难产时也可以用。只娩出这个单位，一次结束全部用 bsChildbirth。剧情已写出这一胎自己生下来、系统却还在下降或娩出中时，也用 extract 同步，记为自然产；不要改用 bsChildbirth（那会记成手术产）。'
-      + '\npush／rest：产妇自己用力推或停下来喘口气，第一、第二产程与第三产程娩出胎盘时有效，不必给 fetusIndex，不能由胎儿代劳。一直维持到下次切换，要排在这段时间的 bsPassedTime 之前；胎体下降开始时预设推，其余阶段预设休。推会累积用力疲劳（胎越大越快，越累越推不动），休息才消退，换阶段不归零。第二产程休息几乎不前进；第三产程用力让胎盘快一倍娩出，不用力也会照常娩出；第一产程与间歇期用力只白费力气，剧情写到她提早用力时才给。系统不替她扣活力，照剧情用 bsUpdateCharacterStatus 扣 vitality。'
+      + '\npush／rest：产妇自己用力推或停下来喘口气，第一、第二产程与第三产程娩出胎盘时有效，不必给 fetusIndex，不能由胎儿代劳。胎体下降与娩出不给时由系统自动轮替：累了就歇、缓过来再推，卡住时先歇着。所以这时平常的分娩描写一律不给 push：「配合宫缩用力」「抓着床沿使劲」「顺着节奏往下推」都算平常；只有剧情明确写到她不肯歇、硬撑着一直推才给 push，刻意停下不推才给 rest，给了就一直维持到下一胎开始下降或进入间歇期、第三产程，要排在这段时间的 bsPassedTime 之前。其余阶段预设休。推会累积用力疲劳（胎越大越快，越累越推不动），休息才消退，换阶段不归零。第二产程休息几乎不前进；第三产程用力让胎盘快一倍娩出，不用力也会照常娩出；第一产程与间歇期用力只白费力气，剧情写到她提早用力时才给。系统不替她扣活力，照剧情用 bsUpdateCharacterStatus 扣 vitality。'
       + '\nsibling：腹中两胎互动，只在剧情明确写到时用。fetusIndex 动手，otherFetusIndex 被动（省略时从挨着它的胎里随机取；两个都省略时随机一对）；两胎要直接挨着（同一排相邻，或前后排同一格），否则被拒绝；只限角色已知、已着床的胎儿，孕中孕的内胎只能和自己的宿主互动（不改胎位）。'
       + 'interaction=kick 踢一下（对方小幅偏转）、shove 推挤（可能换位，同一胎囊的始终连在一起）、cuddle 依偎（位置不变）。共用胎盘时踢、推挤得手的多分到一点供养，依偎拉回平均；各自一块时，推挤会压住对方胎盘一两天（推回去或依偎也会松开）；产兆前驱以后不再抢。不改亲和与健康，不消耗母体活力；每个故事小时最多成功一次。'
       + '\nknock：胎儿顶、敲自己的供养器官多讨养分，只在剧情明确写到某一胎一下下往同一处顶时用，给 fetusIndex。胎盘：健康稍增，母亲下腹发紧、又饿又渴（抵免饮食的衍生种族改成 flux 涌上来）、有胎动痛；卵胎生的卵黄：健康稍增、卵黄吃得快，母亲不会因此饿；卵生系未结壳时敲卵黄，结壳后先试壳，成熟后可能催产；共生核依距离和完整度召唤、协助凝聚或共鸣取养；卵黄先吃完、还没破壳的卵胎生改敲卵膜（只磨薄、不补，磨穿整颗一起孵出）；已在宫内孵出的幼体改敲宫壁：缺奶时母亲多分泌一点子宫乳（跟着又饿又渴），孕周够大时顺带推高宫压催产，只有最前排或最后排够得到。器官每次磨损一点，磨损过度就不再敲；同一胎几个小时内只能一次；胎盘太远够不到；孕早期（头三个月）、产兆前驱以后不能用。系统也会在镜头外自己敲，不必补记。只写母亲的体感，不写胎儿在想什么。'
@@ -676,10 +678,11 @@ export const TOOL_DEFINITIONS = Object.freeze([
     description: '剧情明确写到用法术、手术、药剂、器具或外力，直接对生殖器官或羊水做一次处置时用，一次一项。胎儿健康、外伤、过劳、安胎休养用 bsFetalEvent；持续的药效用 bsReproductiveIntervention；人工破膜用 bsAssistFetalPosition。'
       + 'policy 是护理方针，不是一次处置：她怀孕（含假孕）期间镜头外整体怎么养胎，剧情看得出态度才设，变了再设，没变不重复；abusive 刻意伤害胎儿或自己（勒腹、绝食、酗酒、故意过劳想打掉）、neglect 不在乎、排斥或顾不上、normal 照常过日子、attentive 用心、devoted 悉心安胎（卧床静养、专人照料）、reset 拿掉方针改照她的认知推；与她知不知道怀孕无关，也不改她的认知。'
       + 'target 与 operation——prolapse 宫脱：strain_slight／strain_significant／strain_severe 剧情让子宫往下脱（提重物、魔物拖拽、诅咒），reduce 把脱出外口（III 度以上）的推回去，support 托住（托环、束带、魔法，可给 hours，省略 14 天），repair 手术或治愈魔法修复、之后要休养；第二产程高宫压下用力、阴道分娩、剑比鞘大造成的由系统算，单纯宫压高不会脱。'
+      + 'analProlapse 脱肛（含痔疮）与肛裂：操作同上，strain 剧情让肛门往外脱，reduce 把 III 度的推回去，support 护理托住（坐浴、药膏、垫托、魔法），repair 手术或治愈魔法，连肛裂一起好；便秘、分娩、剑太大的肛交造成的由系统算，平常排便用 bsAdjustMetabolism。'
       + 'fluid 羊水：increase／decrease，只记新发生、系统没结算过的直接增减（轻 10%、中 25%、重 50% 正常量），之后自然回到原本趋势；产检读值、持续状态、破水、漏液都不记。'
       + 'placenta 胎盘、core 共生核、shell 蛋壳：damage 直接受损、repair 修复（完整度轻 3、中 8、重 15 点）；胎盘机能归零仍可修；蛋壳只在妊娠期间、已成形时有效，修壳不补卵黄、内膜与成熟度。'
       + 'amnion 羊膜：只有 repair（未破时轻 5、中 10、重 15 点），已破的不能修。cervix 宫颈封闭度：只有 repair（轻 5、中 10、重 15 点），临产期最多修到 60、逾期 40，产兆前驱与产程中无效。'
-      + '除 policy 与 prolapse 外都要给 degree。fetusIndex 按可见的 fetuses 从 0 起算，共用的胎盘、核、蛋、羊膜囊只算一次；全体受影响才省略；policy、cervix 与 prolapse 不给。'
+      + '除 policy、prolapse 与 analProlapse 外都要给 degree。fetusIndex 按可见的 fetuses 从 0 起算，共用的胎盘、核、蛋、羊膜囊只算一次；全体受影响才省略；policy、cervix、prolapse 与 analProlapse 不给。'
       + '同一个器官每个故事日每个方向只结算一次，先受损、当天再治疗可以。同一件事已用 bsFetalEvent 的 trauma、overexertion 记过的，系统已连带扣了器官，不要再记损伤；没有明写伤到器官时也不要自己推定。'
       + 'content 一句白描；time 为故事日期。',
     input_schema: {
@@ -691,12 +694,37 @@ export const TOOL_DEFINITIONS = Object.freeze([
         operation: { type: 'string', enum: [...CARE_OPERATION_KEYS] },
         degree: { type: 'string', enum: [...CARE_DEGREES] },
         fetusIndex: { type: 'integer', minimum: 0 },
-        hours: { type: 'number', exclusiveMinimum: 0, description: '只给 prolapse 的 support：托住多久（小时）。' },
+        hours: { type: 'number', exclusiveMinimum: 0, description: '只给 prolapse、analProlapse 的 support：托住多久（小时）。' },
         independentCause: { type: 'boolean', description: '只给 fluid：剧情另有破水、自然外漏以外的独立干预直接改变羊水时才给 true。已破囊的减量、本批刚破囊的增减没有它不结算；不得为重试补填。' },
         content: { type: 'string', minLength: 1 },
         pin: { type: 'boolean' },
       },
       required: ['female', 'time', 'target', 'operation', 'content'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'bsIncubateEgg',
+    description: '剧情明确写到待孵蛋换了孵法、换了人、换了冷热或受了伤，或破膜后决定保育、放弃时才用；孵化进度由 bsPassedTime 自动累积，照原样孵着不用调用，也不能用它催破壳、定性别或判死活。'
+      + 'site：environment 放在环境里（产后预设，不需要有人孵）；brood 抱孵，由人贴身抱着或趴着孵；pouch 袋孵，放进育儿袋，快 1.5 倍，孵化者要有育儿袋。'
+      + 'holder 只给 brood、pouch：谁在孵，可以是别的已登记角色或精方，省略就是产下它的母体。交给别人、取回、转手都是同一个写法，已孵的进度照算。'
+      + 'heat 是蛋周围的冷热（cool 冰窖雪地、mild 适中、hot 沙滩温泉火山沙），持续到下次改变；省略就跟季节走。只改冷热时可以不给 site。'
+      + 'damage 记蛋产下后新受的伤（摔落、撞击、被压、被啄咬）：slight 裂痕、significant 明显裂开、severe 碎了一大片、broken 连内膜都破了；一件事记一次，还在腹中的蛋不用这个。'
+      + 'rescue、decline 只用在 hatchingEggList 里有 rescue 栏的蛋（内膜已破、还不能离壳）：剧情写到有人抢救照料就给 rescue=true，明确放弃才给 decline=true，没写就不要调用，蛋会停着等；memberIds 照 rescue 栏的 memberId，省略就是壳里全部。重复保育不会增加额度。'
+      + 'eggIds 照 hatchingEggList 的 id，一次可以给多颗；有一颗不成立就整批不改。',
+    input_schema: {
+      type: 'object',
+      properties: {
+        eggIds: { type: 'array', items: { type: 'string' }, minItems: 1 },
+        site: { type: 'string', enum: ['environment', 'brood', 'pouch'] },
+        holder: { type: 'string' },
+        heat: { type: 'string', enum: ['cool', 'mild', 'hot'] },
+        damage: { type: 'string', enum: ['slight', 'significant', 'severe', 'broken'] },
+        rescue: { type: 'boolean' },
+        decline: { type: 'boolean' },
+        memberIds: { type: 'array', items: { type: 'integer' } },
+      },
+      required: ['eggIds'],
       additionalProperties: false,
     },
   },

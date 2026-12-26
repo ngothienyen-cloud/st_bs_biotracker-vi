@@ -1,9 +1,10 @@
 // 宫脱（1.6.0）。base.prolapse 是 0–4 的小数：整数部分是分级，小数是往下一级的进度。
-// 来源：第二产程在高宫压（≥ 66%）下用力、阴道娩出、剑比鞘大的插入、剧情（bsRecordExperience prolapse）。单纯宫压高不会脱。
+// 来源：第二产程在高宫压（≥ 66%）下实际用力（歇着不算，胎位越歪越伤）、阴道娩出、剑比鞘大的插入与抽送（照时长与激烈程度）、剧情（bsRecordExperience prolapse）。单纯宫压高不会脱。
 // 回复：分级 III 以下每天自然回一点（臀部增长倾向越高越快、种族恢复系数越大越慢）；
 // III 以上要先推回（reduce），托住（support）期间来源减半、回复加倍、III 以上也能慢慢回；修复（repair）归零但要休养。
 // 孕中期起子宫大到卡在骨盆上方，分级最多显示 II，累积照算，生完才掉出来。
 
+import { getCharacterOutletLayout } from './race_config.js';
 import { isFirstTrimesterStage } from './stage_config.js';
 
 export const PROLAPSE_MAX = 4;
@@ -20,6 +21,10 @@ const BIG_FETUS_STRAIN = 0.3;
 /** 剑锁住（1.6.0）还没消退就硬拔，往外拖一把，比照极不相称的剑 */
 export const FORCED_UNLOCK_STRAIN = 0.3;
 const SWORD_STRAIN = Object.freeze([[4, 0.6], [2.5, 0.3], [1.5, 0.1]]); // 剑比鞘大多少级 → 加多少：明显不合 0.1、极不相称 0.3、体型悬殊 0.6
+const THRUST_STRAIN = Object.freeze([[4, 0.3], [2.5, 0.15], [1.5, 0.1]]); // 同样的级差，抽送每小时加多少：2.5 级起是插入那一下的一半
+/** 激烈程度（bsAddSperm 的 vigor）→ 抽送加重的倍率 */
+export const THRUST_VIGOR = Object.freeze({ gentle: 0.5, normal: 1, rough: 2 });
+const THRUST_MAX_MINUTES = 180; // 一次插入最多算这么久，忘了拔出也不会一直加
 const DAILY_RECOVERY = 0.15;
 const REDUCE_TO = 2.5;
 const SUPPORT_DEFAULT_HOURS = 14 * 24;
@@ -33,9 +38,21 @@ const clamp = (value, min, max, fallback = min) => {
   const number = Number(value);
   return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : fallback;
 };
-const round = (value) => Math.round(value * 1000) / 1000;
+// 只清掉浮点尾数；舍入太粗的话，逐小时、逐几分钟推进会和一次推进差出一截
+const round = (value) => Math.round(value * 1e6) / 1e6;
+
+// 系统页的开关（1.8.0），state.js 的 getSettings 每次照设定同步。关着时一律当作没有宫脱：
+// 不加重、不回复、没有画面与影响；存着的数值与期限原样留着，重新打开从关掉时的程度接着算
+let prolapseEnabled = true;
+export function setProlapseEnabled(enabled) {
+  prolapseEnabled = enabled !== false;
+}
+export function isProlapseEnabled() {
+  return prolapseEnabled;
+}
 
 export function getProlapseValue(profile) {
+  if (!prolapseEnabled) return 0;
   return clamp(profile?.base?.prolapse, 0, PROLAPSE_MAX, 0);
 }
 
@@ -74,7 +91,7 @@ export function getProlapseSusceptibility(profile, now = 0) {
 export function addProlapse(profile, raw, { now = 0, scaled = true } = {}) {
   const before = getProlapseValue(profile);
   const amount = Math.max(0, Number(raw) || 0) * (scaled ? getProlapseSusceptibility(profile, now) : 1);
-  if (!profile?.base || profile?.immune?.prolapse || amount <= 0) return { added: 0, before, after: before, crossed: null };
+  if (!prolapseEnabled || !profile?.base || profile?.immune?.prolapse || amount <= 0) return { added: 0, before, after: before, crossed: null };
   const after = Math.min(PROLAPSE_MAX, before + amount);
   profile.base.prolapse = round(after);
   const crossed = Math.floor(after) > Math.floor(before) ? Math.floor(after) : null;
@@ -87,21 +104,29 @@ export function getProlapseHipFactor(profile) {
 }
 
 /**
- * 每次时间推进：第二产程在高宫压下用力会加重；没在用力的时间自然回复。
- * input：{ hours, now, pressureRatio, pushing, pushFatigue, recoveryCoefficient }
+ * 第二产程用力一段时间加重多少（未乘易脱系数）：0.05 × 宫压比例 ×（1 ＋ 疲劳／100）每小时，宫压未达门槛不算。
+ * fatigueHours 是疲劳对时间的积分（疲劳一直是 100、推 2 小时就是 200）。
+ */
+export function getPushProlapseStrain({ hours = 0, fatigueHours = 0, pressureRatio = 0 } = {}) {
+  const ratio = clamp(pressureRatio, 0, 1, 0);
+  if (ratio < PUSH_PRESSURE_THRESHOLD) return 0;
+  return PUSH_STRAIN_PER_HOUR * ratio * (Math.max(0, hours) + Math.max(0, fatigueHours) / 100);
+}
+
+/**
+ * 每次时间推进：先加上这段时间用力造成的加重，再算没在用力的时间自然回复多少。
+ * input：{ hours, now, strain, recoveryCoefficient }；hours 只含没在用力的时间，strain 是 getPushProlapseStrain 的合计，
+ * 已照用力当下的易脱系数乘过（一次推进可能已经生完、进了产后恢复，不能拿终点的系数去乘）。
  */
 export function applyProlapseTick(profile, input = {}) {
   const hours = Math.max(0, Number(input.hours) || 0);
-  if (!profile?.base || hours <= 0) return { crossed: null, recovered: 0 };
+  if (!prolapseEnabled || !profile?.base) return { crossed: null, recovered: 0 };
   const now = Math.max(0, Number(input.now) || 0);
-  const ratio = clamp(input.pressureRatio, 0, 1, 0);
-  const straining = Boolean(input.pushing) && ratio >= PUSH_PRESSURE_THRESHOLD;
-  const raw = straining ? PUSH_STRAIN_PER_HOUR * ratio * (1 + clamp(input.pushFatigue, 0, 100, 0) / 100) * hours : 0;
-  const result = addProlapse(profile, raw, { now });
+  const result = addProlapse(profile, input.strain, { now, scaled: false });
   let recovered = 0;
   const value = getProlapseValue(profile);
   const supported = supportActive(profile, now);
-  if (!input.pushing && value > 0 && (value < OUTSIDE || supported)) {
+  if (hours > 0 && value > 0 && (value < OUTSIDE || supported)) {
     const coefficient = Math.max(0.1, Number(input.recoveryCoefficient) || 1);
     const perDay = DAILY_RECOVERY * getProlapseHipFactor(profile) / coefficient * (supported ? 2 : 1);
     // 没托住时自然回复停在 III 以下，不会把外翻的自己缩回去
@@ -131,9 +156,34 @@ export function applyDeliveryProlapse(profile, born, { now = null } = {}) {
 
 /** 插入时剑比鞘大（diff ＝ 剑 − 鞘，级）：明显不合起才加 */
 export function getSwordProlapseStrain(diff) {
+  return strainOf(SWORD_STRAIN, diff);
+}
+
+/** 抽送每小时加多少（未乘激烈程度与易脱系数） */
+export function getThrustProlapseStrain(diff) {
+  return strainOf(THRUST_STRAIN, diff);
+}
+
+function strainOf(table, diff) {
   const value = Number(diff);
-  if (!Number.isFinite(value) || value <= 0) return 0;
-  return (SWORD_STRAIN.find(([min]) => value >= min) || [0, 0])[1];
+  return Number.isFinite(value) ? (table.find(([min]) => value >= min) || [0, 0])[1] : 0;
+}
+
+/**
+ * 剑比鞘大时，抽送多久加重多少：每小时 0.1／0.15／0.3（明显不合／极不相称／体型悬殊）× 激烈程度。
+ * 已算过的分钟记在 base.penetrationFit.thrustMinutes（每次 insert 重新起算）：
+ * passed 是刚推进的时间；total 是模型回报的「这次插入后总共多久」，只补还没算到的部分。
+ * 肛门那一格与双剑（1.8.1）也用同一套，所以拆出 takeThrustStrain：记下已算的分钟，回传未乘易脱系数的量。
+ */
+export function takeThrustStrain(fit, { passed = 0, total = 0, vigor } = {}) {
+  const perHour = fit?.sizeBridge ? 0 : getThrustProlapseStrain(fit?.diff);
+  if (perHour <= 0) return 0;
+  if (Object.hasOwn(THRUST_VIGOR, String(vigor))) fit.vigor = vigor;
+  const counted = clamp(fit.thrustMinutes, 0, THRUST_MAX_MINUTES, 0);
+  const until = Math.min(THRUST_MAX_MINUTES, Math.max(counted, counted + (Number(passed) || 0), Number(total) || 0));
+  if (until <= counted) return 0;
+  fit.thrustMinutes = until;
+  return perHour * (THRUST_VIGOR[fit.vigor] ?? 1) * (until - counted) / 60;
 }
 
 /**
@@ -142,6 +192,7 @@ export function getSwordProlapseStrain(diff) {
  */
 export function applyProlapseAction(profile, action, { now = 0, hours } = {}) {
   if (!profile?.base) return { ok: false, message: 'no profile' };
+  if (!prolapseEnabled) return { ok: false, message: '宫脱已在系统页关闭' };
   const before = getProlapseValue(profile);
   const label = (value) => PROLAPSE_LABELS[Math.floor(value)];
   if (PROLAPSE_STRAIN[action] !== undefined) {
@@ -190,16 +241,23 @@ export function getProlapseUrineFactor(profile) {
   return 1 - 0.1 * Math.max(0, getProlapseGrade(profile) - 1);
 }
 
+/** 排尿排不干净的比例（1.8.1）：脱出外口（III／IV 度）压弯尿道，少排 10／20%；孕中期起子宫卡在上面不算 */
+export function getProlapseUrineRetention(profile) {
+  return 0.1 * Math.max(0, getProlapseGrade(profile) - 2);
+}
+
 /** 给模型看的文字；0 级回空字串 */
 export function describeProlapse(profile, now = 0) {
   const grade = getProlapseGrade(profile);
   if (grade <= 0) return '';
   const raw = Math.floor(getProlapseValue(profile));
-  const parts = [PROLAPSE_LABELS[grade]];
+  // 肛门就是产道的身体（1.8.1）：换个名称，数值与分级相同
+  const shared = { cloaca: '泄殖腔脱垂：', anal: '产道从肛门脱出：' }[getCharacterOutletLayout(profile?.base)] || '';
+  const parts = [`${shared}${PROLAPSE_LABELS[grade]}`];
   if (raw > grade) parts.push('子宫被孕肚撑在骨盆上方，生产后会掉出来');
   if (grade === 1) parts.push('下腹坠胀，久站、提重物时明显');
   if (grade === 2) parts.push('站着用力时宫颈会顶到入口，躺下会缩回一点，咳嗽打喷嚏容易漏尿');
-  if (grade >= 3) parts.push('宫颈露在外口外，走路会摩擦，不会自己缩回去，要推回去再托住');
+  if (grade >= 3) parts.push('宫颈露在外口外，走路会摩擦，不会自己缩回去，要推回去再托住；压着尿道，小便排不干净又容易漏');
   if (grade >= 3 && isFirstTrimesterStage(profile?.base?.stage)) parts.push('怀孕头三个月宫颈外露容易受伤感染，胎儿会慢慢受损');
   if (raw >= 3 && profile?.base?.stage === '第一产程') parts.push('宫颈水肿，扩张比平常慢');
   if (supportActive(profile, now)) parts.push('目前有托住');

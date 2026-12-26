@@ -2,7 +2,7 @@
 
 Tài liệu này được sắp xếp theo mã nguồn hiện tại, dành cho người muốn hiểu quy tắc, tra lỗi trạng thái hoặc sửa cơ chế. Chữ trên giao diện có thể đã giản lược phép tính; khi thấy khác biệt, lấy mã nguồn được liên kết ở từng mục làm chuẩn. Thao tác nhập môn xem [Hướng dẫn sử dụng](../guide.md).
 
-> Ghi chú của bản dịch: các bài dưới đây dịch từ bản tiếng Trung v1.7.6. Giá trị dữ liệu cố định (tên giai đoạn, tên chủng tộc trong bản lưu) vẫn giữ tiếng Trung; biên bản hiệu chuẩn, kiểm chứng và nhật ký thay đổi chưa dịch.
+> Ghi chú của bản dịch: các bài dưới đây dịch từ bản tiếng Trung v1.8.1. Giá trị dữ liệu cố định (tên giai đoạn, tên chủng tộc trong bản lưu) vẫn giữ tiếng Trung; biên bản hiệu chuẩn, kiểm chứng và nhật ký thay đổi chưa dịch.
 
 ## Thứ tự đọc
 
@@ -18,6 +18,8 @@ Tài liệu này được sắp xếp theo mã nguồn hiện tại, dành cho n
 10. [Cài đặt hệ thống, bách khoa và công cụ tính toán](settings-and-encyclopedia.md): cài đặt kết nối và theo dõi, công tắc chức năng, ghi đè tham số, chuẩn thế giới, danh lục prompt và công cụ tính toán.
 
 11. [Nhận thức sinh sản và tránh thai](reproductive-tracking.md): công cụ ghi chép thống nhất, tâm lý một phía, tránh thai từng lần, dấu hiệu tự nhiên và chuyển đổi dữ liệu.
+
+Tra cứu thường dùng: [ấp trứng ngoài cơ thể và bảo dưỡng](pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể) · [tham số công cụ ấp trứng](tool-reference.md#ấp-trứng-ngoài-cơ-thể) · [tự thử thai](reproductive-tracking.md#tự-thử-thai) · [độ tin cậy của thuốc](settings-and-encyclopedia.md#độ-tin-cậy-của-thuốc)
 
 ## Luồng dữ liệu cốt lõi
 

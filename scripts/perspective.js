@@ -154,7 +154,7 @@ export function projectNarrativeCues(chatState, perspective = 'gm') {
 const BASE_FIELDS = Object.freeze(['isHere', 'age', 'race', 'derivedType', 'vitality', 'libido', 'psyStress', 'vitalityLevelText', 'psyStressLevelText', 'selfCareLevel',
   'sword', 'outletLayout', 'outletLook', 'canalTexture', 'penetrationState', 'penetrationSource', 'penetrationCondom', 'penetrationChannel', 'penetrationLocked', 'analPenetration', 'analSemen']);
 const PROFILE_FIELDS = Object.freeze(['cognitionRecords', 'cognitionEarlier', 'diary', 'metabolism', 'wardrobe', 'outfit', 'skills', 'talents', 'bodyFamiliarity']);
-const EXPERIENCE_FIELDS = Object.freeze(['virginity', 'latestSexPartner', 'emotionalMates', 'marriageMates', 'naturalBirthExperience', 'surgicalBirthExperience']);
+const EXPERIENCE_FIELDS = Object.freeze(['virginity', 'analVirginity', 'swordVirginity', 'latestSexPartner', 'emotionalMates', 'marriageMates', 'naturalBirthExperience', 'surgicalBirthExperience']);
 const CHILD_FIELDS = Object.freeze(['name', 'gender', 'age', 'race', 'derivedType', 'selectedFather', 'paternityClaims', 'registeredAs']);
 const pick = (source, fields) => Object.fromEntries(fields.filter((key) => source?.[key] !== undefined && source[key] !== null).map((key) => [key, source[key]]));
 
@@ -172,7 +172,7 @@ function listPerceptible(view, source, symptomTexts, names) {
   if (view?.pregnant?.fetalMovementFelt === true) items.push('肚子里有时传来动静');
   const figure = dropNotes(view?.base?.figure);
   if (figure) items.push(`身形${figure}`);
-  for (const value of [...symptomTexts, ...(Array.isArray(view?.base?.pms) ? view.base.pms : []), view?.base?.prolapse]) {
+  for (const value of [...symptomTexts, ...(Array.isArray(view?.base?.pms) ? view.base.pms : []), view?.base?.prolapse, view?.base?.analProlapse]) {
     if (value && safe(value, names)) items.push(String(value));
   }
   if (view?.pregnant?.burden && safe(view.pregnant.burden, names)) out.burden = view.pregnant.burden;

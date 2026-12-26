@@ -6,6 +6,7 @@ import { getBaseRaceName, getCharacterOutletLayout, pickDominantRaceName } from 
 import { toTraditionalName } from './race_names.js';
 import { getSireQualityState, getSireRecord } from './sires.js';
 import { getProlapseGrade } from './prolapse.js';
+import { getAnalProlapseGrade, hasAnalFissure } from './anal_prolapse.js';
 import { getExcretionUrgency, getLaborEffort, getLibidoCap, getPresentingAmnionDurability } from './tools.js';
 import { getStageProgress } from './stage_progress.js';
 
@@ -154,6 +155,8 @@ export function buildVulvaParams(chatState, name, character = chatState?.charact
   params.urine = String(urgency.urine);
   params.stool = String(urgency.stool);
   params.prolapse = String(Math.max(0, Math.min(4, getProlapseGrade(profile) || 0)));
+  params['anal-prolapse'] = String(Math.max(0, Math.min(4, getAnalProlapseGrade(profile) || 0)));
+  params['anal-fissure'] = hasAnalFissure(profile, Number(chatState?.minutesPassed) || 0) ? 'on' : 'off';
 
   // 经产与产后回缩
   params.parity = String(Math.max(0, Math.min(3, Math.floor(Number(profile.experience?.naturalBirthExperience) || 0))));
@@ -215,7 +218,7 @@ const COLOR_PARAMS = ['skin', 'tone', 'anus-color', 'material-light'];
  * 子宫图的主题色表（getUterusPalette 的结果）→ 外阴图的基础色表与要改的颜色参数。
  * 回传 { palette, params(原参数) → 新参数, brush }；womb 没给就照预览的原色。
  */
-export function buildVulvaTheme(womb, { theme = '', modes = {}, tint = null, rampThemes = new Set() } = {}) {
+export function buildVulvaTheme(womb, { theme = '', modes = {}, tint = null, rampThemes = new Set(), realistic = false } = {}) {
   if (!womb) return { palette: { ...VULVA_BASE_PALETTE }, recolor: (params) => params, brush: null, liquids: null };
   // 液体（1.6.0）：经血、精液、羊水照子宫图同一个主题的液体色；尿滴单色照色带、半彩打色光
   const themedLiquids = (urine) => ({
@@ -224,7 +227,7 @@ export function buildVulvaTheme(womb, { theme = '', modes = {}, tint = null, ram
     water: [womb.water, womb.waterLight],
     urine,
   });
-  const mode = modes[theme] || 'half';
+  const mode = realistic ? 'full' : (modes[theme] || 'half');
   const frame = womb.tick || womb.frame || womb.void || VULVA_BASE_PALETTE.frame;
   if (mode === 'full') {
     return { palette: { ...VULVA_BASE_PALETTE, background: womb.bg, frame }, recolor: (params) => params, brush: null, liquids: null };

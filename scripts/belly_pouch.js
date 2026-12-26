@@ -15,12 +15,13 @@ const hexToRgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)
 const mixHex = (a, b, t) => `#${hexToRgb(a).map((v, k) => Math.round(v + (hexToRgb(b)[k] - v) * t).toString(16).padStart(2, '0')).join('')}`;
 const rgba = (hex) => { const [r, g, b] = hexToRgb(hex); return ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0; };
 
-/** 预设有育儿袋的种族（使用者 2026-11-27／1.7.4 补貔貅／1.7.6 补海马族与摩羯）：袋兽族、甲壳族（腹下抱卵瓣）、海马族（雄性腹袋孕育）、摩羯（星海腹袋护幼）与奇美拉系的胎转卵生 8 族 */
+/** 预设有育儿袋的种族（使用者 2026-11-27／1.7.4 补貔貅／1.7.6 补海马族与摩羯／补足具虫族）：袋兽族、甲壳族（腹下抱卵瓣）、足具虫族（覆卵板育儿囊）、海马族（雄性腹袋孕育）、摩羯（星海腹袋护幼）与奇美拉系的胎转卵生 8 族 */
 // 奇美拉系里只有胎转卵生的 8 族（生下来是胎或蛋都装得下，含貔貅聚宝袋意象）；鸡蛇族是卵生，鸡与蛇都就地孵蛋，不预设（使用者 2026-11-28／1.7.5 确认）
 // 帝江：《山海经》「其状如黄囊」，身体本来就是一个囊（不是拼合兽，但胎转卵生，生下胎或蛋都装得下）；
 // 菌毒族：分裂出来的子聚落太小、独立不了，先在下腹的生物膜囊里长大（使用者 2026-11-28）；
-// 海马族：雄性下腹具育儿袋孕育后代；摩羯：耐深水寒潮，腹下育儿袋护持幼裔或星海灵卵（使用者 2026-12-23 确认）
-export const POUCH_DEFAULT_RACES = Object.freeze(new Set(['袋兽族', '甲壳族', '海马族', '摩羯', '奇美拉', '鵺', '狮鹫', '斯芬克斯', '白泽', '麒麟', '枭熊', '貔貅', '帝江', '菌毒族']));
+// 海马族：雄性下腹具育儿袋孕育后代；摩羯：耐深水寒潮，腹下育儿袋护持幼裔或星海灵卵（使用者 2026-12-23 确认）；
+// 足具虫族：腹面生有覆卵板育儿囊，以液态环境随身护卵
+export const POUCH_DEFAULT_RACES = Object.freeze(new Set(['袋兽族', '甲壳族', '足具虫族', '海马族', '摩羯', '奇美拉', '鵺', '狮鹫', '斯芬克斯', '白泽', '麒麟', '枭熊', '貔貅', '帝江', '菌毒族']));
 
 /** 种族预设有没有育儿袋（混血取占比最大的那一族，子项照基种族） */
 export function getPouchDefault(race, bloodline = null, tie = null) {
@@ -35,13 +36,16 @@ export function hasPouch(base = {}) {
 
 /**
  * 特写要不要画育儿袋、袋里有什么。只有产后恢复期、这次有活产（base.pouchBrood）时袋里有幼体。没有袋回传 null。
+ * 1.8.0：给了 eggs（袋里实际的蛋数，见 countPouchedEggs）就照它，不看产后的 pouchBrood 是不是蛋；替别人孵、恢复期外也算。
  */
-export function getPouchView(base = {}) {
+export function getPouchView(base = {}, eggs = null) {
   if (!hasPouch(base)) return null;
   const brood = base.stage === '产后恢复' && base.pouchBrood && Number(base.pouchBrood.count) >= 1
     ? { count: Math.round(Number(base.pouchBrood.count)), kind: ['fetus', 'egg', 'blob'].includes(base.pouchBrood.kind) ? base.pouchBrood.kind : 'fetus' }
     : null;
-  return { brood };
+  if (eggs === null) return { brood };
+  if (brood && brood.kind !== 'egg') return eggs > 0 ? { brood, eggs } : { brood };
+  return { brood: eggs > 0 ? { count: eggs, kind: 'egg' } : null };
 }
 
 // 袋里的东西撑成几胎的孕肚：胎、蛋照数量（最多 3），不定型算 2
@@ -51,15 +55,16 @@ const broodCount = (brood) => (brood.kind === 'blob' ? 2 : clamp(brood.count, 1,
  * 换掉动画器的静止画面：回传 { rest, layers, pouch }。
  * state.pouch = { brood: { count, kind } | null, recovery: 0–1 }。
  */
-export function buildPouchScene(layout, painter, state, palette) {
+export function buildPouchScene(layout, painter, state, palette, { paintFrame } = {}) {
   const { width: W, height: H } = layout.grid;
   const FRAME = painter.frame;
+  const renderLayers = typeof paintFrame === 'function' ? paintFrame : (frame) => painter.paintLayers(frame, palette);
   const pouch = state.pouch || {};
   const recovery = clamp(Number(pouch.recovery) || 0, 0, 1);
   const brood = pouch.brood || null;
   const base = { ...state, navel: 'none' };
   const flatRest = layout.layout(base);
-  const flatLayers = painter.paintLayers(flatRest, palette);
+  const flatLayers = renderLayers(flatRest);
   const bodyAt = (rest, x, y) => x >= 0 && y >= 0 && x < W && y < H && rest.label[y * W + x] !== 0;
   const frontOf = (rest, y) => { let x = 0; while (x < W && !bodyAt(rest, x, y)) x += 1; return x; };
   const backOf = (rest, y) => { let x = W - 1; while (x > 0 && !bodyAt(rest, x, y)) x -= 1; return x; };
@@ -108,7 +113,7 @@ export function buildPouchScene(layout, painter, state, palette) {
     }
     // 产后刚开始时肚子还没缩回去，比袋子鼓：照当下的身体，只画张开的袋口
     if (frontOf(fullRest, cut) >= flatFront) fullRest = null;
-    else fullLayers = painter.paintLayers(fullRest, palette);
+    else fullLayers = renderLayers(fullRest);
   }
 
   const N = W * H;

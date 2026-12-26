@@ -18,12 +18,19 @@ Chân dung trên thẻ gia phả hiện biểu tượng chủng tộc (phong cá
 
 Thế giới tả thực toàn là Nhân tộc, biểu tượng chủng tộc và dòng “Nhân tộc” không mang thông tin, nên chân dung đổi sang bộ biểu tượng chặng đời theo sự lớn lên của cây, phụ đề đổi thành tên chặng, dòng huyết mạch và mục chủng tộc, huyết mạch trong chi tiết đổi thành “chặng đời”: người chưa đăng ký và chỉ từng làm cha (gồm tiền thân của thai nội hồi quy) là **Tinh phương** (nhị hoa và phấn hoa), chỉ từng làm mẹ di truyền (như nguồn trứng khi mang thai hộ) là **Noãn phương** (hoa nở rộ); người có tuổi thì chia theo số tuổi nguyên hiển thị, **trẻ sơ sinh** 0–2 (mầm nhú khỏi đất), **trẻ em** 3–11 (cây non), **thiếu niên** 12–17 (từ kỳ kinh đầu, ngậm nụ), **người lớn** 18–44 (cây xum xuê), **trung niên** 45–59 (từ thời mãn kinh, cây thu lá thưa dần), **người già** từ 60 (cành đông trơ trụi). Tinh phương, Noãn phương không vẽ đường mặt đất để phân biệt với người có tuổi; người chưa đăng ký từng mang cả hai thân phận, hoặc nhân vật đã đăng ký không có tuổi, thì lùi về chữ đầu của tên. [Phán định chặng đời](../../scripts/lineage_view.js).
 
+Danh sách chờ ấp hiển thị tiến độ theo từng trứng. Thành viên thuộc diện nhiệt độ quyết định giới tính thì trước khi rời vỏ hiển thị “Chưa định”, con ấp sớm thì trước khi đuổi kịp tiến độ hiển thị thể nhược. [Ấp trứng ngoài cơ thể](pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể)
+
+Từ 1.8.1, hàng triệu chứng ở trang trạng thái Noãn phương có thể hiện nhãn nhỏ “Trĩ”, “Sa hậu môn”, “Nứt hậu môn”. Hình âm hộ vẽ thay đổi của hậu môn theo phân cấp sa hậu môn (độ I～IV) và nứt hậu môn, đi theo hoạt ảnh của nhu cầu đại tiện và giãn mở; cơ thể dùng chung lỗ mở thì không vẽ riêng sa hậu môn. Thẻ Tinh phương liệt kê trải nghiệm ở “Kinh nghiệm & quan hệ”, đoạn Tinh phương của futanari có thêm “Lần đầu bên đưa vào”, trang trải nghiệm Noãn phương khi bật chi tiết và có hậu môn độc lập thì hiển thị “Lần đầu hậu môn”. [Trang theo dõi và biểu mẫu gỡ lỗi](../../index.js).
+
 ## Chỉ mục module
 
 | Module | Trách nhiệm |
 | --- | --- |
 | [index.js](../../index.js) | Lối vào của tiện ích, nối cài đặt với giao diện PDA. |
 | [host.js](../../scripts/host.js) | Giao diện trò chuyện, cài đặt, World Info và lưu trữ của SillyTavern, TauriTavern, Luker. |
+| [anal_prolapse.js](../../scripts/anal_prolapse.js) | Sa hậu môn, nứt hậu môn, hồi phục và xử trí của hậu môn độc lập, cùng chiết khấu đại tiện, sức nhịn và nhãn triệu chứng. |
+| [egg_incubation.js](../../scripts/egg_incubation.js) | Kỳ ấp, ấp thay, nhiệt độ quyết định giới tính, hao mòn màng trong, bảo dưỡng và thể nhược do ấp sớm. |
+| [self_test.js](../../scripts/self_test.js) | Mức tự thử thai, từ khóa trong tin nhắn và thời điểm thử ra. |
 | [state.js](../../scripts/state.js) | Giá trị mặc định, chuẩn hóa, trạng thái nhân vật và trò chuyện, chữ ký tin nhắn và bản chụp. |
 | [save_sync.js](../../scripts/save_sync.js) | Số phiên bản bản lưu, dấu chờ ghi và đồng bộ giữa các tab của cùng trình duyệt. |
 | [tracker.js](../../scripts/tracker.js) | Cổng thăm dò, phân tích từng tầng, chiếu ngữ cảnh và đối soát bản chụp. |

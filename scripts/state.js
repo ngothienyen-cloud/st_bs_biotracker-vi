@@ -16,12 +16,15 @@ import { DORMANCY_STAGE, GESTATION_SPEED_MAX, GESTATION_SPEED_MIN, LABOR_STAGES,
 import { normalizeNextSkillId, normalizeSkillCatalog, normalizeSkillHistory, normalizeSkillList, normalizeTalentList } from './skill_config.js';
 import { dropExpiredBoons, getBoonConflictKeys, normalizePregnancyBoons } from './pregnancy_boons.js';
 import { GESTATION_MODIFIER_MAX, LABOR_SPEED_MAX, NEED_SPEED_MAX, normalizeSpeedStates, normalizeTargetDays, resolveGestationSpeed } from './speed_states.js';
+import { moveContraceptiveRates } from './repro_effects.js';
 import { CHAT_STATE_SCHEMA_VERSION, assignPresetSkillBodies, getChatStateSchemaVersion, migrateCharacters, normalizeCharacterBloodlines, renameStoredRaces } from './state_migration.js';
-import { createEmptySires, normalizeSires, pruneFutaSireRecord } from './sires.js';
+import { backfillSireVirginity, createEmptySires, normalizeSires, pruneFutaSireRecord } from './sires.js';
 import { normalizePregnancyViews } from './pregnancy_views.js';
 import { normalizeCouvade, syncCouvadeSwitch } from './couvade.js';
 import { normalizeBelief, normalizeLastExam } from './cognition.js';
 import { normalizeNarrativePerspective } from './perspective.js';
+import { setProlapseEnabled } from './prolapse.js';
+import { setAnalProlapseEnabled } from './anal_prolapse.js';
 import { assignMissingSireSeasonOrigins, startMissingSireReserveClocks } from './season_phase.js';
 import { normalizeFetalEventList, normalizeFetalHealthFields } from './fetal_health.js';
 import { createBodyBaseFields } from './maternal_body.js';
@@ -351,9 +354,15 @@ export const DEFAULT_SETTINGS = Object.freeze({
   narrativeStyle: '',
   // 孕体特写（身体侧面像素画）
   bellyCloseup: true,
+  // 身体与内视图保留原色（1.8.1）：开着时无论主题是单色还是半彩，孕体特写、外阴正面与子宫剖面都维持种族／自订原色，只留背景跟主题
+  keepOriginalColors: false,
   wardrobeSystemEnabled: true,
   skillSystemEnabled: true,
   pseudoPregnancyEnabled: true,
+  // 宫脱（1.8.0 起可关）：关着时不累积、不显示，工具与提示词也不提
+  prolapseEnabled: true,
+  // 脱肛（含痔疮与肛裂，1.8.1 独立开关）：关着时不累积、不显示，画面与提示词也不提
+  analProlapseEnabled: true,
   // 伴孕反应（1.7.6）：关掉就不抽、不呈现，含「比本人还严重」彩蛋
   couvadeEnabled: true,
   lukerMultiAgentManualOnly: true,
@@ -1335,6 +1344,14 @@ export function getSettings(ctx) {
   let shouldSave = false;
   if (!root[MODULE_NAME]) root[MODULE_NAME] = cloneValue(DEFAULT_SETTINGS);
   const settings = root[MODULE_NAME];
+  // 1.8.0：避孕药与事后药的成功率从世界基准搬进药物名录，只搬一次
+  const repro = settings.reproductiveSettings;
+  if (repro && typeof repro === 'object' && ('pillReliability' in repro || 'emergencyEffectiveness' in repro)) {
+    const { pillReliability, emergencyEffectiveness, ...rest } = repro;
+    settings.drugCatalog = moveContraceptiveRates(settings.drugCatalog, { pill: pillReliability, emergency: emergencyEffectiveness });
+    settings.reproductiveSettings = rest;
+    shouldSave = true;
+  }
   const useHostChatStore = ['tauritavern', 'luker'].includes(getHostKind());
   if (useHostChatStore) {
     // TT/Luker 下 chatStates 与宿主 sidecar 绑定，属性描述符可能特殊（旧数据/宿主注入）。
@@ -1465,13 +1482,20 @@ export function getSettings(ctx) {
     settings.apiProfiles = apiProfiles;
     shouldSave = true;
   }
-  for (const key of ['wardrobeSystemEnabled', 'skillSystemEnabled', 'pseudoPregnancyEnabled', 'couvadeEnabled']) {
+  const keepOriginalColors = settings.keepOriginalColors === true;
+  if (settings.keepOriginalColors !== keepOriginalColors) {
+    settings.keepOriginalColors = keepOriginalColors;
+    shouldSave = true;
+  }
+  for (const key of ['wardrobeSystemEnabled', 'skillSystemEnabled', 'pseudoPregnancyEnabled', 'couvadeEnabled', 'prolapseEnabled', 'analProlapseEnabled']) {
     const enabled = settings[key] !== false;
     if (settings[key] !== enabled) {
       settings[key] = enabled;
       shouldSave = true;
     }
   }
+  setProlapseEnabled(settings.prolapseEnabled);
+  setAnalProlapseEnabled(settings.analProlapseEnabled);
   const lukerMultiAgentManualOnly = settings.lukerMultiAgentManualOnly !== false;
   if (settings.lukerMultiAgentManualOnly !== lukerMultiAgentManualOnly) {
     settings.lukerMultiAgentManualOnly = lukerMultiAgentManualOnly;
@@ -1958,6 +1982,7 @@ export function getChatState(ctx, settings) {
     pruneFutaSireRecord(chatState, name);
     if (JSON.stringify(chatState.sires[name]) !== before) shouldSave = true;
   }
+  if (backfillSireVirginity(chatState)) shouldSave = true;
   const normalizedSkillCatalog = normalizeSkillCatalog(chatState.skillCatalog);
   if (JSON.stringify(chatState.skillCatalog || []) !== JSON.stringify(normalizedSkillCatalog)) shouldSave = true;
   chatState.skillCatalog = normalizedSkillCatalog;

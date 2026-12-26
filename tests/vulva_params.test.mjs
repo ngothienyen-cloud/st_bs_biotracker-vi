@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import * as state from '../scripts/state.js';
+import { setProlapseEnabled } from '../scripts/prolapse.js';
+import { setAnalProlapseEnabled } from '../scripts/anal_prolapse.js';
 import { normalizeSireRecord } from '../scripts/sires.js';
 import { VULVA_DEFAULTS } from '../scripts/vulva_render.js';
 import { VULVA_RACE_PRESETS } from '../scripts/vulva_race_presets.js';
@@ -18,12 +20,17 @@ function setup(extra = {}) {
 }
 const params = (chat, name = 'A') => buildVulvaParams(chat, name);
 
-test('种族预设有 163 族，简体、繁体、子项与混血都查得到', () => {
-  assert.equal(Object.keys(VULVA_RACE_PRESETS).length, 163);
+test('种族预设有 180 族，简体、繁体、子项与混血都查得到', () => {
+  assert.equal(Object.keys(VULVA_RACE_PRESETS).length, 180);
   assert.equal(getVulvaRacePreset('蛇人').layout, 'single');
   assert.equal(getVulvaRacePreset('鬣狗族').layout, 'tube');
   assert.equal(getVulvaRacePreset('豕族').layout, 'urogenital');
   assert.equal(getVulvaRacePreset('半人驼').layout, 'urogenital');
+  assert.equal(getVulvaRacePreset('河狸族').layout, 'urogenital');
+  assert.equal(getVulvaRacePreset('凯尔派').layout, 'urogenital');
+  assert.equal(getVulvaRacePreset('蚊族').layout, 'tube');
+  assert.equal(getVulvaRacePreset('塚雉族'), getVulvaRacePreset('冢雉族'));
+  assert.equal(getVulvaRacePreset('單卡拉比族'), getVulvaRacePreset('单卡拉比族'));
   assert.equal(getVulvaRacePreset('伊斯之伟大种族'), getVulvaRacePreset('伊斯族'));
   assert.equal(getVulvaRacePreset('鬣狗族'), getVulvaRacePreset('鬣狗族-斑'));
   assert.equal(getVulvaRacePreset('1/4蛇人x3/4人类'), getVulvaRacePreset('人类'));
@@ -202,4 +209,73 @@ test('肛门造型不绑布局：没选是小型，孕夫的肛门产道也一�
   const chat = setup({ outletLayout: 'anal' });
   chat.characters.A.profile.display = { anusShape: 'large' };
   assert.equal(params(chat)['anus-shape'], 'large');
+});
+
+test('脱肛与肛裂：独立肛门照分级与愈合时间送给外阴图；共用开口与关闭开关时不画', () => {
+  const normal = setup();
+  assert.deepEqual([params(normal)['anal-prolapse'], params(normal)['anal-fissure']], ['0', 'off']);
+
+  const chat = setup({ analProlapse: 3.6, analFissureUntil: 2000 });
+  chat.minutesPassed = 1000;
+  assert.deepEqual([params(chat)['anal-prolapse'], params(chat)['anal-fissure']], ['3', 'on']);
+
+  chat.minutesPassed = 2000;
+  assert.equal(params(chat)['anal-fissure'], 'off', '肛裂到期就不画');
+
+  const uro = setup({ race: '豕族', analProlapse: 2.2, analFissureUntil: 2000 });
+  uro.minutesPassed = 500;
+  assert.deepEqual([params(uro)['anal-prolapse'], params(uro)['anal-fissure']], ['2', 'on'], '尿生殖共道肛门独立');
+
+  const tube = setup({ race: '鬣狗族', analProlapse: 4 });
+  assert.equal(params(tube)['anal-prolapse'], '4', '管状肛门独立');
+
+  const cloaca = setup({ race: '蛇人', analProlapse: 3.5, analFissureUntil: 2000 });
+  cloaca.minutesPassed = 500;
+  assert.deepEqual([params(cloaca)['anal-prolapse'], params(cloaca)['anal-fissure']], ['0', 'off'], '泄殖腔不画独立脱肛');
+
+  const analBirth = setup({ outletLayout: 'anal', analProlapse: 3.5, analFissureUntil: 2000 });
+  analBirth.minutesPassed = 500;
+  assert.deepEqual([params(analBirth)['anal-prolapse'], params(analBirth)['anal-fissure']], ['0', 'off'], '肛门分娩走宫脱');
+
+  try {
+    setProlapseEnabled(false);
+    chat.minutesPassed = 1000;
+    assert.deepEqual([params(chat)['anal-prolapse'], params(chat)['anal-fissure']], ['3', 'on'], '只关宫脱不影响脱肛画面');
+    setAnalProlapseEnabled(false);
+    assert.deepEqual([params(chat)['anal-prolapse'], params(chat)['anal-fissure']], ['0', 'off'], '关掉脱肛开关不画');
+  } finally {
+    setProlapseEnabled(true);
+    setAnalProlapseEnabled(true);
+  }
+});
+
+test('身体与内视图保留原色（keepOriginalColors）：单色与半彩主题也保留种族与自订肤色，仅背景跟主题', async () => {
+  const { buildVulvaTheme } = await import('../scripts/vulva_params.js');
+  const { getUterusPalette } = await import('../scripts/uterus_render.js');
+  const { BELLY_THEME_MODES, createBellyPalette, createBellyThemePalette, halfTint } = await import('../scripts/belly_render.js');
+  const { buildBellySurfaceConfig } = await import('../scripts/belly_surface.js');
+
+  const ctx = { chatId: 'orig-colors', chat: [], extensionSettings: {}, characters: [], getCurrentChatId() { return this.chatId; }, saveSettings() {}, saveSettingsDebounced() {} };
+  const settings = state.getSettings(ctx);
+  assert.equal(settings.keepOriginalColors, false, '预设关闭');
+
+  const retroThemed = getUterusPalette({ name: 'retro', screen: '#1b2b1b', text: '#88d870', border: '#3c6e3c' });
+  const retroKeep = getUterusPalette({ name: 'retro', screen: '#1b2b1b', text: '#88d870', border: '#3c6e3c', realistic: true });
+  assert.equal(retroKeep.bg, retroThemed.bg, '子宫图背景仍跟主题');
+  assert.equal(retroKeep.tick, retroThemed.tick, '刻度色仍跟主题');
+  assert.equal(retroKeep.wall, '#c85f78', '子宫壁恢复写实肉色');
+
+  const params = { skin: '#7e4e35', tone: '#a07060', 'anus-color': '#7e4e35', 'material-light': '#c09080', layout: 'human' };
+  const vulvaKeep = buildVulvaTheme(retroKeep, { theme: 'retro', modes: BELLY_THEME_MODES, tint: halfTint(retroKeep.wall), rampThemes: new Set(['ink', 'constructivism']), realistic: true });
+  assert.equal(vulvaKeep.palette.background, retroKeep.bg);
+  assert.equal(vulvaKeep.recolor(params).skin, '#7e4e35', '单色主题开启保留原色时保留自订肤色');
+  assert.equal(vulvaKeep.liquids, null);
+  assert.equal(vulvaKeep.brush, null);
+
+  const surface = buildBellySurfaceConfig({ race: '鬣狗族', theme: 'retro', wombWall: retroKeep.wall, realistic: true });
+  assert.equal(surface.mode, 'full');
+  assert.ok(surface.ventral && surface.marking, '单色主题开启保留原色时保留种族副色与花纹');
+  const bellyPal = createBellyThemePalette(retroKeep, { theme: 'retro', realistic: true, skin: '#72996d' });
+  assert.equal(bellyPal.bg, retroKeep.bg);
+  assert.deepEqual(bellyPal.skin, createBellyPalette({ skinBase: '#72996d' }).skin, '孕体特写保留自订肤色');
 });

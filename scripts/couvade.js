@@ -64,7 +64,7 @@ export const COUVADE_ITEMS = Object.freeze({
 
 /** 孕者真实症状 → 伴侣会共感到的那一项；没列的（分泌物、社交、极性、增益、产后）共感不到 */
 const SHARED_MAP = Object.freeze({
-  'blockage:stool': 'constipation', 'blockage:urine': 'frequentUrge', 'blockage:food': 'nausea', 'blockage:milk': 'chestTender', 'blockage:sleep': 'insomnia',
+  'blockage:stool': 'constipation', 'blockage:urine': 'frequentUrge', 'blockage:food': 'nausea', 'blockage:thirst': 'thirsty', 'blockage:milk': 'chestTender', 'blockage:sleep': 'insomnia',
   'acceleration:urine': 'frequentUrge', 'acceleration:thirst': 'thirsty', 'acceleration:food': 'appetite', 'acceleration:milk': 'chestTender', 'acceleration:sleep': 'drowsy', 'acceleration:odor': 'sweat',
   'somatic:dizziness': 'dizzy', 'somatic:mildCramps': 'bellyTight', 'somatic:smellSensitivity': 'smell', 'somatic:headache': 'headache',
   'somatic:backache': 'backache', 'somatic:heavyBackache': 'backache', 'somatic:legCramp': 'legCramp', 'somatic:heartburn': 'heartburn',
@@ -145,10 +145,11 @@ export function isCouvadePartnerHere(chatState, name) {
   const sire = getSireRecord(chatState, name);
   return Boolean(sire) && sire.isHere !== false;
 }
-/** 交往或婚姻，任一方的纪录还在就算（精方没有自己的关系纪录）；两边都解除才算完全解除 */
+/** 交往或婚姻，任一方的纪录还在就算（纯精方的在精方档案，1.8.1）；两边都解除才算完全解除 */
 export function haveRelationship(chatState, a, b) {
   const lists = (from, to) => ['emotionalMates', 'marriageMates'].some((field) => {
-    const mates = own(chatState?.characters, from)?.profile?.experience?.[field];
+    const character = own(chatState?.characters, from);
+    const mates = (character ? character.profile?.experience : getSireRecord(chatState, from))?.[field];
     return Array.isArray(mates) && mates.includes(to);
   });
   return lists(a, b) || lists(b, a);

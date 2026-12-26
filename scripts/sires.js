@@ -5,9 +5,9 @@
 // 精方档案只留精方专属栏位（精子品质）；描述也放在卵方那份。
 import { descriptionListToObject, getStaleDescriptionFields, normalizeDescriptionList, parseDescriptionGuideFields } from './descriptions.js';
 import { clampIndividualBodySize, describeSwordOffset, normalizeSwordOffset } from './body_size.js';
-import { getBaseDerivedTypeName, getBaseRaceName, getBloodlineInfo, getDerivedTypeSireCycleProfile, getMergedRacePhysiologyProfile, getRaceCanalTexture, parseRaceDescriptor } from './race_config.js';
-import { getActiveCalendar, getBreedingAnchor, getDerivedPeakAnchor, nextAnchorMinutes, previousAnchorMinutes } from './calendar.js';
-import { normalizeReproductiveSettings } from './reproductive.js';
+import { getBaseDerivedTypeName, getBaseRaceName, getBloodlineInfo, getDerivedTypeSireCycleProfile, getMergedRacePhysiologyProfile, getRaceCanalTexture, parseRaceDescriptor, SIRE_CYCLE_AMPLITUDE_MIN } from './race_config.js';
+import { averageYearDays, getActiveCalendar, getBreedingAnchor, getDerivedPeakAnchor, nextAnchorMinutes, previousAnchorMinutes, toLocalYears } from './calendar.js';
+import { normalizeMateList, normalizeReproductiveSettings } from './reproductive.js';
 import { getRaceSeasonShape, getSireSeasonPhase, hashPhase, hasSeasonOrigin, resolveSireSeasonOrigin } from './season_phase.js';
 import { DORMANCY_STAGE } from './stage_config.js';
 import { describeReproEffects, fertilityMultiplier, fertilitySwordBoost, normalizeReproEffects } from './repro_effects.js';
@@ -69,13 +69,14 @@ export function getSireCycleBaseDays(spermQuality = 1) {
 /**
  * 精方周期在一轮里某一点的品质系数，fraction 是 0～1，波峰在正中间。
  * 峰期天数 0：平滑起伏，系数 ＝ (1＋幅度)^(−cos 2πf)，波峰 ×(1＋幅度)、波谷 ÷(1＋幅度)。
- * 峰期天数 > 0：平时为 1，只有正中间那几天按 cos² 冲高到 1＋幅度（易感期这类）。
+ * 峰期天数 > 0：平时为 1，只有正中间那几天按 cos² 冲高到 1＋幅度（易感期这类）；幅度为负就是那几天变弱（1.8.1）。
+ * 平滑起伏没有「变弱」可言，负幅度当 0。
  */
 export function getSpermCycleFactor(fraction, { amplitude = 0.1, peakDays = 0, cycleDays = SPERMATOGENESIS_DAYS } = {}) {
   const f = ((Number(fraction) % 1) + 1) % 1;
-  const a = Math.max(0, Number(amplitude) || 0);
+  const a = Math.max(SIRE_CYCLE_AMPLITUDE_MIN, Number(amplitude) || 0);
   const peak = Math.max(0, Number(peakDays) || 0);
-  if (!(peak > 0)) return (1 + a) ** (-Math.cos(2 * Math.PI * f));
+  if (!(peak > 0)) return (1 + Math.max(0, a)) ** (-Math.cos(2 * Math.PI * f));
   const distance = Math.abs(f - 0.5) * cycleDays;
   if (distance >= peak / 2) return 1;
   return 1 + a * Math.cos(Math.PI * distance / peak) ** 2;
@@ -118,6 +119,20 @@ function getAnchoredWindow(anchor, now) {
   const next = nextAnchorMinutes(calendar, anchor, now);
   if (previous === null || next === null || next <= previous) return null;
   return { elapsed: (now - previous) / MINUTES_PER_DAY, total: (next - previous) / MINUTES_PER_DAY, anchored: true };
+}
+
+/**
+ * 个人生日为锚的一年（1.8.1）：上一个生日起已过几天、一个当地年几天。age 是 ageAt 那一刻活过的地球年，
+ * 查别的时刻（月历往后翻）要补上差的时间。没有历法或没填年龄回传 { missing }。
+ */
+function getBirthdayWindow(age, ageAt, now) {
+  const calendar = getActiveCalendar();
+  if (!calendar) return { missing: 'calendar' };
+  const lived = readAge(age);
+  if (lived === null) return { missing: 'age' };
+  const local = toLocalYears(lived + (now - ageAt) / MINUTES_PER_DAY / 365, calendar);
+  const total = averageYearDays(calendar);
+  return { elapsed: (local - Math.floor(local + 1e-9)) * total, total };
 }
 
 /**
@@ -166,16 +181,20 @@ export function getSireQualityState(chatState, name, { minutesPassed = null } = 
   const cycleOrigin = hasSeasonOrigin(record) ? Number(record.seasonOrigin) : (Number(record.createdAt) || 0);
   const cycleProfile = getDerivedTypeSireCycleProfile(derivedType);
   // 衍生的精力高峰定锚（1.5.2）：有峰期的衍生，历法给它设了开始日，高峰改成每年从那天起（一年一轮，同型一起）
-  const peakWindow = cycleProfile.sireCyclePeakDays > 0 ? getAnchoredWindow(getDerivedPeakAnchor(calendar, getBaseDerivedTypeName(derivedType) || ''), now) : null;
-  const cycleDays = peakWindow ? peakWindow.total : getSireCycleBaseDays(record.spermQuality) * ratio;
-  // 波峰在一轮正中间：定锚时把开始日对到峰期的起点
-  const cycleElapsed = peakWindow
+  // 个人生日定锚（1.8.1）：各人各自一天，缺历法或年龄就恒定
+  const birthday = cycleProfile.sireCycleAnchor === 'birthday'
+    ? getBirthdayWindow(character ? character.profile?.base?.age : record.age, Number(chatState?.minutesPassed) || 0, now) : null;
+  const birthdayMissing = birthday?.missing || null;
+  const peakWindow = !birthday && cycleProfile.sireCyclePeakDays > 0 ? getAnchoredWindow(getDerivedPeakAnchor(calendar, getBaseDerivedTypeName(derivedType) || ''), now) : null;
+  const cycleDays = birthday?.total ? birthday.total : peakWindow ? peakWindow.total : getSireCycleBaseDays(record.spermQuality) * ratio;
+  // 波峰在一轮正中间：历法定锚把开始日对到峰期的起点，生日则对到正中间
+  const cycleElapsed = birthday?.total ? birthday.elapsed + cycleDays / 2 : peakWindow
     ? peakWindow.elapsed - cycleProfile.sireCyclePeakDays / 2 + cycleDays / 2
     : (now - cycleOrigin) / MINUTES_PER_DAY + hashPhase(key) * cycleDays;
   const cycleDay = ((cycleElapsed % cycleDays) + cycleDays) % cycleDays;
   const cycleShape = {
-    amplitude: cycleProfile.sireCycleAmplitude,
-    peakDays: cycleProfile.sireCyclePeakDays,
+    amplitude: birthdayMissing || (cycleProfile.sireCycleAmplitude < 0 && !(cycleProfile.sireCyclePeakDays > 0)) ? 0 : cycleProfile.sireCycleAmplitude,
+    peakDays: birthdayMissing ? 0 : cycleProfile.sireCyclePeakDays,
     cycleDays,
     prompt: cycleProfile.sireCyclePrompt,
   };
@@ -235,6 +254,9 @@ export function getSireQualityState(chatState, name, { minutesPassed = null } = 
     // 历法定锚：季节或精力高峰改成每年固定日期（画面说明用）
     seasonAnchored: Boolean(!character && season.anchored),
     cycleAnchored: Boolean(peakWindow),
+    // 生日定锚：生效中，或缺什么而没有生效（'calendar'／'age'）
+    cycleBirthday: Boolean(birthday?.total),
+    cycleBirthdayMissing: birthdayMissing,
     reserve,
     freshness,
     abstinence,
@@ -291,6 +313,10 @@ export function describeSireCondition(state) {
   const peakFloor = state.cycleShape?.peakDays > 0 ? 1 + amplitude * 0.5 : 1.3;
   if (amplitude > 0 && state.cycle >= Math.max(1.05, peakFloor)) {
     parts.push(String(state.cycleShape?.prompt || '').trim() || '正值精力高峰，精液浓稠量多');
+  }
+  // 变弱的那几天（1.8.1）：过了一半深度才写
+  if (amplitude < 0 && state.cycle <= Math.min(0.95, 1 + amplitude * 0.5)) {
+    parts.push(String(state.cycleShape?.prompt || '').trim() || '正值精力低谷，精液稀薄量少');
   }
   if (state.inSeason === true) parts.push('正值繁殖季');
   if (state.inSeason === false) parts.push('非繁殖季，精力较弱');
@@ -393,6 +419,97 @@ function readAge(raw) {
   return Number.isFinite(age) && age >= 0 ? age : null;
 }
 
+/** 初次不明（不是童贞，但不知道对象是谁）；与卵方注册同一个写法 */
+export const FIRST_PARTNER_UNKNOWN = '不明';
+
+/** 初次对象：null 没有过、字串是对象；其余回 undefined（未记录） */
+function normalizeFirstPartner(value) {
+  if (value === null) return null;
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+/**
+ * 精方的经历与关系（1.8.1），栏位名对齐卵方的 profile.experience：
+ * - virginity：插入方的初次。null 童贞、字串是初次对象或「不明」、栏位不存在＝未记录（旧档案），不可当成童贞
+ * - latestSexPartner、emotionalMates、marriageMates：没有就不存；扶她的这三栏在卵方那份，见 pruneFutaSireRecord
+ */
+export function normalizeSireExperience(value) {
+  const virginity = normalizeFirstPartner(value.virginity);
+  const latest = String(value.latestSexPartner ?? '').trim();
+  const lovers = normalizeMateList(value.emotionalMates);
+  const spouses = normalizeMateList(value.marriageMates);
+  return {
+    ...(virginity !== undefined ? { virginity } : {}),
+    ...(latest ? { latestSexPartner: latest } : {}),
+    ...(lovers.length ? { emotionalMates: lovers } : {}),
+    ...(spouses.length ? { marriageMates: spouses } : {}),
+  };
+}
+
+/** 精方的经历与关系：扶她的最近对象与关系读卵方，插入方的初次一律在精方档案。virginity 为 undefined 是未记录 */
+export function getSireExperience(chatState, name) {
+  const record = getSireRecord(chatState, name);
+  const key = String(name || '').trim();
+  const character = chatState?.characters && Object.prototype.hasOwnProperty.call(chatState.characters, key) ? chatState.characters[key] : null;
+  const shared = (character ? character.profile?.experience : record) || {};
+  return {
+    virginity: record?.virginity,
+    latestSexPartner: shared.latestSexPartner || null,
+    emotionalMates: normalizeMateList(shared.emotionalMates),
+    marriageMates: normalizeMateList(shared.marriageMates),
+  };
+}
+
+/** 初次给模型与画面看的字：undefined 未记录 */
+export function describeFirstPartner(value, never = '没有过') {
+  if (value === undefined) return '未记录';
+  if (value === null || value === '') return never;
+  return value === FIRST_PARTNER_UNKNOWN ? '有过，对象不明' : String(value);
+}
+
+/**
+ * 性行为结算后写精方那一侧（1.8.1）：最近对象每次都记；插进产道才算初次，肛交不算（与卵方的破处同一条）。
+ * 旧档案没记录过初次的，这时只能确定不是童贞，记「不明」。没有档案的一次性对象不记。
+ */
+export function recordSirePartner(chatState, name, partner, { vaginal = false } = {}) {
+  const key = String(name || '').trim();
+  if (!key || !partner || key === partner) return;
+  const record = getSireRecord(chatState, key);
+  if (record && vaginal) {
+    if (record.virginity === undefined) record.virginity = FIRST_PARTNER_UNKNOWN;
+    else if (record.virginity === null) record.virginity = partner;
+  }
+  const profile = chatState.characters && Object.prototype.hasOwnProperty.call(chatState.characters, key) ? chatState.characters[key]?.profile : null;
+  if (profile) {
+    profile.experience = { ...(profile.experience || {}), latestSexPartner: partner };
+    profile.base = { ...(profile.base || {}), latestSexDays: 0 };
+  } else if (record) record.latestSexPartner = partner;
+}
+
+/** 旧精方没记过初次：查得到性行为或孩子的补「不明」，查不到的留着未记录。回传有没有补 */
+export function backfillSireVirginity(chatState) {
+  const missing = Object.entries(chatState?.sires || {}).filter(([, record]) => record && record.virginity === undefined);
+  if (!missing.length) return false;
+  const known = new Set();
+  const add = (value) => { const name = String(value || '').trim(); if (name) known.add(name); };
+  for (const character of Object.values(chatState.characters || {})) {
+    const profile = character?.profile || {};
+    const base = profile.base || {};
+    add(profile.experience?.virginity);
+    add(profile.experience?.latestSexPartner);
+    if (['inserted', 'spent'].includes(base.penetrationState)) add(base.penetrationSource);
+    for (const sperm of Array.isArray(base.sperms) ? base.sperms : []) add(sperm?.male);
+    for (const child of [...(profile.pregnant?.fetuses || []), ...(profile.children || [])]) getFetusFatherNames(child).forEach(add);
+  }
+  let changed = false;
+  for (const [name, record] of missing) {
+    if (!known.has(name)) continue;
+    record.virginity = FIRST_PARTNER_UNKNOWN;
+    changed = true;
+  }
+  return changed;
+}
+
 export function normalizeSireRecord(raw, minutesPassed = 0) {
   const value = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
   const parsed = parseRaceDescriptor(value.race || '人类');
@@ -428,12 +545,15 @@ export function normalizeSireRecord(raw, minutesPassed = 0) {
     alwaysPeak: value.alwaysPeak === true,
     // 生效中的药（1.5.4，精方那侧：避孕、助孕、催情）；结构同卵方的 base.reproEffects，到期在读的时候滤掉
     reproEffects: normalizeReproEffects(value.reproEffects),
+    // 药对他有没有效（1.8.0），见 tools.js didDrugWork
+    ...(value.drugResponses && typeof value.drugResponses === 'object' ? { drugResponses: value.drugResponses } : {}),
     // 作弊：胎儿守护。这位精方在场时，他的胎儿健康慢慢回到平稳（见 isSireGuarding）；只有使用者在注册页能开
     fetalGuard: value.fetalGuard === true,
     // 剑的外形与锁住（1.6.0）：只存不是预设值的
     ...normalizeSwordTraits(value),
     // 季节时钟起点（分钟）；没有季节的种族与扶她为 null
     seasonOrigin: hasSeasonOrigin(value) ? Math.round(Number(value.seasonOrigin)) : null,
+    ...normalizeSireExperience(value),
     talents: normalizeTalentList(value.talents),
     // 混血平手随父（1.6.4）：由万族相容的母亲生下的孩子注册成精方时带过来，见 race_config.js pickDominantRaceName
     ...(value.paternalTie === true ? { paternalTie: true } : {}),
@@ -538,8 +658,21 @@ export function pruneFutaSireRecord(chatState, name) {
   const key = String(name || '').trim();
   const sire = getSireRecord(chatState, key);
   if (!sire || !chatState?.characters || !Object.prototype.hasOwnProperty.call(chatState.characters, key)) return false;
+  // 先建精方、后注册卵方：最近对象与关系搬到卵方那份（1.8.1）；卵方已有的不盖掉
+  const profile = chatState.characters[key]?.profile;
+  if (profile && (sire.latestSexPartner || sire.emotionalMates || sire.marriageMates)) {
+    const experience = profile.experience || {};
+    profile.experience = {
+      ...experience,
+      latestSexPartner: experience.latestSexPartner || sire.latestSexPartner || null,
+      emotionalMates: normalizeMateList([...(experience.emotionalMates || []), ...(sire.emotionalMates || [])]),
+      marriageMates: normalizeMateList([...(experience.marriageMates || []), ...(sire.marriageMates || [])]),
+    };
+  }
   chatState.sires[key] = normalizeSireRecord({
     spermQuality: sire.spermQuality,
+    // 插入方的初次留在精方档案：卵方的 virginity 是被插入的初次，处女膜画面读它
+    virginity: sire.virginity,
     swordOffset: sire.swordOffset,
     semenVolume: sire.semenVolume,
     alwaysPeak: sire.alwaysPeak,
@@ -631,6 +764,11 @@ export function buildSirePromptEntries(chatState, { recentText = '', guide = '',
       ...(record.bodySize ? { bodySize: record.bodySize } : {}),
       ...(virility ? { virility } : {}),
       ...(condition ? { condition } : {}),
+      // 经历与关系（1.8.1）：初次没记录就不送
+      ...(record.virginity !== undefined ? { virginity: describeFirstPartner(record.virginity, '童贞') } : {}),
+      ...(record.latestSexPartner ? { latestSexPartner: record.latestSexPartner } : {}),
+      ...(record.emotionalMates ? { emotionalMates: record.emotionalMates } : {}),
+      ...(record.marriageMates ? { marriageMates: record.marriageMates } : {}),
       // 剑只送文字：模型看不懂偏移数字。强精中照暂时加大后的尺寸
       ...(describeSireSword(record, now, record.race, { detail: genitalDetail }) ? { sword: describeSireSword(record, now, record.race, { detail: genitalDetail }) } : {}),
       // 生效中的药（1.5.4）：药名、效果与剩多久
@@ -687,6 +825,9 @@ export function upsertSireRecord(chatState, name, fields = {}, { source = 'manua
     ...(fields.semenVolume !== undefined && fields.semenVolume !== null ? { semenVolume: fields.semenVolume } : {}),
     ...(typeof fields.alwaysPeak === 'boolean' ? { alwaysPeak: fields.alwaysPeak } : {}),
     ...(typeof fields.fetalGuard === 'boolean' ? { fetalGuard: fields.fetalGuard } : {}),
+    // 经历与关系（1.8.1）：有给才改；扶她只收插入方的初次
+    ...Object.fromEntries(['virginity', ...(isFuta ? [] : ['latestSexPartner', 'emotionalMates', 'marriageMates'])]
+      .filter((field) => fields[field] !== undefined).map((field) => [field, fields[field]])),
     // 剑的外形：有给才改（给了预设值就是改回预设）
     ...Object.fromEntries(SWORD_TRAIT_FIELDS.filter((key) => fields[key] !== undefined && fields[key] !== null).map((key) => [key, fields[key]])),
     ...(isFuta ? {} : {

@@ -72,10 +72,11 @@ test('孕期不再压缩尿池（1.6.2）：宫压满时尿池仍是 150，孕�
   assert.equal(M(chat).excretionCap, 150);
 });
 
-test('孕期症状只落在合理的池：快积没有便池', () => {
+test('孕期症状：阻塞与快积都能落在尿、便、饿、渴（1.8.1 补上腹泻与喝不解渴）', () => {
   const profile = one('孕中期').characters.A.profile;
-  assert.ok(!getAvailablePregnancySymptomKeys(profile, 'acceleration').includes('stool'));
-  assert.ok(getAvailablePregnancySymptomKeys(profile, 'blockage').includes('stool'));
+  for (const type of ['blockage', 'acceleration']) {
+    for (const key of ['urine', 'stool', 'food', 'thirst']) assert.ok(getAvailablePregnancySymptomKeys(profile, type).includes(key), `${type} ${key}`);
+  }
 });
 
 test('便秘（便池阻塞）：上大号只清得掉一部分；旧存档的泄意阻塞当便秘', () => {
@@ -193,9 +194,9 @@ test('内置种族都有代谢型；分布照定稿表', () => {
     const type = getBuiltinRacePhysiologyProfile(race).metabolismType;
     counts[type] = (counts[type] || 0) + 1;
   }
-  assert.deepEqual(counts, { warm: 52, fast: 18, cold: 34, absorb: 16, spirit: 26, inert: 17 });
-  assert.equal(ALL_BUILTIN_RACES.filter((race) => getBuiltinRacePhysiologyProfile(race).aquatic).length, 25);
-  assert.equal(ALL_BUILTIN_RACES.filter((race) => getBuiltinRacePhysiologyProfile(race).solitary).length, 49);
+  assert.deepEqual(counts, { warm: 57, fast: 21, cold: 38, absorb: 18, spirit: 28, inert: 18 });
+  assert.equal(ALL_BUILTIN_RACES.filter((race) => getBuiltinRacePhysiologyProfile(race).aquatic).length, 31);
+  assert.equal(ALL_BUILTIN_RACES.filter((race) => getBuiltinRacePhysiologyProfile(race).solitary).length, 58);
 });
 
 test('冷血吃得慢、水栖渴得慢、独居伴意慢', () => {
@@ -301,13 +302,13 @@ test('睡饱一觉退回最近一次推进一半的累积；先降困再推进�
 });
 
 test('衍生种族的极性需求随时间沿目前方向偏，约两天到满；照常生活一天解放一次', () => {
-  const chat = one('卵泡期', { flux: -10 }, { derivedType: '修炼', psyStress: 100 });
+  const chat = one('卵泡期', { flux: -10 }, { derivedType: '魔导', psyStress: 100 });
   pass(chat, 10);
   assert.ok(Math.abs(M(chat).flux - (-10 - 100 / 48 * 10)) < 0.01, `flux ${M(chat).flux}`);
-  const fresh = one('卵泡期', { flux: 0 }, { derivedType: '修炼', psyStress: 100 });
+  const fresh = one('卵泡期', { flux: 0 }, { derivedType: '魔导', psyStress: 100 });
   pass(fresh, 6);
   assert.ok(M(fresh).flux > 0, '0 时往正');
-  const long = one('卵泡期', { flux: 140 }, { derivedType: '修炼', psyStress: 100 });
+  const long = one('卵泡期', { flux: 140 }, { derivedType: '魔导', psyStress: 100 });
   pass(long, 30);
   // 30 小时：一天解放一次，余 6 小时 → 12.5
   assert.ok(Math.abs(M(long).flux - 12.5) < 0.01, `long ${M(long).flux}`);

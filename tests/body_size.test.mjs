@@ -13,8 +13,8 @@ import {
 } from '../scripts/race_config.js';
 import { buildSingleRacePhysiologyText } from '../scripts/prompts/rules.js';
 
-test('163 个内置物种都有体型资料，值在合法范围内', () => {
-  assert.equal(ALL_BUILTIN_RACES.length, 163);
+test('180 个内置物种都有体型资料，值在合法范围内', () => {
+  assert.equal(ALL_BUILTIN_RACES.length, 180);
   for (const race of ALL_BUILTIN_RACES) {
     const { bodySize, bodySizeSd, altFormBodySize } = getRacePhysiologyProfile(race);
     if (typeof bodySize === 'number') {
@@ -102,8 +102,9 @@ test('体态：四种分类、蝎罗氏为半人形、混血按血统且任意�
     counts[plan] = (counts[plan] || 0) + 1;
   }
   // 1.3.1：触手怪、活体铠甲、米戈从任意改为非人形
-  // 1.4.1 新增的 11 族都是人形；1.7.4 扩编至 151 族；1.7.6 扩编至 163 族
-  assert.deepEqual(counts, { humanoid: 114, beast: 10, hybrid: 24, any: 15 });
+  // 1.4.1 新增的 11 族都是人形；1.7.4 扩编至 151 族；1.7.6 扩编至 163 族；1.8.0 扩编至 180 族
+  // 1.8.0 修正：飞天水螅、廷达洛斯猎犬、黑森幼体、太岁改为非人形；本耶普改为半人形
+  assert.deepEqual(counts, { humanoid: 126, beast: 14, hybrid: 26, any: 14 });
   assert.equal(getRacePhysiologyProfile('狛犬').bodySize, 5);
   assert.equal(getRacePhysiologyProfile('蜂鸟').bodySize, 1);
   assert.equal(getRacePhysiologyProfile('蝎罗氏').bodyPlan, 'hybrid');
@@ -136,11 +137,11 @@ test('半人形可借魔法化出人腿：变化态缩成人身，宝箱怪是�
     return [race, [bodySize, altFormBodySize, bodyPlan]];
   }));
   assert.deepEqual(pairs, { 半人马: [5, 4, 'hybrid'], 阿拉克涅: [5, 4, 'hybrid'], 百足氏: [5, 4, 'hybrid'], 蝎罗氏: [4, 3, 'hybrid'] });
-  const tailed = Object.fromEntries(['人鱼', '蛇人', '梅杜莎', '斯库拉'].map((race) => {
+  const tailed = Object.fromEntries(['人鱼', '蛇人', '梅杜莎', '斯库拉', '本耶普'].map((race) => {
     const { bodySize, altFormBodySize, bodyPlan } = getRacePhysiologyProfile(race);
     return [race, [bodySize, altFormBodySize, bodyPlan]];
   }));
-  assert.deepEqual(tailed, { 人鱼: [4, null, 'hybrid'], 蛇人: [5, 4, 'hybrid'], 梅杜莎: [5, 4, 'hybrid'], 斯库拉: [5, 4, 'hybrid'] }, '尾身人形并入半人形');
+  assert.deepEqual(tailed, { 人鱼: [4, null, 'hybrid'], 蛇人: [5, 4, 'hybrid'], 梅杜莎: [5, 4, 'hybrid'], 斯库拉: [5, 4, 'hybrid'], 本耶普: [5, 4, 'hybrid'] }, '尾身人形并入半人形');
   const sea = Object.fromEntries(['海马族', '水母族', '海蛞蝓族'].map((race) => {
     const { bodySize, altFormBodySize, bodyPlan } = getRacePhysiologyProfile(race);
     return [race, [bodySize, altFormBodySize, bodyPlan]];
