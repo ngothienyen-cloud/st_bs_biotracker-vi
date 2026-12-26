@@ -47,7 +47,7 @@ test('home grid and manual skill/wardrobe controls stay wired in markup and cont
   );
   assert.deepEqual(
     [...html.matchAll(/data-encyclopedia-tab="[^"]+">([^<]+)<\/button>/g)].map((match) => match[1]),
-    ['物种', '基准', '历法', '药物', '计算'],
+    ['Chủng tộc', 'Chuẩn mực', 'Lịch pháp', 'Dược phẩm', 'Tính toán'],
   );
   assert.match(html, /data-encyclopedia-page="world"[\s\S]*?id="bs-bt-world-baseline-prompt"/);
   assert.match(html, /data-encyclopedia-page="calculator"[\s\S]*?id="bs-bt-calculator-tabs"/);
@@ -56,7 +56,7 @@ test('home grid and manual skill/wardrobe controls stay wired in markup and cont
   assert.match(html, /<input id="bs-bt-calc-offspring-sperm-race"/);
   assert.match(html, /data-race-picker-target="bs-bt-calc-offspring-sperm-race"/);
   assert.match(html, /id="bs-bt-race-palette-modal"[^>]*role="dialog"[^>]*aria-modal="true"/);
-  assert.match(html, /class="bs-bt-calculator-rule-note">硬规则：/);
+  assert.match(html, /class="bs-bt-calculator-rule-note">Quy tắc cứng: /);
   assert.doesNotMatch(calculatorUi, /lines\.push\('前提：/);
   assert.match(calculatorUi, /if \(result\.companionEggsMean > 0\)/);
   assert.match(calculatorUi, /raceAnchor\.dataset\.racePaletteAnchor/);
