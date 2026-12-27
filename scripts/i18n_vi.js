@@ -478,6 +478,7 @@ function translateMonthDay(text) {
 
 const needsVi = (text) => CJK_RE.test(text) || TOOL_MESSAGE_RE.test(text);
 
+const MAX_LINE_LENGTH = 1000;
 /** Chỉ tra bảng của giao diện; vi_prompt.js dùng bản này để hai bên không gọi vòng lẫn nhau */
 export function viTextBase(raw) {
   if (typeof raw !== 'string' || !raw || !needsVi(raw)) return raw;
@@ -522,6 +523,9 @@ export function viTextBase(raw) {
     const lines = body.split('\n').map((line) => viTextBase(line));
     return cacheSet(raw, leading + prefix + lines.join('\n') + trailing);
   }
+
+  // Không câu ghép nào của hệ thống dài đến vậy trên một dòng. Đây là lời truyện: thử mẫu câu trên nó thì mỗi dấu câu lại gọi lồng thêm một lần, đủ dài sẽ tràn ngăn xếp
+  if (body.length > MAX_LINE_LENGTH) return cacheSet(raw, raw);
 
   // 3. Specific sentence templates win over the looser hand-written patterns below
   const specific = applyTemplates(body, 4);

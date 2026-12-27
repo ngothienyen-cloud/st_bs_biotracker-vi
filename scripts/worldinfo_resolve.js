@@ -125,13 +125,30 @@ function isPlainMatchableContent(text) {
  * 宿主组提示词时会调整空白（深度注入的条目合并成一段、缩排与空行会变），
  * 原文整段比对会误判「快照里没有」。比对与删除都忽略空白差异。
  */
-function buildLooseMatcher(text) {
-  const pattern = text.trim().split(/\s+/).map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
-  return new RegExp(pattern, 'g');
+const collapseSpaces = (text) => String(text).replace(/\s+/g, ' ');
+
+/** haystack 须先经 collapseSpaces。不用正则：几万字的条目会让浏览器报 Stack overflow，整次追踪跟着失败 */
+function containsLoosely(haystack, text) {
+  return haystack.includes(collapseSpaces(text.trim()));
 }
 
-function containsLoosely(haystack, text) {
-  return buildLooseMatcher(text).test(haystack);
+/** 删掉每一处 text（忽略空白差异）；没有就回传 null */
+function removeLoosely(content, text) {
+  const needle = collapseSpaces(text.trim());
+  const flat = collapseSpaces(content);
+  let found = needle ? flat.indexOf(needle) : -1;
+  if (found < 0) return null;
+  // 收缩后的第 n 个字在原文的位置
+  const origin = Array.from(content.matchAll(/\s+|\S/g), (match) => match.index);
+  let out = '';
+  let kept = 0;
+  while (found >= 0) {
+    const end = found + needle.length;
+    out += content.slice(kept, origin[found]);
+    kept = origin[end - 1] + 1;
+    found = flat.indexOf(needle, end);
+  }
+  return out + content.slice(kept);
 }
 
 function snapshotText(snapshot) {
@@ -144,7 +161,8 @@ function snapshotText(snapshot) {
  */
 export function findWorldInfoMissingFromSnapshot(ctx, snapshot, resolved) {
   if (!snapshot || !resolved?.activationText || !Array.isArray(resolved.candidateEntries)) return [];
-  const existing = snapshotText(snapshot);
+  const existing = collapseSpaces(snapshotText(snapshot));
+  const activated = collapseSpaces(resolved.activationText);
   const seen = new Set();
   const missing = [];
   for (const entry of resolved.candidateEntries) {
@@ -152,7 +170,7 @@ export function findWorldInfoMissingFromSnapshot(ctx, snapshot, resolved) {
     if (entry?.disable === true || entry?.constant === true) continue;
     const content = substituteEntryContent(ctx, entry);
     if (!isPlainMatchableContent(content) || seen.has(content)) continue;
-    if (!containsLoosely(resolved.activationText, content) || containsLoosely(existing, content)) continue;
+    if (!containsLoosely(activated, content) || containsLoosely(existing, content)) continue;
     seen.add(content);
     missing.push({ name: getWorldbookEntryDisplayName(entry), book: String(entry?.world || '').trim(), content });
   }
@@ -176,10 +194,10 @@ export function stripExcludedFromSnapshot(ctx, snapshot, removedEntries) {
     let hit = false;
     for (const text of candidates) {
       messages = messages.map((message) => {
-        const content = String(message.content || '');
-        if (!containsLoosely(content, text)) return message;
+        const content = removeLoosely(String(message.content || ''), text);
+        if (content === null) return message;
         hit = true;
-        return { ...message, content: content.replace(buildLooseMatcher(text), '') };
+        return { ...message, content };
       });
     }
     if (hit) stripped.push(name);
