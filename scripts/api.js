@@ -12,6 +12,7 @@ import {
   getHostPresetManager,
 } from './host.js';
 import { buildFormattedOutputV4Instruction, buildJsonRetryInstruction } from './prompts/rules.js';
+import { collectPromptNames, readVietnameseReply, toVietnamesePayload, toVietnamesePrompt, toVietnameseToolPlan } from './prompts/vi_prompt.js';
 
 const DEBUG_LAST_EFFECTIVE_REQUEST_KEY = '__bs_biotracker_debug_last_effective_request__';
 const DEBUG_LAST_API_RESPONSE_KEY = '__bs_biotracker_debug_last_api_response__';
@@ -1054,7 +1055,7 @@ export function capMainflowCopy(chatMessages, systemMessages, limit) {
     }
     const kept = Math.max(0, remaining);
     truncatedChars += content.length - kept;
-    if (kept > 0) system.push({ ...message, content: `${content.slice(0, kept)}\n…（主线复制超过字数上限，已截断 ${content.length - kept} 字）` });
+    if (kept > 0) system.push({ ...message, content: `${content.slice(0, kept)}\n${toVietnamesePrompt(`…（主线复制超过字数上限，已截断 ${content.length - kept} 字）`)}` });
     remaining = 0;
   }
   return { chat, system, droppedMessages, truncatedChars };
@@ -2682,7 +2683,7 @@ async function runHostGeneration({ systemPrompt, payloadText, retryOnBadJson = f
   let parsed = extractJson(first);
   if (parsed && typeof parsed === 'object') return parsed;
   if (retryOnBadJson) {
-    const retry = await generate('跟随酒馆设定（纠错重试）', `${payloadText}\n\n上一条回覆不是可解析的 JSON。请只输出一个 JSON 对象，不要任何说明文字。`);
+    const retry = await generate('跟随酒馆设定（纠错重试）', `${payloadText}\n\n${toVietnamesePrompt('上一条回覆不是可解析的 JSON。请只输出一个 JSON 对象，不要任何说明文字。')}`);
     parsed = extractJson(retry);
     if (parsed && typeof parsed === 'object') return parsed;
     throw new Error(`模型没有返回可解析的 JSON（跟随酒馆设定）。原始回覆：${summarizeModelText(retry || first)}`);
@@ -2743,7 +2744,9 @@ export async function callOpenAICompatible(settings, payload, systemPrompt = DEF
     secrets: [settings?.apiKey],
   });
   try {
-    const result = await callOpenAICompatibleCore(settings, payload, systemPrompt, options, log);
+    // Bản Việt hóa: gửi đi bằng tiếng Việt, nhận về thì đổi các nhãn (giai đoạn, giới tính, chủng tộc…) lại giá trị gốc
+    const renamed = new Map();
+    const result = readVietnameseReply(await callOpenAICompatibleCore(settings, payload, systemPrompt, options, log, renamed), renamed);
     finishApiLogCall(log);
     reportConnectionSignal('ok');
     return result;
@@ -2755,14 +2758,18 @@ export async function callOpenAICompatible(settings, payload, systemPrompt = DEF
   }
 }
 
-async function callOpenAICompatibleCore(settings, payload, systemPrompt = DEFAULT_SYSTEM_PROMPT, options = {}, log = null) {
+async function callOpenAICompatibleCore(settings, payload, systemPrompt = DEFAULT_SYSTEM_PROMPT, options = {}, log = null, renamed = null) {
   const apiBase = getApiBase(settings);
   const model = String(settings.model || '').trim();
   const stCtx = getSillyTavernContext();
   const resolvedPayload = await buildResolvedAsyncPayload(payload, stCtx, settings);
   const mainflowCopy = buildPayloadWithMainflowCopy(resolvedPayload, settings);
-  const safePayload = withOutputLanguageReminder(sanitizeTransportValue(mainflowCopy.payload));
-  const safeSystemPrompt = withOutputLanguageRule(sanitizeTransportString(resolveWithStMacros(systemPrompt || DEFAULT_SYSTEM_PROMPT, stCtx)));
+  const transportPayload = sanitizeTransportValue(mainflowCopy.payload);
+  const safePayload = withOutputLanguageReminder(toVietnamesePayload(transportPayload, renamed));
+  const safeSystemPrompt = withOutputLanguageRule(toVietnamesePrompt(
+    sanitizeTransportString(resolveWithStMacros(systemPrompt || DEFAULT_SYSTEM_PROMPT, stCtx)),
+    { names: collectPromptNames(transportPayload) },
+  ));
   const baseMessages = [
     { role: 'system', content: safeSystemPrompt },
     { role: 'user', content: JSON.stringify(safePayload) },
@@ -2796,7 +2803,7 @@ async function callOpenAICompatibleCore(settings, payload, systemPrompt = DEFAUL
   const injectV4Instruction = shouldInjectV4Instruction(settings, model) && isTrackerFlow;
   if (injectV4Instruction && effectiveMessages[0]?.role === 'system') {
     effectiveMessages = [
-      { role: 'system', content: `${effectiveMessages[0].content}\n\n${buildFormattedOutputV4Instruction()}` },
+      { role: 'system', content: `${effectiveMessages[0].content}\n\n${toVietnamesePrompt(buildFormattedOutputV4Instruction())}` },
       ...effectiveMessages.slice(1),
     ];
   }
@@ -2823,7 +2830,7 @@ async function callOpenAICompatibleCore(settings, payload, systemPrompt = DEFAUL
     && hostServesMakersuite()
     && !isMakersuiteDisabled();
   const nativePlan = usesNativeToolCalls(replyFormat) && !nativeToolsUnavailable && !isNativeToolsDisabled(sessionKey, flow)
-    ? resolveNativeToolPlan(options, safePayload)
+    ? toVietnameseToolPlan(resolveNativeToolPlan(options, safePayload))
     : null;
   let nativeBody = null;
   if (nativePlan) {
@@ -2954,7 +2961,7 @@ async function callOpenAICompatibleCore(settings, payload, systemPrompt = DEFAUL
         messages: [
           ...effectiveMessages,
           { role: 'assistant', content: String(content || '') },
-          { role: 'user', content: buildJsonRetryInstruction() },
+          { role: 'user', content: toVietnamesePrompt(buildJsonRetryInstruction()) },
         ],
         ...(useFormattedOutputV4 ? { response_format: { type: 'json_object' } } : {}),
       });

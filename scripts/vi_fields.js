@@ -51,7 +51,7 @@ export function raceInputText(raw) {
 
 // ─── Quy tắc mô tả và nhật ký ở trang Đăng ký ──────────────────
 
-const GUIDE_NAMES = Object.freeze({
+export const GUIDE_NAMES = Object.freeze({
   状态: 'Trạng thái',
   表情: 'Biểu cảm',
   行动: 'Hành động',
@@ -71,7 +71,7 @@ const GUIDE_NAMES = Object.freeze({
   性器: 'Tính khí',
 });
 
-const GUIDE_TEXTS = Object.freeze({
+export const GUIDE_TEXTS = Object.freeze({
   '角色的总体状态，基于活力/性欲/情压/宫压以及生心理需求': 'Trạng thái tổng thể của nhân vật, dựa trên sinh lực / ham muốn / áp lực tinh thần / áp lực tử cung cùng nhu cầu sinh lý và tâm lý',
   '角色的面部表情，顯現情緒': 'Biểu cảm khuôn mặt của nhân vật, bộc lộ cảm xúc',
   '角色正在执行的动作与身体姿势': 'Động tác nhân vật đang làm và tư thế cơ thể',

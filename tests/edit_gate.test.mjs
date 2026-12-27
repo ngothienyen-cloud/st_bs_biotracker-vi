@@ -214,11 +214,23 @@ test('决策请求按各类生理事实逐项提问，只带改动的那一段�
   ]);
   for (const question of Object.values(body.questions)) {
     assert.equal(question.type, 'choice');
-    assert.deepEqual(Object.keys(question.criteria), ['改变了', '没改变']);
+    assert.deepEqual(Object.keys(question.criteria), ['Đã thay đổi', 'Không thay đổi']);
   }
-  assert.match(body.state, /【修改前这一处写的是】在她体内射精/);
-  assert.match(body.state, /【修改后这一处写的是】射在了她的小腹上/);
+  assert.match(body.state, /\[Trước khi sửa, chỗ này viết\] 在她体内射精/);
+  assert.match(body.state, /\[Sau khi sửa, chỗ này viết\] 射在了她的小腹上/);
   assert.ok(body.state.length < 800, '前面 400 字的前文只带上 120 字上下文');
+});
+
+test('nhãn tiếng Việt và nhãn gốc đều đọc được, dạng bảng, dạng danh sách và chỉ có lựa chọn', () => {
+  const answers = decisionAnswers({}).answers;
+  const read = (answer) => interpretEditGateResponse({ answers: { ...answers, sex: answer } });
+  assert.equal(read({ choice: 'Đã thay đổi', probabilities: { 'Đã thay đổi': 0.9, 'Không thay đổi': 0.1 } }).retrack, true);
+  assert.equal(read({ choice: 'Không thay đổi', probabilities: { 'Đã thay đổi': 0.1, 'Không thay đổi': 0.9 } }).retrack, false);
+  assert.equal(read({ choice: 'Đã thay đổi', probabilities: [{ choice: 'Đã thay đổi', probability: 0.8 }] }).scores.sex, 0.8);
+  assert.equal(read({ choice: 'Đã thay đổi' }).scores.sex, 1);
+  assert.equal(read({ choice: 'Không thay đổi' }).scores.sex, 0);
+  assert.equal(read({ choice: '改变了' }).scores.sex, 1);
+  assert.throws(() => read({ choice: 'Có lẽ' }));
 });
 
 test('任意一项「改变了」达到 0.6 就重追；回答缺项算失败；数组形式的概率也读得出', () => {
@@ -304,7 +316,7 @@ test('改动没动到生理事实：问一次决策模型，沿用上次结果�
   const pending = await editTail(ctx, TRACKED_TEXT.replace('夜里下着雨。', '夜里下着雨，壁炉里的柴火噼啪作响。'));
   assert.equal(pending.reason, 'edit_gate_pending');
   assert.equal(counter.decision, 1);
-  assert.match(counter.decisionBodies[0].state, /【修改后这一处写的是】，壁炉里的柴火噼啪作响/);
+  assert.match(counter.decisionBodies[0].state, /\[Sau khi sửa, chỗ này viết\] ，壁炉里的柴火噼啪作响/);
   await sleep(10);
   const adopted = await runTracker(ctx, deps, 'poll');
   assert.equal(adopted.reason, 'edit_adopted');
@@ -333,8 +345,8 @@ test('再改一次仍拿追踪时那一版来比，几次小改累积不会漏',
   await editTail(ctx, TRACKED_TEXT.replace('夜里下着雨。', '夜里下着大雨。').replace('在她体内射精', '射在了她的小腹上'));
   assert.equal(counter.decision, 2);
   const state2 = counter.decisionBodies[1].state;
-  assert.match(state2, /【修改前这一处写的是】[^\n]*在她体内射精/);
-  assert.doesNotMatch(state2, /【修改前这一处写的是】[^\n]*大雨/, '修改前取追踪时的正文');
+  assert.match(state2, /\[Trước khi sửa, chỗ này viết\] [^\n]*在她体内射精/);
+  assert.doesNotMatch(state2, /\[Trước khi sửa, chỗ này viết\] [^\n]*大雨/, '修改前取追踪时的正文');
 });
 
 test('决策模型判为要重追时照常追踪，并按新正文重新记下', async () => {
@@ -500,7 +512,7 @@ test('保留最近几楼的正文：删掉最新一楼后改更早那楼，仍�
   assert.ok(chatStateOf(ctx).editGateBaselines.some((item) => item.text === TRACKED_TEXT));
   await editTail(ctx, TRACKED_TEXT.replace('夜里下着雨。', '夜里下着大雨。'));
   assert.equal(counter.decision, 1);
-  assert.match(counter.decisionBodies[0].state, /【修改前这一处写的是】/);
+  assert.match(counter.decisionBodies[0].state, /\[Trước khi sửa, chỗ này viết\] /);
   await sleep(10);
   const result = await runTracker(ctx, deps, 'poll');
   assert.equal(result.reason, 'edit_adopted');
@@ -574,8 +586,8 @@ test('进食、排泄、睡眠、清洁也逐项询问：任一项变了就重�
     assert.equal(interpretEditGateResponse(decisionAnswers({ [topic]: 0.9 })).retrack, true, topic);
   }
   const body = buildEditGateRequestBody('m', '她吃了早饭。', '她没吃早饭。');
-  assert.match(body.questions.eating.instructions, /进食/);
-  assert.match(body.questions.excretion.instructions, /排尿|排便/);
-  assert.match(body.questions.sleep.instructions, /睡/);
-  assert.match(body.questions.hygiene.instructions, /洗澡|清洗/);
+  assert.match(body.questions.eating.instructions, /uống nước/);
+  assert.match(body.questions.excretion.instructions, /tiểu tiện|đại tiện/);
+  assert.match(body.questions.sleep.instructions, /ngủ/);
+  assert.match(body.questions.hygiene.instructions, /tắm|rửa/);
 });

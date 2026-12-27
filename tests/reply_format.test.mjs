@@ -124,7 +124,7 @@ test('格式化输出：主请求与「请只输出 JSON」纠错请求都带 re
     assert.deepEqual(call.body.response_format, { type: 'json_object' });
     assert.equal(call.body.tools, undefined);
   }
-  assert.match(calls[0].body.messages[0].content, /【输出格式（强制）】/);
+  assert.match(calls[0].body.messages[0].content, /【Định dạng đầu ra \(bắt buộc\)】/);
 
   const registry = installDirectFetch([jsonResponse(textJsonResponse({ name: '艾拉' }))]);
   await callOpenAICompatible({ ...SETTINGS, replyFormat: 'formatted', model: 'deepseek-chat' }, { target_character: '艾拉' }, 'SYSTEM', { flow: 'registry' });

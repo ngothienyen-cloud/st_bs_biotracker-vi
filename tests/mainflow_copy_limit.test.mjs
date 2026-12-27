@@ -33,7 +33,7 @@ test('一则巨大的系统讯息（strict 合并的结果）会被截断，保�
   assert.equal(result.system.length, 1);
   assert.ok(result.system[0].content.startsWith('HEAD'));
   assert.equal(result.truncatedChars, 40000);
-  assert.match(result.system[0].content, /已截断 40000 字/);
+  assert.match(result.system[0].content, /đã cắt 40000 chữ/);
 });
 
 test('上限为 0 时不限制', () => {

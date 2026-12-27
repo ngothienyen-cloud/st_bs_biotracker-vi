@@ -210,7 +210,7 @@ test('bundled registration writes the character, skills, fetus talents and the f
     bundleReport,
   });
 
-  assert.match(sentPrompt, /附带：起始着衣、第一篇日记、初始技能／天赋/);
+  assert.match(sentPrompt, /【Kèm theo: trang phục khởi đầu, bài nhật ký đầu tiên, kỹ năng \/ thiên phú ban đầu】/i);
   assert.equal(sentPayload.outfit_prompt, '还穿着孕前的裙子。');
   assert.equal(sentPayload.diary_writing_prompt, '写得简短。');
   assert.equal(sentPayload.initial_skill_prompt, '她会剑术。');
@@ -281,8 +281,8 @@ test('with the skill and wardrobe systems off, bundled registration only adds th
     bundleReport,
   });
 
-  assert.match(sentPrompt, /附带：第一篇日记】/);
-  assert.doesNotMatch(sentPrompt, /skillSetup|currentOutfit|当前衣着/);
+  assert.match(sentPrompt, /【Kèm theo: bài nhật ký đầu tiên】/i);
+  assert.doesNotMatch(sentPrompt, /skillSetup|currentOutfit|当前衣着|trang phục khởi đầu/i);
   assert.equal('skill_catalog' in sentPayload, false);
   assert.equal('initial_skill_prompt' in sentPayload, false);
   assert.equal(sentPayload.diary_writing_prompt, '写得简短。');
@@ -562,7 +562,7 @@ test('breeding inference asks once more when stageProfiles are missing, and only
   };
   const result = await runRegistryBreedingInference(ctx, { targetName: '陆素素' });
   assert.equal(prompts.length, 2);
-  assert.match(prompts[1], /上一次输出缺少 stageProfiles 的 18 项/);
+  assert.match(prompts[1], /Lần xuất trước thiếu 18 mục/i);
   assert.ok(result.stageProfiles.mens.autonomy['0']);
 
   ctx = breedingCtx();

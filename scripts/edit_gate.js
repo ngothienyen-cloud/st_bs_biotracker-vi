@@ -19,21 +19,24 @@ export const EDIT_GATE_BASELINE_MAX_CHARS = 30000;
 export const EDIT_GATE_MAX_CHANGED_CHARS = 4000;
 const EDIT_GATE_CONTEXT_CHARS = 120;
 
-const CHANGED_LABEL = '改变了';
-const UNCHANGED_LABEL = '没改变';
+const CHANGED_LABEL = 'Đã thay đổi';
+const UNCHANGED_LABEL = 'Không thay đổi';
+/** Nhãn của bản gốc; vẫn nhận nếu mô hình trả về */
+const ORIGINAL_LABELS = Object.freeze({ [CHANGED_LABEL]: '改变了', [UNCHANGED_LABEL]: '没改变' });
+const isLabel = (value, label) => value === label || value === ORIGINAL_LABELS[label];
 
 /** 逐项询问的生理相关事实；问题键名只用于对回答 */
 export const EDIT_GATE_TOPICS = Object.freeze({
-  sex: '是否发生性行为、插入方式、是否射精、射在体内还是体外、是否高潮',
-  contraception: '是否使用避孕措施（避孕套、避孕药等）',
-  time: '剧情里经过了多少时间',
-  clothing: '角色穿着什么、是否换衣服或脱衣服',
-  presence: '哪些角色在场、谁离开或到来',
-  body: '月经、排卵、怀孕、分娩、哺乳、受伤或疾病',
-  eating: '进食、喝水、饥饿或口渴',
-  excretion: '排尿、排便',
-  sleep: '睡觉、小睡、醒来或熬夜',
-  hygiene: '洗澡、清洗身体、清理体内的精液',
+  sex: 'có xảy ra quan hệ tình dục hay không, cách đưa vào, có xuất tinh hay không, xuất trong hay ngoài cơ thể, có đạt cực khoái hay không',
+  contraception: 'có dùng biện pháp tránh thai hay không (bao cao su, thuốc tránh thai…)',
+  time: 'trong truyện đã trôi qua bao nhiêu thời gian',
+  clothing: 'nhân vật mặc gì, có thay hay cởi quần áo hay không',
+  presence: 'những nhân vật nào có mặt, ai rời đi hoặc đến',
+  body: 'kinh nguyệt, rụng trứng, mang thai, sinh nở, cho con bú, bị thương hoặc bệnh tật',
+  eating: 'ăn, uống nước, đói hoặc khát',
+  excretion: 'tiểu tiện, đại tiện',
+  sleep: 'ngủ, chợp mắt, thức dậy hoặc thức khuya',
+  hygiene: 'tắm, rửa cơ thể, làm sạch tinh dịch trong cơ thể',
 });
 
 export const EDIT_GATE_TOPIC_LABELS = Object.freeze({
@@ -138,10 +141,10 @@ export function classifyTailEdit(before, after) {
 export function buildEditGateState(before, after) {
   const { lead, removed, added, tail } = diffEditWindow(before, after);
   return [
-    '同一楼 AI 回复被用户手动修改。下面是改动的地方（前后各带一小段没改的上下文）。',
-    `【改动前后的上下文】…${lead}［此处被修改］${tail}…`,
-    `【修改前这一处写的是】${removed || '（空，表示这里是新增内容）'}`,
-    `【修改后这一处写的是】${added || '（空，表示这里的内容被删掉了）'}`,
+    'Câu trả lời của AI ở cùng một tầng đã được người dùng sửa tay. Dưới đây là chỗ sửa (trước và sau kèm một đoạn ngắn ngữ cảnh không đổi).',
+    `[Ngữ cảnh trước và sau chỗ sửa] …${lead}[chỗ này đã sửa]${tail}…`,
+    `[Trước khi sửa, chỗ này viết] ${removed || '(trống, nghĩa là nội dung ở đây được thêm mới)'}`,
+    `[Sau khi sửa, chỗ này viết] ${added || '(trống, nghĩa là nội dung ở đây đã bị xóa)'}`,
   ].join('\n');
 }
 
@@ -150,10 +153,10 @@ export function buildEditGateRequestBody(model, before, after) {
   for (const [key, topic] of Object.entries(EDIT_GATE_TOPICS)) {
     questions[key] = {
       type: 'choice',
-      instructions: `对比修改前后，关于「${topic}」的事实有没有被增加、删除或改变？只看这一项，措辞、语气、心理和其它方面的变化不算。`,
+      instructions: `So trước và sau khi sửa, sự thật về “${topic}” có bị thêm, xóa hoặc thay đổi không? Chỉ xét mục này; thay đổi về cách diễn đạt, giọng điệu, tâm lý và các mặt khác không tính.`,
       criteria: {
-        [CHANGED_LABEL]: `修改后关于「${topic}」的事实与修改前不同（新增、删掉或改了内容），哪怕只差一个词`,
-        [UNCHANGED_LABEL]: `修改前后关于「${topic}」的事实完全相同，或这处修改与它无关`,
+        [CHANGED_LABEL]: `Sau khi sửa, sự thật về “${topic}” khác với trước khi sửa (thêm, xóa hoặc đổi nội dung), dù chỉ khác một từ`,
+        [UNCHANGED_LABEL]: `Trước và sau khi sửa, sự thật về “${topic}” hoàn toàn giống nhau, hoặc chỗ sửa này không liên quan`,
       },
     };
   }
@@ -168,11 +171,11 @@ export function buildEditGateRequestBody(model, before, after) {
 function readLabelProbability(probabilities, label) {
   let raw;
   if (Array.isArray(probabilities)) {
-    const entry = probabilities.find((item) => (item?.choice ?? item?.label ?? item?.option) === label);
+    const entry = probabilities.find((item) => isLabel(item?.choice ?? item?.label ?? item?.option, label));
     if (!entry) return null;
     raw = entry.probability ?? entry.p;
   } else if (probabilities && typeof probabilities === 'object') {
-    raw = probabilities[label];
+    raw = probabilities[label] ?? probabilities[ORIGINAL_LABELS[label]];
   } else {
     return null;
   }
@@ -195,7 +198,7 @@ export function interpretEditGateResponse(payload, threshold = DEFAULT_EDIT_GATE
     const probability = readLabelProbability(answer.probabilities, CHANGED_LABEL);
     if (Number.isNaN(probability)) throw new Error(`决策接口「${key}」这一项的概率无效`);
     if (probability !== null) scores[key] = probability;
-    else if (answer.choice === CHANGED_LABEL || answer.choice === UNCHANGED_LABEL) scores[key] = answer.choice === CHANGED_LABEL ? 1 : 0;
+    else if (isLabel(answer.choice, CHANGED_LABEL) || isLabel(answer.choice, UNCHANGED_LABEL)) scores[key] = isLabel(answer.choice, CHANGED_LABEL) ? 1 : 0;
     else throw new Error(`决策接口「${key}」这一项的回答读不出来`);
   }
   const maxChanged = Math.max(...Object.values(scores));

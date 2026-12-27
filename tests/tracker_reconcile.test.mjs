@@ -312,6 +312,6 @@ test('the tracker marks floors it already analyzed so they are not settled twice
     ['learn to ride', false, true], ['she rides a horse', false, true],
   ]);
   const system = body.messages.find((m) => m.role === 'system')?.content || '';
-  assert.match(system, /只结算新讯息/);
+  assert.match(system, /\[Chỉ kết toán tin nhắn mới\]/);
   assert.match(system, /new_message=true/);
 });
