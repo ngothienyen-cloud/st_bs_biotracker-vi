@@ -2466,6 +2466,8 @@ function setWorldbookScopeTab(scope = 'character') {
   });
 }
 
+const worldbookListRows = new WeakMap();
+
 function renderWorldbookEntryList(ctx, entries = [], { scope = 'character' } = {}) {
   const isGlobal = scope === 'global';
   const container = document.getElementById(isGlobal ? 'bs-bt-global-worldbook-entry-list' : 'bs-bt-worldbook-entry-list');
@@ -2507,12 +2509,22 @@ function renderWorldbookEntryList(ctx, entries = [], { scope = 'character' } = {
       || String(entry?.mode || '').toLowerCase().includes(keyword))
     : normalizedEntries;
 
-  container.innerHTML = '';
   if (title) {
     title.textContent = isGlobal
       ? (mode === 'allowlist_all' ? '全域世界书条目（仅供参考）' : '全域世界书条目')
       : (mode === 'allowlist_all' ? '角色世界书（主书+附加）条目（仅供参考）' : '角色世界书（主书+附加）条目');
   }
+
+  // 条目没变就只更新勾选：输入框失焦也会重整列表，这时换掉元素会让手机上正在进行的点击落空
+  const rowsKey = JSON.stringify(filteredEntries);
+  if (filteredEntries.length > 0 && worldbookListRows.get(container) === rowsKey) {
+    container.querySelectorAll('input[type="checkbox"]').forEach((node, index) => {
+      node.checked = worldbookSelectionMatches(selected, filteredEntries[index].selectionName || filteredEntries[index].name, filteredEntries[index].name);
+    });
+    return;
+  }
+  worldbookListRows.set(container, rowsKey);
+  container.innerHTML = '';
 
   if (normalizedEntries.length === 0) {
     const empty = document.createElement('div');
@@ -2545,15 +2557,13 @@ function renderWorldbookEntryList(ctx, entries = [], { scope = 'character' } = {
     checkbox.type = 'checkbox';
     checkbox.checked = worldbookSelectionMatches(selected, selectionName, name);
 
-    const toggleEntrySelection = () => {
+    // 只听勾选框自己的 change：触控的一次点击会先后送出 pointerup 与 click，两个都处理会勾上又立刻取消
+    checkbox.addEventListener('change', () => {
       const nextSelected = new Set(isGlobal ? getGlobalWorldbookFilterInputNames(ctx) : getWorldbookFilterInputNames(ctx));
-      if (worldbookSelectionMatches(nextSelected, selectionName, name)) {
-        // 清掉「书名 :: 条目名」与裸名两种写法的残留
-        nextSelected.delete(selectionName);
-        nextSelected.delete(name);
-      } else {
-        nextSelected.add(selectionName);
-      }
+      // 清掉「书名 :: 条目名」与裸名两种写法的残留
+      nextSelected.delete(selectionName);
+      nextSelected.delete(name);
+      if (checkbox.checked) nextSelected.add(selectionName);
       if (normalizeWorldbookMode(getSettings(ctx).trackerWorldbookMode) === 'allowlist_all') {
         if (isGlobal) saveGlobalWorldbookIncludeNamesFromList(ctx, Array.from(nextSelected));
         else saveWorldbookIncludeNamesFromList(ctx, Array.from(nextSelected));
@@ -2562,20 +2572,7 @@ function renderWorldbookEntryList(ctx, entries = [], { scope = 'character' } = {
         else saveWorldbookExcludeNamesFromList(ctx, Array.from(nextSelected));
       }
       renderWorldbookEntryList(ctx, isGlobal ? latestGlobalWorldbookEntries : latestWorldbookEntries, { scope });
-    };
-
-    label.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      toggleEntrySelection();
     });
-    // 手机 WebView 上 click 偶尔被吞；补 pointerup 兜底
-    label.addEventListener('pointerup', (event) => {
-      if (event.pointerType === 'mouse') return;
-      event.preventDefault();
-      event.stopPropagation();
-      toggleEntrySelection();
-    }, { passive: false });
 
     const textWrap = document.createElement('div');
     textWrap.style.display = 'flex';
@@ -13343,7 +13340,12 @@ async function clearCurrentWorldbookExcludeSelections(ctx) {
   if (normalizeWorldbookMode(settings.trackerWorldbookMode) === 'allowlist_all') {
     saveWorldbookIncludeNamesFromList(ctx, []);
   } else {
-    const currentEntryNames = new Set((Array.isArray(result?.foundEntries) ? result.foundEntries : []).map((entry) => String(entry?.name || '').trim()).filter(Boolean));
+    // 附加书的条目以「书名 :: 条目名」入名单，两种写法都要清
+    const currentEntryNames = new Set((Array.isArray(result?.foundEntries) ? result.foundEntries : []).flatMap((entry) => {
+      const name = String(entry?.name || '').trim();
+      const bookName = String(entry?.bookName || '').trim();
+      return [name, name && bookName ? entry.selectionName || formatGlobalWorldbookSelectionName(bookName, name) : ''];
+    }).filter(Boolean));
     const preserved = parseWorldbookExcludeNamesInput(settings.trackerWorldbookExcludeNames).filter((name) => !currentEntryNames.has(name));
     saveWorldbookExcludeNamesFromList(ctx, preserved);
   }
@@ -14499,9 +14501,11 @@ async function ensureModal(ctx) {
     await saveWorldBaselinePrompt(ctx, value);
     globalThis.toastr?.success?.('[BS BioTracker] 世界基准提示词已保存');
   }));
-  document.getElementById('bs-bt-tracker-worldbook-mode')?.addEventListener('change', async () => {
-    readSettingsFromForm(ctx);
+  document.getElementById('bs-bt-tracker-worldbook-mode')?.addEventListener('change', async (event) => {
+    // 先换成新模式的名单再读表单，否则旧模式的名单会盖掉新模式的（排除与参考意思相反）
+    getSettings(ctx).trackerWorldbookMode = normalizeWorldbookMode(event.target?.value);
     syncWorldbookFilterInput(ctx);
+    readSettingsFromForm(ctx);
     try {
       await refreshWorldbookFilterPage(ctx);
     } catch (error) {
