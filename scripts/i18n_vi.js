@@ -357,11 +357,11 @@ function translateSentences(text) {
   for (const part of parts) {
     const core = part.trim();
     if (!core) { out += part; continue; }
-    let vi = core === text ? core : viText(core);
+    let vi = core === text ? core : viTextBase(core);
     if (CJK_RE.test(vi)) {
       const end = core.at(-1);
       if (!'。；！？'.includes(end)) return null;
-      vi = viText(core.slice(0, -1));
+      vi = viTextBase(core.slice(0, -1));
       if (CJK_RE.test(vi)) return null;
       vi += PUNCTUATION.get(end).trim();
     }
@@ -478,10 +478,11 @@ function translateMonthDay(text) {
 
 const needsVi = (text) => CJK_RE.test(text) || TOOL_MESSAGE_RE.test(text);
 
-export function viText(raw) {
+/** Chỉ tra bảng của giao diện; vi_prompt.js dùng bản này để hai bên không gọi vòng lẫn nhau */
+export function viTextBase(raw) {
   if (typeof raw !== 'string' || !raw || !needsVi(raw)) return raw;
   if (TOOL_MESSAGE_RE.test(raw)) {
-    const message = translateToolMessage(raw, viText);
+    const message = translateToolMessage(raw, viTextBase);
     if (message !== null) return message;
   }
   const cached = CACHE.get(raw);
@@ -518,7 +519,7 @@ export function viText(raw) {
 
   // Independent lines (tooltips, calendar summaries): one untranslatable line must not hold back the others.
   if (body.includes('\n')) {
-    const lines = body.split('\n').map((line) => viText(line));
+    const lines = body.split('\n').map((line) => viTextBase(line));
     return cacheSet(raw, leading + prefix + lines.join('\n') + trailing);
   }
 
@@ -609,6 +610,27 @@ export function viText(raw) {
   }
 
   return cacheSet(raw, raw);
+}
+
+let promptTranslator = null;
+/** vi_prompt.js nạp xong thì nối kho câu của lời nhắc vào đây: câu hệ thống ghép lúc chạy vốn đã được dịch bên đó */
+export function usePromptTranslator(translate) {
+  promptTranslator = translate;
+}
+
+const MAX_COMPOSED_LENGTH = 4000;
+const COMPOSED = new Map();
+/** Dịch chữ hiện trên giao diện. Kho của lời nhắc chỉ được dùng khi dịch trọn cả câu, nên lời truyện không bị dịch nửa vời */
+export function viText(raw) {
+  const text = viTextBase(raw);
+  if (!promptTranslator || typeof text !== 'string' || text.length > MAX_COMPOSED_LENGTH || !CJK_RE.test(text)) return text;
+  const cached = COMPOSED.get(raw);
+  if (cached !== undefined) return cached;
+  const composed = promptTranslator(raw);
+  const result = CJK_RE.test(composed) ? text : composed;
+  if (COMPOSED.size >= 2000) COMPOSED.clear();
+  COMPOSED.set(raw, result);
+  return result;
 }
 
 const SKIP_TAGS = new Set(['INPUT', 'TEXTAREA', 'CODE', 'PRE', 'SCRIPT', 'STYLE', 'NOSCRIPT']);

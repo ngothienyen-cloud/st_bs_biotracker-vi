@@ -11,7 +11,9 @@ import { getTrackerToolDefinitions } from '../scripts/tracker.js';
 import { applyRegistryResult, sanitizeSireExtractionResult } from '../scripts/registry.js';
 import { createEmptyChatState } from '../scripts/state.js';
 import { applyToolCall } from '../scripts/tools.js';
-import { raceInputText } from '../scripts/vi_fields.js';
+import { PSY_MENS_FIELDS, PSY_PREG_FIELDS, buildPsychInterpret } from '../scripts/registry_psy_config.js';
+import { viText } from '../scripts/i18n_vi.js';
+import { GUIDE_NAMES, raceInputText } from '../scripts/vi_fields.js';
 import { callOpenAICompatible } from '../scripts/api.js';
 
 const CJK = /[\u4e00-\u9fff]/;
@@ -146,6 +148,21 @@ test('câu AI tự viết giữ đúng thứ tự chữ; phần hệ thống gh�
   assert.doesNotMatch(sent.drugs[0].description, CJK);
   assert.doesNotMatch(sent.events[0].content, CJK);
   assert.equal(sent.events[1].content, '夜里第一次清楚感觉到胎动，像小鱼在肚子里翻身。');
+});
+
+test('giao diện: tên trường mô tả, câu tâm lý và câu hệ thống ghép lúc chạy đều hiện tiếng Việt', () => {
+  for (const [zh, vi] of Object.entries(GUIDE_NAMES)) assert.equal(viText(zh), vi, zh);
+  for (const fields of [PSY_MENS_FIELDS, PSY_PREG_FIELDS]) for (const field of Object.values(fields)) for (const value of [0, 10, 30, 60, 90, 120]) {
+    assert.doesNotMatch(viText(buildPsychInterpret(field, value)), CJK);
+  }
+  for (const text of [
+    'Lan开始转化（由血族转化为修炼（uống đan）），约需 48 小时，腹中开始血脉排斥', 'Lan的身体步调新增「Ôn dưỡng」：足月约 120 天', 'Bé回到了Lan的子宫内', '踢过第2胎',
+    '胎盘・后壁居中，低置（自己一份）', '共生核・腔内游离，贴近宫顶', '认知已记录；不代表内容客观正确。', 'bsSetDescription skipped for Lan（精方）: 精方只有 normalDescription。',
+  ]) assert.doesNotMatch(viText(text), CJK);
+});
+
+test('giao diện: lời truyện tiếng Trung không bị dịch nửa vời', () => {
+  for (const text of ['体内魔力被腹中往里牵，闻到甜味就反胃', '夜里第一次清楚感觉到胎动，像小鱼在肚子里翻身。', '艾拉握紧了表情僵硬的他的手。', '想再要一个孩子，又怕重蹈覆辙']) assert.equal(viText(text), text);
 });
 
 test('chuỗi lạ hoặc không phải tiếng Trung thì để nguyên', () => {

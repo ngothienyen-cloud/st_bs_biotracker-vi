@@ -4,7 +4,7 @@
 // bản gốc dựa vào đó. Chỉ ba chỗ gửi đi (api.js, edit_gate.js, phần chèn vào cuộc trò chuyện chính) đi qua đây.
 // Chữ của người dùng và của truyện (tin nhắn, thẻ nhân vật, sách thế giới, tên riêng, nhật ký, ghi chú) giữ nguyên.
 import { VI_EXACT, VI_TEMPLATES } from '../i18n_vi_data.js';
-import { viText } from '../i18n_vi.js';
+import { usePromptTranslator, viTextBase as viText } from '../i18n_vi.js';
 import { ALL_BUILTIN_RACES, DERIVED_TYPE_RACES } from '../race_config.js';
 import { GUIDE_NAMES, GUIDE_TEXTS, raceInputText, readGenderInput, readRaceInput } from '../vi_fields.js';
 import { PROMPT_TEMPLATES, PROMPT_TEXT } from './vi_prompt_data.js';
@@ -282,9 +282,20 @@ function translateLine(core) {
   return result;
 }
 
+/** 「谨慎尝试 对自己的能力仍有疑虑…」: tên bậc tâm lý và các câu biểu hiện dựng sẵn, cách nhau một dấu cách */
+function translateStage(core) {
+  const at = core.indexOf(' ');
+  if (at < 2 || at > 8 || !/。$/.test(core)) return null;
+  const name = exact(core.slice(0, at));
+  const lines = core.slice(at + 1).split(/(?<=。) /).map((line) => exact(line));
+  return name === null || lines.includes(null) ? null : `${name}: ${lines.join(' ')}`;
+}
+
 function translateUncached(core) {
   const known = exact(core);
   if (known !== null) return known;
+  const staged = translateStage(core);
+  if (staged !== null) return staged;
   const calendar = CALENDAR.exec(core);
   if (calendar) {
     const [before, after] = [core.slice(0, calendar.index), core.slice(calendar.index + calendar[0].length)];
@@ -421,13 +432,6 @@ function translateSystemNote(value, context) {
 }
 
 const DRUG_NOTE = ' 药效：';
-/** 「谨慎尝试 对自己的能力仍有疑虑…」: tên bậc và câu biểu hiện dựng sẵn, cách nhau một dấu cách */
-function translateInterpret(value) {
-  const [name, ...rest] = value.split(' ');
-  const text = exact(rest.join(' '));
-  return exact(name) !== null && text !== null ? `${exact(name)}: ${text}` : value;
-}
-
 function translateString(value, key, context) {
   if (!CJK.test(value)) return value;
   if (RACE_KEY.test(key)) return raceLabel(value) ?? translateBlock(value, context);
@@ -435,7 +439,7 @@ function translateString(value, key, context) {
   const known = exact(value.trim());
   if (key === 'name' && known !== null) context.renamed?.set(nfc(known).toLowerCase(), value);
   if (key === 'time' || key === 'date') return known ?? translateDate(value.trim()) ?? (PROMPT_TIME.test(value.trim()) ? translateLine(value.trim()) : value);
-  if (key.endsWith('_interpret')) return known ?? translateInterpret(value);
+  if (key.endsWith('_interpret')) return known ?? translateStage(value) ?? value;
   if (key === 'description' && value.includes(DRUG_NOTE)) {
     const [text, note] = value.split(DRUG_NOTE);
     return `${exact(text.trim()) ?? text} Dược hiệu: ${translateLine(note)}`;
@@ -584,3 +588,5 @@ export function readVietnameseReply(value, renamed = null, key = '') {
     return [name, readVietnameseReply(child, renamed, childKey)];
   }));
 }
+
+usePromptTranslator((text) => toVietnamesePrompt(text));
