@@ -13,6 +13,7 @@ const OUTPUT_LANGUAGE_RULE = [
   '- tên trường mà hướng dẫn mô tả liệt kê (ví dụ Ngoại mạo, Trạng thái, Hành động);',
   '- tên nhân vật, cùng tên quần áo, kỹ năng, thuốc đã có trong payload mà cần chỉ đích danh;',
   '- ngày tháng cần khớp với bản ghi đã có cùng ngày thì dùng lại đúng cách viết cũ.',
+  'Trường là con số (tuổi, thời gian trôi qua, mức tăng giảm…) chỉ ghi con số, không kèm đơn vị hay chữ: ghi 18, không ghi “18 tuổi”.',
   'Giới hạn độ dài “N chữ” tính theo N tiếng của tiếng Việt. Bản ghi cũ bằng tiếng khác thì không cần viết lại chỉ để dịch; chỉ khi nội dung thật sự cần cập nhật mới viết nội dung mới bằng tiếng Việt.',
 ].join('\n');
 

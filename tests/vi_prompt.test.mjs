@@ -8,6 +8,9 @@ import { describeCalendarStructure } from '../scripts/calendar.js';
 import { ALL_BUILTIN_RACES, DERIVED_TYPE_INTRODUCTION_LINES, DERIVED_TYPE_RACES } from '../scripts/race_config.js';
 import { buildEditGateRequestBody } from '../scripts/edit_gate.js';
 import { getTrackerToolDefinitions } from '../scripts/tracker.js';
+import { applyRegistryResult, sanitizeSireExtractionResult } from '../scripts/registry.js';
+import { createEmptyChatState } from '../scripts/state.js';
+import { applyToolCall } from '../scripts/tools.js';
 import { raceInputText } from '../scripts/vi_fields.js';
 import { callOpenAICompatible } from '../scripts/api.js';
 
@@ -180,6 +183,26 @@ test('tên trường mô tả tự đặt gửi đi thế nào thì câu trả l
   assert.equal(Object.keys(sent).length, 4);
   const reply = readVietnameseReply({ tool_calls: [{ name: 'bsSetDescription', arguments: { female: 'A', descriptions: sent } }] }, renamed);
   assert.deepEqual(reply.tool_calls[0].arguments.descriptions, descriptions);
+});
+
+test('tuổi và quãng thời gian AI viết bằng chữ được đọc thành số', () => {
+  for (const [age, expected] of [
+    [18, 18], ['18', '18'], ['18 tuổi', 18], ['Khoảng 18 tuổi', 18], ['18,5 tuổi', 18.5], ['hơn 1.000 tuổi', 1000], ['1200 tuổi (trông như 14)', 1200], ['18岁', 18], ['6 tháng tuổi', 0.5],
+    // Không rõ một con số thì để nguyên, chương trình coi là chưa rõ như bản gốc
+    ['18-20 tuổi', '18-20 tuổi'], ['không rõ', 'không rõ'], ['', ''], [null, null],
+  ]) assert.deepEqual(readVietnameseReply({ age }), { age: expected });
+  assert.deepEqual(readVietnameseReply({ year: '1 năm', month: '2 tháng', week: '3 tuần', day: '1,5 ngày', hour: '2 giờ', minute: '30 phút' }), { year: 1, month: 2, week: 3, day: 1.5, hour: 2, minute: 30 });
+  // Sai đơn vị thì không đoán
+  assert.deepEqual(readVietnameseReply({ hour: '30 phút', day: 'ngày 3' }), { hour: '30 phút', day: 'ngày 3' });
+});
+
+test('đăng ký với tuổi viết bằng chữ, rồi thời gian trôi: tuổi được lưu và tăng theo', () => {
+  const chat = createEmptyChatState();
+  applyRegistryResult(chat, readVietnameseReply({ name: 'A', profile: { base: { age: '18 tuổi' } } }), { random: () => 0 });
+  assert.equal(chat.characters.A.profile.base.age, 18);
+  assert.equal(applyToolCall(chat, readVietnameseReply({ name: 'bsPassedTime', arguments: { year: '1 năm' } })).applied, true);
+  assert.ok(Math.abs(chat.characters.A.profile.base.age - 19) < 1e-6);
+  assert.equal(sanitizeSireExtractionResult(readVietnameseReply({ age: '30 tuổi' })).age, 30);
 });
 
 test('giá trị gốc tiếng Trung vẫn được nhận như cũ', () => {

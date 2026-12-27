@@ -535,7 +535,24 @@ const back = (table, value) => table.get(nfc(value).trim().toLowerCase()) ?? val
 /** 「兽耳族-Miêu Hựu x 蜥蜴人」 → bỏ khoảng trắng quanh dấu lai để so khớp như bản gốc */
 const readRace = (text) => (/[a-zà-ỹ]/i.test(text) ? readRaceInput(text).replace(/\s*([xX×])\s+(?=[\u4e00-\u9fff\d])/g, '$1') : text);
 
+/** Đơn vị đi kèm con số, kèm số lần đơn vị đó có trong một đơn vị của trường */
+const AMOUNT_UNITS = {
+  age: [['tuổi|năm tuổi|năm|岁|歲|年', 1], ['tháng tuổi|tháng|个月', 12], ['ngày tuổi|ngày|天', 365]],
+  minute: [['phút|分钟', 1]], hour: [['giờ|tiếng|小时', 1]], day: [['ngày|天', 1]], week: [['tuần|周', 1]], month: [['tháng|个月', 1]], year: [['năm|年', 1]],
+};
+const AMOUNT = /^(?:(?:khoảng|chừng|hơn|trên|gần|đã|约)\s*)?(\d+(?:[.,]\d+)*)\s*([^\d\s(（][^\d(（]*?)?\s*(?:[(（].*)?$/i;
+/** 「18 tuổi」, 「hơn 1.000 tuổi」, 「2 giờ」 → số; bản gốc chỉ nhận số trơn, có chữ là bỏ cả giá trị. Không chắc là một con số thì để nguyên */
+function readAmount(value, key) {
+  const match = AMOUNT.exec(nfc(value).trim());
+  if (!match || (match[1] === value.trim() && !/[.,]/.test(value))) return value;
+  const [, digits, unit] = match;
+  const scale = unit ? AMOUNT_UNITS[key].find(([names]) => names.split('|').includes(unit.toLowerCase()))?.[1] : 1;
+  const number = Number(/^\d{1,3}(?:[.,]\d{3})+$/.test(digits) ? digits.replace(/[.,]/g, '') : digits.replace(',', '.'));
+  return scale && Number.isFinite(number) ? number / scale : value;
+}
+
 function readString(value, key, renamed) {
+  if (Object.hasOwn(AMOUNT_UNITS, key)) return readAmount(value, key);
   if (GENDER_KEY.test(key)) return readGenderInput(value);
   if (RACE_KEY.test(key)) return readRace(value);
   if (FIRST_KEY.test(key)) return back(FIRST_BACK, value);
