@@ -14493,7 +14493,7 @@ function applyReproductiveIntervention(chatState, args) {
       if (!result.applied) return skip(result.message.replace(/^bsSetMenstrualPhases skipped[^:]*: /, ''));
       // 被强行切进新的一轮：重掷这一轮的卵（吃当下的折扣），当作一次被外力诱发的周期
       if (['卵泡期', '排卵期'].includes(stage)) startNewCycle(chatState.characters[female].profile, now);
-      done.push(stage === '假孕期' ? `进入假孕期（${getPseudoPregnancyLimit(chatState.characters[female].profile)} 天）` : `切换到${stage}`);
+      done.push(stage === '假孕期' ? `进入假孕期（${getPseudoPregnancyLimit(chatState.characters[female].profile)} 天）` : `切换到${chatState.characters[female].profile.base.stage}`);
       continue;
     }
     if (entry.effect === 'emergency') {
@@ -14774,6 +14774,8 @@ function applySetMenstrualPhases(chatState, args, validateOnly = false) {
   if (requestedDormancy) base.seasonCycle = 0;
   delete base.postpartumMilkScale;
   if (stage === '月经期' && ['产后恢复', '假孕期'].includes(currentStage)) clearPregnancyState(profile);
+  // 自然走到这些阶段时旧卵早已清掉；强制切换也一样，只有排卵期与黄体期带得住卵
+  if (!['排卵期', '黄体期'].includes(stage)) base.eggs = 0;
   profile.base = base;
   if (stage === '卵泡期') {
     const metabolism = profile.metabolism || {};
@@ -14787,6 +14789,8 @@ function applySetMenstrualPhases(chatState, args, validateOnly = false) {
       ...cooldown,
       orgasmOvulationUsed: false,
       lutealOrgasmRefreshed: false,
+      // 重来的这一轮要能自然排卵；上一颗还活着就不再补，免得一直切就一直加卵
+      naturalOvulationUsed: stage === '排卵期' && clampNumber(base.eggs, 0, 9999, 0) > 0 && Boolean(cooldown.naturalOvulationUsed),
     };
   } else {
     profile.cooldown = {

@@ -277,7 +277,7 @@ const PATTERN_RULES = [
   [/^找不到精方\s*(.+)$/, 'Không tìm thấy Tinh phương $1'],
   [/^已把孩子搬给\s*(.+)$/, 'Đã chuyển hồ sơ con cái sang $1'],
   [/^已清空全部\s*(\d+)\s*个聊天的追踪状态$/, 'Đã xóa sạch trạng thái theo dõi của toàn bộ $1 hội thoại'],
-  [/^已强制将\s*(.+)\s*切换至\s*(.+)$/, (_, name, st) => `Đã cưỡng chế chuyển ${name} sang ${viText(st)}`],
+  [/^已强制将\s*(.+?)\s*切换至\s*(.+)$/, (_, name, st) => `Đã cưỡng chế chuyển ${name} sang ${viText(st)}`],
   [/^已保存\s*(.+)\s*的种族参数覆盖$/, (_, r) => `Đã lưu ghi đè tham số chủng tộc ${viText(r)}`],
   [/^已清除\s*(.+)\s*的当前范围覆盖$/, (_, r) => `Đã xóa ghi đè phạm vi hiện tại của ${viText(r)}`],
   [/^已保存\s*(.+)\s*的衍生参数覆盖$/, (_, r) => `Đã lưu ghi đè tham số phái sinh ${viText(r)}`],

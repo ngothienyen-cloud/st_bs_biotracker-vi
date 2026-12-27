@@ -3296,6 +3296,7 @@ export const VI_EXACT = Object.freeze({
 
 // {n} stands for a runtime value and may be reordered in the translation.
 export const VI_TEMPLATES = Object.freeze({
+  "{0} 的种族没有{1}，已改为 {2}": "Chủng tộc của {0} không có {1}, đã chuyển sang {2}",
   "bsWombReturn skipped for {0}: 她本人正在 {1} 体内作为胎儿，不能同时作为承载者。": "Hồi quy vào tử cung của {0} không thực hiện được: bản thân đang là thai nhi trong bụng {1}, không thể đồng thời mang người khác.",
   "bsWombReturn skipped for {0}: 已经在回归期，不能重复回归。": "Hồi quy vào tử cung của {0} không thực hiện được: đang trong kỳ hồi quy, không thể hồi quy lần nữa.",
   "bsWombReturn skipped for {0}: {1}": "Hồi quy vào tử cung của {0} không thực hiện được: {1}",

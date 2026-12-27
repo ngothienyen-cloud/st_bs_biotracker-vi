@@ -9544,6 +9544,31 @@ function toggleSelectedTrackPresence(ctx) {
   globalThis.toastr?.success?.(`[BS BioTracker] ${selectedTrackName} 已${nextValue ? '标记为在场' : '标记为离场'}`);
 }
 
+/** 除错页强制切阶段：产后恢复与假孕规定先走月经期，这里替用户接着切到选定的阶段；回传实际落在哪一阶段 */
+function forceTrackPhase(chatState, name, stage) {
+  const run = () => applyToolCall(chatState, { name: 'bsSetMenstrualPhases', arguments: { female: name, stage } });
+  const stageOf = () => String(chatState.characters?.[name]?.profile?.base?.stage || '');
+  const detour = ['产后恢复', '假孕期'].includes(stageOf());
+  let result = run();
+  if (result?.applied && detour && stage !== '月经期' && stageOf() === '月经期') result = run();
+  return { ...result, applied: Boolean(result?.applied), stage: stageOf() };
+}
+
+function forceSelectedTrackPhase(ctx, stage) {
+  if (!stage || !selectedTrackName) return;
+  const chatState = getChatState(ctx, getSettings(ctx));
+  const result = forceTrackPhase(chatState, selectedTrackName, stage);
+  if (!result.applied) {
+    globalThis.toastr?.warning?.(result.message || '[BS BioTracker] 切换失败');
+    return;
+  }
+  recordChatStateSnapshot(ctx, chatState, { reason: 'debug_set_phase' });
+  saveSettings(ctx);
+  renderStatusPanel(ctx);
+  if (result.stage === stage) globalThis.toastr?.success?.(`[BS BioTracker] 已强制将 ${selectedTrackName} 切換至 ${result.stage}`);
+  else globalThis.toastr?.info?.(`[BS BioTracker] ${selectedTrackName} 的种族没有${stage}，已改为 ${result.stage}`);
+}
+
 function injectSelectedTrackPregnancy(ctx) {
   if (!selectedTrackName) return;
   const settings = getSettings(ctx);
@@ -10170,23 +10195,8 @@ function bindDebugPanelControls(ctx, root, refresh = () => renderFullStatePage(c
   );
   root.querySelectorAll('[data-debug-action="set-phase"]').forEach((node) =>
     node.addEventListener('click', () => {
-      const stage = root.querySelector('#bs-bt-debug-phase-select')?.value;
-      if (!stage || !selectedTrackName) return;
-      const settings = getSettings(ctx);
-      const chatState = getChatState(ctx, settings);
-      const result = applyToolCall(chatState, {
-        name: 'bsSetMenstrualPhases',
-        arguments: { female: selectedTrackName, stage },
-      });
-      if (!result?.applied) {
-        globalThis.toastr?.warning?.(result?.message || '[BS BioTracker] 切换失败');
-        return;
-      }
-      recordChatStateSnapshot(ctx, chatState, { reason: 'debug_set_phase' });
-      saveSettings(ctx);
-      renderStatusPanel(ctx);
+      forceSelectedTrackPhase(ctx, root.querySelector('#bs-bt-debug-phase-select')?.value);
       renderFullStatePage(ctx);
-      globalThis.toastr?.success?.(`[BS BioTracker] 已强制将 ${selectedTrackName} 切換至 ${stage}`);
     }),
   );
   root.querySelectorAll('[data-debug-action="set-blockage"]').forEach((node) =>
@@ -11013,22 +11023,7 @@ function renderStatusPanel(ctx) {
   );
   content.querySelectorAll('[data-debug-action="set-phase"]').forEach((node) =>
     node.addEventListener('click', () => {
-      const stage = content.querySelector('#bs-bt-debug-phase-select')?.value;
-      if (!stage || !selectedTrackName) return;
-      const settings = getSettings(ctx);
-      const chatState = getChatState(ctx, settings);
-      const result = applyToolCall(chatState, {
-        name: 'bsSetMenstrualPhases',
-        arguments: { female: selectedTrackName, stage },
-      });
-      if (!result?.applied) {
-        globalThis.toastr?.warning?.(result?.message || '[BS BioTracker] 切换失败');
-        return;
-      }
-      recordChatStateSnapshot(ctx, chatState, { reason: 'debug_set_phase' });
-      saveSettings(ctx);
-      renderStatusPanel(ctx);
-      globalThis.toastr?.success?.(`[BS BioTracker] 已强制将 ${selectedTrackName} 切換至 ${stage}`);
+      forceSelectedTrackPhase(ctx, content.querySelector('#bs-bt-debug-phase-select')?.value);
     }),
   );
   content.querySelectorAll('[data-debug-clear]').forEach((node) =>

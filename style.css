@@ -2568,6 +2568,22 @@
   align-items: stretch;
 }
 
+/* 除错页的下拉选单：窄屏放不下整个选项名时，按钮换到下一行 */
+#bs-biotracker-settings .bs-bt-track-debug-form .bs-bt-track-inline-action:has(> select.text_pole) {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#bs-biotracker-settings .bs-bt-track-debug-form .bs-bt-track-inline-action > select.text_pole {
+  flex: 1 1 13em;
+  width: auto;
+  min-width: 0;
+}
+
+#bs-biotracker-settings .bs-bt-track-debug-form .bs-bt-track-inline-action > select.text_pole + .bs-bt-inline-button {
+  flex: 1 0 auto;
+}
+
 #bs-biotracker-settings .bs-bt-inline-button {
   width: auto;
   min-width: 92px;
