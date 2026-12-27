@@ -6532,6 +6532,7 @@ function renderTrackOverview(viewModel) {
   const seasonBadge = !stageBadge && progress?.season
     ? `<span class="bs-bt-track-title-badge">${escapeHtml(progress.season)}</span>`
     : '';
+  const pendingBadge = isAwaitingImplantation(currentStage, viewModel.pregnancy) ? '待着床' : '';
   const laborPain = Math.max(0, Math.min(10, Number(viewModel.pregnancy?.laborPain) || 0));
   const stageSectionClass = viewModel.pregnancy?.showLaborPainBadge
     ? ` bs-bt-track-section--labor-pain${laborPain >= 9 ? ' is-critical' : ''}`
@@ -6564,8 +6565,8 @@ function renderTrackOverview(viewModel) {
     </div>
     <div class="bs-bt-track-section bs-bt-track-stage-progress${stageSectionClass}"${stageSectionStyle}>
       ${seasonBadge
-        ? `<div class="bs-bt-track-section-title bs-bt-track-section-title--split"><span class="bs-bt-track-title-left">${renderTrackTitle('阶段')}</span>${seasonBadge}</div>`
-        : `<div class="bs-bt-track-section-title">${renderTrackTitle('阶段', stageBadge)}</div>`}
+        ? `<div class="bs-bt-track-section-title bs-bt-track-section-title--split"><span class="bs-bt-track-title-left">${renderTrackTitle('阶段', pendingBadge)}</span>${seasonBadge}</div>`
+        : `<div class="bs-bt-track-section-title">${renderTrackTitle('阶段', [stageBadge, pendingBadge])}</div>`}
       ${progressHtml}
       ${(viewModel.overview.transformProgress || []).length ? renderProgressList(viewModel.overview.transformProgress) : ''}
       ${effortHtml}
@@ -7805,6 +7806,21 @@ function revealWombOnEntry(resizing = false) {
   });
 }
 
+/** 已经受精、还没着床：阶段仍照周期走，总览与怀孕页都要标出来，两页才对得上 */
+function isAwaitingImplantation(stage, data) {
+  return Boolean(data?.hasFertilizedEmbryo) && !data.showPregnantFields && stage !== '回归期';
+}
+
+/**
+ * 怀孕页的受孕徽章。卵要进排卵期满一天才排出，但那时留下的精子等得到它：
+ * 排卵期一律算危险期，不然阶段写着排卵期、徽章却说安全期。
+ */
+function getFertilityBadge(stage, data) {
+  if (data.showPregnantFields) return '已怀孕';
+  if (isAwaitingImplantation(stage, data)) return '待着床';
+  return stage === '排卵期' || Number(data.eggs) > 0 || Number(data.fertilizationDays) > 0 || data.hasFertilizedEmbryo ? '危险期' : '安全期';
+}
+
 function renderTrackPregnancy(viewModel) {
   const data = viewModel.pregnancy;
   const gestationModifier = data.gestationModifier || {};
@@ -7813,11 +7829,7 @@ function renderTrackPregnancy(viewModel) {
   const thirdPhase = data.thirdStage
     ? (data.womb?.gestationView?.afterbirth?.length ? '产后组织排出' : '产后观察')
     : '';
-  const fertilityBadge = data.showPregnantFields
-    ? '已怀孕'
-    : (Number(data.eggs) > 0 || Number(data.fertilizationDays) > 0 || hasFertilizedEmbryo)
-      ? '危险期'
-      : '安全期';
+  const fertilityBadge = getFertilityBadge(viewModel.base?.stage, data);
   // 孕龄看有效孕日（阶段、胎儿外形都按它算）；妊娠速度不是 1 时实际经过天数会不同，另外并列
   const gestationalDays = Number(data.effectivePregnantDays) || 0;
   const elapsedDays = Number(data.pregnantDays) || 0;
@@ -8675,7 +8687,7 @@ function renderTrackDebug(viewModel, fetalTalentHtml = '', sireCheatHtml = '') {
   const requestedMode = Object.prototype.hasOwnProperty.call(conceptionModes, debugInjectDraft.mode) ? debugInjectDraft.mode : 'normal';
   const fallbackMode = Object.keys(conceptionModes).find((key) => conceptionModes[key].available) || requestedMode;
   const conceptionMode = conceptionModes[requestedMode].available ? requestedMode : fallbackMode;
-  debugInjectDraft.mode = conceptionMode;
+  // 只换这次显示的选项、不改草稿：不然淨空胎儿后会停在「代孕」，下一次注入就被挡下
   const selectedMode = conceptionModes[conceptionMode];
   const isAdditionalSurrogacy = conceptionMode === 'surrogacy' && hasConceptionState;
   const modeOptions = Object.entries(conceptionModes).map(([key, item]) =>
@@ -9589,7 +9601,12 @@ function injectSelectedTrackPregnancy(ctx) {
   saveSettings(ctx);
   renderStatusPanel(ctx);
   renderFullStatePage(ctx);
-  globalThis.toastr?.success?.(`[BS BioTracker] 已为 ${selectedTrackName} 注入调试妊娠状态`);
+  // 孕龄 0 只是刚受精：阶段不会变，要讲清楚，免得看起来像注入没生效
+  if (isPregnantStage(chatState.characters?.[selectedTrackName]?.profile?.base?.stage)) {
+    globalThis.toastr?.success?.(`[BS BioTracker] 已为 ${selectedTrackName} 注入调试妊娠状态`);
+  } else {
+    globalThis.toastr?.info?.(`[BS BioTracker] 已为 ${selectedTrackName} 注入刚受精的胚胎，尚未着床，阶段暂时不变；要直接进入妊娠，孕龄天数请填大于 0`);
+  }
 }
 
 function bindDebugPregnancyDraftControls(root, refresh) {

@@ -2,6 +2,12 @@
 // Lookup data for i18n_vi.js only; the Chinese keys must match the source strings verbatim.
 
 export const VI_EXACT = Object.freeze({
+  "恢复/假孕须先进入月经，不能跳过周期刷新植入妊娠。": "Đang hồi phục hậu sản hoặc giả thai kỳ: phải chuyển sang kỳ kinh nguyệt trước rồi mới tạo thai kỳ mới được.",
+  "产后恢复期间不能强制假孕。": "Đang hồi phục hậu sản thì không thể ép sang giả thai kỳ.",
+  "强制假孕请用 days 指定 1～84 整天，不填 hours。": "Ép giả thai kỳ thì dùng days, số nguyên 1–84 ngày, không điền hours.",
+  "returner 不可为空。": "phải có tên người hồi quy.",
+  "角色不能回归自己的子宫。": "nhân vật không thể hồi quy vào tử cung của chính mình.",
+  "hours 必须是不小于 0 的数字。": "hours phải là số không nhỏ hơn 0.",
   "这个种族已经在列表里了": "Chủng tộc này đã có trong danh sách",
   "环境孵，冷": "Ấp môi trường, lạnh",
   "环境孵，适中": "Ấp môi trường, vừa",
@@ -3290,6 +3296,12 @@ export const VI_EXACT = Object.freeze({
 
 // {n} stands for a runtime value and may be reordered in the translation.
 export const VI_TEMPLATES = Object.freeze({
+  "bsWombReturn skipped for {0}: 她本人正在 {1} 体内作为胎儿，不能同时作为承载者。": "Hồi quy vào tử cung của {0} không thực hiện được: bản thân đang là thai nhi trong bụng {1}, không thể đồng thời mang người khác.",
+  "bsWombReturn skipped for {0}: 已经在回归期，不能重复回归。": "Hồi quy vào tử cung của {0} không thực hiện được: đang trong kỳ hồi quy, không thể hồi quy lần nữa.",
+  "bsWombReturn skipped for {0}: {1}": "Hồi quy vào tử cung của {0} không thực hiện được: {1}",
+  "{0} 的胎儿不能当孕中孕宿主。": "thai {0} không thể làm vật chủ cho thai trong thai.",
+  "{0} 已经在 {1} 体内，不能重复回归。": "{0} đã ở trong bụng {1}, không thể hồi quy lần nữa.",
+  "当前阶段为 {0}，只有月经阶段或无经期才能接受胎内回归。": "giai đoạn hiện tại là {0}; chỉ các giai đoạn chu kỳ hoặc không có kinh mới nhận hồi quy vào tử cung.",
   "{0}抱孵": "{0} ấp ôm",
   "{0}袋孵": "{0} ấp túi",
   "；低谷时：{0}": "; lúc đáy: {0}",
@@ -3666,6 +3678,7 @@ export const VI_TEMPLATES = Object.freeze({
   "{0} 的 {1}已{2}": "{1} của {0} đã {2}",
   "{0} 已{1}": "{0} đã {1}",
   "已为 {0} 注入调试妊娠状态": "Đã tiêm trạng thái thai kỳ gỡ lỗi cho {0}",
+  "已为 {0} 注入刚受精的胚胎，尚未着床，阶段暂时不变；要直接进入妊娠，孕龄天数请填大于 0": "Đã tiêm phôi vừa thụ tinh cho {0}, chưa làm tổ nên giai đoạn chưa đổi; muốn vào thai kỳ ngay, hãy nhập số ngày tuổi thai lớn hơn 0",
   "约 {0} 天": "Khoảng {0} ngày",
   "约 {0} 天（约 {1} 个月）": "khoảng {0} ngày (khoảng {1} tháng)",
   "约 {0} 天（约 {1} 年）": "khoảng {0} ngày (khoảng {1} năm)",
