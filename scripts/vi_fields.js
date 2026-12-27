@@ -9,6 +9,7 @@ import { ALL_BUILTIN_RACES, DERIVED_TYPE_RACES, canonicalizeRaceDescriptor } fro
 
 // ─── Ô chủng tộc ───────────────────────────────────────────────
 
+const CJK = /[\u4e00-\u9fff]/;
 const LIST_SEPARATOR = /([,，、\n])/;
 let raceLabels = null;
 
@@ -118,11 +119,33 @@ export function readDiaryPromptInput(text) {
   return value.normalize('NFC') === DIARY_PROMPT_VI.normalize('NFC') ? DIARY_PROMPT : value;
 }
 
-/** Chữ hiện trong ô vẫn là bản dịch của giá trị gốc thì coi như chưa sửa */
+/** Chữ hiện trong ô văn bản tự do; còn sót chữ Trung (văn bản người dùng tự viết) thì để nguyên cả đoạn */
+export function translatedInputText(source) {
+  const value = String(source ?? '');
+  const text = viText(value);
+  return CJK.test(text) ? value : text;
+}
+
+/** Chưa sửa thì trả nguyên bản gốc; sửa vài dòng thì chỉ các dòng đó đổi, dòng còn nguyên vẫn về bản gốc */
 export function readTranslatedInput(text, source = '') {
   const value = String(text ?? '');
-  return source && value === viText(source) ? source : value;
+  const origin = String(source ?? '');
+  if (!origin || value === origin) return value;
+  if (value.trim() === translatedInputText(origin).trim()) return origin;
+  if (!origin.includes('\n')) return value;
+  // Dòng không cần dịch (JSON mẫu) thì bỏ qua, kẻo hai dòng chỉ khác thụt đầu bị lẫn vào nhau
+  const lines = new Map(origin.split('\n').filter((line) => CJK.test(line)).map((line) => [translatedInputText(line).trim(), line]));
+  return value.split('\n').map((line) => (line.trim() && lines.get(line.trim())) ?? line).join('\n');
 }
+
+/** Ô nhớ bản gốc đang hiện, để lúc lưu biết người dùng có sửa hay không */
+export function setTranslatedField(node, source) {
+  if (!node) return;
+  node.value = translatedInputText(source);
+  node.dataset.viSource = String(source ?? '');
+}
+
+export const readTranslatedField = (node) => readTranslatedInput(node?.value, node?.dataset?.viSource);
 
 // ─── Giới tính thai và tên tháng ───────────────────────────────
 

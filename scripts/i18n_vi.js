@@ -3,6 +3,7 @@
 // Translates UI display text, attributes, race/derived names, stages, statuses, and toasts.
 
 import { VI_EXACT, VI_TEMPLATES } from './i18n_vi_data.js';
+import { TOOL_MESSAGE_RE, translateToolMessage } from './i18n_vi_tools.js';
 
 const CJK_RE = /[一-鿿]/;
 
@@ -475,8 +476,14 @@ function translateMonthDay(text) {
   return `${match[2]} ${viMonthName(match[1])}`;
 }
 
+const needsVi = (text) => CJK_RE.test(text) || TOOL_MESSAGE_RE.test(text);
+
 export function viText(raw) {
-  if (typeof raw !== 'string' || !raw || !CJK_RE.test(raw)) return raw;
+  if (typeof raw !== 'string' || !raw || !needsVi(raw)) return raw;
+  if (TOOL_MESSAGE_RE.test(raw)) {
+    const message = translateToolMessage(raw, viText);
+    if (message !== null) return message;
+  }
   const cached = CACHE.get(raw);
   if (cached !== undefined) return cached;
 
@@ -625,7 +632,7 @@ function translateNodeTree(root) {
     const parent = root.parentElement;
     if (parent && isSkippedElement(parent)) return;
     const val = root.nodeValue;
-    if (val && CJK_RE.test(val)) {
+    if (val && needsVi(val)) {
       const next = viText(val);
       if (next !== val) root.nodeValue = next;
     }
@@ -638,7 +645,7 @@ function translateNodeTree(root) {
 
   for (const attr of TRANSLATABLE_ATTRS) {
     const val = root.getAttribute?.(attr);
-    if (val && CJK_RE.test(val)) {
+    if (val && needsVi(val)) {
       const next = viText(val);
       if (next !== val) root.setAttribute(attr, next);
     }
@@ -696,7 +703,7 @@ export function installViLocalization() {
         const target = m.target;
         if (target?.nodeType === 1 && (!isSkippedElement(target) || isFormField(target)) && target.closest?.(UI_SELECTOR)) {
           const val = target.getAttribute(m.attributeName);
-          if (val && CJK_RE.test(val)) {
+          if (val && needsVi(val)) {
             const next = viText(val);
             if (next !== val) target.setAttribute(m.attributeName, next);
           }

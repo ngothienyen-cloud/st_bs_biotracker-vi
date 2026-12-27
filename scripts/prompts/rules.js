@@ -1394,6 +1394,16 @@ export const COMPANION_EGGS_DEFINITION_PROMPT = [
 export function buildRaceCatalogHint(text) {
   const line = sanitizePromptText(text);
   if (!line) return '';
+  // Bản Việt hóa: giới thiệu viết bằng tiếng Việt thì tách theo dấu câu La-tinh, kẻo cả đoạn dài lọt vào danh mục
+  if (!/[一-龥]/.test(line)) {
+    const parts = line.split(/[;；。]|\.(?=\s|$)/)[0].split(/[,，]/).map((part) => part.trim()).filter(Boolean);
+    let hint = parts[0] || '';
+    for (const part of parts.slice(1)) {
+      if (hint.length >= 24) break;
+      hint += `, ${part}`;
+    }
+    return hint.length > 90 ? `${hint.slice(0, 89).trimEnd()}…` : hint;
+  }
   const clauses = line.split(/[；。]/)[0].split('，').map((part) => part.trim()).filter(Boolean);
   const picked = [];
   for (const clause of clauses) {

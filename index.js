@@ -1,5 +1,4 @@
 import { installViLocalization, viText } from './scripts/i18n_vi.js';
-import { diaryPromptInputText, genderInputText, guideInputText, monthInputText, raceInputText, readDiaryPromptInput, readGenderInput, readGuideInput, readMonthInput, readRaceInput, readTranslatedInput, seasonMonthInputText } from './scripts/vi_fields.js';
 import { getStageProgress, formatProgressDays, formatProgressNumber } from './scripts/stage_progress.js';
 import { normalizeReproductiveSettings, COGNITION_METHODS, psychologySide } from './scripts/reproductive.js';
 import { abortActiveApiRequests, describeHostChatConnection, fetchModelList, isApiUserAbortError, CONNECTION_SIGNAL_EVENT, getConnectionSignal } from './scripts/api.js';
@@ -280,6 +279,10 @@ import {
   normalizeWorldbookMode,
 } from './scripts/state.js';
 import { createMainflowCaptureGate } from './scripts/mainflow_capture_gate.js';
+import {
+  diaryPromptInputText, genderInputText, guideInputText, monthInputText, raceInputText, readDiaryPromptInput, readGenderInput,
+  readGuideInput, readMonthInput, readRaceInput, readTranslatedField, readTranslatedInput, seasonMonthInputText, setTranslatedField, translatedInputText,
+} from './scripts/vi_fields.js';
 
 const PANEL_ID = 'bs-biotracker-settings';
 const MODAL_ID = 'bs-biotracker-modal';
@@ -882,7 +885,7 @@ function renderSkillCatalogPage(ctx) {
     if (button) button.hidden = !canWriteCardSettings(ctx) || (id.endsWith('remove') && !cardSkills);
   }
   const baselinePrompt = document.getElementById('bs-bt-skill-baseline-prompt');
-  if (baselinePrompt && document.activeElement !== baselinePrompt) baselinePrompt.value = String(chatState.skillBaselinePrompt || '');
+  if (baselinePrompt && document.activeElement !== baselinePrompt) setTranslatedField(baselinePrompt, chatState.skillBaselinePrompt || '');
   const catalog = Array.isArray(chatState.skillCatalog) ? chatState.skillCatalog : [];
   const overview = document.getElementById('bs-bt-skill-catalog-overview');
   const detail = document.getElementById('bs-bt-skill-definition-detail');
@@ -911,8 +914,8 @@ function saveSkillBaselinePrompt(ctx) {
   const chatState = getChatState(ctx, settings);
   const node = document.getElementById('bs-bt-skill-baseline-prompt');
   const status = document.getElementById('bs-bt-skill-baseline-status');
-  chatState.skillBaselinePrompt = String(node?.value || '').trim();
-  if (node) node.value = chatState.skillBaselinePrompt;
+  chatState.skillBaselinePrompt = readTranslatedField(node).trim();
+  setTranslatedField(node, chatState.skillBaselinePrompt);
   recordChatStateSnapshot(ctx, chatState, { reason: 'manual_skill_baseline_prompt' });
   saveSettings(ctx);
   resetPoller(ctx, trackerDeps);
@@ -929,8 +932,8 @@ function renderSkillDefinitionDetail(chatState, definition) {
   const name = document.getElementById('bs-bt-skill-detail-name');
   const description = document.getElementById('bs-bt-skill-detail-description');
   if (title) title.textContent = `技能 #${definition.id}`;
-  if (name) name.value = definition.name;
-  if (description) description.value = definition.description;
+  setTranslatedField(name, definition.name);
+  setTranslatedField(description, definition.description);
   const bodySelect = document.getElementById('bs-bt-skill-detail-body');
   if (bodySelect) bodySelect.value = normalizeSkillBody(definition.body);
   const names = Object.keys(chatState.characters || {}).sort((left, right) => left.localeCompare(right));
@@ -1011,8 +1014,8 @@ function saveSkillDefinitionEdit(ctx) {
   const settings = getSettings(ctx);
   const chatState = getChatState(ctx, settings);
   const result = updateSkillDefinition(chatState.skillCatalog, selectedSkillDefinitionId, {
-    name: document.getElementById('bs-bt-skill-detail-name')?.value,
-    description: document.getElementById('bs-bt-skill-detail-description')?.value,
+    name: readTranslatedField(document.getElementById('bs-bt-skill-detail-name')),
+    description: readTranslatedField(document.getElementById('bs-bt-skill-detail-description')),
     body: document.getElementById('bs-bt-skill-detail-body')?.value,
   });
   if (!result.ok) {
@@ -1523,7 +1526,7 @@ function importFromLibrary(ctx) {
 function deleteFromLibrary(ctx) {
   const name = String(document.getElementById('bs-bt-library-select')?.value || '').trim();
   if (!name) return;
-  if (!globalThis.confirm?.(`从角色库删除 ${name}？已经带进各聊天的角色不受影响。`)) return;
+  if (!globalThis.confirm?.(viText(`从角色库删除 ${name}？已经带进各聊天的角色不受影响。`))) return;
   const settings = getSettings(ctx);
   if (deleteLibraryEntry(settings, name)) saveSettings(ctx);
   renderLibraryOptions(ctx);
@@ -3401,12 +3404,12 @@ function renderDrugRow(drug = {}, { open = false } = {}) {
   return `<details class="bs-bt-drug-row" data-drug-row data-drug-source-name="${escapeHtml(drug.name || '')}" data-drug-source-description="${escapeHtml(drug.description || '')}"${open ? ' open' : ''}>
     <summary class="bs-bt-drug-row__summary"><span data-drug-summary-name>${escapeHtml(summary.name)}</span><small data-drug-summary-detail>${escapeHtml(summary.detail)}</small></summary>
     <div class="bs-bt-drug-row__head">
-      <input class="text_pole" type="text" maxlength="60" data-drug-name placeholder="药名" value="${escapeHtml(viText(drug.name || ''))}" />
+      <input class="text_pole" type="text" maxlength="60" data-drug-name placeholder="药名" value="${escapeHtml(translatedInputText(drug.name || ''))}" />
       <label class="bs-bt-drug-days"><input class="text_pole" type="number" min="0" max="365" step="0.25" data-drug-days value="${Number(drug.days) || 0}" />天</label>
       <label class="bs-bt-drug-days" title="吃了有没有效（看体质）；避孕药与事后药就是成功率。留空：事后药 80%、避孕药 99%、其他 100%">可靠度<input class="text_pole" type="number" min="0" max="100" step="any" data-drug-reliability placeholder="预设" value="${drug.reliability === undefined ? '' : Math.round(drug.reliability * 1000) / 10}" />%</label>
       <button type="button" class="menu_button" data-drug-remove title="删除这种药">删除</button>
     </div>
-    <textarea class="text_pole bs-bt-textarea" rows="2" maxlength="1000" data-drug-description placeholder="给追踪模型看的说明：是什么、怎么用、代价">${escapeHtml(viText(drug.description || ''))}</textarea>
+    <textarea class="text_pole bs-bt-textarea" rows="2" maxlength="1000" data-drug-description placeholder="给追踪模型看的说明：是什么、怎么用、代价">${escapeHtml(translatedInputText(drug.description || ''))}</textarea>
     <div class="bs-bt-drug-effects">${effectInputs}</div>
   </details>`;
 }
@@ -3629,7 +3632,7 @@ function renderRacePhysiologyEditor(race) {
   introductionInput.className = 'text_pole bs-bt-race-introduction-input';
   introductionInput.rows = 2;
   introductionInput.dataset.raceIntroductionField = RACE_INTRODUCTION_FIELD;
-  introductionInput.value = getRaceIntroductionInputValue(race);
+  setTranslatedField(introductionInput, getRaceIntroductionInputValue(race));
   introductionInput.placeholder = '可留空；填入后会作为该物种的提示词短句。';
   introductionLabel.appendChild(introductionInput);
 
@@ -4109,7 +4112,7 @@ function collectRacePhysiologyEditorProfile(race, { onlyDiff = false } = {}) {
   }
   const introductionInput = document.querySelector(`[data-race-introduction-field="${RACE_INTRODUCTION_FIELD}"]`);
   if (introductionInput instanceof HTMLTextAreaElement) {
-    const value = String(introductionInput.value || '').trim();
+    const value = readTranslatedField(introductionInput).trim();
     const baseValue = getRaceIntroductionBaseValue(race);
     const changed = value !== baseValue;
     if (value && (!onlyDiff || changed)) result[RACE_INTRODUCTION_FIELD] = value;
@@ -4381,6 +4384,9 @@ function renderDerivedTypeEditor(derivedType) {
     '<label class="bs-bt-race-editor-field" title="精方精力周期的起伏：波峰品质 ×(1＋幅度)。填 0 没有周期，默认 0.1；负值是峰期那几天变弱（最低 −0.8），峰期要大于 0"><span>精力周期幅度</span><input id="bs-bt-derived-sire-cycle-amplitude" class="text_pole" type="number" min="-0.8" max="3" step="0.05" value="' + escapeHtml(cycle.sireCycleAmplitude ?? 0.1) + '" /></label>' +
     '<label class="bs-bt-race-editor-field" title="填 0 是平滑起伏；填几天就平时持平，每轮只有这几天冲高（易感期、发情期）"><span>精力周期峰期（天）</span><input id="bs-bt-derived-sire-cycle-peak" class="text_pole" type="number" min="0" max="60" step="1" value="' + escapeHtml(cycle.sireCyclePeakDays ?? 0) + '" /></label>' +
     '<label class="bs-bt-race-editor-field bs-bt-race-editor-field-wide" title="精方冲到高峰时，摘要行写给模型的状态。留空就写通用的「正值精力高峰，精液浓稠量多」"><span>精力周期短叙述</span><textarea id="bs-bt-derived-sire-cycle-prompt" class="text_pole bs-bt-race-introduction-input" placeholder="例：正值易感期：信息素浓烈失控……">' + escapeHtml(cycle.sireCyclePrompt || '') + '</textarea></label>';
+  setTranslatedField(document.getElementById('bs-bt-derived-introduction-line'), introductionLine);
+  setTranslatedField(document.getElementById('bs-bt-derived-flux-definition'), flux.fluxDefinition || '');
+  setTranslatedField(document.getElementById('bs-bt-derived-sire-cycle-prompt'), cycle.sireCyclePrompt || '');
   const fields = ['displayName', 'introductionLine', 'fluxDefinition', 'inheritanceSpeed', 'fluxPace', 'sireCycleAnchor', 'sireCycleAmplitude', 'sireCyclePeakDays', 'sireCyclePrompt'];
   editor.querySelectorAll('label').forEach((label, index) => {
     const badge = document.createElement('span');
@@ -4404,8 +4410,8 @@ function collectDerivedTypeEditorOverride(derivedType) {
   }
   const normalizedDisplay = rawDisplayName === derivedType ? '' : rawDisplayName;
   if (normalizedDisplay && normalizedDisplay !== String(globalOverride.displayName || '')) result.displayName = normalizedDisplay;
-  const introductionLine = String(document.getElementById('bs-bt-derived-introduction-line')?.value || '').trim();
-  const fluxDefinition = String(document.getElementById('bs-bt-derived-flux-definition')?.value || '').trim();
+  const introductionLine = readTranslatedField(document.getElementById('bs-bt-derived-introduction-line')).trim();
+  const fluxDefinition = readTranslatedField(document.getElementById('bs-bt-derived-flux-definition')).trim();
   const speed = Number(document.getElementById('bs-bt-derived-inheritance-speed')?.value);
   if (introductionLine && introductionLine !== (globalOverride.introductionLine || DERIVED_TYPE_INTRODUCTION_LINES[derivedType] || '')) result.introductionLine = introductionLine;
   if (fluxDefinition && fluxDefinition !== (globalOverride.fluxDefinition || builtinFlux.fluxDefinition)) result.fluxDefinition = fluxDefinition;
@@ -4417,7 +4423,7 @@ function collectDerivedTypeEditorOverride(derivedType) {
   const baseCycle = { ...builtinCycle, ...globalOverride };
   const amplitude = Number(document.getElementById('bs-bt-derived-sire-cycle-amplitude')?.value);
   const peakDays = Number(document.getElementById('bs-bt-derived-sire-cycle-peak')?.value);
-  const cyclePrompt = String(document.getElementById('bs-bt-derived-sire-cycle-prompt')?.value ?? '').trim();
+  const cyclePrompt = readTranslatedField(document.getElementById('bs-bt-derived-sire-cycle-prompt')).trim();
   const cycleAnchor = String(document.getElementById('bs-bt-derived-sire-cycle-anchor')?.value || 'default');
   if (cycleAnchor !== (baseCycle.sireCycleAnchor || 'default')) result.sireCycleAnchor = cycleAnchor;
   if (Number.isFinite(amplitude) && amplitude >= -0.8 && Math.abs(amplitude - (baseCycle.sireCycleAmplitude ?? 0.1)) > 0.0001) result.sireCycleAmplitude = amplitude;
@@ -4544,7 +4550,7 @@ function renderRaceEncyclopediaPage(ctx = null) {
   const baselineSource = document.getElementById('bs-bt-world-baseline-source');
   if (baselineSource) baselineSource.textContent = `世界基准来源：${getSettingSource(ctx, globalSettings, 'worldBaselinePrompt')}；名录来源：${getSettingSource(ctx, globalSettings, 'raceCatalogSelection')}。`;
   if (worldBaselineInput && document.activeElement !== worldBaselineInput) {
-    worldBaselineInput.value = String(settings?.worldBaselinePrompt || '');
+    setTranslatedField(worldBaselineInput, settings?.worldBaselinePrompt || '');
   }
   if (!selectedRaceEncyclopedia || !getRaceEncyclopediaList().includes(selectedRaceEncyclopedia)) {
     selectedRaceEncyclopedia = getRaceEncyclopediaList()[0] || '';
@@ -12743,7 +12749,7 @@ function updateApiEndpointPreview() {
     // Google AI Studio：Base URL 留空就是官方主机（与 api.js getApiBase 的补默认一致）
     const base = rawBase || (fmt === 'gemini_generate_content' ? GOOGLE_AI_STUDIO_BASE_URL : '');
     // Gemini 原生格式的模型在路径里：还没填模型时给个占位符，免得预览看起来缺一段
-    const previewModel = String(modelInput?.value || '').trim() || '<模型>';
+    const previewModel = String(modelInput?.value || '').trim() || '<mô hình>';
     previewCode.textContent = redactApiUrl(getApiUrlForFormat(base || '<Base URL>', fmt, {
       model: previewModel,
       apiKey: String(keyInput?.value || '').trim(),
@@ -12822,8 +12828,8 @@ function applySettingsToForm(ctx) {
   renderRecordLimitControls(settings);
   setValue('bs-bt-targets', settings.targetNames);
   setValue('bs-bt-tracker-worldbook-mode', normalizeWorldbookMode(settings.trackerWorldbookMode));
-  setValue('bs-bt-system-prompt', settings.systemPrompt);
-  setValue('bs-bt-world-baseline-prompt', settings.worldBaselinePrompt);
+  setValue('bs-bt-system-prompt', translatedInputText(settings.systemPrompt));
+  setTranslatedField(document.getElementById('bs-bt-world-baseline-prompt'), settings.worldBaselinePrompt);
   renderReproductiveControls(settings);
   setValue('bs-bt-register-custom-notes', settings.registryCustomNotes);
   setValue('bs-bt-register-skill-prompt', settings.registrySkillPrompt);
@@ -13441,7 +13447,7 @@ function readSettingsFromForm(ctx) {
   const globalFilterNames = String(getValue('bs-bt-global-worldbook-filter-input')).trim();
   if (settings.trackerWorldbookMode === 'allowlist_all') settings.trackerGlobalWorldbookIncludeNames = globalFilterNames;
   else settings.trackerGlobalWorldbookExcludeNames = globalFilterNames;
-  settings.systemPrompt = String(getValue('bs-bt-system-prompt')).trim() || DEFAULT_SYSTEM_PROMPT;
+  settings.systemPrompt = readTranslatedInput(getValue('bs-bt-system-prompt'), settings.systemPrompt).trim() || DEFAULT_SYSTEM_PROMPT;
   settings.registryCustomNotes = String(getValue('bs-bt-register-custom-notes')).trim();
   settings.registrySireCustomNotes = String(getValue('bs-bt-sire-custom-notes')).trim();
   settings.registrySkillPrompt = String(getValue('bs-bt-register-skill-prompt')).trim();
@@ -14486,7 +14492,7 @@ async function ensureModal(ctx) {
       globalThis.toastr?.success?.('生殖世界基准已保存。');
   }));
   document.getElementById('bs-bt-world-baseline-save')?.addEventListener('click', () => runWorldSettingAction(ctx, async () => {
-    const value = document.getElementById('bs-bt-world-baseline-prompt')?.value || '';
+    const value = readTranslatedField(document.getElementById('bs-bt-world-baseline-prompt'));
     await saveWorldBaselinePrompt(ctx, value);
     globalThis.toastr?.success?.('[BS BioTracker] 世界基准提示词已保存');
   }));
@@ -15275,7 +15281,7 @@ async function ensureModal(ctx) {
       return;
     }
     const confirmed = globalThis.confirm?.(
-      `[BS BioTracker] 确定清空全部 ${chatCount} 个聊天的追踪状态吗？\n\n角色状态、快照、日记与累计时间都会删除，且无法复原。设置与种族参数不会被清除。`,
+      viText(`[BS BioTracker] 确定清空全部 ${chatCount} 个聊天的追踪状态吗？\n\n角色状态、快照、日记与累计时间都会删除，且无法复原。设置与种族参数不会被清除。`),
     );
     if (!confirmed) return;
     settings.chatStates = {};
@@ -15404,14 +15410,14 @@ function executeTimeLapse(ctx, args) {
   globalThis.toastr?.success?.('[BS BioTracker] 已推进所有角色的生理时间');
 
   const timeStr = [];
-  if (args.year) timeStr.push(`${args.year}年`);
-  if (args.month) timeStr.push(`${args.month}月`);
-  if (args.week) timeStr.push(`${args.week}周`);
-  if (args.day) timeStr.push(`${args.day}天`);
-  if (args.hour) timeStr.push(`${args.hour}小时`);
-  if (args.minute) timeStr.push(`${args.minute}分钟`);
+  if (args.year) timeStr.push(`${args.year} năm`);
+  if (args.month) timeStr.push(`${args.month} tháng`);
+  if (args.week) timeStr.push(`${args.week} tuần`);
+  if (args.day) timeStr.push(`${args.day} ngày`);
+  if (args.hour) timeStr.push(`${args.hour} giờ`);
+  if (args.minute) timeStr.push(`${args.minute} phút`);
 
-  if (elStatus) elStatus.innerText = `执行成功。\n\n受影响角色数量：${Object.keys(chatState.characters || {}).length}\n流逝时间量：${timeStr.join('')}。`;
+  if (elStatus) elStatus.innerText = `执行成功。\n\n受影响角色数量：${Object.keys(chatState.characters || {}).length}\n流逝时间量：${timeStr.join(' ')}。`;
 }
 
 function hasFloatingSphereRecoveryEntry() {

@@ -1,5 +1,6 @@
 // API 日志视窗（1.6.2）：独立挂在 document.body 上，设定面板没开时也能从错误提示直接打开。
 // 左边是最近的调用，右边是选中那一笔的每个请求：送出的请求体、原始回应、错误，可以复制或整份汇出。
+import { viText } from './i18n_vi.js';
 import {
   buildApiLogExport, clearApiLog, describeAttempt, describeTransport, diagnoseApiCall, getApiLogCall, getApiLogCalls, readUpstreamMessage, subscribeApiLog,
 } from './api_log.js';
@@ -231,13 +232,13 @@ function ensureRoot() {
     if (target.closest('[data-apilog-export-one]')) {
       const call = getApiLogCall(selectedId);
       if (!call) return;
-      if (typeof globalThis.confirm === 'function' && !globalThis.confirm(EXPORT_NOTICE)) return;
+      if (typeof globalThis.confirm === 'function' && !globalThis.confirm(viText(EXPORT_NOTICE))) return;
       downloadText(exportFilename(call), buildApiLogExport([call], { version: await loadVersion() }));
       return;
     }
     if (target.closest('[data-apilog-export-all]')) {
       if (!getApiLogCalls().length) return;
-      if (typeof globalThis.confirm === 'function' && !globalThis.confirm(EXPORT_NOTICE)) return;
+      if (typeof globalThis.confirm === 'function' && !globalThis.confirm(viText(EXPORT_NOTICE))) return;
       downloadText(exportFilename(null), buildApiLogExport(getApiLogCalls(), { version: await loadVersion() }));
       return;
     }

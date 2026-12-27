@@ -2,14 +2,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { ALL_BUILTIN_RACES } from '../scripts/race_config.js';
-import { DEFAULT_DIARY_WRITING_PROMPT, DEFAULT_REGISTRY_DESCRIPTION_GUIDES } from '../scripts/prompts/rules.js';
+import {
+  ALL_BUILTIN_RACES, DERIVED_TYPE_FLUX_PROFILES, DERIVED_TYPE_INTRODUCTION_LINES, DERIVED_TYPE_SIRE_CYCLE_PROFILES, getRaceIntroductionLine,
+} from '../scripts/race_config.js';
+import { SKILL_PRESET_GROUPS, TRAINING_SKILL_BASELINE_PROMPT } from '../scripts/skill_config.js';
+import { buildRaceCatalogHint, DEFAULT_DIARY_WRITING_PROMPT, DEFAULT_SYSTEM_PROMPT, DEFAULT_REGISTRY_DESCRIPTION_GUIDES } from '../scripts/prompts/rules.js';
 import { DEFAULT_DRUG_CATALOG } from '../scripts/repro_effects.js';
 import { dateAt, formatCalendarDate, normalizeCalendar } from '../scripts/calendar.js';
 import { viText } from '../scripts/i18n_vi.js';
 import {
   diaryPromptInputText, genderInputText, guideInputText, monthInputText, raceInputText,
-  readDiaryPromptInput, readGenderInput, readGuideInput, readMonthInput, readRaceInput, readTranslatedInput, seasonMonthInputText,
+  readDiaryPromptInput, readGenderInput, readGuideInput, readMonthInput, readRaceInput, readTranslatedField, readTranslatedInput, seasonMonthInputText,
+  setTranslatedField, translatedInputText,
 } from '../scripts/vi_fields.js';
 
 const CJK = /[\u4e00-\u9fff]/;
@@ -99,4 +103,81 @@ test('đồng hồ dương lịch ghi ngày/tháng', () => {
   const source = fs.readFileSync(new URL('../index.js', import.meta.url), 'utf8');
   assert.ok(source.includes('`${date.day}/${date.month}`'));
   assert.ok(!source.includes('`${date.month}/${date.day}`'));
+});
+
+test('ô văn bản tự do: mặc định hiện tiếng Việt, chưa sửa thì lưu đúng bản gốc', () => {
+  const sources = [
+    DEFAULT_SYSTEM_PROMPT, TRAINING_SKILL_BASELINE_PROMPT,
+    ...Object.values(DERIVED_TYPE_INTRODUCTION_LINES),
+    ...Object.values(DERIVED_TYPE_FLUX_PROFILES).map((item) => item.fluxDefinition),
+    ...Object.values(DERIVED_TYPE_SIRE_CYCLE_PROFILES).map((item) => item.sireCyclePrompt).filter(Boolean),
+    ...ALL_BUILTIN_RACES.map((race) => getRaceIntroductionLine(race)).filter(Boolean),
+    ...Object.values(SKILL_PRESET_GROUPS).flatMap((group) => group.entries.flatMap((item) => [item.name, item.description])),
+  ];
+  for (const source of sources) {
+    const shown = translatedInputText(source);
+    assert.doesNotMatch(shown, CJK, source.slice(0, 40));
+    assert.equal(readTranslatedInput(shown, source), source);
+  }
+});
+
+test('sửa một dòng prompt hệ thống thì các dòng khác vẫn là bản gốc', () => {
+  const lines = translatedInputText(DEFAULT_SYSTEM_PROMPT).split('\n');
+  lines[3] = 'Chỉ xuất JSON thôi.';
+  const saved = readTranslatedInput(lines.join('\n'), DEFAULT_SYSTEM_PROMPT).split('\n');
+  const expected = DEFAULT_SYSTEM_PROMPT.split('\n');
+  expected[3] = 'Chỉ xuất JSON thôi.';
+  assert.deepEqual(saved, expected);
+});
+
+test('văn bản người dùng tự viết không bị dịch nửa vời', () => {
+  const own = '她喜欢在雨天散步，讨厌人类的集市。';
+  assert.equal(translatedInputText(own), own);
+  assert.equal(readTranslatedInput(own, own), own);
+  const node = { dataset: {}, value: '' };
+  setTranslatedField(node, '');
+  node.value = 'Chuẩn mới';
+  assert.equal(readTranslatedField(node), 'Chuẩn mới');
+});
+
+test('câu trả lời của công cụ hiện tiếng Việt', () => {
+  for (const [source, expected] of [
+    ['bsAddWardrobeItem applied to Ada: Áo dài (id=3).', 'Thêm y phục cho Ada: Áo dài (id=3).'],
+    ['bsRemoveWardrobeItem applied to Ada: Áo dài.', 'Xóa y phục cho Ada: Áo dài.'],
+    ['bsChangeOutfit applied to Ada.', 'Đổi trang phục cho Ada: xong.'],
+    ['bsPassedTime skipped: no positive duration.', 'Trôi thời gian không thực hiện được: thời lượng phải lớn hơn 0.'],
+    ['bsDebugInjectPregnancy skipped for Ada: unsupported gender value.', 'Tiêm thai kỳ cho Ada không thực hiện được: giới tính không hợp lệ; hãy ghi Nam, Nữ, Song tính hoặc Không.'],
+    ['bsDebugClearContainers cleared sperms for Ada.', 'Đã dọn tinh dịch của Ada.'],
+    ['bsSetCharacterPresence applied to Ada: isHere=false.', 'Ada đã rời cảnh.'],
+    ["[BS BioTracker] bsExtendPregnancy applied to Ada: extension #1, until effective day 290 (week 41), uterine atony 0.2.", '[BS BioTracker] Diên sản cho Ada: lần 1, kéo dài đến ngày thai hiệu lực 290 (tuần 41), mức đờ tử cung 0.2.'],
+  ]) assert.equal(viText(source), expected);
+  for (const source of ['bsPassedTime skipped: 时间推进已在追踪页冻结。', 'bsAddWardrobeItem applied to Ada: 临时衣物 Áo (id=3) 已收进衣柜，仍在穿着。', 'bsSetCharacterPresence applied to Ada: isHere=true. 已解除胎内回归冻结。', 'bsSetCharacterPresence skipped for Ada: isPresent 必须显式传入 true/false。']) {
+    assert.doesNotMatch(viText(source), CJK, source);
+  }
+  assert.equal(viText('bsPassedTime'), 'bsPassedTime');
+});
+
+test('mọi hộp thoại xác nhận đều qua bộ dịch', () => {
+  for (const file of ['index.js', 'scripts/api_log_view.js']) {
+    const source = fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    for (const [, argument] of source.matchAll(/globalThis\.(?:confirm|alert)(?:\?\.)?\(\s*([^\s)]+)/g)) assert.match(argument, /^viText\(/, `${file}: ${argument}`);
+  }
+});
+
+test('lỗi đăng ký và kết quả chăm trứng không còn sót chữ Trung', () => {
+  const source = fs.readFileSync(new URL('../scripts/registry.js', import.meta.url), 'utf8');
+  const errors = [...source.matchAll(/throw new Error\((?:'([^'\n]*)'|`([^`\n]*)`)\)/g)].map((match) => match[1] ?? match[2].replace(/\$\{[^}]*\}/g, 'Ada'));
+  assert.ok(errors.length > 20);
+  for (const text of [
+    ...errors,
+    'Ada的 e1：放弃2名幼体，内膜已破，保育中，约 3.5 天可离壳',
+    'Ada的 e1：环境孵，内膜已破，2号保育中，约 3.5 天可离壳；3号待决定，保育额度也不够',
+    '这一楼已经分析过，但找不到分析前的快照可以退回，再分析会重复叠加，所以没有执行。请等下一楼再分析，或在完整变量页手动修改',
+  ]) assert.doesNotMatch(viText(text), CJK, text);
+  assert.equal(viText('bsAddWardrobeItem applied to 艾琳: Áo dài (id=3).'), 'Thêm y phục cho 艾琳: Áo dài (id=3).');
+});
+
+test('gợi ý danh mục chủng tộc rút gọn được giới thiệu viết bằng tiếng Việt', () => {
+  assert.equal(buildRaceCatalogHint('Homunculus, một trong các tạo vật của con người, nuôi trong bình; vô tính.'), 'Homunculus, một trong các tạo vật của con người');
+  assert.equal(buildRaceCatalogHint('Homunculus，人类造物之一，以炼金术培育的小人；无性。'), 'Homunculus，人类造物之一');
 });
