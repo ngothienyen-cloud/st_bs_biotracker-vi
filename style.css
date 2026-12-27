@@ -5320,6 +5320,34 @@
   opacity: 1;
 }
 
+/* 手指比滑鼠粗：小圆钮外观不变，只把可点范围放大；折叠标题加高 */
+@media (pointer: coarse) {
+  #bs-biotracker-settings :is(.bs-bt-help-button, .bs-bt-signal-button, .bs-bt-track-help, .bs-bt-doc-link) {
+    position: relative;
+  }
+
+  #bs-biotracker-settings :is(.bs-bt-help-button, .bs-bt-signal-button, .bs-bt-track-help, .bs-bt-doc-link)::before {
+    content: '';
+    position: absolute;
+    inset: -10px -3px;
+  }
+
+  #bs-biotracker-settings :is(.bs-bt-track-help, .bs-bt-doc-link)::before {
+    inset: -10px;
+  }
+
+  /* 侧键的 ::before 是看得到的那一条，可点范围另用 ::after */
+  #bs-biotracker-settings .bs-bt-side-key::after {
+    content: '';
+    position: absolute;
+    inset: -16px -3px -16px -4px;
+  }
+
+  #bs-biotracker-settings summary {
+    padding-block: 6px;
+  }
+}
+
 #bs-biotracker-settings .bs-bt-gestation-slider {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -6104,9 +6132,10 @@
   white-space: nowrap;
 }
 
+/* 各主题的「#面板 > :not(...)」会把直属子元素改成 relative，气泡就被推到机身外；这里必须压过它 */
 .bs-bt-wardrobe-detail-bubble {
-  position: fixed;
-  z-index: 10050;
+  position: fixed !important;
+  z-index: 10050 !important;
   width: max-content;
   max-width: min(320px, calc(100vw - 20px));
   max-height: min(420px, calc(100vh - 20px));

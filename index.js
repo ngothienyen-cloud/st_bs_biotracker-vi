@@ -5843,7 +5843,12 @@ function getWardrobeDetailItem(profile = {}, itemId = '') {
   return findOutfitViewItem(profile, itemId) || findWardrobeViewItem(profile, itemId) || null;
 }
 
+let openWardrobeBubbleId = '';
+let openWardrobeBubbleAnchor = null;
+let openWardrobeBubbleTop = 0;
+
 function closeWardrobeItemBubble() {
+  openWardrobeBubbleId = '';
   document.querySelectorAll('.bs-bt-wardrobe-detail-bubble').forEach((node) => node.remove());
 }
 
@@ -5867,6 +5872,10 @@ function positionWardrobeItemBubble(bubble, anchor) {
   if (left < bounds.left + margin) left = bounds.left + margin;
   bubble.style.top = top + 'px';
   bubble.style.left = left + 'px';
+  // 有的主题在面板上用滤镜：fixed 会改以面板为原点，照实际落点补回来
+  const placed = bubble.getBoundingClientRect();
+  bubble.style.top = top * 2 - placed.top + 'px';
+  bubble.style.left = left * 2 - placed.left + 'px';
 }
 
 function showWardrobeItemBubble(ctx, characterName, itemId, anchor) {
@@ -5891,6 +5900,11 @@ function showWardrobeItemBubble(ctx, characterName, itemId, anchor) {
   // 挂在主题根节点底下才吃得到当前主题的配色与字体；挂在 body 会退回预设的绿色萤幕
   (document.getElementById(PANEL_ID) || document.body).appendChild(bubble);
   positionWardrobeItemBubble(bubble, anchor);
+  // 文字随后才翻成越南文、会变宽：下一帧照新的大小再摆一次
+  requestAnimationFrame(() => positionWardrobeItemBubble(bubble, anchor));
+  openWardrobeBubbleId = String(itemId);
+  openWardrobeBubbleAnchor = anchor;
+  openWardrobeBubbleTop = anchor.getBoundingClientRect().top;
 }
 /**
  * 胎儿卡的衍生遗传：与时间推进同一套拉锯算法（母胎亲密度往母方、与胎父的契合度往父方）。
@@ -9249,6 +9263,8 @@ function showSymptomBubble(badge, anchor, { pinned = false } = {}) {
   anchor.classList.add('is-open');
   (document.getElementById(PANEL_ID) || document.body).appendChild(bubble);
   positionWardrobeItemBubble(bubble, anchor);
+  // 文字随后才翻成越南文、会变宽：下一帧照新的大小再摆一次
+  requestAnimationFrame(() => positionWardrobeItemBubble(bubble, anchor));
   activeSymptomBubbleState = { id: badge.id, pinned, anchor };
 }
 
@@ -10244,7 +10260,7 @@ function bindDebugPanelControls(ctx, root, refresh = () => renderFullStatePage(c
       globalThis.toastr?.warning?.('[BS BioTracker] 请先选择种族');
       return;
     }
-    appendRacePaletteTag(racePaletteState, raceTag);
+    if (!appendRacePaletteTag(racePaletteState, raceTag)) globalThis.toastr?.info?.('[BS BioTracker] 这个种族已经在列表里了');
     racePaletteState.selectedRace = '人类';
     racePaletteState.subtype = '';
     refresh();
@@ -10363,7 +10379,7 @@ function bindRacePaletteModal(ctx) {
         globalThis.toastr?.warning?.('[BS BioTracker] 请先选择种族');
         return;
       }
-      appendRacePaletteTag(racePaletteState, raceTag);
+      if (!appendRacePaletteTag(racePaletteState, raceTag)) globalThis.toastr?.info?.('[BS BioTracker] 这个种族已经在列表里了');
       racePaletteState.selectedRace = '人类';
       racePaletteState.subtype = '';
       refreshRegisterRacePalette();
@@ -10893,8 +10909,8 @@ function renderStatusPanel(ctx) {
     if (content.querySelector('.bs-bt-cognition-timeline')?.dataset.cognitionRestorePending) restoreCognitionTimeline(content, owner);
     return;
   }
-  // 展开着「调适」而内容没变：例行刷新不重画，免得填到一半的表单被清掉
-  if (selectedTrackSubpage === 'overview' && cached?.viewKey === viewKey && cached.markup === markup && content.querySelector('.bs-bt-pace[open]')) return;
+  // 展开着「调适」或正在看症状气泡而内容没变：例行刷新不重画，免得填到一半的表单被清掉、气泡自己关掉
+  if (selectedTrackSubpage === 'overview' && cached?.viewKey === viewKey && cached.markup === markup && content.querySelector('.bs-bt-pace[open], [data-symptom-badge].is-open')) return;
   closeSymptomBubble();
   content.innerHTML = markup;
   trackContentRenderCache.set(content, { viewKey, markup });
@@ -11062,7 +11078,7 @@ function renderStatusPanel(ctx) {
       globalThis.toastr?.warning?.('[BS BioTracker] 请先选择种族');
       return;
     }
-    appendRacePaletteTag(racePaletteState, raceTag);
+    if (!appendRacePaletteTag(racePaletteState, raceTag)) globalThis.toastr?.info?.('[BS BioTracker] 这个种族已经在列表里了');
     racePaletteState.selectedRace = '人类';
     racePaletteState.subtype = '';
     renderStatusPanel(ctx);
@@ -12138,6 +12154,14 @@ function buildStoryCalendarMonth(calendar, cursor) {
   };
 }
 
+const renderedMarkup = new WeakMap();
+/** 日历开着时每秒都会来画一次：内容没变就不动画面，免得焦点与正在点的格子被换掉 */
+function setMarkupIfChanged(node, markup) {
+  if (renderedMarkup.get(node) === markup) return;
+  renderedMarkup.set(node, markup);
+  node.innerHTML = markup;
+}
+
 function renderStoryCalendarPage(ctx = getContextSafe()) {
   const grid = document.getElementById('bs-bt-story-calendar-grid');
   if (!grid || !ctx) return;
@@ -12172,12 +12196,12 @@ function renderStoryCalendarPage(ctx = getContextSafe()) {
 
   const peopleNode = document.getElementById('bs-bt-story-calendar-people');
   if (peopleNode) {
-    peopleNode.innerHTML = candidates.length
+    setMarkupIfChanged(peopleNode, candidates.length
       ? candidates.map((name) => {
         const order = people.indexOf(name);
         return `<label class="bs-bt-story-calendar__person${order >= 0 ? ' is-picked' : ''}"><input type="checkbox" data-story-calendar-person="${escapeHtml(name)}"${order >= 0 ? ' checked' : ''}${order < 0 && people.length >= STORY_CALENDAR_MAX_PEOPLE ? ' disabled' : ''} />${order >= 0 ? `<span class="bs-bt-story-calendar__order">${order + 1}</span>` : ''}${escapeHtml(name)}</label>`;
       }).join('')
-      : '<div class="bs-bt-inline-status">还没有有生理周期的角色。</div>';
+      : '<div class="bs-bt-inline-status">还没有有生理周期的角色。</div>');
   }
 
   grid.style.setProperty('--bsbt-calendar-columns', String(month.columns));
@@ -12221,13 +12245,13 @@ function renderStoryCalendarPage(ctx = getContextSafe()) {
     if (day.start + 1440 <= 0) classes.push('is-before-story');
     return `<div class="${classes.join(' ')}" data-story-calendar-day="${day.start}"><span class="bs-bt-story-calendar__num">${escapeHtml(day.label)}${due ? '<span class="bs-bt-story-calendar__due" title="预产期">☉</span>' : ''}${extensionEnd ? '<span class="bs-bt-story-calendar__due" title="延产期限">⧗</span>' : ''}${birthdays.length ? `<span class="bs-bt-story-calendar__due" title="${escapeHtml(`生日：${birthdays.join('、')}`)}">✶</span>` : ''}${peaks.length ? `<span class="bs-bt-story-calendar__due" title="${escapeHtml(`精力高峰：${peaks.join('、')}`)}">☿</span>` : ''}</span><span class="bs-bt-story-calendar__bars">${bars}</span></div>`;
   }).join('');
-  grid.innerHTML = head + blanks + cells;
+  setMarkupIfChanged(grid, head + blanks + cells);
 
   const legend = document.getElementById('bs-bt-story-calendar-legend');
   if (legend) {
-    legend.innerHTML = CALENDAR_STAGE_GROUPS.map((group) => `<span class="bs-bt-story-calendar__key"><span class="bs-bt-story-calendar__swatch bs-bt-cal-stage--${group.key}"></span>${escapeHtml(group.label)}</span>`).join('')
+    setMarkupIfChanged(legend, CALENDAR_STAGE_GROUPS.map((group) => `<span class="bs-bt-story-calendar__key"><span class="bs-bt-story-calendar__swatch bs-bt-cal-stage--${group.key}"></span>${escapeHtml(group.label)}</span>`).join('')
       + '<span class="bs-bt-story-calendar__key"><span class="bs-bt-story-calendar__swatch bs-bt-cal-stage--menses is-possible"></span>可能来月经</span><span class="bs-bt-story-calendar__key">☉ 预产期</span><span class="bs-bt-story-calendar__key">⧗ 延产期限</span><span class="bs-bt-story-calendar__key">☿ 扶她的精力高峰</span>'
-      + (calendar ? '<span class="bs-bt-story-calendar__key">✶ 生日</span>' : '');
+      + (calendar ? '<span class="bs-bt-story-calendar__key">✶ 生日</span>' : ''));
   }
 
 }
@@ -13607,6 +13631,8 @@ function initDraggableModal(modal) {
 
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
+  // 手机系统手势会取消触控、不送 pointerup：不收尾的话，之后滑别处面板也跟着跑
+  window.addEventListener('pointercancel', onPointerUp);
   window.addEventListener('resize', () => {
     ensureModalPosition(modal);
     if (selectedTrackSubpage === 'pregnancy') revealWombOnEntry(true);
@@ -13627,17 +13653,29 @@ function initDraggableSphere(sphere, ctx) {
     longPressTimer = null;
   };
 
+  const stopDragging = () => {
+    clearLongPressTimer();
+    dragState = null;
+    sphere.classList.remove('is-dragging');
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerCancel);
+  };
+
+  // 从屏幕边缘滑动返回等系统手势会取消触控、不送 pointerup：不收尾就会被当成长按而藏起悬浮球
+  const onPointerCancel = () => {
+    if (!dragState) return;
+    stopDragging();
+    if (hasMoved) persistFloatingSpherePosition();
+  };
+
   const dismissFloatingSphere = () => {
     if (getHostKind() === 'tauritavern' && !hasFloatingSphereRecoveryEntry()) {
       globalThis.toastr?.warning?.('TauriTavern 的扩展菜单入口尚未就绪；为避免无法重新打开，悬浮球不会隐藏。');
       return;
     }
-    clearLongPressTimer();
-    dragState = null;
+    stopDragging();
     longPressTriggered = true;
-    sphere.classList.remove('is-dragging');
-    window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('pointerup', onPointerUp);
     sphere.classList.add('is-shrinking');
     setTimeout(() => {
       sphere.style.display = 'none';
@@ -13672,11 +13710,7 @@ function initDraggableSphere(sphere, ctx) {
 
   const onPointerUp = () => {
     if (!dragState) return;
-    clearLongPressTimer();
-    dragState = null;
-    sphere.classList.remove('is-dragging');
-    window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('pointerup', onPointerUp);
+    stopDragging();
 
     if (longPressTriggered) {
       longPressTriggered = false;
@@ -13705,6 +13739,7 @@ function initDraggableSphere(sphere, ctx) {
     sphere.classList.add('is-dragging');
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerCancel);
     clearLongPressTimer();
     longPressTimer = setTimeout(() => {
       if (dragState && !hasMoved) dismissFloatingSphere();
@@ -14040,18 +14075,21 @@ async function ensureModal(ctx) {
       globalThis.toastr?.error?.(message, '[BS BioTracker]');
     }
   });
-  wardrobeList?.addEventListener('pointerdown', (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const itemButton = target.closest('[data-wardrobe-item-id]');
+  // 点一下显示明细，再点一次或点别处收起：按住才显示的话，手机上轻点只会一闪而过
+  wardrobeList?.addEventListener('click', (event) => {
+    const itemButton = event.target instanceof Element ? event.target.closest('[data-wardrobe-item-id]') : null;
     if (!itemButton || !selectedWardrobeName) return;
-    event.preventDefault();
-    itemButton.setPointerCapture?.(event.pointerId);
-    showWardrobeItemBubble(ctx, selectedWardrobeName, itemButton.getAttribute('data-wardrobe-item-id'), itemButton);
+    const itemId = itemButton.getAttribute('data-wardrobe-item-id');
+    if (openWardrobeBubbleId === itemId) closeWardrobeItemBubble();
+    else showWardrobeItemBubble(ctx, selectedWardrobeName, itemId, itemButton);
   });
-  wardrobeList?.addEventListener('pointerup', closeWardrobeItemBubble);
-  wardrobeList?.addEventListener('pointercancel', closeWardrobeItemBubble);
-  wardrobeList?.addEventListener('pointerleave', closeWardrobeItemBubble);
+  document.addEventListener('pointerdown', (event) => {
+    if (openWardrobeBubbleId && !(event.target instanceof Element && event.target.closest('[data-wardrobe-item-id]'))) closeWardrobeItemBubble();
+  });
+  // 只有那一行真的被卷走才收起；画面本身没动的滚动事件不算
+  document.addEventListener('scroll', () => {
+    if (openWardrobeBubbleId && Math.abs(openWardrobeBubbleAnchor.getBoundingClientRect().top - openWardrobeBubbleTop) > 4) closeWardrobeItemBubble();
+  }, true);
   document.querySelectorAll('#bs-bt-track-tabs .bs-bt-track-tab').forEach((node) =>
     node.addEventListener('click', () => {
       const nextTab = String(node.dataset.trackTab || 'overview');
@@ -15146,7 +15184,7 @@ async function ensureModal(ctx) {
         globalThis.toastr?.warning?.('[BS BioTracker] 请先选择种族');
         return;
       }
-      appendRacePaletteTag(racePaletteState, raceTag);
+      if (!appendRacePaletteTag(racePaletteState, raceTag)) globalThis.toastr?.info?.('[BS BioTracker] 这个种族已经在列表里了');
       racePaletteState.selectedRace = '人类';
       racePaletteState.subtype = '';
       refreshRegisterRacePalette();

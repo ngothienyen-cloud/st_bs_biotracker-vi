@@ -2,6 +2,7 @@
 // Lookup data for i18n_vi.js only; the Chinese keys must match the source strings verbatim.
 
 export const VI_EXACT = Object.freeze({
+  "这个种族已经在列表里了": "Chủng tộc này đã có trong danh sách",
   "环境孵，冷": "Ấp môi trường, lạnh",
   "环境孵，适中": "Ấp môi trường, vừa",
   "环境孵，热": "Ấp môi trường, nóng",
