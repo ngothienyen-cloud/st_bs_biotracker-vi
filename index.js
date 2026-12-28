@@ -1,4 +1,5 @@
 import { installViLocalization, viText } from './scripts/i18n_vi.js';
+import { loadOptionalFonts } from './scripts/optional_fonts.js';
 import { getStageProgress, formatProgressDays, formatProgressNumber } from './scripts/stage_progress.js';
 import { normalizeReproductiveSettings, COGNITION_METHODS, psychologySide } from './scripts/reproductive.js';
 import { abortActiveApiRequests, describeHostChatConnection, fetchModelList, isApiUserAbortError, CONNECTION_SIGNAL_EVENT, getConnectionSignal } from './scripts/api.js';
@@ -14839,6 +14840,7 @@ async function ensureModal(ctx) {
   document.body.appendChild(modal);
   applySettingsToForm(ctx);
   installViLocalization();
+  loadOptionalFonts();
   document.querySelector('#bs-biotracker-settings .bs-bt-brand')?.classList.add('bs-bt-drag-handle');
   document.querySelector('#bs-biotracker-settings .bs-bt-screen-header')?.classList.add('bs-bt-drag-handle');
   initDraggableModal(modal);
