@@ -2,2392 +2,2392 @@
 
 ## v1.8.2
 
-### 新增
+### Thêm mới
 
-- **角色身邊的冷熱**：卵方與精方都能指定目前待的地方偏冷、適中或偏熱，例如冰庫或溫泉。
-  - 可以寫在劇情裡，也可以在追蹤頁切換，效果到當天故事午夜為止。沒有指定時跟隨曆法季節。
-  - 會影響她抱孵或袋孵的蛋，也會影響肚子裡性別受溫度影響的胎兒。
-- **體內感溫**：淵蛟族、避役族、魚人、人魚、鮫人、蠑螈族、蛙族、河童、本耶普與寶石人的胎兒，性別受孕中段的冷熱影響，出生前顯示「未定」。
-- **巢穴與控溫設備**：蛋可以搬進有名字的巢，整個巢能開加熱或製冷設備。也可以由別人帶著，或下落不明。
-  - 蛋可以偷偷搬走或調包。蛋主還不知情時，角色視角的主線不會提到。
-  - 破掉的蛋殼可以修補，內膜破了就修不了。
-- **育兒袋**　預設有袋的主族擴至 28 族，包含陽螺、太歲、奈米叢族、史萊姆、修格斯、黑森幼體、單卡拉比族、飛天水螅、寄木族、景天族與寶箱怪。角色已指定的有袋或無袋設定優先。
-- **袋內育幼**：直接生下來的幼體會待在生母的育兒袋裡，每個孩子各自從出生算到離袋日，例如袋獸族 168 天、史萊姆 7 天。早產不另外加天數，蛋裡孵出來的孩子不進這段流程。
-- **代育**：幼體可以交給另一位有育兒袋的角色或精方，也能交還生母；沒有袋的生母可以在期限內託付別人。換人不會重算離袋日，孩子的族譜會寫出誰照顧了幾天。
-  - 概覽、精方頁與經歷頁都能移交，故事裡寫明了也會跟著記。沒有待孵蛋時同樣可用。
-  - 照護者被註銷時，幼體交還有袋的生母；沒有人能接就結束育幼。普通離場不受影響。
-  - 註銷角色的確認視窗會列出將一併刪除的孩子、待孵蛋與胎兒。
-- **沉睡之種**新增 8 族，共 52 族：鮫人、梟熊、米戈、龜族、避役族與獨居蟲人固定會睡，囓齒族與修格斯看處境。
-- **新蛋自動有人照顧**：依產蛋者的種族決定一次。企鵝族與陸行鳥優先交給產蛋者認定、而且知情的父親抱孵，看不出是誰時由產蛋者先孵，13 族由產蛋者抱孵，蝦蟹族與足具蟲族用自己的育兒袋，其餘留在原地。劇情寫明的安排優先，升級前的蛋不會改派。
-- **蛋卡快捷操作**：`自己孵`、`交给他人`、`放下` 三個按鈕。溫控、修殼與移巢收在 `进阶管理`，破膜警示與保育按鈕仍一直顯示。
-- **孵育紀錄**：孩子會記下誰抱孵、袋孵過多久，以及在誰那裡破殼。
-- **物種百科**新增 19 族，共收錄 199 族：
-  - 胎生：獨眼族、阿修羅、侏儒、樹懶族、臭鼬族。
-  - 卵生：樹妖、蝗魔、長生民、鱷族、鱟族。
-  - 卵胎生：寄木族、海蝶族、曼德拉草。
-  - 胎轉卵生：聶法雷姆、獬豸、阿米特。
-  - 不定型：幽魂、星之彩、布妖。
+- **Nóng lạnh quanh nhân vật**: Noãn phương và Tinh phương đều chỉ định được nơi đang ở là hơi lạnh, vừa phải hay hơi nóng, ví dụ kho đông lạnh hoặc suối nước nóng.
+  - Viết trong truyện hoặc đổi ở trang theo dõi đều được, hiệu lực tới nửa đêm hôm đó trong truyện. Không chỉ định thì theo mùa của lịch pháp.
+  - Ảnh hưởng tới trứng nhân vật đang ấp ôm hoặc ấp túi, và cả thai nhi trong bụng có giới tính chịu ảnh hưởng của nhiệt độ.
+- **Cảm nhiệt trong cơ thể**: giới tính thai nhi của Uyên Giao tộc, Tị Dịch tộc, Ngư Nhân, Nhân Ngư, Giao Nhân, Vinh Nguyên tộc, Oa tộc, Hà Đồng, Bunyip và Bảo Thạch Nhân chịu ảnh hưởng của nóng lạnh ở giữa thai kỳ, trước khi ra đời hiện “Chưa định”.
+- **Tổ và thiết bị điều nhiệt**: trứng dời được vào tổ có tên, cả tổ bật được thiết bị sưởi hoặc làm lạnh. Cũng có thể do người khác mang theo, hoặc không rõ tung tích.
+  - Trứng có thể bị lén chuyển đi hoặc đánh tráo. Khi chủ trứng còn chưa biết, tuyến chính theo góc nhìn nhân vật sẽ không nhắc tới.
+  - Vỏ trứng vỡ thì vá được, màng trong đã vỡ thì không vá được.
+- **Túi ấp**: số tộc gốc mặc định có túi tăng lên 28, gồm Dương Loa, Thái Tuế, Nano Tùng tộc, Slime, Shoggoth, Dark Young, Decarabia tộc, Flying Polyp, Ký Mộc tộc, Cảnh Thiên tộc và Bảo Tương Quái. Nhân vật đã chỉ định có túi hay không túi thì ưu tiên theo đó.
+- **Nuôi con trong túi**: con non sinh ra trực tiếp sẽ ở trong túi ấp của mẹ sinh, mỗi đứa tự tính từ lúc ra đời tới ngày rời túi, ví dụ Đại Thú tộc 168 ngày, Slime 7 ngày. Sinh non không cộng thêm ngày, con nở từ trứng không vào quy trình này.
+- **Nuôi hộ**: con non giao được cho một nhân vật hoặc Tinh phương khác có túi ấp, cũng trả lại được cho mẹ sinh; mẹ sinh không có túi thì nhờ người khác trong thời hạn. Đổi người không tính lại ngày rời túi, gia phả của đứa con sẽ ghi ai đã chăm mấy ngày.
+  - Trang Tổng quan, trang Tinh phương và trang Trải nghiệm đều giao được, truyện viết rõ thì cũng ghi theo. Không có trứng chờ nở vẫn dùng được.
+  - Người chăm bị hủy đăng ký thì con non trả lại mẹ sinh có túi; không ai nhận được thì kết thúc nuôi trong túi. Rời cảnh bình thường không bị ảnh hưởng.
+  - Cửa sổ xác nhận hủy đăng ký nhân vật sẽ liệt kê số con, trứng chờ nở và thai nhi bị xóa theo.
+- **Hạt giống ngủ say** thêm 8 tộc, tổng cộng 52 tộc: Giao Nhân, Kiêu Hùng, Mi-go, Quy tộc, Tị Dịch tộc và Độc Cư Trùng Nhân chắc chắn ngủ, Gặm Nhấm tộc và Shoggoth tùy hoàn cảnh.
+- **Trứng mới tự có người chăm**: quyết định một lần theo chủng tộc của người đẻ trứng. Xí Nga tộc và Lục Hành Điểu ưu tiên giao cho người cha được người đẻ trứng nhận định và biết chuyện ấp ôm, không nhìn ra là ai thì người đẻ trứng ấp trước; 13 tộc do người đẻ trứng ấp ôm; Hà Giải tộc và Túc Cụ Trùng tộc dùng túi ấp của mình; còn lại để tại chỗ. Truyện viết rõ thì ưu tiên theo truyện, trứng có từ trước khi nâng cấp không phân lại.
+- **Thao tác nhanh trên thẻ trứng**: ba nút `Tự ấp`, `Giao cho người khác`, `Đặt xuống`. Điều nhiệt, vá vỏ và dời tổ nằm trong `Quản lý nâng cao`, cảnh báo vỡ màng và nút bảo dưỡng vẫn luôn hiện.
+- **Ghi chép ấp nuôi**: đứa con sẽ nhớ ai đã ấp ôm, ấp túi bao lâu, và phá vỏ lúc đang ở chỗ ai.
+- **Bách khoa chủng tộc** thêm 19 tộc, tổng cộng 199 tộc:
+  - Thai sinh: Độc Nhãn tộc, A Tu La, Chu Nho, Thụ Lại tộc, Xú Dứu tộc.
+  - Noãn sinh: Thụ Yêu, Hoàng Ma, Trường Sinh Dân, Ngạc tộc, Hấu tộc.
+  - Noãn thai sinh: Ký Mộc tộc, Hải Điệp tộc, Mandrake.
+  - Thai chuyển noãn sinh: Nephalem, Giải Trãi, Ammit.
+  - Bất định hình: U Hồn, Tinh Chi Thải, Bố Yêu.
 
-### 調整
+### Điều chỉnh
 
-- **衣物四維**改為藏肚、容身、保暖、掀解，取代原本的遮蔽、支撐、容納與方便。
-  - 狀態頁會顯示目前夠不夠暖、好不好掀解。肚子撐開衣襬或衣服敞開時會漏風。
-  - 抱孵或袋孵的人穿得暖，蛋較不受冷。
-  - 舊衣物會自動換算，沒寫保暖的按衣名判斷。支撐一項不再使用。
-- **袋孵**由 1.5 倍速改為 2 倍速，內膜磨損也更少。升級前已經孵的部分照舊規則結算。
-- **儲精**：海蛞蝓族、斯庫拉、絨蟲族、羽蛇、海德拉、西方龍、淵蛟族與東方龍新增儲精能力，半衰期由 30 天到 5 年不等。
-- **胚型對調**：修格斯改為不定型，伊斯族改為卵生。已經懷上的照舊懷完，下一胎才用新設定。
-- **改名**：甲殼族改為蝦蟹族，蚊族改為蚊魔，舊資料自動更新。
-- 蛙族的胎兒改為男女各半，再受溫度影響。
-- **子宮圖**：儲精囊改為左右對稱，單側卵巢的種族只畫發達那一側。多族的圖示與外陰配色重畫。
-- 燒瓶小人等部分種族的介紹改寫。
-- 存檔結構由 `v27` 升至 `v28`，樓層快照一併遷移。升級後的存檔不要再用 1.8.1 開啟，否則衣物設定會遺失。請先備份。
+- **Bốn chiều của quần áo** đổi thành giấu bụng, độ rộng, giữ ấm, dễ cởi, thay cho che chắn, nâng đỡ, sức chứa và thuận tiện trước đây.
+  - Trang trạng thái hiện lúc này có đủ ấm không, có dễ vén cởi không. Bụng làm căng vạt áo hoặc quần áo để mở thì lọt gió.
+  - Người ấp ôm hoặc ấp túi mặc ấm thì trứng ít bị lạnh hơn.
+  - Quần áo cũ tự quy đổi, không ghi độ giữ ấm thì đoán theo tên đồ. Mục nâng đỡ không dùng nữa.
+- **Ấp túi** từ 1.5 lần tốc độ đổi thành 2 lần, màng trong cũng hao ít hơn. Phần đã ấp trước khi nâng cấp thì kết toán theo quy tắc cũ.
+- **Trữ tinh**: Hải Quát Du tộc, Scylla, Nhung Trùng tộc, Vũ Xà, Hydra, Tây Phương Long, Uyên Giao tộc và Đông Phương Long có thêm khả năng trữ tinh, bán rã từ 30 ngày tới 5 năm.
+- **Đổi chéo phôi hình**: Shoggoth đổi thành bất định hình, Yith tộc đổi thành noãn sinh. Thai đã mang thì cứ mang hết như cũ, thai sau mới dùng thiết lập mới.
+- **Đổi tên**: Giáp Xác tộc đổi thành Hà Giải tộc, Văn tộc đổi thành Văn Ma, dữ liệu cũ tự cập nhật.
+- Thai nhi của Oa tộc đổi thành nam nữ mỗi bên một nửa, rồi chịu ảnh hưởng của nhiệt độ.
+- **Hình tử cung**: túi trữ tinh vẽ đối xứng hai bên, chủng tộc chỉ có một buồng trứng thì chỉ vẽ bên phát triển. Vẽ lại biểu tượng và phối màu âm hộ của nhiều tộc.
+- Viết lại phần giới thiệu của một số tộc như Tiểu Nhân Bình Thí Nghiệm.
+- Cấu trúc bản lưu từ `v27` lên `v28`, bản chụp tầng cũng chuyển theo. Bản lưu sau khi nâng cấp đừng mở lại bằng 1.8.1, nếu không thiết lập quần áo sẽ mất. Hãy sao lưu trước.
 
-### 修正
+### Sửa lỗi
 
-- 經酒館代理發出的 API 請求沒有帶上驗證 token，會先被酒館以 403 拒絕，再改走直連；不能直連的服務會因此失敗。
-- 對同一樓重複按「立即分析当前对话」時，效果會疊加，分析後才註冊的角色也可能消失。
-- 角色對懷孕的認知停在「疑似」，無法升為「確信」。
-- 部分主題點開症狀小標時，氣泡會被排進面板底部、把機身撐高，現在會正常浮在畫面上。
+- Yêu cầu API gửi qua proxy của SillyTavern không kèm token xác thực, nên bị SillyTavern từ chối bằng 403 trước rồi mới chuyển sang kết nối thẳng; dịch vụ không kết nối thẳng được thì thất bại vì vậy.
+- Bấm “Phân tích hội thoại hiện tại ngay” nhiều lần trên cùng một tầng thì hiệu ứng bị cộng dồn, nhân vật đăng ký sau lần phân tích cũng có thể biến mất.
+- Nhận thức về thai của nhân vật dừng ở “nghi ngờ”, không lên được “tin chắc”.
+- Ở một số chủ đề, khi mở nhãn triệu chứng thì bong bóng bị đẩy xuống đáy bảng và làm thân máy cao thêm, nay nổi bình thường trên màn hình.
 
 ## v1.8.1
 
-### 新增
+### Thêm mới
 
-- **脫肛、痔瘡與肛裂**：與宮脫對應，同樣分 I～IV 度。
-  - 孕期便秘、第二產程用力、自然產，以及劍太大的肛交都會加重。體型差 2.5 級以上，或鎖住時硬拔，還會造成肛裂。
-  - II 度起排便排不乾淨，III 度起也憋不久。肛裂或 III 度以上時，排便會痛並增加情壓。
-  - 輕度的會慢慢恢復，III 度起要先推回或護理托住。便秘或腹瀉時，肛裂不會癒合。
-  - 外陰圖會依程度畫出來，狀態頁也有「痔疮」「脱肛」「肛裂」小標。
-  - 肛門與產道共用開口的角色，一律算宮脫。
-  - 系統頁有獨立開關，預設開啟，與宮脫互不影響。除錯頁的「宮脫免疫」兩者共用。
-- **精方的經歷與關係**：精方檔案新增初次、最近對象、交往與婚姻對象，會隨劇情更新，也能在變量頁修改。舊檔沒記過初次的，查得到性經驗就補「不明」，查不到則顯示「未记录」，不會當成童貞。
-- **肛門初次**：與產道初次分開記錄。要開啟生殖器細節，而且角色的肛門獨立於產道才會顯示。
-- **精方生日週期**：神祇、器靈、咒縛在生日前後共 3 天精力變強，不死則變弱。需要有年齡與曆法。百科可調整幅度、天數與描述，也能讓其他衍生類型改用生日週期。
-- **孕期症狀**補上「腹瀉」與「喝了也不解渴」。腹瀉在臨產前後較常見，起因由模型依劇情解釋，不代表一定要生了。
-- **身體與內視圖保留原色**：系統頁新增開關，預設關閉。開啟後，孕體特寫、外陰圖與子宮圖不再隨主題變色，只有背景跟著主題。
+- **Sa hậu môn, trĩ và nứt hậu môn**: tương ứng với sa tử cung, cũng chia độ I～IV.
+  - Táo bón thai kỳ, rặn ở Giai đoạn chuyển dạ 2, sinh tự nhiên, và giao hợp hậu môn với kiếm quá to đều làm nặng thêm. Chênh thể hình từ 2.5 cấp trở lên, hoặc rút cưỡng khi đang khóa, còn gây nứt hậu môn.
+  - Từ độ II thì đại tiện không hết, từ độ III thì cũng không nhịn được lâu. Nứt hậu môn hoặc từ độ III trở lên thì đại tiện bị đau và tăng áp lực tinh thần.
+  - Độ nhẹ sẽ từ từ hồi phục, từ độ III phải đẩy vào trước hoặc chăm sóc nâng đỡ. Khi táo bón hoặc tiêu chảy thì vết nứt không lành.
+  - Hình âm hộ vẽ theo mức độ, trang trạng thái cũng có nhãn “Trĩ”, “Sa hậu môn”, “Nứt hậu môn”.
+  - Nhân vật có hậu môn và đường sinh dùng chung lỗ mở thì đều tính là sa tử cung.
+  - Trang Hệ thống có công tắc riêng, mặc định bật, không ảnh hưởng qua lại với sa tử cung. Mục “Miễn sa tử cung” ở trang gỡ lỗi dùng chung cho cả hai.
+- **Trải nghiệm và quan hệ của Tinh phương**: hồ sơ Tinh phương thêm lần đầu, đối tượng gần nhất, người đang hẹn hò và bạn đời, cập nhật theo truyện, cũng sửa được ở trang Biến số. Hồ sơ cũ chưa ghi lần đầu mà tra được kinh nghiệm tình dục thì bù “không rõ”, không tra được thì hiện “Chưa ghi nhận”, không coi là còn trinh.
+- **Lần đầu của hậu môn**: ghi riêng với lần đầu của đường sinh. Phải bật chi tiết cơ quan sinh dục, và hậu môn của nhân vật tách riêng với đường sinh thì mới hiện.
+- **Chu kỳ sinh nhật của Tinh phương**: Thần Kỳ, Khí Linh, Chú Phược mạnh tinh lực hơn trong tổng cộng 3 ngày quanh sinh nhật, Bất Tử thì yếu đi. Cần có tuổi và lịch pháp. Bách khoa chỉnh được biên độ, số ngày và mô tả, cũng cho loại phái sinh khác dùng chu kỳ sinh nhật được.
+- **Triệu chứng thai kỳ** thêm “tiêu chảy” và “uống rồi vẫn khát”. Tiêu chảy hay gặp hơn quanh lúc sinh, nguyên do để mô hình giải thích theo truyện, không có nghĩa là chắc chắn sắp sinh.
+- **Hình cơ thể và hình bên trong giữ màu gốc**: trang Hệ thống thêm công tắc, mặc định tắt. Bật lên thì đặc tả thân thể mang thai, hình âm hộ và hình tử cung không đổi màu theo chủ đề nữa, chỉ nền theo chủ đề.
 
-### 調整
+### Điều chỉnh
 
-- **衍生極性**依衍生類型有不同步調，不再受原種族的代謝影響：
-  - 血族、機械、獸化最快，約 1.1～1.3 天累積到頂；序列、變異、魔導、星際約 2 天；修煉、不死、咒縛、妖怪約 3～4 天；器靈約 1 週，神祇約 10 天。百科可以調整。
-  - 懷孕時不再一著床就翻倍，改依胎兒的胃口逐漸增加。胎兒帶有衍生血脈時會更快。
-  - 血脈排斥期間，極性累積加快 10～40%。剛轉化成衍生類型時，極性會先偏正。
-  - 一次跳過的時間不夠長時只會累積，不會直接當成已經解放。
-- **交往、分手、結婚、離婚**改為雙方同步。對方也有檔案時，記一次就會更新兩邊，不會再出現一方離了婚、另一方還是已婚的情況。
-- **宮脫 III 度以上**會讓小便排不乾淨。孕中期到第二產程，子宮被撐住時不受影響。
-- **半彩主題**的孕體與外陰配色調淡，自訂膚色更容易辨認。
-- **物種設定**：
-  - 陽螺改為後代隨母族；本耶普、卡律布狄斯、凱爾派與廷達洛斯獵犬改為後代隨父族。
-  - 本耶普改為半人形。太歲、黑森幼體、飛天水螅與廷達洛斯獵犬改為非人形，黑森幼體的常態體型改為 7 級。
+- **Cực tính phái sinh** có nhịp riêng theo loại phái sinh, không còn chịu ảnh hưởng trao đổi chất của chủng tộc gốc:
+  - Huyết Tộc, Cơ giới, Thú Hóa nhanh nhất, khoảng 1.1～1.3 ngày là đầy; Tự Liệt, Biến Dị, Ma Đạo, Tinh Tế khoảng 2 ngày; Tu Luyện, Bất Tử, Chú Phược, Yêu Quái khoảng 3～4 ngày; Khí Linh khoảng 1 tuần, Thần Kỳ khoảng 10 ngày. Chỉnh được ở Bách khoa.
+  - Khi mang thai không còn vừa làm tổ là tăng gấp đôi, mà tăng dần theo khẩu vị của thai. Thai mang huyết mạch phái sinh thì nhanh hơn.
+  - Trong thời gian bài xích huyết mạch, cực tính tích nhanh hơn 10～40%. Vừa chuyển hóa thành loại phái sinh thì cực tính nghiêng về dương trước.
+  - Một lần nhảy thời gian không đủ dài thì chỉ tích thêm, không coi luôn là đã giải tỏa.
+- **Hẹn hò, chia tay, kết hôn, ly hôn** đổi thành đồng bộ hai bên. Bên kia cũng có hồ sơ thì ghi một lần là cập nhật cả hai, không còn cảnh một bên đã ly hôn mà bên kia vẫn đang có gia đình.
+- **Sa tử cung từ độ III trở lên** làm tiểu tiện không hết. Từ thai kỳ giữa tới Giai đoạn chuyển dạ 2, lúc tử cung được đỡ căng thì không bị ảnh hưởng.
+- **Chủ đề nửa màu** pha nhạt màu thân thể mang thai và âm hộ, dễ nhận ra màu da tự định hơn.
+- **Thiết lập chủng tộc**:
+  - Dương Loa đổi thành đời sau theo tộc mẹ; Bunyip, Charybdis, Kelpie và Săn Khuyển Tindalos đổi thành đời sau theo tộc cha.
+  - Bunyip đổi thành bán nhân hình. Thái Tuế, Dark Young, Flying Polyp và Săn Khuyển Tindalos đổi thành phi nhân hình, thể hình thường trạng của Dark Young đổi thành cấp 7.
 
-### 修正
+### Sửa lỗi
 
-- 模型處理宮脫時多填了用不到的參數，以前整筆處置會被略過，現在會照常結算。
+- Khi xử lý sa tử cung mà mô hình điền thừa tham số không dùng tới, trước đây cả lần xử trí bị bỏ qua, nay vẫn kết toán bình thường.
 
 ## v1.8.0
 
-### 新增
+### Thêm mới
 
-- **體外孵蛋**：每顆蛋各自計時，不再等母體恢復結束才一起破殼。
-  - 可以環境孵、抱孵或放進育兒袋，也能交給別人代孵。袋孵速度是 1.5 倍，代孵者要有育兒袋。
-  - 龜族、冢雉族、怪爬蟲類、蜥蜴人與怪魚類的性別受孵化溫度影響，破殼前顯示「未定」。沒有指定溫度時跟隨曆法季節。
-  - 蛋會受傷。內膜破裂時，孵得夠久的幼體提早離殼，還不夠的要決定保育或放棄，可以寫在劇情裡，也可以在孵蛋清單按按鈕。
-  - 早產的蛋要孵更久。提早離殼的幼體會體弱一陣子。
-- **物種百科**新增 17 族，共收錄 180 族：
-  - 胎生：三目族、翼人、沙番族、河狸族。
-  - 卵生：蚊族、足具蟲族、蚯蚓族、冢雉族。
-  - 卵胎生：本耶普、單卡拉比族、卡律布狄斯。
-  - 胎轉卵生：凱爾派、獨角兔、八咫烏。
-  - 不定型：太歲、黑森幼體、飛天水螅。
-- **自行驗孕**：角色可以自己用試紙、藥草或法術驗孕，只看得出有沒有懷孕，太早驗看不出來。百科「基準」可設定這個世界有沒有這種手段、準不準。
-- **藥的可靠度**：每種藥各自設定。模型只會看到「多數人有效，不保證」這類說法，成敗由系統決定。
-- **抽送加重宮脫**：劍比鞘大 1.5 級以上時，做得越久、越激烈，宮脫越重。每次插入最多算 3 小時，偶爾一次通常會自然恢復。
-- **宮脫開關**：在系統頁「功能与画面开关」，預設開啟。關閉後不再發生，畫面與提示詞也不提。已有的程度會保留，重新開啟時接著算。
+- **Ấp trứng ngoài cơ thể**: mỗi quả trứng tự tính giờ, không còn chờ mẹ hồi phục xong mới cùng phá vỏ.
+  - Có thể ấp môi trường, ấp ôm hoặc đặt vào túi ấp, cũng giao được cho người khác ấp thay. Ấp túi nhanh gấp 1.5 lần, người ấp thay phải có túi ấp.
+  - Giới tính của Quy tộc, Trủng Trĩ tộc, Quái Bò Sát loại, Tích Dịch Nhân và Quái Ngư loại chịu ảnh hưởng của nhiệt độ ấp, trước khi phá vỏ hiện “Chưa định”. Không chỉ định nhiệt độ thì theo mùa của lịch pháp.
+  - Trứng có thể bị thương. Khi màng trong vỡ, ấu thể ấp đủ lâu thì rời vỏ sớm, chưa đủ thì phải quyết định bảo dưỡng hay từ bỏ, viết trong truyện hoặc bấm nút ở danh sách ấp trứng đều được.
+  - Trứng sinh non phải ấp lâu hơn. Ấu thể rời vỏ sớm sẽ thể nhược một thời gian.
+- **Bách khoa chủng tộc** thêm 17 tộc, tổng cộng 180 tộc:
+  - Thai sinh: Tam Mục tộc, Dực Nhân, Sa Phiên tộc, Hà Ly tộc.
+  - Noãn sinh: Văn tộc, Túc Cụ Trùng tộc, Khâu Dẫn tộc, Trủng Trĩ tộc.
+  - Noãn thai sinh: Bunyip, Decarabia tộc, Charybdis.
+  - Thai chuyển noãn sinh: Kelpie, Độc Giác Thố, Bát Chỉ Ô.
+  - Bất định hình: Thái Tuế, Dark Young, Flying Polyp.
+- **Tự thử thai**: nhân vật tự thử được bằng que thử, thảo dược hoặc phép thuật, chỉ biết có thai hay không, thử sớm quá thì không ra. Mục “Chuẩn mực” của Bách khoa đặt được thế giới này có cách thử đó hay không, có chuẩn hay không.
+- **Độ tin cậy của thuốc**: đặt riêng cho từng loại thuốc. Mô hình chỉ thấy cách nói kiểu “đa số người dùng có hiệu quả, không bảo đảm”, thành bại do hệ thống quyết định.
+- **Đưa đẩy làm nặng sa tử cung**: kiếm to hơn bao từ 1.5 cấp trở lên thì làm càng lâu, càng mạnh, sa tử cung càng nặng. Mỗi lần đưa vào tính tối đa 3 giờ, thỉnh thoảng một lần thì thường tự hồi phục.
+- **Công tắc sa tử cung**: ở mục “Công tắc chức năng và hình ảnh” của trang Hệ thống, mặc định bật. Tắt rồi thì không xảy ra nữa, hình ảnh và lời nhắc cũng không nhắc tới. Mức độ đã có vẫn giữ, bật lại thì tính tiếp.
 
-### 調整
+### Điều chỉnh
 
-- **產程自動推歇**：胎體下降與娩出時，累了會歇、緩過來再推，卡住時先歇著。劇情寫明她硬撐或刻意停下時照劇情。
-- **胎位影響統一**：五種胚型共用一套算法，胎位越歪，產程越久、越痛、越累，也越容易宮脫。不定型沒有固定方位，不受影響。真實分娩下，胎轉卵生中鎖定為胎生的胎兒橫位時也會卡住。
-- **分娩造成的宮脫**只算實際用力的時間，整體比以前輕。
-- **蛋更耐得住分娩**：蛋殼會分擔產程對內膜的磨損。
-- 原有 41 個卵生族的孕速加倍，下蛋更早，之後在體外孵化。升級前已懷上的不變。
-- **世界觀預設**由 9 組增加到 13 組，套用時會一併帶入套子、驗孕與生殖藥物的設定。
-- **13 款主題**重新設計，各有自己的字體與操作效果。
-- **孕體特寫**會依種族畫出體表質感，衍生類型另有光暈。棘皮族的圖示也重畫了。
-- **症狀風味**會參考胎兒的胚型，沒有人類器官的種族改寫成該族對應的感受。已經命名的症狀照舊沿用。
-- 避孕藥與事後避孕的可靠度從世界基準移到藥單，自訂值會自動搬過去。
-- 存檔結構由 `v26` 升至 `v27`。舊蛋會補上孵化進度，樓層快照一併遷移。升級後的存檔不建議再用 1.7.6 開啟，請先備份。
+- **Chuyển dạ tự rặn tự nghỉ**: khi thai xuống và lúc đẻ ra, mệt thì nghỉ, lại sức rồi rặn tiếp, bị kẹt thì nghỉ trước. Truyện viết rõ là cố rặn hoặc cố ý dừng thì theo truyện.
+- **Thống nhất ảnh hưởng của ngôi thai**: năm phôi hình dùng chung một cách tính, ngôi thai càng lệch thì chuyển dạ càng lâu, càng đau, càng mệt, cũng càng dễ sa tử cung. Bất định hình không có phương vị cố định nên không bị ảnh hưởng. Ở chế độ sinh thật, thai bị khóa thai sinh trong thai chuyển noãn sinh khi nằm ngang cũng sẽ bị kẹt.
+- **Sa tử cung do sinh nở** chỉ tính thời gian thật sự rặn, tổng thể nhẹ hơn trước.
+- **Trứng chịu được chuyển dạ hơn**: vỏ trứng gánh bớt hao mòn của chuyển dạ lên màng trong.
+- 41 tộc noãn sinh vốn có tăng gấp đôi tốc độ thai, đẻ trứng sớm hơn, sau đó ấp ngoài cơ thể. Thai đã mang trước khi nâng cấp thì không đổi.
+- **Preset thế giới quan** tăng từ 9 lên 13 bộ, khi áp dụng thì kèm luôn thiết lập bao cao su, thử thai và thuốc sinh sản.
+- **13 chủ đề** được thiết kế lại, mỗi chủ đề có phông chữ và hiệu ứng thao tác riêng.
+- **Đặc tả thân thể mang thai** vẽ chất da theo chủng tộc, loại phái sinh còn có quầng sáng. Biểu tượng của Cức Bì tộc cũng được vẽ lại.
+- **Phong vị triệu chứng** xét phôi hình của thai, chủng tộc không có cơ quan của Nhân tộc thì viết thành cảm giác tương ứng của tộc đó. Triệu chứng đã đặt tên thì dùng tiếp như cũ.
+- Độ tin cậy của thuốc tránh thai và tránh thai khẩn cấp dời từ chuẩn mực thế giới sang danh sách thuốc, giá trị tự định tự chuyển qua.
+- Cấu trúc bản lưu từ `v26` lên `v27`. Trứng cũ được bù tiến độ ấp, bản chụp tầng cũng chuyển theo. Bản lưu sau khi nâng cấp không nên mở lại bằng 1.7.6, hãy sao lưu trước.
 
-### 修正
+### Sửa lỗi
 
-- 產程一次推進好幾小時，和分成多次推進，結果現在一致。
-- 產程拖延造成的胎兒傷害，只計實際花在下降的時間。
-- 有些模型把工具參數直接寫在工具名旁邊，以前會被忽略，現在讀得到。
-- 修正窄螢幕上藥物刪除按鈕的排版。
+- Đẩy chuyển dạ một lần nhiều giờ và chia ra đẩy nhiều lần, nay kết quả như nhau.
+- Tổn thương thai do chuyển dạ kéo dài chỉ tính thời gian thật sự dùng để xuống.
+- Có mô hình viết tham số công cụ ngay cạnh tên công cụ, trước đây bị bỏ qua, nay đọc được.
+- Sửa bố cục nút xóa thuốc trên màn hình hẹp.
 
 ## v1.7.6
 
-### 新增
+### Thêm mới
 
-- **物種百科**新增半人駝、狛犬、豕族、飛棍、蜂鳥、腔棘魚、陽螺、蜾捻族、巴洛美茲、摩羯、伊斯族與廷達洛斯獵犬，共收錄 163 族。怪魚類從卵胎生移至卵生。
-- **尿生殖共道**為第六種外口布局。漏尿動畫會跟隨實際開口，在宮脫或分娩時也會隨開口移動。
-- **角色認知與敘事視角**可在心情頁分別查看本人認知、對他人的看法、檢查結果與歷史。預設使用全知 GM，也能切換為角色視角。跨人看法只在雙方同場時送給模型，每次最多 20 筆，玩家仍可查看全部紀錄。
-- **獨立產檢**分開記錄檢查經過、當場說法與客觀結果。角色可以誤判，也可能完全沒聽見診斷。單純檢查不會提高胎兒健康。
-- **強制假孕**可透過生殖干預指定 1～84 個劇情日。系統頁新增「假孕反應」開關，關閉後不再觸發自然或強制假孕，已開始的假孕照常結束。
-- **妊娠增益**取代原本的「擴容」症狀，照顧得好時才有機會獲得，孕中期最常見，持續 3～5 天，照顧不好會提早結束：
-  - 需求慢積：精力旺盛（睏）、孕期體香（臭）、胎伴（伴）、乳房舒緩（乳）、極性安定（衍生種族），那一項隨時間的累積 ×0.7。處理那一項的胎兒照料加分會補回來，不會因為處理機會變少而吃虧。
-  - 耐痛：胎動與假宮縮的痛 ×0.8。
-  - 孕期光環：由她認定的父親陪伴觸發，與他交合時契合累積 ×1.25。提示詞的光環文字不寫對象是誰。
-- **伴孕反應**：知道對方懷孕的伴侶，可能跟著反胃、腰痠，甚至在產程裡一起痛。
-  - 不限精方卵方，自己懷著孕也會有；兩人都懷孕時各算各的。
-  - 要有交往或婚姻關係，而且劇情寫明伴侶知情。同住與積極照護會提高機率，最高 45%；共感契約必定觸發。
-  - 只影響劇情描寫，不改任何數值。寫法照伴侶自己的種族。
-  - 伴侶的反應比懷孕的本人還多時，偶爾會提一句反差。
-  - 系統頁「功能與画面开关」可以關閉，預設開啟。
-- **身體變速**分成妊娠、分娩與恢復、需求三條，互不影響，也不改種族設定：
-  - 可以直接寫整個孕期要幾天，最快一天懷滿，也能懷上好幾年。每一條都能設 0 停住。
-  - 神明加護、詛咒、異境、蟄伏這類情況會記成有名稱、原因與期限的狀態，限時與本次妊娠的到期自動結束。
-  - 追蹤頁概覽新增「調適」，可調整倍率，新增、覆寫或解除狀態。你設的狀態，追蹤模型不能改。註冊頁也能先填。
-- **生殖處置**可記錄胎盤機能、共生核與蛋殼的損傷或修復。羊膜與宮頸僅能主動修復，磨損由系統結算。宮脫處置、羊水增減與產前護理方針也併入這裡。
-- **胎兒性轉**：劇情改變腹中胎兒的性別時，可以指定哪一胎。
+- **Bách khoa chủng tộc** thêm Nhân Đà, Bạc Khuyển, Thỉ tộc, Phi Côn, Phong Điểu, Xoang Cức Ngư, Dương Loa, Quả Niêm tộc, Barometz, Ma Kết, Yith tộc và Săn Khuyển Tindalos, tổng cộng 163 tộc. Quái Ngư loại chuyển từ noãn thai sinh sang noãn sinh.
+- **Niệu - sinh dục chung đường** là kiểu ngoại khẩu thứ sáu. Hoạt ảnh rỉ tiểu đi theo lỗ mở thật, khi sa tử cung hoặc sinh nở cũng dời theo lỗ mở.
+- **Nhận thức nhân vật và góc nhìn trần thuật**: ở trang Tâm trạng xem riêng được nhận thức của bản thân, cách nhìn về người khác, kết quả kiểm tra và lịch sử. Mặc định dùng GM toàn tri, cũng đổi được sang góc nhìn nhân vật. Cách nhìn về người khác chỉ gửi cho mô hình khi hai bên cùng có mặt, mỗi lần tối đa 20 mục, người chơi vẫn xem được toàn bộ ghi chép.
+- **Khám thai độc lập** ghi riêng quá trình kiểm tra, lời nói tại chỗ và kết quả khách quan. Nhân vật có thể hiểu sai, cũng có thể hoàn toàn không nghe thấy chẩn đoán. Chỉ kiểm tra thì không làm tăng sức khỏe thai.
+- **Cưỡng chế giả thai**: chỉ định được 1～84 ngày truyện qua can thiệp sinh sản. Trang Hệ thống thêm công tắc “Phản ứng giả thai”, tắt rồi thì không kích hoạt giả thai tự nhiên hay cưỡng chế nữa, giả thai đã bắt đầu thì kết thúc như thường.
+- **Tăng ích thai kỳ** thay cho triệu chứng “nới dung lượng” trước đây, chăm tốt mới có cơ hội nhận, thai kỳ giữa hay gặp nhất, kéo dài 3～5 ngày, chăm không tốt thì kết thúc sớm:
+  - Nhu cầu tích chậm: tinh lực dồi dào (buồn ngủ), hương thơm thai kỳ (mùi), bạn đồng hành trong thai (bầu bạn), bầu ngực dễ chịu (sữa), cực tính ổn định (tộc phái sinh), phần tích theo thời gian của mục đó ×0.7. Điểm cộng chăm thai khi xử lý mục đó được bù lại, không vì ít cơ hội xử lý mà chịu thiệt.
+  - Chịu đau: đau do thai máy và cơn gò giả ×0.8.
+  - Hào quang thai kỳ: kích hoạt khi có người cha được nhận định ở bên, giao hợp với người đó thì tương hợp tích ×1.25. Chữ hào quang trong lời nhắc không viết đối tượng là ai.
+- **Phản ứng bạn thai**: bạn đời biết đối phương mang thai có thể cũng buồn nôn, mỏi lưng, thậm chí đau theo trong lúc chuyển dạ.
+  - Không phân biệt Tinh phương hay Noãn phương, chính mình đang mang thai cũng có; cả hai đều mang thai thì mỗi bên tính riêng.
+  - Phải có quan hệ hẹn hò hoặc hôn nhân, và truyện viết rõ bạn đời biết chuyện. Sống chung và chăm sóc tích cực làm tăng xác suất, cao nhất 45%; khế ước cộng cảm thì chắc chắn kích hoạt.
+  - Chỉ ảnh hưởng miêu tả trong truyện, không đổi trị số nào. Cách viết theo chủng tộc của chính bạn đời.
+  - Khi bạn đời phản ứng còn nhiều hơn người mang thai, thỉnh thoảng sẽ nhắc một câu tương phản.
+  - Tắt được ở mục “Công tắc chức năng và hình ảnh” của trang Hệ thống, mặc định bật.
+- **Biến tốc cơ thể** chia ba nhánh: thai kỳ, sinh nở và hồi phục, nhu cầu, không ảnh hưởng nhau, cũng không đổi thiết lập chủng tộc:
+  - Viết thẳng được cả thai kỳ mấy ngày, nhanh nhất một ngày là đủ tháng, cũng có thể mang thai nhiều năm. Nhánh nào cũng đặt 0 để dừng lại được.
+  - Thần linh gia hộ, lời nguyền, dị cảnh, ẩn mình và các tình huống tương tự được ghi thành trạng thái có tên, nguyên nhân và thời hạn; loại có hạn giờ và loại theo thai này tới hạn thì tự kết thúc.
+  - Tổng quan của trang theo dõi thêm “Điều chỉnh nhịp”, chỉnh được bội số, thêm, ghi đè hoặc gỡ trạng thái. Trạng thái do người chơi đặt thì mô hình theo dõi không sửa được. Trang Đăng ký cũng điền trước được.
+- **Xử trí sinh sản** ghi được tổn thương hoặc sửa chữa của chức năng nhau thai, nhân cộng sinh và vỏ trứng. Màng ối và cổ tử cung chỉ chủ động sửa được, hao mòn do hệ thống kết toán. Xử trí sa tử cung, tăng giảm nước ối và phương châm chăm sóc trước sinh cũng gộp vào đây.
+- **Chuyển giới thai nhi**: khi truyện đổi giới tính của thai trong bụng, chỉ định được là thai nào.
 
-### 調整
+### Điều chỉnh
 
-- 切換角色或聊天時會清除前一位角色的動畫特寫。切換平板尺寸時會重新定位面板，避免超出視窗。
-- 窄版大字模式的註冊滑桿標題可換行，世界書來源標籤跟隨主題文字顏色，系統開關之間也增加了間距。
-- 未記錄歲數的角色預設為 `null`，不會隨時間補上歲數或隨機產生生日。已記錄的歲數照常累加。註冊時依角色設定判斷是否成年。
-- 群居蟲人與蜾捻族改用蟻后和寄生蜂的側影。蜾捻族腹部的蜷曲紋與菱形分別代表捻翅蟲和菌靈。
-- **自然假孕**在黃體期結束時判定。角色須在這個週期內開始懷疑或相信自己懷孕，或再次確認這個想法，且當下的認知仍有效。觸發機率最高 30%，持續 7～84 個劇情日。假孕也可能引發伴孕反應。
-- 追蹤提示依角色階段與功能開關載入說明。複製主線時，已結算且與近期訊息重複的長文只送一次，保留標有樓層狀態的版本。
-- 所有需求的上限一律是 150，不再有升到 200 的情況。
-- 孕期怪口味、想喝怪飲、脹氣改成軀體症狀，只有體感，不影響數值。
-- 妊娠速度的上限由 30 倍提高到 280 倍。舊檔若曾被 30 倍夾住，之後會比以前快。
-- 每次延產，宮頸封閉度都會回滿。
-- 舊檔裡已經懷著的怪魚類孕程，胚型與生長方式維持原樣，新懷上的才照新設定。
-- **海馬族**與**摩羯**納入預設育兒袋物種，並更新百科簡介與生殖器育兒袋說明（海馬族標明雄性腹袋孕育）。
-- 存檔結構由 `v25` 升至 `v26`：清掉舊的擴容，超過 150 的需求降回 150，意思相同的症狀風味照樣沿用。樓層快照一併遷移。
+- Đổi nhân vật hoặc cuộc trò chuyện thì xóa đặc tả hoạt ảnh của nhân vật trước. Đổi kích thước máy tính bảng thì định vị lại bảng để khỏi tràn cửa sổ.
+- Ở bố cục hẹp chữ lớn, tiêu đề thanh trượt đăng ký xuống dòng được, nhãn nguồn sách thế giới theo màu chữ của chủ đề, khoảng cách giữa các công tắc hệ thống cũng rộng hơn.
+- Nhân vật chưa ghi tuổi thì mặc định là `null`, không tự bù tuổi hay sinh ngẫu nhiên ngày sinh theo thời gian. Tuổi đã ghi thì cộng dồn như thường. Khi đăng ký thì theo thiết lập nhân vật mà xét đã trưởng thành hay chưa.
+- Quần Cư Trùng Nhân và Quả Niêm tộc đổi sang bóng nghiêng của kiến chúa và ong ký sinh. Vân cuộn và hình thoi ở bụng Quả Niêm tộc lần lượt tượng trưng cho côn trùng cánh vặn và khuẩn linh.
+- **Giả thai tự nhiên** được phán khi Giai đoạn hoàng thể kết thúc. Nhân vật phải bắt đầu nghi hoặc tin mình có thai trong chu kỳ đó, hoặc xác nhận lại ý nghĩ này, và nhận thức lúc đó vẫn còn hiệu lực. Xác suất kích hoạt cao nhất 30%, kéo dài 7～84 ngày truyện. Giả thai cũng có thể gây phản ứng bạn thai.
+- Lời nhắc theo dõi nạp phần giải thích theo giai đoạn của nhân vật và công tắc chức năng. Khi sao chép tuyến chính, bài dài đã kết toán và trùng với tin nhắn gần đây chỉ gửi một lần, giữ bản có đánh dấu trạng thái tầng.
+- Giới hạn trên của mọi nhu cầu đều là 150, không còn trường hợp lên tới 200.
+- Khẩu vị lạ thai kỳ, thèm uống thứ lạ, đầy hơi đổi thành triệu chứng cơ thể, chỉ có thể cảm, không ảnh hưởng trị số.
+- Giới hạn tốc độ thai tăng từ 30 lần lên 280 lần. Hồ sơ cũ từng bị kẹp ở 30 lần thì về sau sẽ nhanh hơn trước.
+- Mỗi lần diên sản, độ khép cổ tử cung đều đầy trở lại.
+- Thai Quái Ngư loại đang mang trong bản lưu cũ giữ nguyên phôi hình và cách sinh trưởng, thai mới mang mới theo thiết lập mới.
+- **Hải Mã tộc** và **Ma Kết** được đưa vào nhóm tộc mặc định có túi ấp, đồng thời cập nhật giới thiệu trong Bách khoa và phần giải thích túi ấp của cơ quan sinh dục (Hải Mã tộc ghi rõ con đực mang thai trong túi bụng).
+- Cấu trúc bản lưu từ `v25` lên `v26`: dọn phần nới dung lượng cũ, nhu cầu vượt 150 hạ về 150, phong vị triệu chứng cùng ý nghĩa vẫn dùng tiếp. Bản chụp tầng cũng chuyển theo.
 
-### 修正
+### Sửa lỗi
 
-- 從舊版升級時，系統會更新可辨識的原廠追蹤提示詞，保留玩家改寫的版本。若曾自行修改提示詞，請確認純產檢使用 `bsReproductiveExam`，實際治療才使用 `bsFetalEvent` 的 `treatment`。
-- 關閉代孕、胎歸或延產後，追蹤模型即使回傳舊指令也不會執行。
-- 同輪胎序改變後，孕中孕植入仍會指向原先指定的宿主。已獨立的內胎不會因宿主被移除而消失。
-- 把產兆憋回去之後，宮頸不再停在已經鬆開的狀態，會補回這次前驅自然流失的部分。
-- 孕晚期的蛋至少保有 1% 的蛋殼，不會因為重擊或產道磨損變成沒有殼。
-- 不同角色卡的同名聊天不再共用追蹤資料。以前只認聊天檔名，兩張卡的聊天都叫「第一章」時會互相蓋掉，刪掉其中一個也會清掉另一個。舊資料在下次打開聊天時自動接上。如果同名聊天的資料已經混在一起，無法自動拆開，請自行檢查。
-- 聊天改名後，舊檔名的追蹤資料不再留在 SillyTavern 的 `settings.json`。角色卡改名時，追蹤資料也會跟著走。
-- 同一個聊天開著兩個分頁時，閒著的舊分頁不再蓋掉另一個分頁剛註冊的角色或追蹤結果。以前只要打開聊天就會被當成「這個分頁改過」，下次存檔便強制寫回舊資料。
+- Khi nâng cấp từ bản cũ, hệ thống cập nhật lời nhắc theo dõi gốc nhận ra được, giữ bản người chơi đã sửa. Nếu từng tự sửa lời nhắc, hãy kiểm tra: chỉ khám thai thì dùng `bsReproductiveExam`, điều trị thật mới dùng `treatment` của `bsFetalEvent`.
+- Tắt mang thai hộ, thai quy hoặc diên sản rồi thì mô hình theo dõi có trả về lệnh cũ cũng không thực hiện.
+- Sau khi thứ tự thai đổi trong cùng lượt, cấy thai trong thai vẫn trỏ tới vật chủ đã chỉ định ban đầu. Thai trong đã tách riêng thì không biến mất vì vật chủ bị gỡ.
+- Nhịn được điềm báo sinh trở lại rồi thì cổ tử cung không còn dừng ở trạng thái đã mềm, mà bù lại phần tự nhiên mất đi trong lần tiền triệu này.
+- Trứng ở thai kỳ cuối ít nhất giữ 1% vỏ, không vì va đập mạnh hay hao mòn đường sinh mà thành không vỏ.
+- Cuộc trò chuyện trùng tên của các thẻ nhân vật khác nhau không còn dùng chung dữ liệu theo dõi. Trước đây chỉ nhận tên tệp trò chuyện, hai thẻ cùng có cuộc trò chuyện tên “Chương 1” thì ghi đè nhau, xóa một bên cũng xóa luôn bên kia. Dữ liệu cũ tự nối lại khi mở cuộc trò chuyện lần sau. Nếu dữ liệu các cuộc trò chuyện trùng tên đã lẫn vào nhau thì không tự tách được, xin tự kiểm tra.
+- Đổi tên cuộc trò chuyện rồi thì dữ liệu theo dõi của tên tệp cũ không còn nằm lại trong `settings.json` của SillyTavern. Đổi tên thẻ nhân vật thì dữ liệu theo dõi cũng đi theo.
+- Khi cùng một cuộc trò chuyện mở ở hai thẻ trình duyệt, thẻ cũ để không không còn ghi đè nhân vật vừa đăng ký hay kết quả theo dõi của thẻ kia. Trước đây chỉ cần mở cuộc trò chuyện là bị coi là “thẻ này đã sửa”, lần lưu sau sẽ ghi cưỡng dữ liệu cũ trở lại.
 
 ## v1.7.5
 
-### 新增
+### Thêm mới
 
-- **五種胚型的孕液**會隨孕齡、供養與胚型變化。共囊胎兒共用羊水，卵生保留卵內液，卵胎生在宮內孵化後由子宮乳補充宮腔液，胎轉卵生結殼時液量回落，不定型則使用共生介質。液量會影響孕肚、胎動、轉位與母體感受到的衝擊。
-- **破水與見紅**分開判定。破水時先湧出一部分羊水，之後持續滲漏。同一輪見紅與破水合併呈現為帶血破水。宮內孵化不會被當成母體破水。
-- **宮頸封閉度**會隨孕程下降。孕中、晚期的超額妊娠負擔、低位大胎與羊水偏多會加速損耗，並依母體種族的常態胎數與單胎份量校正。子宮圖左下角可放大查看黏液栓與延產封口。
-- **宮鎖不全與提前發動**。分娩時鐘開放後，封閉度低於 40 會降低宮壓預警與發動門檻，最多降低 20 個百分點。孕晚期時鐘尚未開放時，封閉度低於 20 也可能提前進入產兆前驅。前驅仍預設 48 小時，黏液栓脫落不會強制破水或直接娩出。
-- **孕中期宮頸機能不全**。孕中期封閉度低於 20 也有同樣的危險率，觸發時宮頸無痛鬆開而流產；流產免疫可阻止。孕中期與孕晚期開鐘前，封閉度跨過 40、20 會先出現下腹墜脹、分泌物變多等體感與風險提示。常態胎數與胎重下各物種都不會觸發，只有極端負擔的多胎或大胎才有風險。
-- **保胎與催產接上宮頸**。保胎會減緩孕期宮頸軟化，但已軟化的不會恢復。催產藥每次都會讓宮頸變軟，宮頸越軟越容易發動，沒發動可以再用；產程中宮縮微弱時，催產藥改為加強宮縮，代價是更痛。
-- **第三產程逐件排出組織**。胎盤、共生核、轉化殘體、卵殼碎片與殘留卵膜依滯留程度排隊。開啟真實分娩且角色在場時，三級滯留輪到排出就會受阻。小手機會提示需手術取出，等待或用力都無效。單獨處置產後組織不增加生產或手術經驗，也不留下新疤痕。
-- **小手機子宮清單**分為「胎兒」與「營養器官」兩頁。胎兒卡顯示膜殼、液量分級與共囊關係。器官頁列出供養對象，分開顯示宮腔乳液存量與各胎供乳情況，進入第三產程時自動切換至待排清單。
-- 新增一次性羊水增減事件，可依劇情調整指定胎囊的實際液量。同一液池在同一故事日、同一方向只生效一次。調試頁也可調整液量、宮頸封閉度與產後組織排出進度。
+- **Dịch thai của năm phôi hình** thay đổi theo tuổi thai, nuôi dưỡng và phôi hình. Thai chung túi dùng chung nước ối, noãn sinh giữ dịch trong trứng, noãn thai sinh nở trong tử cung rồi thì sữa tử cung bù vào dịch buồng tử cung, thai chuyển noãn sinh khi kết vỏ thì lượng dịch hạ xuống, bất định hình thì dùng môi chất cộng sinh. Lượng dịch ảnh hưởng tới bụng bầu, thai máy, chuyển ngôi và va đập mà mẹ cảm nhận.
+- **Vỡ ối và ra máu báo** phán riêng. Khi vỡ ối thì trào ra một phần nước ối trước, sau đó rỉ liên tục. Ra máu báo và vỡ ối trong cùng một lượt thì gộp thành vỡ ối lẫn máu. Nở trong tử cung không bị coi là mẹ vỡ ối.
+- **Độ khép cổ tử cung** giảm theo thai trình. Gánh nặng vượt mức ở thai kỳ giữa và cuối, thai to nằm thấp và nước ối nhiều đều làm hao nhanh hơn, và được hiệu chỉnh theo số thai thường trạng và phần của một thai ở chủng tộc mẹ. Góc dưới trái hình tử cung phóng to xem được nút nhầy và phần niêm phong diên sản.
+- **Cổ tử cung khép không kín và khởi phát sớm**. Sau khi đồng hồ sinh nở mở, độ khép dưới 40 làm hạ ngưỡng cảnh báo và ngưỡng khởi phát của áp lực tử cung, hạ tối đa 20 điểm phần trăm. Ở thai kỳ cuối khi đồng hồ chưa mở, độ khép dưới 20 cũng có thể vào Tiền triệu chuyển dạ sớm. Tiền triệu vẫn mặc định 48 giờ, nút nhầy rơi ra không ép vỡ ối hay sinh ngay.
+- **Suy cổ tử cung ở thai kỳ giữa**. Thai kỳ giữa mà độ khép dưới 20 cũng có tỷ lệ nguy hiểm như vậy, kích hoạt thì cổ tử cung mềm ra không đau rồi sẩy thai; miễn sẩy thai thì chặn được. Ở thai kỳ giữa và thai kỳ cuối trước khi đồng hồ mở, khi độ khép vượt qua mốc 40, 20 thì hiện trước các thể cảm như trằn bụng dưới, dịch tiết nhiều hơn và nhắc rủi ro. Với số thai và cân nặng thai thường trạng thì không tộc nào kích hoạt, chỉ đa thai hoặc thai to có gánh nặng cực đoan mới có rủi ro.
+- **Dưỡng thai và giục sinh nối vào cổ tử cung**. Dưỡng thai làm chậm việc cổ tử cung mềm đi trong thai kỳ, nhưng phần đã mềm thì không hồi lại. Thuốc giục sinh lần nào cũng làm cổ tử cung mềm hơn, càng mềm càng dễ khởi phát, chưa khởi phát thì dùng thêm được; khi chuyển dạ mà cơn gò yếu thì thuốc giục sinh chuyển sang tăng cơn gò, đổi lại là đau hơn.
+- **Giai đoạn chuyển dạ 3 thải mô từng phần**. Nhau thai, nhân cộng sinh, tàn thể chuyển hóa, mảnh vỏ trứng và màng trứng sót xếp hàng theo mức sót lại. Khi bật sinh thật và nhân vật có mặt, phần sót cấp ba tới lượt thải thì bị tắc. Điện thoại nhỏ sẽ nhắc phải lấy ra bằng phẫu thuật, chờ hay rặn đều vô hiệu. Chỉ xử trí mô hậu sản thì không cộng kinh nghiệm sinh hay phẫu thuật, cũng không để lại sẹo mới.
+- **Danh sách tử cung trên điện thoại nhỏ** chia hai trang “thai nhi” và “cơ quan nuôi dưỡng”. Thẻ thai nhi hiện màng vỏ, mức lượng dịch và quan hệ chung túi. Trang cơ quan liệt kê đối tượng được nuôi, hiện riêng lượng sữa trong buồng tử cung và tình hình cấp sữa của từng thai, vào Giai đoạn chuyển dạ 3 thì tự chuyển sang danh sách chờ thải.
+- Thêm sự kiện tăng giảm nước ối một lần, chỉnh được lượng dịch thực tế của túi thai chỉ định theo truyện. Cùng một bể dịch trong cùng ngày truyện, cùng một chiều chỉ có hiệu lực một lần. Trang gỡ lỗi cũng chỉnh được lượng dịch, độ khép cổ tử cung và tiến độ thải mô hậu sản.
 
-### 調整
+### Điều chỉnh
 
-- **水生多卵物種的承載耐受上修**：海蛞蝓族 0.25 → 0.65、水母族 0.5 → 0.65、斯庫拉 0.3 → 0.45、海馬族 0.4 → 0.8。一次高潮懷上滿窩卵、再加一對同卵雙胞胎時，不會再因宮頸機能不全而流產；極端胎數仍有風險。耐受上修也讓人類等物種懷這四族的胎兒較不吃力。袋獸族介紹補充雙胎常提早發動入袋、三胎以上易超出子宮負荷。
-- 胎盤供養異常與多胎競爭分開計算。多胎競爭在胎盤供養的羊水公式中只佔三成權重，胎兒成長的供養公式維持原樣。
-- 活力與情壓的七級文案改用基礎體能與情緒反應強度，描述角色的長期傾向，等級公式不變。
-- 孕態描述預設（`pregnantDescription`）保留五欄結構，收斂「供养」與「风险」指引為感官細節、人外特徵與劇情脈絡，不再覆寫系統已追蹤的孕液、破膜、宮頸與健康數值（未手動修改的舊預設自動升級）。
-- 三巨獸統一定名與跨胚型重配，常態體型一律調為 7 級（變化態 6 級）、伴生卵皆為 0，並隨存檔結構 `v23 → v24` 自動遷移舊名（含快照與精方）：
-  - **洪獸族**（原 `比蒙族`，陸・胎生）
-  - **穹鵬族**（原 `雷鸟`，天・改為**卵生**，重繪展翼穹鵬七巧板圖標並重調卵生孕速與耐受）
-  - **淵蛟族**（原 `利维亚桑族`，海・改為**卵胎生**，重調卵胎生孕速與耐受，體內孵出後全由母體子宮乳哺育）
-- **景天族**（卵胎生 → **胎轉卵生**）：保留雌核遺傳、同卵 60% 與 90 天滯育，調整孕速、恢復係數與 `peak` 生長曲線，兼具母株開花結果與離壁落葉歸根的雙路線。
-- **妖精**（卵生 → **胎轉卵生**）：保留嬌小帶翅精怪與 `peak` 生長曲線，兼具胎生與離壁結卵兩種合理路線，調整恢復係數為 `1.8`（維持海德拉為胎轉卵生恢復最快）；**雞蛇族**維持**卵生**不設育兒袋；五胚群名額維持 `38 / 38 / 25 / 25 / 25` 平衡。
-- 繁簡對照表補入 `鹏鵬渊淵`，同步更新外陰預設與世界觀預設對應名稱。
-- 存檔結構由 `v24` 升至 `v25`，舊檔自動補齊缺少的孕液與宮頸封閉度，保留原有的零值，載入時不補發事件。
+- **Tăng sức chịu tải của các tộc sống dưới nước nhiều trứng**: Hải Quát Du tộc 0.25 → 0.65, Thủy Mẫu tộc 0.5 → 0.65, Scylla 0.3 → 0.45, Hải Mã tộc 0.4 → 0.8. Một lần cực khoái mang đầy lứa trứng, thêm một cặp song thai cùng trứng, sẽ không còn sẩy thai vì suy cổ tử cung; số thai cực đoan vẫn có rủi ro. Tăng sức chịu cũng làm Nhân tộc và các tộc khác mang thai của bốn tộc này đỡ vất vả hơn. Giới thiệu của Đại Thú tộc bổ sung: song thai thường khởi phát sớm để vào túi, từ tam thai trở lên dễ vượt sức chịu của tử cung.
+- Tính riêng bất thường nuôi dưỡng của nhau thai và cạnh tranh đa thai. Cạnh tranh đa thai chỉ chiếm ba phần mười trọng số trong công thức nước ối của nuôi dưỡng nhau thai, công thức nuôi dưỡng của sinh trưởng thai giữ nguyên.
+- Chữ của bảy cấp sinh lực và áp lực tinh thần đổi sang nền thể lực và cường độ phản ứng cảm xúc, mô tả khuynh hướng lâu dài của nhân vật, công thức cấp bậc không đổi.
+- Preset mô tả trạng thái mang thai (`pregnantDescription`) giữ cấu trúc năm cột, thu gọn hướng dẫn “Nuôi dưỡng” và “Rủi ro” thành chi tiết cảm quan, đặc trưng phi nhân và mạch truyện, không còn ghi đè trị số dịch thai, vỡ màng, cổ tử cung và sức khỏe mà hệ thống đã theo dõi (preset cũ chưa sửa tay thì tự nâng cấp).
+- Ba cự thú được thống nhất tên và phân lại phôi hình, thể hình thường trạng đều chỉnh thành cấp 7 (trạng thái biến hóa cấp 6), noãn kèm đều là 0, và tên cũ tự chuyển theo cấu trúc bản lưu `v23 → v24` (gồm bản chụp và Tinh phương):
+  - **Hồng Thú tộc** (trước là `比蒙族`, trên cạn, thai sinh)
+  - **Khung Bằng tộc** (trước là `雷鸟`, trên trời, đổi thành **noãn sinh**, vẽ lại biểu tượng bảy mảnh chim bằng xòe cánh và chỉnh lại tốc độ thai, sức chịu của noãn sinh)
+  - **Uyên Giao tộc** (trước là `利维亚桑族`, dưới biển, đổi thành **noãn thai sinh**, chỉnh lại tốc độ thai và sức chịu của noãn thai sinh, nở trong cơ thể rồi hoàn toàn do sữa tử cung của mẹ nuôi)
+- **Cảnh Thiên tộc** (noãn thai sinh → **thai chuyển noãn sinh**): giữ di truyền Thư hạch, cùng trứng 60% và đình dục 90 ngày, chỉnh tốc độ thai, hệ số hồi phục và đường cong sinh trưởng `peak`, có cả hai đường: cây mẹ ra hoa kết quả và lá rụng về cội khi rời thành.
+- **Yêu Tinh** (noãn sinh → **thai chuyển noãn sinh**): giữ hình tinh quái nhỏ nhắn có cánh và đường cong sinh trưởng `peak`, có cả hai đường hợp lý là thai sinh và rời thành kết trứng, hệ số hồi phục chỉnh thành `1.8` (vẫn để Hydra hồi phục nhanh nhất trong nhóm thai chuyển noãn sinh); **Kê Xà tộc** vẫn là **noãn sinh** và không có túi ấp; số suất của năm nhóm phôi giữ cân bằng `38 / 38 / 25 / 25 / 25`.
+- Bảng đối chiếu phồn thể - giản thể bổ sung `鹏鵬渊淵`, cập nhật đồng bộ tên tương ứng trong preset âm hộ và preset thế giới quan.
+- Cấu trúc bản lưu từ `v24` lên `v25`, bản lưu cũ tự bù dịch thai và độ khép cổ tử cung còn thiếu, giữ giá trị không vốn có, khi nạp thì không phát bù sự kiện.
 
-### 修正
+### Sửa lỗi
 
-- 跳時途中發生破膜、孵化、轉殼或娩出時，依事件發生時間分段結算孕液。羊水過多造成的宮頸損耗也會隨液量回落逐時調整。
-- 避免把破水造成的流失重複記成羊水減少事件。混合妊娠逐囊判定破水與外漏，提示只標示角色已察覺的胎兒。
-- 減少短時間連續推進時重複出現的外漏提示，並區分首次湧出、持續滲漏與宮腔乳液滲出。
+- Khi nhảy thời gian mà giữa chừng có vỡ màng, nở, chuyển vỏ hoặc sinh ra, dịch thai được kết toán theo từng đoạn thời điểm sự kiện. Phần hao cổ tử cung do nước ối quá nhiều cũng chỉnh từng giờ khi lượng dịch hạ xuống.
+- Tránh ghi lặp phần mất do vỡ ối thành sự kiện giảm nước ối. Thai kỳ hỗn hợp thì phán vỡ ối và rò rỉ theo từng túi, lời nhắc chỉ đánh dấu thai mà nhân vật đã nhận ra.
+- Giảm việc nhắc rò rỉ lặp lại khi đẩy liên tục trong thời gian ngắn, và phân biệt trào ra lần đầu, rỉ liên tục và sữa buồng tử cung rỉ ra.
 
 ## v1.7.4
 
-### 新增
+### Thêm mới
 
-- 內建種族自 129 擴編至 151 種（胎生 38／卵生 38／卵胎生 25／胎轉卵生 25／不定型 25，雌雄核遺傳 18／18 平衡），補齊全部 151 種七巧板圖標與外陰像素預設；貔貅納入育兒袋預設。
-- 百科新增「族名覆蓋」（`displayName`）：可為任意內建種族或衍生類型自訂同人譯名與簡介，提示詞名錄與註冊／追蹤回傳支援雙向對照。
-- 百科基準與藥單頁新增 9 組世界觀快捷預設（王道西幻、日系魔物娘／異世界、東方仙俠／妖怪、福瑞／獸人世界、現代都市／靈異怪談、科幻／星際異星、海洋／群島奇幻、蟲植／地下城生態、僅人類＋衍生（現代／ABO）），支援「套用／＋追加／清空全部」並預設連動對應藥單。
+- Chủng tộc dựng sẵn tăng từ 129 lên 151 loại (thai sinh 38, noãn sinh 38, noãn thai sinh 25, thai chuyển noãn sinh 25, bất định hình 25; di truyền Thư hạch và Hùng hạch cân bằng 18／18), bổ sung đủ biểu tượng bảy mảnh và preset điểm ảnh âm hộ cho cả 151 loại; Tỳ Hưu được đưa vào nhóm mặc định có túi ấp.
+- Bách khoa thêm “ghi đè tên tộc” (`displayName`): tự đặt được tên dịch và giới thiệu cho bất kỳ chủng tộc dựng sẵn hay loại phái sinh nào, danh mục trong lời nhắc và kết quả đăng ký, theo dõi trả về đều đối chiếu được hai chiều.
+- Trang chuẩn mực và danh sách thuốc của Bách khoa thêm 9 preset thế giới quan (Tây huyễn vương đạo, nữ quái Nhật Bản / dị giới, tiên hiệp Đông phương / yêu quái, Furry / thế giới thú nhân, đô thị hiện đại / chuyện linh dị, khoa học viễn tưởng / hành tinh lạ, đại dương / kỳ ảo quần đảo, sinh thái trùng thực vật / hầm ngục, chỉ Nhân tộc + phái sinh (hiện đại / ABO)), có “Áp dụng / + Thêm / Xóa hết” và mặc định kéo theo danh sách thuốc tương ứng.
 
-### 調整
+### Điều chỉnh
 
-- 重整舊稱並隨存檔結構 `v22 → v23` 自動遷移：心魘→圖帕、華根蘊桃→華根蘊果、熊人族→烏爾薩、鼠人→嚙齒族、奪心魔→觸手怪（原位改由蜻蛉族遞補）；全面調校五系胎兒生長曲線與獸耳族發情參數。
-- 系統頁與百科頁改以統一摺疊抽屜分組，並將 5 項胎兒事件／認知紀錄／置頂提示詞上限自「生殖世界基準」移回系統頁。
-- 蒸汽主題底部改為鎖死在 Home 鈕中心的 12 齒黃銅齒輪座與兩側銅製排氣百葉孔，僅在按下 Home 時噴出一股暖白蒸氣，並與「子宮圖待機動畫」靜態模式即時同步。
-- 孕體特寫空腹～早孕期輕度收攏下胸至骨盆的腰段列數（避開肚臍、保留胸型與正方形像素，隨孕肚增長平滑退回原比例），並微幅強化空腹肚臍凹點對比。
+- Dọn tên cũ và tự chuyển theo cấu trúc bản lưu `v22 → v23`: Tâm Yểm → Tulpa, Hoa Căn Uẩn Đào → Hoa Căn Uẩn Quả, Hùng Nhân tộc → Ursa, Thử Nhân → Gặm Nhấm tộc, Đoạt Tâm Ma → Xúc Tu Quái (chỗ cũ do Thanh Linh tộc thay vào); chỉnh toàn diện đường cong sinh trưởng thai của năm hệ và tham số phát tình của Thú Nhĩ tộc.
+- Trang Hệ thống và trang Bách khoa đổi sang chia nhóm bằng ngăn gập thống nhất, và dời 5 giới hạn sự kiện thai nhi / ghi chép nhận thức / lời nhắc ghim từ “chuẩn mực sinh sản của thế giới” về trang Hệ thống.
+- Phần đáy của chủ đề Hơi nước đổi thành đế bánh răng đồng thau 12 răng khóa đúng tâm nút Home và lỗ lá sách xả hơi bằng đồng hai bên, chỉ khi bấm Home mới phun một luồng hơi trắng ấm, và đồng bộ ngay với chế độ tĩnh của “hoạt ảnh chờ hình tử cung”.
+- Đặc tả thân thể mang thai từ lúc bụng trống tới thai kỳ sớm thu nhẹ số hàng ở đoạn eo từ dưới ngực tới xương chậu (tránh rốn, giữ dáng ngực và điểm ảnh vuông, bụng lớn dần thì trở về tỷ lệ cũ một cách mượt), và tăng nhẹ tương phản của chỗ lõm rốn khi bụng trống.
 
-### 修正
+### Sửa lỗi
 
-- 修正「生殖世界基準」中 `[全域覆盖]` 標籤在窄螢幕折成兩行破版的問題。
-- 修正系統頁切換靜態模式時未即時套用至主機身與懸浮球動效的問題；修正預設藥單文案標示（通用九種）。
+- Sửa lỗi nhãn `[Ghi đè toàn cục]` trong “chuẩn mực sinh sản của thế giới” bị gãy thành hai dòng làm vỡ bố cục trên màn hình hẹp.
+- Sửa lỗi trang Hệ thống đổi sang chế độ tĩnh mà không áp dụng ngay cho thân máy chính và hiệu ứng quả cầu nổi; sửa chữ ghi trên danh sách thuốc mặc định (chín loại thông dụng).
 
 ## v1.7.3
 
-### 新增
+### Thêm mới
 
-- 胎生、卵生、卵胎生、胎轉卵生與不定型共用母體供養預算。混合妊娠按各胎需求和器官分配，快進也會處理期間發生的供養變化。
-- 卵生逐步累積卵黃並結殼。胎轉卵生可維持胎盤供養或離壁轉卵，轉卵後繼承儲備。同殼按總重通過產道，完整娩出的合格蛋列入待孵清單，產後恢復結束時孵化。
-- 不定型以共生核取養，可漂移、扎根、寄附、合流、分裂、潰散與重新凝聚。敲擊可求援或反哺。
-- 骨盆入口移至中央深度，各排低位皆可競爭。子宮圖支援跨排互鎖與供養器官主題配色。
+- Thai sinh, noãn sinh, noãn thai sinh, thai chuyển noãn sinh và bất định hình dùng chung ngân sách nuôi dưỡng của mẹ. Thai kỳ hỗn hợp phân bổ theo nhu cầu của từng thai và cơ quan, tua nhanh cũng xử lý những thay đổi nuôi dưỡng xảy ra trong khoảng đó.
+- Noãn sinh tích dần noãn hoàng và kết vỏ. Thai chuyển noãn sinh có thể giữ nuôi dưỡng qua nhau thai hoặc rời thành chuyển trứng, chuyển rồi thì thừa kế phần dự trữ. Trứng chung vỏ qua đường sinh theo tổng trọng lượng, trứng đạt chuẩn ra đủ thì vào danh sách chờ nở, kết thúc hồi phục hậu sản thì nở.
+- Bất định hình lấy dưỡng chất bằng nhân cộng sinh, có thể trôi dạt, bám rễ, ký gửi, hợp dòng, phân tách, tan rã và ngưng tụ lại. Gõ có thể cầu viện hoặc nuôi ngược lại.
+- Cửa vào khung chậu dời tới độ sâu trung tâm, vị trí thấp của mọi hàng đều tranh được. Hình tử cung hỗ trợ khóa nhau giữa các hàng và phối màu theo chủ đề cho cơ quan nuôi dưỡng.
 
-### 調整
+### Điều chỉnh
 
-- 主線與追蹤共用妊娠規則，依可見胚型與當輪情境補充說明。大型妊娠合併重複欄位，保留逐胎資料。
-- 電池的主線注入預算預設改為 8,192 tokens，沿用已儲存的設定。僅影響用量顯示，不截斷提示詞或調整模型輸出上限。
+- Tuyến chính và theo dõi dùng chung quy tắc thai kỳ, bổ sung giải thích theo phôi hình thấy được và tình huống của lượt đó. Thai kỳ lớn thì gộp trường trùng lặp, giữ dữ liệu của từng thai.
+- Ngân sách tiêm vào tuyến chính của biểu tượng pin đổi mặc định thành 8,192 token, thiết lập đã lưu vẫn dùng tiếp. Chỉ ảnh hưởng phần hiển thị mức dùng, không cắt lời nhắc hay đổi giới hạn đầu ra của mô hình.
 
-### 修正
+### Sửa lỗi
 
-- 修正助產破膜、完全前置阻塞及保胎藥使用限制，統一孕程換算與分娩單位交接。
-- 防止主線透過生理摘要取得隱藏資料或混入追蹤記憶，避免多人同場誤觸其他角色的情境規則。
-- 修正窄螢幕互鎖警語被截斷、舊請求的計數覆蓋新用量等問題。
+- Sửa giới hạn khi trợ sinh phá màng, tắc do nhau tiền đạo hoàn toàn và dùng thuốc dưỡng thai, thống nhất quy đổi thai trình và bàn giao đơn vị sinh nở.
+- Ngăn tuyến chính lấy dữ liệu ẩn qua tóm tắt sinh lý hoặc lẫn vào ký ức theo dõi, tránh khi nhiều người cùng cảnh thì kích hoạt nhầm quy tắc tình huống của nhân vật khác.
+- Sửa các lỗi: chữ cảnh báo khóa nhau bị cắt trên màn hình hẹp, số đếm của yêu cầu cũ ghi đè mức dùng mới.
 
-- 混合池受孕的懷孕期間，時間推進偶爾報「混合池调度没有推进时间或产生事件」，之後每次推進都卡住、回退也沒用。逐段累加的孕齡會差極小的零頭到不了孕期邊界（各孕期階段、異期曲線折點、異期窗口、延產到期），故事時鐘分鐘數大（例如轉移過存檔）時，這點差距比時鐘能分辨的刻度還小，排程就推不動。現在這種邊界視同已到，孕齡對齊後照常推進；受精滿一天的融合檢查也改按分鐘判，堵住同類漏洞。
+- Trong thời gian mang thai do thụ thai từ bể hỗn hợp, đẩy thời gian đôi khi báo “điều phối bể hỗn hợp không đẩy được thời gian hoặc không sinh sự kiện”, sau đó lần đẩy nào cũng kẹt, quay lui cũng vô ích. Tuổi thai cộng dồn từng đoạn thiếu một phần lẻ cực nhỏ nên không tới được ranh giới giai đoạn (các giai đoạn thai kỳ, điểm gãy của đường cong dị kỳ, cửa sổ dị kỳ, diên sản tới hạn); khi số phút của đồng hồ truyện lớn (ví dụ đã chuyển bản lưu), phần thiếu này còn nhỏ hơn vạch chia mà đồng hồ phân biệt được, nên lịch trình không đẩy được. Nay ranh giới kiểu này được coi là đã tới, tuổi thai căn thẳng rồi đẩy tiếp như thường; phép kiểm dung hợp khi thụ tinh đủ một ngày cũng đổi sang xét theo phút, bịt luôn lỗ hổng cùng loại.
 
 ## v1.7.2
 
-### 新增
+### Thêm mới
 
-- 三維子宮空間：每排七格（宮頂 A、B／宮中 C、D、E／低位 F、G），每排最多五胎，排數照 `ceil(胎數 / 5)` 往後長；整個子宮只有一個骨盆入口 H，只接最前排的 F、G。
-  - 胎兒存自己的排（`row`）與層內格位（`lane`），高度仍是 `descentStage`。手足互動、壓迫、敲器官、鏡頭外手足戲與子宮圖共用同一份位置。
-  - 相鄰只算同排相鄰格，或前後排同一格；隔著別的胎不能互踢、推擠或搶食。
-  - 換位逐排進行：後排只能和前一排同格的胎一進一退，對方格子空著也不能直接前移。同囊（柔性）換完整組仍須連通，同殼（剛性）整顆平移或翻轉，違規就整筆取消。
-  - 真正娩出才逐排遞補（一次每胎最多前移一排），空掉的排才撤掉。舊存檔第一次推進時照原本高度與順序補格位；之後重畫、讀檔、陣列反序都不改位置。
-  - 子宮圖只畫最前排（Z0），左右照格位排；伴生卵永遠不畫。
-- 多胎搶入盆：F、G 兩胎都想下時以競爭力 `E = 體型 × 活動 × 健康 × 胎位對準 × 先手` 判勝負，宮縮越強優勢方越吃香（勝率夾在 15%～85%）。只有產兆前驅會僵持：僵持時扣母親活力（2 × 耐受承受係數），兩胎各記一次推擠記憶；第一產程補選與多胎間歇期當輪決勝。同一輪重算、讀檔不重擲，不看陣列順序或左右格。
-- 異卵雙黃蛋：同期兩顆單獨的卵生或卵胎生蛋，有機會併成一顆雙黃蛋（`clamp(0.04 × √正常窩數, 0.04, 0.12)`，促嵌合再乘 1.5／2／3，封頂 35%）。
-- 卵胎生改看卵黃吃完才孵：
-  - 取消孕晚期定時破殼。每胎照自己的有效孕日、孕齡倍率、生長型、胎重、當天活動耗卵黃；均勻型標準胎約第 196 天吃完。
-  - 每顆卵黃建立時帶 ±12% 的固定個體差（同一顆卵重算結果不變），同殼多黃自然有先後、強弱。
-  - 獨立卵吃完就孵；同殼多黃要最後一顆吃完才整殼孵出。先吃完的那胎在卵膜裡等，每有效孕日扣 1.5 健康；這時敲 knock 會改成「敲卵膜」（整殼 −0.05，不補），健康跌破 40 就不再守 0.4 停手線，鏡頭外敲膜機率加倍且有保底（健康低於 25 至少 40%、否則至少 25%，封頂 50%；母親離場照舊打折），安靜的日子也會敲，磨穿就整顆提前孵出。
-  - 孵出時同殼成員互記「同在一個卵膜裡長大」；不算母親破水。
-  - 強效保胎／固膜生效、卵膜完整度還在一半以上時，卵黃吃完也不會自己孵，改在卵膜裡等（同上：每日 −1.5、敲卵膜）；健康跌破 40 時一次敲掉 0.08（一般 0.05），餓急了更容易衝破藥膜（第二輪校準：全程強效固膜的單胎最低健康約 24、雙胎約 16，多半在分娩前自己破膜孵出）。來不及破膜就撐到分娩，則帶膜出生。停藥或藥效過了，下次推進就照常孵出。輕、中檔不擋。
-- 子宮乳：在子宮裡孵出的卵胎生改吃母體分泌的子宮乳（母體不必是卵胎生）。
-  - 供給 = 基礎池 × 營養、活力、延產倍率（0.25～1.35）。胎數不超過母體種族正常窩數時，基礎池就是正常窩數；超過時多胎刺激代償為 `√(正常窩數 × 胎數)`，最多 2.5 倍正常窩數。
-  - 各胎照 70% 需求、30% 競爭分，每胎最多吃到 1.35 倍。
-  - 母體對每胎的吸收適配度分五檔：純種（母體本身卵胎生、母胎同一純種）1.10、混種同胚型（母體卵胎生、胎含異族血）1.00、混種異胚型（母體不是卵胎生）0.85、代孕同胚型 0.78、代孕異胚型 0.68。供需比照適配度折算，敲宮壁多討到的奶也一樣。不另存欄位，每次照種族與代孕身分即時判斷。
-  - 健康每有效孕日照供需比增減（吃一半 −1.5、吃滿 1.35 倍 +0.7），飲食照料不再直接加減這些幼體的健康。
-  - 一般照料下，人類母體懷人類血統的卵胎生：單胎供需比約八成六、雙胎約六成七、三胎約五成七、十胎約三成八（第二輪校準）。
-- 伴生卵補食：缺奶時先吃自己的伴生卵，再向挨著的手足討（先找原同殼的），被拒且健康低於 40 才搶；每胎每有效孕日最多一顆。持有者健康低於 40 時最後一顆不分享、也搶不走。
-  - 一顆回 `clamp(原始卵量 × 100, 4, 18)` 點健康，封頂 100；吃進的卵量只按 25% 換成胎重，避免吃卵長太快反而要更多奶。
-  - 缺乳且健康 ≤ 40 時可吃；高於 40 時，離 50 的缺口要容得下整顆的收益才吃。
-- 敲宮壁：孵出的幼體在最前排敲前壁、最深排敲後壁（中間排夠不到）。缺奶時讓母體多分泌一點（60% 先補敲的那胎、40% 交全窩，只補到吃飽），母親跟著又餓又渴；孕週夠大時順帶推高宮壓催產。同一輪多胎一起敲按 1/√n 協同，每六小時額外奶量最多 0.2 個正常窩數、額外宮壓最多 6%。
-- 卵胎生分娩時鐘：每名幼體各算 1 份訊號；自然宮壓乘上幼體群成熟倍率（孕 196 天前為 0，孵出越多越接近 1），逾期有下限。混合妊娠按訊號占比加權。
-- 帶膜出生：未孵出就生下來的薄膜卵，產道負擔 = 同殼總胎重 × (0.70 + 0.15 × 卵膜完整度)；產程各節點（入盆、第一產程完成、進產道、先露部露出）各磨一次膜，磨損 = 節點基礎值 × 胎重修正 × 宮縮修正（宮壓越接近上限磨得越多，0.85～1.15 倍），磨穿就在當下位置破膜（進了產道整組鎖定一起娩出，記「產程中破膜」）。帶膜出生的孩子補 `min(10, 剩餘卵黃 × 10)` 健康，出生紀錄寫「帶膜出生」。手術產不補扣產道磨損。
-- 整顆蛋的產道胎重：同殼的蛋按每胎胎重總和計算產程時數、疼痛與推擠疲勞，不截回單胎上限 3、不回寫各胎胎重。
-- 同胞相殘（只限孵出的卵胎生）：見底的幼體仍缺奶、拿不到伴生卵、旁邊又有明顯較壯的手足（健康 ≥ 25 且高出見底者至少 15 點）時，推進只記下危機、留在原地，追蹤頁提示腹中躁動。只有主線之後用 `bsAssistFetalPosition action=devour` 重驗通過才執行；產兆前驅與產程中不判，條件消失就自動解除。
-- 手足宮鬥（鏡頭外）：整輪共用互動前快照、發起者與鄰居一律洗牌；缺養先求生（搶同池乳量或共用胎盤份額，無可搶才推擠），有餘力的會讓食或幫被壓的手足推開；全窩每天最多 `min(4, ceil(胎數 / 5))` 組，同輪每胎只參與一組。各自供養的不跨器官轉帳。手足「搶寵」交給模型臨場演，程式不設偏心規則。
-- 胎兒記憶擴充：讓食／被讓、搶食／被搶、保護／被保護、討食被拒、同殼、被救、敲宮壁。追蹤模型會收到白話記憶（手足寫成角色已知的「第 N 胎」，每胎最多五條；五胎以上的大窩只送最強的三條，存檔不截）用來挑互動對象；孕期紀錄併入最顯著的兩三條經歷；註冊時手足名字只在同一次妊娠裡唯一對上且已命名才用，其餘寫「同胎手足」。
+- Không gian tử cung ba chiều: mỗi hàng bảy ô (đỉnh A, B; giữa C, D, E; thấp F, G), mỗi hàng nhiều nhất năm thai, số hàng dài ra phía sau theo `ceil(số thai / 5)`; cả tử cung chỉ có một cửa vào khung chậu H, chỉ nối với F, G của hàng trước nhất.
+  - Thai nhi lưu hàng của mình (`row`) và ô trong tầng (`lane`), độ cao vẫn là `descentStage`. Tương tác anh chị em, chèn ép, gõ cơ quan, cảnh anh chị em ngoài ống kính và hình tử cung dùng chung một bản vị trí.
+  - Liền kề chỉ tính ô kề trong cùng hàng, hoặc cùng ô ở hàng trước sau; cách một thai khác thì không đạp, đẩy hay giành ăn của nhau được.
+  - Đổi chỗ đi từng hàng một: hàng sau chỉ đổi một tiến một lùi với thai cùng ô ở hàng trước, ô bên kia để trống cũng không được tiến thẳng. Cùng túi (mềm) đổi xong thì cả nhóm vẫn phải liền nhau, cùng vỏ (cứng) thì cả quả dời song song hoặc lật, vi phạm thì hủy cả lần đổi.
+  - Chỉ khi thật sự sinh ra mới bù từng hàng (mỗi lần một thai tiến nhiều nhất một hàng), hàng trống mới bị rút. Bản lưu cũ được bù ô theo độ cao và thứ tự gốc ở lần đẩy đầu tiên; sau đó vẽ lại, đọc bản lưu, đảo thứ tự mảng đều không đổi vị trí.
+  - Hình tử cung chỉ vẽ hàng trước nhất (Z0), trái phải xếp theo ô; noãn kèm không bao giờ vẽ.
+- Đa thai giành vào khung chậu: hai thai ở F, G cùng muốn xuống thì phán thắng thua theo sức cạnh tranh `E = thể hình × hoạt động × sức khỏe × độ khớp ngôi thai × ra tay trước`, cơn gò càng mạnh thì bên trội càng lợi (tỷ lệ thắng kẹp trong 15%～85%). Chỉ Tiền triệu chuyển dạ mới giằng co: khi giằng co trừ sinh lực của mẹ (2 × hệ số chịu lực), hai thai mỗi bên ghi một ký ức xô đẩy; chọn bổ sung ở Giai đoạn chuyển dạ 1 và khoảng nghỉ của đa thai thì quyết ngay trong lượt. Tính lại cùng lượt hay đọc bản lưu thì không gieo lại, không xét thứ tự mảng hay ô trái phải.
+- Trứng hai lòng đỏ khác trứng: hai quả trứng riêng của noãn sinh hoặc noãn thai sinh cùng kỳ có cơ hội gộp thành một trứng hai lòng đỏ (`clamp(0.04 × √số trứng mỗi lứa thường trạng, 0.04, 0.12)`, thuốc thúc thể khảm nhân thêm 1.5／2／3, chặn ở 35%).
+- Noãn thai sinh đổi thành ăn hết noãn hoàng mới nở:
+  - Bỏ việc phá vỏ theo giờ định sẵn ở thai kỳ cuối. Mỗi thai tiêu noãn hoàng theo ngày thai hữu hiệu, bội số tuổi thai, kiểu sinh trưởng, cân nặng thai và hoạt động trong ngày của chính nó; thai chuẩn kiểu đều đặn ăn hết vào khoảng ngày 196.
+  - Mỗi noãn hoàng khi lập ra mang chênh lệch cá thể cố định ±12% (tính lại cùng một noãn thì kết quả không đổi), nhiều lòng đỏ chung vỏ tự nhiên có trước sau, mạnh yếu.
+  - Trứng riêng ăn hết thì nở; nhiều lòng đỏ chung vỏ thì phải đợi quả cuối ăn hết mới nở cả vỏ. Thai ăn hết trước chờ trong màng trứng, mỗi ngày thai hữu hiệu trừ 1.5 sức khỏe; lúc này gõ knock đổi thành “gõ màng trứng” (cả vỏ −0.05, không bù), sức khỏe tụt dưới 40 thì không giữ vạch dừng 0.4 nữa, xác suất gõ màng ngoài ống kính tăng gấp đôi và có mức sàn (sức khỏe dưới 25 ít nhất 40%, còn lại ít nhất 25%, chặn ở 50%; mẹ rời cảnh vẫn giảm như cũ), ngày yên tĩnh cũng gõ, mòn thủng thì cả quả nở sớm.
+  - Khi nở, các thành viên chung vỏ ghi cho nhau “lớn lên trong cùng một màng trứng”; không tính là mẹ vỡ ối.
+  - Khi dưỡng thai / cố màng loại mạnh còn hiệu lực và độ nguyên vẹn màng trứng còn từ một nửa trở lên, noãn hoàng ăn hết cũng không tự nở mà chờ trong màng trứng (như trên: mỗi ngày −1.5, gõ màng trứng); sức khỏe tụt dưới 40 thì mỗi lần gõ mất 0.08 (bình thường 0.05), đói quá thì dễ phá màng thuốc hơn (hiệu chỉnh vòng hai: đơn thai dùng cố màng mạnh trọn kỳ có sức khỏe thấp nhất khoảng 24, song thai khoảng 16, đa phần tự phá màng nở ra trước khi sinh). Không kịp phá màng thì chờ tới lúc sinh rồi ra đời kèm màng. Ngừng thuốc hoặc hết tác dụng thì lần đẩy sau nở như thường. Mức nhẹ và vừa không chặn.
+- Sữa tử cung: noãn thai sinh nở trong tử cung thì chuyển sang ăn sữa tử cung do mẹ tiết ra (mẹ không cần phải là noãn thai sinh).
+  - Cung = bể nền × bội số dinh dưỡng, sinh lực, diên sản (0.25～1.35). Số thai không vượt lứa thường trạng của chủng tộc mẹ thì bể nền chính là số lứa thường trạng; vượt thì kích thích đa thai bù thành `√(số lứa thường trạng × số thai)`, nhiều nhất 2.5 lần lứa thường trạng.
+  - Các thai chia theo 70% nhu cầu, 30% cạnh tranh, mỗi thai ăn tới 1.35 lần là nhiều nhất.
+  - Độ thích ứng hấp thu của mẹ với từng thai chia năm bậc: thuần chủng (mẹ vốn noãn thai sinh, mẹ và thai cùng một tộc thuần) 1.10, lai cùng phôi hình (mẹ noãn thai sinh, thai có máu tộc khác) 1.00, lai khác phôi hình (mẹ không phải noãn thai sinh) 0.85, mang thai hộ cùng phôi hình 0.78, mang thai hộ khác phôi hình 0.68. Tỷ lệ cung cầu quy theo độ thích ứng, sữa xin thêm bằng cách gõ thành tử cung cũng vậy. Không lưu trường riêng, mỗi lần đều xét ngay theo chủng tộc và thân phận mang thai hộ.
+  - Sức khỏe tăng giảm mỗi ngày thai hữu hiệu theo tỷ lệ cung cầu (ăn một nửa −1.5, ăn đủ 1.35 lần +0.7), chăm sóc ăn uống không còn trực tiếp cộng trừ sức khỏe của các ấu thể này.
+  - Chăm sóc thường thì mẹ Nhân tộc mang thai noãn thai sinh có huyết thống Nhân tộc: tỷ lệ cung cầu của đơn thai khoảng 86%, song thai khoảng 67%, tam thai khoảng 57%, mười thai khoảng 38% (hiệu chỉnh vòng hai).
+- Ăn bù bằng noãn kèm: thiếu sữa thì ăn noãn kèm của mình trước, rồi xin anh chị em nằm kề (tìm đứa vốn chung vỏ trước), bị từ chối và sức khỏe dưới 40 mới giành; mỗi thai mỗi ngày thai hữu hiệu nhiều nhất một quả. Đứa đang giữ mà sức khỏe dưới 40 thì quả cuối không chia, cũng không giành được.
+  - Một quả hồi `clamp(lượng noãn gốc × 100, 4, 18)` điểm sức khỏe, chặn ở 100; lượng noãn ăn vào chỉ đổi 25% thành cân nặng thai, tránh ăn noãn lớn quá nhanh lại cần nhiều sữa hơn.
+  - Thiếu sữa và sức khỏe ≤ 40 thì ăn được; cao hơn 40 thì khoảng thiếu tới 50 phải chứa đủ phần lợi của cả quả mới ăn.
+- Gõ thành tử cung: ấu thể đã nở ở hàng trước nhất gõ thành trước, ở hàng sâu nhất gõ thành sau (hàng giữa không với tới). Khi thiếu sữa thì khiến mẹ tiết thêm một chút (60% bù cho thai gõ trước, 40% cho cả lứa, chỉ bù tới no), mẹ cũng đói và khát theo; tuần thai đủ lớn thì tiện thể đẩy áp lực tử cung lên, giục sinh. Nhiều thai cùng gõ trong một lượt thì cộng hưởng theo 1/√n, mỗi sáu giờ lượng sữa thêm nhiều nhất 0.2 lứa thường trạng, áp lực tử cung thêm nhiều nhất 6%.
+- Đồng hồ sinh nở của noãn thai sinh: mỗi ấu thể tính 1 phần tín hiệu; áp lực tử cung tự nhiên nhân với bội số trưởng thành của đàn ấu thể (trước ngày thai 196 là 0, nở càng nhiều càng gần 1), quá hạn thì có mức sàn. Thai kỳ hỗn hợp thì tính trọng số theo tỷ lệ tín hiệu.
+- Ra đời kèm màng: trứng màng mỏng sinh ra khi chưa nở, gánh nặng lên đường sinh = tổng cân nặng thai chung vỏ × (0.70 + 0.15 × độ nguyên vẹn màng trứng); mỗi mốc chuyển dạ (vào khung chậu, xong Giai đoạn chuyển dạ 1, vào đường sinh, phần ngôi ló ra) mài màng một lần, hao mòn = trị số nền của mốc × hiệu chỉnh cân nặng thai × hiệu chỉnh cơn gò (áp lực tử cung càng sát giới hạn thì mài càng nhiều, 0.85～1.15 lần), mòn thủng thì vỡ màng ngay tại vị trí đó (đã vào đường sinh thì cả nhóm bị khóa, cùng sinh ra, ghi “vỡ màng trong lúc chuyển dạ”). Con ra đời kèm màng được bù `min(10, noãn hoàng còn lại × 10)` sức khỏe, hồ sơ ra đời ghi “ra đời kèm màng”. Sinh phẫu thuật thì không trừ bù hao mòn đường sinh.
+- Cân nặng qua đường sinh của cả quả trứng: trứng chung vỏ tính giờ chuyển dạ, đau và mệt do rặn theo tổng cân nặng các thai, không cắt về giới hạn 3 của đơn thai, không ghi ngược vào cân nặng từng thai.
+- Đồng bào tương tàn (chỉ với noãn thai sinh đã nở): ấu thể chạm đáy vẫn thiếu sữa, không lấy được noãn kèm, bên cạnh lại có anh chị em khỏe hơn rõ rệt (sức khỏe ≥ 25 và cao hơn đứa chạm đáy ít nhất 15 điểm) thì lần đẩy chỉ ghi lại nguy cơ, giữ nguyên tại chỗ, trang theo dõi nhắc trong bụng xao động. Chỉ khi sau đó tuyến chính dùng `bsAssistFetalPosition action=devour` và qua được phép kiểm lại thì mới thực hiện; trong Tiền triệu chuyển dạ và chuyển dạ thì không phán, điều kiện mất đi thì tự gỡ.
+- Anh chị em tranh đấu trong tử cung (ngoài ống kính): cả lượt dùng chung bản chụp trước tương tác, bên khởi xướng và hàng xóm đều xáo ngẫu nhiên; thiếu dưỡng thì lo sống trước (giành sữa cùng bể hoặc phần nhau thai dùng chung, không có gì để giành mới xô đẩy), đứa dư sức thì nhường ăn hoặc giúp đứa bị đè đẩy ra; cả lứa mỗi ngày nhiều nhất `min(4, ceil(số thai / 5))` cặp, mỗi thai một lượt chỉ tham gia một cặp. Nuôi dưỡng riêng thì không chuyển khoản giữa các cơ quan. Chuyện anh chị em “giành sủng ái” để mô hình tự diễn tại chỗ, chương trình không đặt quy tắc thiên vị.
+- Mở rộng ký ức thai nhi: nhường ăn / được nhường, giành ăn / bị giành, bảo vệ / được bảo vệ, xin ăn bị từ chối, chung vỏ, được cứu, gõ thành tử cung. Mô hình theo dõi nhận ký ức bằng lời thường (anh chị em viết là “thai thứ N” mà nhân vật đã biết, mỗi thai nhiều nhất năm điều; lứa lớn từ năm thai trở lên chỉ gửi ba điều mạnh nhất, bản lưu không cắt) để chọn đối tượng tương tác; ghi chép thai kỳ gộp thêm hai ba trải nghiệm nổi bật nhất; khi đăng ký thì tên anh chị em chỉ dùng nếu khớp duy nhất trong cùng một lần mang thai và đã đặt tên, còn lại viết “anh chị em cùng lứa”.
 
-### 調整
+### Điều chỉnh
 
-- `bsAssistFetalPosition action=sibling` 兩胎必須在子宮裡直接相鄰；推擠可能換左右或前後。
-- 卵黃存量保留完整精度，不再每次四捨五入到三位小數。
-- 胎兒詳細浮層撐滿可用寬度，以左側短標和右側值排列；狀態膠囊不斷行，缺乳反白。六胎以上有後排時，標題列前／後排各幾胎，卡片標示「後排」或排號，以及跨排同殼／同囊的方向。
-- 孕期胎兒卡顯示剩餘伴生卵枚數。子宮圖下方新增相殘危機警示條，提醒幼體缺乳躁動與照料。
-- 健康條與衍生遺傳氣泡加大觸發熱區並精簡文字，一般韌性胎只顯示一行健康。
+- `bsAssistFetalPosition action=sibling`: hai thai phải trực tiếp liền kề trong tử cung; xô đẩy có thể đổi trái phải hoặc trước sau.
+- Lượng noãn hoàng tồn giữ nguyên độ chính xác, không còn làm tròn ba chữ số thập phân ở mỗi lần.
+- Lớp nổi chi tiết thai nhi giãn hết bề rộng dùng được, xếp nhãn ngắn bên trái và giá trị bên phải; viên trạng thái không gãy dòng, thiếu sữa thì đảo màu. Từ sáu thai trở lên có hàng sau thì thanh tiêu đề liệt kê hàng trước / sau mỗi hàng mấy thai, thẻ ghi “hàng sau” hoặc số hàng, và hướng của nhóm chung vỏ / chung túi nằm vắt qua hàng.
+- Thẻ thai nhi trong thai kỳ hiện số noãn kèm còn lại. Dưới hình tử cung thêm dải cảnh báo nguy cơ tương tàn, nhắc ấu thể thiếu sữa xao động và việc chăm sóc.
+- Dải sức khỏe và bong bóng di truyền phái sinh được nới vùng chạm và rút gọn chữ, thai có sức bền bình thường chỉ hiện một dòng sức khỏe.
 
 ## v1.7.1
 
-### 新增
+### Thêm mới
 
-- 扶他與孕夫註冊：角色設定明確寫出可懷孕且有陰莖時，模型可在一次角色註冊中建立卵方與同名精方檔案。註冊頁的「外口布局」也可直接選「陰莖分娩（孕夫）」或「肛門分娩（孕夫）」，手動選擇優先，並一併建立同名精方檔案。既有精方檔案會保留。
-- 供養本體：供養器官開始真的決定胎兒吃得好不好。每胎分到的那份會乘上自己器官的供給倍率，包括：
-  - 效率、完整度；
-  - 著床位置：宮頂、宮中正常，低置打 85 折，前置打 7～8 折；
-  - 同一面宮壁上相鄰胎盤的擁擠；
-  - 整窩超過種族正常窩數時的超容量；
-  - 被別胎壓住（打 8 折）。
-  - 倍率最低 0.3。
-  - 少掉的不會分給別胎。共用胎盤時份額是零和，雙胎每胎至少兩成、三胎以上至少一成。孕中孕的內胎吃宿主的那份。
-- 胎重另外照供給長：每週結算多加 ln(供給) × 0.018。人類單胎理想位置約 1.02，完全前置約 0.81；雙胎約 0.82，三胎約 0.72。
-- 胎盤老化：37 週起胎盤完整度每週掉 1%，40 週後每週掉 3%。拖過預產期越久，供給越差。延產期整個凍住、不老化。
-- 分娩時鐘：多胎會自己提早發動。
-  - 足月訊號按供養器官計算。胎盤與不定型器官以「效率 × 完整度」計，卵黃器官以 1 計；共用器官乘該器官胎數的平方根。總和除以母體種族的正常窩數。
-  - 人類單胎約 39 週半、雙胎約 36 週、三胎約 34 週、四胎約 32 週半。
-  - 正常窩數是該族的足月訊號基準。訊號偏低會延後時鐘。全為卵生時，時鐘指數固定為 0.05；同殼、各有卵黃時，各顆卵黃分別計入訊號。
-  - 時鐘到了，孕晚期也照足月的方式發動，算早產；流產保護擋得住。
-- 胎兒大小標籤：一把倍數對稱的尺，標在追蹤頁胎兒卡片與提示裡。
-  - 偏大 ≥ 1.25、巨大胎 ≥ 1.5、超巨胎 ≥ 2.0；
-  - 偏小 ≤ 0.8、很小 ≤ 0.67、極小 ≤ 0.5。
-  - 另外跟這胎自己受孕時的潛力比：小於潛力 ÷ 1.25 標「發育偏緩」，小於 ÷ 1.5 標「明顯遲緩」。天生就小不算。
-  - 主線只寫份量感，不寫公斤數與醫學名詞。
-- 胎重難產（只在真實分娩模式）：
-  - 超巨胎在入盆時判一次會不會卡在骨盆入口：2.0 約 8%、3.0 約 32%。卡住只能用 bsChildbirth 手術產，轉胎位、托高、拉出都沒用。
-  - 巨大胎起，先露部出來時另判一次肩難產：1.5 約 5%、3.0 約 26%。
-  - 承載耐受高（大於 1 時按比例打折）與經產（每次自然產減 15%，最多減 45%）都能抵消這兩種機率；母體體型不抵消。
-  - 偏大不會有硬難產，只是產程更久、更累、更痛。
-  - 主線在真實模式、巨大胎以上時，會補一句「生產時可能卡住」。
-- 小胎急產（兩種模式都有）：領頭那胎很小、宮縮又夠強時，每小時可能一口氣衝完一個階段（0.67 約 4%、0.5 約 10%、0.33 約 18%）。
-- 胎重小於 1 時第一產程加快（時數 × 胎重^0.5）。生過巨大胎、超巨胎的產後恢復分別多 10%、20%。
-- 手足搶食：
-  - 共用一塊胎盤時，踢、推擠得手的那胎份額 +0.02，對方等量減少。一胎最多 0.7，越接近越難得手；依偎會往平均拉回。
-  - 各自一塊時，相鄰推擠會壓住對方胎盤，對方供給打 8 折。24～48 小時後自己鬆開；被壓的推回去、兩胎依偎、或進入產兆前驅也會鬆開。
-  - 壓人的那胎換了位置不再挨著、或入了盆，也會鬆開；母親睡一覺翻個身，每處擠壓有一半機會鬆開。
-  - 產兆前驅以後不再搶。
-- 敲器官（`bsAssistFetalPosition` 的 `action=knock`）：胎兒頂自己的供養器官多討一份養分。
-  - 胎盤與不定型：這胎健康稍增，母親又餓又渴、有胎動痛。抵免飲食的衍生（血族、修煉、妖怪、機械、器靈）改推極性需求 flux，方向照孕期代謝（正往更正、負往更負，0 時往正），通知照她那族的需求名寫（「對血慾的渴求跟著湧了上來」）。
-  - 卵胎生的卵黃：健康稍增、卵黃存量多耗一點，母親不會因此餓；卵黃快見底就敲不出東西。
-  - 卵生的蛋殼：只在殼裡敲，沒有好處。
-  - 器官每次磨損一點。同一胎 6～12 小時才能再敲；器官磨損到四成以下就不敲；胎盤離這胎太遠（左右差兩格以上）夠不到；頭三個月、產兆前驅以後不能用。
-- 鏡頭外的手足戲：系統每個故事日照胎兒當天的活力擲一次，好動的胎會自己去敲器官、和挨著的手足踢、推、依偎，數值與記憶照算，不發通知。
-  - 敲器官會永久磨損器官，所以平常一胎整個孕期只敲幾次；母親供養那一側缺（餓、渴、衍生需求）或這胎供給差時才敲得勤。
-  - 母親離場時減半，卵生敲蛋殼再減半；整個子宮每天最多一場手足戲。
-- 胎兒記憶：系統自動記胎兒自己在裡面經歷的事，出生時寫進孩子紀錄（`fetalMemories`）。孕期和出生後都不送提示詞；要等這個孩子註冊成角色時，才寫成白話（「被同胎的姊妹踢過（約 3 天）」「認得某人的存在」）給註冊模型當成長背景。
-  - 分兩池：對人 3 格（手足、熟悉的人），自身與宮內環境 2 格。多胎打架洗不掉自己的經驗，單胎也有東西可記。
-  - 手足：踢、推、壓、依偎。自身：敲器官、大幅翻身（90° 以上）。宮內：缺養（母親餓、渴到滿，衍生種族看衍生需求，或這胎供給很差）、受損（健康很低或器官磨損過半）、緊繃（母親情壓高）、擠緊（晚孕宮壓高、很擠或入盆，或母親憋尿、憋便到滿）。
-  - 熟悉的存在：母親在場時，同在一處的人每累計 12 小時記一次；要孕期過半（20 週，已照種族換算）才認得，母親本人不記。只記「認得這個人」，不分感官：人類胎聽聲音，人外可能是氣味、魔力、體溫或震動，留給 1.7.2 照種族與胚型詮釋。
-  - 同一件事每個故事日最多記一次，次數就是「有印象的天數」。孕早期只記缺養與受損。
-  - 母親的撫摸、說話、胎教不進記憶，照舊記在胎兒事件裡，出生時整理進孕期紀錄。
-- 追蹤頁胎兒卡片多一行份量、發育偏緩、供養狀態，不顯示數字。追蹤提示的每胎多了 `size`、`growth`、`supply`。
-- 體重藥：生殖干預多了增重（`gain`）、減重（`lose`）兩種效果，通用名錄也多了增重藥、減重藥（預設 30 天），寫實世界也能用。
-  - 藥效期間每天慢慢改體重，輕、一般、強每天 0.1、0.2、0.4（整個孕期自然增重約 8）。
-  - 懷孕時照母胎分配 α 分給母親與胎兒：增重時母親拿 `getMaternalShare(α) / 2`，平衡體質對半，極度偏養寶只拿 12.5%，其餘讓胎重變大；減重反過來，偏養寶時母體先扛，偏養母的胎兒掉得多。
-  - 胎兒那份直接乘進胎重（上限 3），孕肚、胎兒負擔、難產風險都跟著變。
-  - 同一種藥重複吃不疊加，每一刻只算最強的那一筆；只算藥效期間那一段。
+- Đăng ký futa và nam mang thai: khi thiết lập nhân vật viết rõ mang thai được và có dương vật, mô hình lập được cả hồ sơ Noãn phương và Tinh phương cùng tên trong một lần đăng ký. Mục “bố cục ngoại khẩu” của trang Đăng ký cũng chọn thẳng được “sinh qua dương vật (nam mang thai)” hoặc “sinh qua hậu môn (nam mang thai)”, chọn tay thì ưu tiên, và lập luôn hồ sơ Tinh phương cùng tên. Hồ sơ Tinh phương đã có thì giữ lại.
+- Phần chính của nuôi dưỡng: cơ quan nuôi dưỡng bắt đầu thật sự quyết định thai ăn tốt hay không. Phần mỗi thai được chia nhân với bội số cung cấp của cơ quan của nó, gồm:
+  - hiệu suất, độ nguyên vẹn;
+  - vị trí làm tổ: đỉnh và giữa tử cung thì bình thường, bám thấp còn 85%, tiền đạo còn 70～80%;
+  - độ chen chúc của các nhau thai kề nhau trên cùng một thành tử cung;
+  - quá tải khi cả lứa vượt số lứa thường trạng của chủng tộc;
+  - bị thai khác đè (còn 80%).
+  - Bội số thấp nhất 0.3.
+  - Phần thiếu đi không chia cho thai khác. Dùng chung nhau thai thì phần chia là tổng bằng không, song thai mỗi thai ít nhất hai phần mười, từ tam thai trở lên ít nhất một phần mười. Thai trong của thai trong thai ăn phần của vật chủ.
+- Cân nặng thai còn lớn theo mức cung cấp: mỗi tuần kết toán cộng thêm ln(cung cấp) × 0.018. Đơn thai Nhân tộc ở vị trí lý tưởng khoảng 1.02, tiền đạo hoàn toàn khoảng 0.81; song thai khoảng 0.82, tam thai khoảng 0.72.
+- Nhau thai lão hóa: từ tuần 37 độ nguyên vẹn nhau thai mỗi tuần giảm 1%, sau tuần 40 mỗi tuần giảm 3%. Quá ngày dự sinh càng lâu thì cung cấp càng kém. Trong diên sản thì đóng băng hoàn toàn, không lão hóa.
+- Đồng hồ sinh nở: đa thai tự khởi phát sớm.
+  - Tín hiệu đủ tháng tính theo cơ quan nuôi dưỡng. Nhau thai và cơ quan bất định hình tính bằng “hiệu suất × độ nguyên vẹn”, cơ quan noãn hoàng tính là 1; cơ quan dùng chung nhân với căn bậc hai số thai của cơ quan đó. Tổng chia cho số lứa thường trạng của chủng tộc mẹ.
+  - Đơn thai Nhân tộc khoảng 39 tuần rưỡi, song thai khoảng 36 tuần, tam thai khoảng 34 tuần, tứ thai khoảng 32 tuần rưỡi.
+  - Số lứa thường trạng là chuẩn tín hiệu đủ tháng của tộc đó. Tín hiệu thấp thì đồng hồ lùi lại. Toàn bộ là noãn sinh thì chỉ số đồng hồ cố định 0.05; chung vỏ mà mỗi thai có noãn hoàng riêng thì từng noãn hoàng tính riêng vào tín hiệu.
+  - Đồng hồ tới thì thai kỳ cuối cũng khởi phát theo cách của đủ tháng, tính là sinh non; bảo vệ chống sẩy thai chặn được.
+- Nhãn kích cỡ thai: một thước đo đối xứng theo bội số, ghi ở thẻ thai nhi trên trang theo dõi và trong lời nhắc.
+  - Hơi to ≥ 1.25, thai to ≥ 1.5, thai cực to ≥ 2.0;
+  - hơi nhỏ ≤ 0.8, rất nhỏ ≤ 0.67, cực nhỏ ≤ 0.5.
+  - Ngoài ra còn so với tiềm năng lúc thụ thai của chính thai đó: nhỏ hơn tiềm năng ÷ 1.25 thì ghi “phát triển hơi chậm”, nhỏ hơn ÷ 1.5 thì ghi “chậm rõ rệt”. Vốn sinh ra đã nhỏ thì không tính.
+  - Tuyến chính chỉ viết cảm giác nặng nhẹ, không viết số cân và danh từ y học.
+- Đẻ khó do cân nặng thai (chỉ ở chế độ sinh thật):
+  - Thai cực to thì khi vào khung chậu phán một lần có kẹt ở cửa vào hay không: 2.0 khoảng 8%, 3.0 khoảng 32%. Kẹt rồi chỉ có thể sinh phẫu thuật bằng bsChildbirth, xoay ngôi, nâng lên, kéo ra đều vô ích.
+  - Từ thai to trở lên, khi phần ngôi ló ra thì phán thêm một lần kẹt vai: 1.5 khoảng 5%, 3.0 khoảng 26%.
+  - Sức chịu tải cao (lớn hơn 1 thì giảm theo tỷ lệ) và con rạ (mỗi lần sinh tự nhiên giảm 15%, nhiều nhất giảm 45%) đều bù bớt được hai xác suất này; thể hình của mẹ thì không.
+  - Hơi to thì không có đẻ khó cứng, chỉ là chuyển dạ lâu hơn, mệt hơn, đau hơn.
+  - Tuyến chính ở chế độ thật, từ thai to trở lên, sẽ bổ sung một câu “khi sinh có thể bị kẹt”.
+- Thai nhỏ sinh gấp (cả hai chế độ đều có): thai dẫn đầu rất nhỏ mà cơn gò đủ mạnh thì mỗi giờ có thể một hơi vượt hết một giai đoạn (0.67 khoảng 4%, 0.5 khoảng 10%, 0.33 khoảng 18%).
+- Cân nặng thai nhỏ hơn 1 thì Giai đoạn chuyển dạ 1 nhanh hơn (số giờ × cân nặng^0.5). Sinh thai to, thai cực to thì hồi phục hậu sản lâu thêm lần lượt 10%, 20%.
+- Anh chị em giành ăn:
+  - Dùng chung một nhau thai thì khi đạp, xô đẩy thành công, thai đó được +0.02 phần, bên kia giảm bằng ngần ấy. Một thai nhiều nhất 0.7, càng gần mức đó càng khó thành công; nép vào nhau thì kéo về mức trung bình.
+  - Mỗi thai một nhau thì xô đẩy kề nhau sẽ đè nhau thai của bên kia, cung cấp của bên kia còn 80%. Sau 24～48 giờ tự nới ra; bên bị đè đẩy lại, hai thai nép vào nhau, hoặc vào Tiền triệu chuyển dạ thì cũng nới ra.
+  - Thai đang đè đổi chỗ nên không còn kề, hoặc đã vào khung chậu, cũng nới ra; mẹ ngủ một giấc trở mình thì mỗi chỗ bị đè có một nửa cơ hội nới ra.
+  - Từ Tiền triệu chuyển dạ trở đi thì không giành nữa.
+- Gõ cơ quan (`action=knock` của `bsAssistFetalPosition`): thai húc vào cơ quan nuôi dưỡng của mình để xin thêm một phần dưỡng chất.
+  - Nhau thai và bất định hình: sức khỏe thai đó tăng nhẹ, mẹ vừa đói vừa khát, có đau thai máy. Loại phái sinh được miễn ăn uống (Huyết Tộc, Tu Luyện, Yêu Quái, Cơ giới, Khí Linh) thì đổi sang đẩy nhu cầu cực tính flux, chiều theo trao đổi chất thai kỳ (dương thì đẩy dương hơn, âm thì đẩy âm hơn, bằng 0 thì về phía dương), thông báo viết theo tên nhu cầu của tộc đó (“cơn khát máu cũng dâng lên theo”).
+  - Noãn hoàng của noãn thai sinh: sức khỏe tăng nhẹ, lượng noãn hoàng tồn hao thêm một chút, mẹ không vì vậy mà đói; noãn hoàng sắp cạn thì gõ không ra gì.
+  - Vỏ trứng của noãn sinh: chỉ gõ trong vỏ, không được lợi gì.
+  - Mỗi lần gõ cơ quan mòn một chút. Cùng một thai 6～12 giờ mới gõ lại được; cơ quan mòn còn dưới bốn phần mười thì không gõ; nhau thai cách thai quá xa (lệch trái phải từ hai ô) thì không với tới; ba tháng đầu và từ Tiền triệu chuyển dạ trở đi không dùng được.
+- Cảnh anh chị em ngoài ống kính: mỗi ngày truyện hệ thống gieo một lần theo sinh lực trong ngày của thai, thai hiếu động tự đi gõ cơ quan, đạp, đẩy, nép với anh chị em nằm kề, trị số và ký ức vẫn tính, không gửi thông báo.
+  - Gõ làm mòn cơ quan vĩnh viễn, nên bình thường một thai cả thai kỳ chỉ gõ vài lần; phía nuôi dưỡng của mẹ thiếu (đói, khát, nhu cầu phái sinh) hoặc thai đó được cung cấp kém thì mới gõ nhiều.
+  - Mẹ rời cảnh thì giảm một nửa, noãn sinh gõ vỏ trứng giảm thêm một nửa; cả tử cung mỗi ngày nhiều nhất một cảnh anh chị em.
+- Ký ức thai nhi: hệ thống tự ghi những gì thai trải qua ở bên trong, khi ra đời thì viết vào hồ sơ con (`fetalMemories`). Trong thai kỳ và sau khi sinh đều không gửi vào lời nhắc; chỉ khi đứa con này được đăng ký thành nhân vật mới viết thành lời thường (“từng bị chị em cùng lứa đạp (khoảng 3 ngày)”, “nhận ra sự hiện diện của ai đó”) để mô hình đăng ký dùng làm bối cảnh trưởng thành.
+  - Chia hai bể: về người 3 ô (anh chị em, người quen thuộc), về bản thân và môi trường trong tử cung 2 ô. Đa thai đánh nhau không xóa được trải nghiệm của mình, đơn thai cũng có cái để ghi.
+  - Anh chị em: đạp, đẩy, đè, nép. Bản thân: gõ cơ quan, trở mình mạnh (từ 90° trở lên). Trong tử cung: thiếu dưỡng (mẹ đói, khát tới đầy, chủng tộc phái sinh thì xét nhu cầu phái sinh, hoặc thai đó được cung cấp rất kém), bị tổn hại (sức khỏe rất thấp hoặc cơ quan mòn quá nửa), căng thẳng (áp lực tinh thần của mẹ cao), chật ép (cuối thai kỳ áp lực tử cung cao, rất chật hoặc đã vào khung chậu, hoặc mẹ nhịn tiểu, nhịn đại tiện tới đầy).
+  - Sự hiện diện quen thuộc: khi mẹ có mặt, người ở cùng chỗ cứ tích đủ 12 giờ thì ghi một lần; phải quá nửa thai kỳ (20 tuần, đã quy đổi theo chủng tộc) mới nhận ra, chính người mẹ thì không ghi. Chỉ ghi “nhận ra người này”, không phân giác quan: thai Nhân tộc nghe giọng, phi nhân có thể là mùi, ma lực, thân nhiệt hoặc rung động, để 1.7.2 diễn giải theo chủng tộc và phôi hình.
+  - Cùng một việc mỗi ngày truyện ghi nhiều nhất một lần, số lần chính là “số ngày có ấn tượng”. Thai kỳ đầu chỉ ghi thiếu dưỡng và bị tổn hại.
+  - Mẹ vuốt ve, nói chuyện, thai giáo thì không vào ký ức, vẫn ghi trong sự kiện thai nhi như cũ, khi sinh thì gom vào ghi chép thai kỳ.
+- Thẻ thai nhi ở trang theo dõi thêm một dòng về phần lượng, phát triển hơi chậm, trạng thái nuôi dưỡng, không hiện con số. Lời nhắc theo dõi thì mỗi thai có thêm `size`, `growth`, `supply`.
+- Thuốc thể trọng: can thiệp sinh sản thêm hai tác dụng tăng cân (`gain`) và giảm cân (`lose`), danh mục thông dụng cũng thêm thuốc tăng cân, thuốc giảm cân (mặc định 30 ngày), thế giới tả thực cũng dùng được.
+  - Trong thời gian có tác dụng, mỗi ngày đổi thể trọng từ từ, mức nhẹ, vừa, mạnh mỗi ngày 0.1, 0.2, 0.4 (cả thai kỳ tăng cân tự nhiên khoảng 8).
+  - Khi mang thai thì chia cho mẹ và thai theo hệ số phân phối mẹ con α: tăng cân thì mẹ nhận `getMaternalShare(α) / 2`, thể chất cân bằng thì chia đôi, cực đoan thiên về nuôi con thì mẹ chỉ nhận 12.5%, phần còn lại làm thai nặng thêm; giảm cân thì ngược lại, thiên nuôi con thì cơ thể mẹ gánh trước, thiên nuôi mẹ thì thai mất nhiều.
+  - Phần của thai nhân thẳng vào cân nặng thai (giới hạn 3), bụng bầu, gánh nặng thai, rủi ro đẻ khó đều đổi theo.
+  - Uống lặp cùng một loại thuốc thì không cộng dồn, mỗi thời điểm chỉ tính liều mạnh nhất; chỉ tính đoạn thuốc còn tác dụng.
 
-### 調整
+### Điều chỉnh
 
-- 「固膜」改名「保胎」，寫實世界也能用，通用藥單多一味「保胎藥」。原本的護膜效果之外新增三項：
-  - 胎盤老化變慢（× 0.75／0.5／0.25）；
-  - 胎盤每天修復（+0.01／0.02／0.03）；
-  - 延後發動：比足月提前的那段打折，宮壓累積與撐大引起的早產機率也一起打折。強效時雙胎約 38 週、三胎約 36 週半。
-  - 只撐到 42 週：保胎是防早產，不是延產。同時吃好幾種只取最強的一檔。
-  - 存檔與自訂藥單裡的效果鍵仍是 `amnion`。
-- 安胎檔位重新校準（人類單胎足月胎重）：虐孕 0.59、疏忽 0.78、未察覺 0.92、一般 0.99、用心 1.10、悉心安胎 1.34（原本約 1.7）。悉心安胎不再每胎都是巨大胎；要養大得走父系體型、孕中孕宿主這些明確路徑。
-- 健康高時胎重往大長的斜率從 0.06 降到 0.034，往小的維持 0.06。
-- 受孕時機（乏情、月經、卵泡、排卵、黃體）改成乘在胎盤效率上：影響整個孕期的供給，不再只是起跑時的健康差一點，也不會被每週回歸沖淡。卵黃系到 1.7.2 前照舊。
-- 孕中孕的宿主門檻從胎重 1.5 降到 1.25。
-- 拿掉胎兒左右位置的營養係數：位置只透過胎盤表現。
-- 承載耐受改成「母體扛不扛得住」：腹部外傷、過勞這類外力先由母體吸收，剩下的才打到胎兒與胎盤。
-  - 承受係數 ＝ 1 ÷ 耐受，最低 0.2：耐受 1 以下照舊，耐受 2 胎兒受傷、事件加的宮壓都減半，耐受 5 以上剩兩成。高耐受的種族挺著孕肚打架，胎兒多半撐得住。
-  - 外力會傷胎盤（不定型器官同理）：只扣完整度，外傷輕 0.01／中 0.04／重 0.12，過勞減半，再乘孕期敏感度與承受係數。共用胎盤一件事只扣一次，孕中孕的內胎算宿主的胎盤；同一天同類照舊只算一次。卵黃系的殼與膜等 1.7.2、1.7.3。
-  - 鏡頭外的日常過勞同樣先由母體吸收，但不扣胎盤。
-  - 胎盤早剝與出血等急症留給之後的出血系統。
-  - 孕期對行動與體力的拖累寫進提示詞（`pregnant.burden`，追蹤與主線都送）：把後台的胎兒負擔（`fetalEnergyDrain`：各胎負荷 × 索取 ÷ 承載耐受，與症狀、需求上漲同一個數）分五級寫成白話，從「幾乎無礙」到「極其沉重」。人類單胎孕中期「略有」到「明顯」、足月「沉重」、雙胎足月「極其沉重」；耐受 5 的種族單胎足月是「孕肚雖大，身體扛得住：照常行動」。孕服四維（衣物）與活力（劇情增減）各管各的，不受影響。
-  - 胎兒負擔（`fetalEnergyDrain`）修三處，同時影響症狀、需求上漲與羊膜磨損：
-    - 每胎乘種族的份量倍率（與孕肚同一把尺）：窩仔物種每隻較小，觸手怪、寶箱怪、菌毒族懷自己的正常窩數不再比人類雙胎還重（約 1.8～3.6 → 1.2～1.4）。大窩照樣比單胎容易餓。
-    - 承載耐受的胎數折減只算超過母親那一族正常窩數的部分：人類照舊從第 2 胎起扣；正常窩數 2 的西方龍足月從 0.94 降到 0.70，不再比人類單胎（0.90）重。
-    - 負擔另取「已長成份量 × 0.9」當下限：鳥族、群居蟲人這類前期長得快的物種，足月肚子最大時不會反而最輕（鳥族兩胎足月 0.42 → 1.31）。人類曲線幾乎不變。
-  - 西方龍的承載耐受從 2 調到 3：懷正常的兩顆龍蛋到足月是「略有負擔」，挺著孕肚照常打架。已註冊的西方龍角色保留原值，重新註冊或在變量頁調整才會套用。
-- 孩子紀錄分成「常駐」與「註冊材料」：像一般角色卡寫人妻的女兒那樣，提示詞只留媽媽本來就知道的事（名字、性別、年齡、種族與血統、衍生類型、父親與認定、百合妊娠、代孕轉交、同卵與來歷標籤、已註冊成誰），出生紀錄只常駐一句白話（例如「早產手術產，2 胞胎中第 2 個出生」）。
-  - 孕週、難產、產傷、出生健康、出生胎重比、出生親近度、伴生卵數、孕期 log、胎兒記憶、天賦、父方血統細節、嵌合來源、孕中孕被誰包著，都只在從子女紀錄註冊這個孩子時給註冊模型。
-  - 註冊時另給母親懷這一胎期間的日記節選（照孩子年齡與出生孕週回推），最多 8 篇、每篇 500 字、合計 3000 字；孕期 log 最多 1500 字、胎兒記憶最多 5 行，不會把註冊請求撐爆。開場註冊時就帶著年齡的孩子沒有孕期日記。
-  - 系統用的編號與受孕審計（`birthEmbryoId`、`pooledConception` 等）不再送進提示詞。
-- 角色註冊的請求也受系統頁「主線複製字數上限」約束（同一個追蹤 API）：系統提示詞先預留 4 萬字，超過時先由舊到新略去聊天（至少留最後 2 則），再從尾端略去全局、附加世界書條目，最後是角色世界書條目，並跳提示。孩子的註冊材料各自有上限，不在這裡砍。
+- “Cố màng” đổi tên thành “dưỡng thai”, thế giới tả thực cũng dùng được, danh sách thuốc thông dụng thêm một vị “thuốc dưỡng thai”. Ngoài tác dụng bảo vệ màng vốn có, thêm ba mục:
+  - nhau thai lão hóa chậm hơn (× 0.75／0.5／0.25);
+  - nhau thai mỗi ngày tự sửa (+0.01／0.02／0.03);
+  - lùi khởi phát: giảm phần đến sớm hơn đủ tháng, xác suất sinh non do tích áp lực tử cung và căng giãn cũng giảm theo. Mức mạnh thì song thai khoảng 38 tuần, tam thai khoảng 36 tuần rưỡi.
+  - Chỉ giữ được tới tuần 42: dưỡng thai để ngừa sinh non, không phải diên sản. Uống nhiều loại cùng lúc thì chỉ lấy mức mạnh nhất.
+  - Khóa tác dụng trong bản lưu và danh sách thuốc tự định vẫn là `amnion`.
+- Hiệu chỉnh lại các mức an thai (cân nặng đủ tháng của đơn thai Nhân tộc): hành hạ thai 0.59, bỏ bê 0.78, chưa nhận ra 0.92, bình thường 0.99, chu đáo 1.10, tận tâm an thai 1.34 (trước khoảng 1.7). Tận tâm an thai không còn khiến thai nào cũng thành thai to; muốn nuôi lớn thì phải đi đường rõ ràng như thể hình bên cha, vật chủ của thai trong thai.
+- Độ dốc cân nặng thai lớn lên khi sức khỏe cao giảm từ 0.06 xuống 0.034, phía nhỏ đi vẫn là 0.06.
+- Thời điểm thụ thai (kỳ nghỉ tình, kinh nguyệt, nang noãn, rụng trứng, hoàng thể) đổi thành nhân vào hiệu suất nhau thai: ảnh hưởng cung cấp cả thai kỳ, không còn chỉ là sức khỏe xuất phát kém một chút, cũng không bị phép hồi quy hằng tuần làm nhạt đi. Hệ noãn hoàng giữ như cũ tới 1.7.2.
+- Ngưỡng làm vật chủ của thai trong thai giảm từ cân nặng 1.5 xuống 1.25.
+- Bỏ hệ số dinh dưỡng theo vị trí trái phải của thai: vị trí chỉ thể hiện qua nhau thai.
+- Sức chịu tải đổi thành “cơ thể mẹ có gánh nổi không”: ngoại lực như chấn thương bụng, làm việc quá sức do cơ thể mẹ hấp thu trước, phần còn lại mới đánh vào thai và nhau thai.
+  - Hệ số chịu lực ＝ 1 ÷ sức chịu, thấp nhất 0.2: sức chịu từ 1 trở xuống giữ như cũ, sức chịu 2 thì thương thai và áp lực tử cung do sự kiện cộng thêm đều giảm một nửa, từ 5 trở lên còn hai phần mười. Chủng tộc sức chịu cao vác bụng bầu đánh nhau thì thai đa phần chịu nổi.
+  - Ngoại lực làm tổn thương nhau thai (cơ quan bất định hình cũng vậy): chỉ trừ độ nguyên vẹn, ngoại thương nhẹ 0.01／vừa 0.04／nặng 0.12, quá sức thì giảm một nửa, rồi nhân độ nhạy của thai kỳ và hệ số chịu lực. Dùng chung nhau thai thì một sự việc chỉ trừ một lần, thai trong của thai trong thai tính vào nhau thai của vật chủ; cùng ngày cùng loại vẫn chỉ tính một lần. Vỏ và màng của hệ noãn hoàng chờ 1.7.2, 1.7.3.
+  - Quá sức thường ngày ngoài ống kính cũng do cơ thể mẹ hấp thu trước, nhưng không trừ nhau thai.
+  - Các cấp cứu như nhau bong non và xuất huyết để dành cho hệ thống xuất huyết sau này.
+  - Việc thai kỳ kéo lùi vận động và thể lực được viết vào lời nhắc (`pregnant.burden`, gửi cả theo dõi và tuyến chính): gánh nặng thai ở hậu trường (`fetalEnergyDrain`: phụ tải từng thai × mức đòi hỏi ÷ sức chịu tải, cùng một số với triệu chứng và tăng nhu cầu) chia năm cấp viết thành lời thường, từ “gần như không vướng” tới “cực kỳ nặng nề”. Đơn thai Nhân tộc ở thai kỳ giữa là “hơi có” tới “rõ rệt”, đủ tháng “nặng nề”, song thai đủ tháng “cực kỳ nặng nề”; đơn thai đủ tháng của tộc sức chịu 5 là “bụng tuy to, cơ thể gánh nổi: đi lại như thường”. Bốn chiều của đồ bầu (quần áo) và sinh lực (tăng giảm theo truyện) mỗi thứ một việc, không bị ảnh hưởng.
+  - Sửa ba chỗ của gánh nặng thai (`fetalEnergyDrain`), cùng ảnh hưởng tới triệu chứng, tăng nhu cầu và hao mòn màng ối:
+    - Mỗi thai nhân bội số phần lượng của chủng tộc (cùng thước đo với bụng bầu): tộc đẻ theo lứa thì mỗi con nhỏ hơn, Xúc Tu Quái, Bảo Tương Quái, Khuẩn Độc tộc mang đúng số lứa thường trạng của mình không còn nặng hơn song thai Nhân tộc (khoảng 1.8～3.6 → 1.2～1.4). Lứa lớn vẫn dễ đói hơn đơn thai.
+    - Phần giảm sức chịu tải theo số thai chỉ tính phần vượt lứa thường trạng của tộc mẹ: Nhân tộc vẫn trừ từ thai thứ 2; Tây Phương Long có lứa thường trạng 2 thì đủ tháng giảm từ 0.94 xuống 0.70, không còn nặng hơn đơn thai Nhân tộc (0.90).
+    - Gánh nặng còn lấy “phần đã lớn × 0.9” làm mức sàn: tộc lớn nhanh ở giai đoạn đầu như Điểu tộc, Quần Cư Trùng Nhân không còn cảnh đủ tháng bụng to nhất mà lại nhẹ nhất (hai thai Điểu tộc đủ tháng 0.42 → 1.31). Đường cong của Nhân tộc gần như không đổi.
+  - Sức chịu tải của Tây Phương Long chỉnh từ 2 lên 3: mang hai trứng rồng thường trạng tới đủ tháng là “hơi có gánh nặng”, vác bụng bầu vẫn đánh nhau như thường. Nhân vật Tây Phương Long đã đăng ký giữ trị số cũ, phải đăng ký lại hoặc chỉnh ở trang Biến số mới áp dụng.
+- Hồ sơ con chia thành “thường trú” và “tư liệu đăng ký”: giống như thẻ nhân vật thường viết về con gái của một người vợ, lời nhắc chỉ giữ những điều người mẹ vốn biết (tên, giới tính, tuổi, chủng tộc và huyết thống, loại phái sinh, cha và người cha được nhận định, thai bách hợp, chuyển giao mang thai hộ, nhãn cùng trứng và lai lịch, đã đăng ký thành ai), hồ sơ ra đời chỉ thường trú một câu lời thường (ví dụ “sinh non, sinh phẫu thuật, đứa thứ 2 trong 2 thai”).
+  - Tuần thai, đẻ khó, tổn thương khi sinh, sức khỏe lúc sinh, tỷ lệ cân nặng lúc sinh, độ thân thiết lúc sinh, số noãn kèm, nhật ký thai kỳ, ký ức thai nhi, thiên phú, chi tiết huyết thống bên cha, nguồn thể khảm, được thai nào bọc trong thai trong thai, đều chỉ gửi cho mô hình đăng ký khi đăng ký đứa con này từ hồ sơ con cái.
+  - Khi đăng ký còn gửi thêm trích đoạn nhật ký của mẹ trong thời gian mang thai đứa này (suy ngược theo tuổi đứa con và tuần thai lúc sinh), nhiều nhất 8 bài, mỗi bài 500 chữ, tổng cộng 3000 chữ; nhật ký thai kỳ nhiều nhất 1500 chữ, ký ức thai nhi nhiều nhất 5 dòng, không làm yêu cầu đăng ký phình quá mức. Đứa con đã có sẵn tuổi khi đăng ký mở màn thì không có nhật ký thai kỳ.
+  - Mã số nội bộ và phần kiểm toán thụ thai (`birthEmbryoId`, `pooledConception`, v.v.) không còn gửi vào lời nhắc.
+- Yêu cầu đăng ký nhân vật cũng chịu “giới hạn số chữ sao chép tuyến chính” của trang Hệ thống (cùng một API theo dõi): lời nhắc hệ thống chừa trước 4 vạn chữ, vượt thì lược bỏ hội thoại từ cũ tới mới (giữ ít nhất 2 tin cuối), rồi lược từ đuôi các mục sách thế giới toàn cục, đính kèm, sau cùng là mục sách thế giới của nhân vật, và có hiện thông báo. Tư liệu đăng ký của đứa con có giới hạn riêng, không cắt ở đây.
 
-### 修正
+### Sửa lỗi
 
-- 一口氣推進很多天，不會再拖過發動：發動原本只在每次推進結尾判一次，跳幾十天等於免費延產（例如單胎從 37 週跳 80 天，要到 48 週才生）。現在只要有人懷到孕晚期，推進就切成每段最多一天：途中照時鐘發動，剩下的時間照產程走。切段時的通知會接起來。
-- 產前護理校準工具漏跑胚前期，算出來的胎重一律是 1，已修正。
+- Đẩy một hơi nhiều ngày sẽ không còn kéo qua lúc khởi phát: trước đây khởi phát chỉ phán một lần ở cuối mỗi lần đẩy, nhảy mấy chục ngày là được diên sản miễn phí (ví dụ đơn thai từ tuần 37 nhảy 80 ngày thì tới tuần 48 mới sinh). Nay chỉ cần có người mang thai tới thai kỳ cuối thì lần đẩy bị cắt thành từng đoạn nhiều nhất một ngày: giữa đường khởi phát theo đồng hồ, thời gian còn lại đi theo chuyển dạ. Thông báo của các đoạn được nối lại.
+- Công cụ hiệu chỉnh chăm sóc trước sinh chạy sót Tiền phôi kỳ nên cân nặng thai tính ra luôn là 1, đã sửa.
 
-### 存檔
+### Bản lưu
 
-- 存檔版本不變。新欄位（胎盤的 `compressedUntil`，胎兒的 `memories`、`knockReadyAt`、`angleSeen`、`cephalopelvic`，妊娠的 `familiarMinutes`，胎兒事件的 `organs`，孩子的 `fetalMemories`）都是選填，舊存檔不必遷移；懷到一半的直接套用分娩時鐘。
+- Phiên bản bản lưu không đổi. Trường mới (`compressedUntil` của nhau thai; `memories`, `knockReadyAt`, `angleSeen`, `cephalopelvic` của thai nhi; `familiarMinutes` của thai kỳ; `organs` của sự kiện thai nhi; `fetalMemories` của con) đều là tùy chọn, bản lưu cũ không cần chuyển đổi; thai đang mang dở thì áp dụng thẳng đồng hồ sinh nở.
 
 ## v1.7.0
 
-### 新增
+### Thêm mới
 
-- 供養器官：每一胎（或每組同卵）現在有自己的供養器官，照胚型分三種。這一版只是「看得到」，不改任何健康、產程數值。
-  - 胎生、胎轉卵生（轉殼前）：胎盤，貼在前壁或後壁。
-  - 卵生、卵胎生：卵黃，在蛋裡或掛在胎兒腹前（卵胎生孕中起畫成梨形卵黃囊）。
-  - 不定型：類胎盤組織，可能沾黏在宮壁上，也可能在腔內游離。
-- 胎盤位置：著床時決定在哪一面宮壁、偏左偏右、高低；偏低的大多會在孕中晚期往上移，足月仍完全前置約千分之五。
-  - 低置、前置（邊緣、部分、完全）會寫進提示；完全前置寫明不能順產。這一版只顯示，還不會擋產程。
-- 同卵分裂改成照分裂時機決定共用什麼：早期各自一套、中期共用胎盤（卵生系共用蛋殼）但各自羊膜囊（各自卵黃）、晚期連羊膜囊（卵黃）也共用。比例約早 30%／中 66%／晚 4%，後一次分裂不會早於前一次。
-- 同卵分裂上限從 4 胎開放到 5 胎（自然分裂與調試注入都是）。
-- 註冊時可以指定同卵怎麼分（`identicalSplit`，省略照機率）：`separate` 各自一塊胎盤、`placenta` 共用胎盤但各自羊膜囊、`sac` 共用胎盤也同一個羊膜囊；卵生系的胎盤換成蛋、羊膜囊換成卵黃。例如「一對同羊膜囊的雙胞胎男孩加一個女孩」，前兩胎標 `identical` 加 `identicalSplit: "sac"` 即可。
-- 調試注入的「強制同卵分裂」多一個「同卵怎麼分」選單（照機率／各自一套／共胎盤各自羊膜囊／共胎盤同羊膜囊），每組都照它。
-- 嵌合可以一再融合（與同卵分裂對稱）：融合出來的嵌合胚胎還能再跟同一次受孕的其他胚胎融合，最多 5 顆受精卵合成一個。合成 n 顆要過 q 的 n−1 次方（q 是這一對平常的融合機率），越往上越難，每一步最多九成：人類就算吃強效促嵌合，三源也只有約千分之二點五；多胎傾向高的種族配上促嵌合才做得到，觸手怪吃藥也不會必定融合。父親、遺傳母親、種族與性別來源一路攤平合併（例如胎父「甲 × 乙 × 丙」），有男有女照舊著床時再定。
-- 促分裂、促嵌合各多一個副作用（輕／中／強三檔；受孕後藥效先過了、才著床的胚胎照樣算數）：
-  - 促分裂：藥效期間著床的同卵比較常共用胎盤、共用羊膜囊（卵生系是同一顆蛋、共吃一顆卵黃）。強效時同卵雙胎共用胎盤約九成五、同羊膜囊約三成（平常約七成與 4%）。
-  - 促嵌合：藥效期間著床的胎盤與不定型組織容易長得偏低，低置、前置變多（強效時約平常的三倍）。
-- 子宮圖畫出供養器官：後壁的在胎兒後面、前壁的半透明疊在前面、卵黃與游離組織和胎兒同層。
-  - 胎兒圖塊原本固定的臍帶拿掉，改畫連到自己器官的活動臍帶、卵黃柄或組織絲。
-  - 共用的胎盤與同殼巨蛋會隨胎數放大；分得多寡用面積、臍帶粗細或卵黃濃淡表示。
-  - 胎兒生完、胎盤還沒排出時，胎盤留在宮壁上。
-- 追蹤頁胎兒卡片多一行「供养：」，寫器官在哪、跟誰共用，以及鈣化、蛋殼微裂、受壓等狀態（不顯示數字）。
-- 追蹤提示：多胎一律附上每胎的胎盤位置與共用情況（分得多／差不多／分得少、是否同羊膜囊）；單胎只在前壁、低置、前置時附上。
-- 主線提示只給會影響描寫的後果，例如胎動較悶、胎盤前置不能順產、供養分得少、卵黃已耗盡。
-- 前壁胎盤像墊子隔在胎兒與肚皮之間（沾黏在前壁的不定型組織比照，脫落後解除）：那一胎的胎動感知門檻 ×1.3，約晚一到兩週才感覺得到；孕體特寫裡落在胎盤那一區的胎動鼓包剩約一半，離得遠的不受影響。
+- Cơ quan nuôi dưỡng: mỗi thai (hoặc mỗi nhóm cùng trứng) nay có cơ quan nuôi dưỡng riêng, chia ba loại theo phôi hình. Bản này chỉ mới “nhìn thấy”, không đổi trị số sức khỏe hay chuyển dạ nào.
+  - Thai sinh, thai chuyển noãn sinh (trước khi chuyển vỏ): nhau thai, bám thành trước hoặc thành sau.
+  - Noãn sinh, noãn thai sinh: noãn hoàng, ở trong trứng hoặc treo trước bụng thai (noãn thai sinh từ thai kỳ giữa vẽ thành túi noãn hoàng hình quả lê).
+  - Bất định hình: mô giống nhau thai, có thể dính vào thành tử cung, cũng có thể trôi tự do trong khoang.
+- Vị trí nhau thai: lúc làm tổ quyết định ở mặt thành nào, lệch trái hay phải, cao hay thấp; loại bám thấp đa phần dời lên ở thai kỳ giữa và cuối, đủ tháng vẫn tiền đạo hoàn toàn khoảng 0.5%.
+  - Bám thấp, tiền đạo (mép, một phần, hoàn toàn) được viết vào lời nhắc; tiền đạo hoàn toàn ghi rõ là không sinh thường được. Bản này chỉ hiển thị, chưa chặn chuyển dạ.
+- Phân tách cùng trứng đổi thành quyết định dùng chung cái gì theo thời điểm phân tách: giai đoạn sớm mỗi thai một bộ riêng, giai đoạn giữa chung nhau thai (hệ noãn sinh chung vỏ trứng) nhưng túi ối riêng (noãn hoàng riêng), giai đoạn muộn chung cả túi ối (noãn hoàng). Tỷ lệ khoảng sớm 30%／giữa 66%／muộn 4%, lần phân tách sau không sớm hơn lần trước.
+- Giới hạn phân tách cùng trứng nới từ 4 thai lên 5 thai (cả phân tách tự nhiên và tiêm khi gỡ lỗi).
+- Khi đăng ký chỉ định được cùng trứng tách thế nào (`identicalSplit`, bỏ trống thì theo xác suất): `separate` mỗi thai một nhau, `placenta` chung nhau thai nhưng túi ối riêng, `sac` chung nhau thai và cùng một túi ối; hệ noãn sinh thì nhau thai đổi thành trứng, túi ối đổi thành noãn hoàng. Ví dụ “một cặp bé trai song sinh cùng túi ối và một bé gái”, hai thai đầu ghi `identical` kèm `identicalSplit: "sac"` là được.
+- Mục “cưỡng chế phân tách cùng trứng” của phần tiêm khi gỡ lỗi thêm danh sách chọn “cùng trứng tách thế nào” (theo xác suất / mỗi thai một bộ / chung nhau thai túi ối riêng / chung nhau thai cùng túi ối), nhóm nào cũng theo đó.
+- Thể khảm có thể dung hợp nhiều lần (đối xứng với phân tách cùng trứng): phôi khảm đã dung hợp còn dung hợp được với phôi khác của cùng lần thụ thai, nhiều nhất 5 trứng thụ tinh hợp thành một. Hợp n trứng phải qua q mũ n−1 (q là xác suất dung hợp thường ngày của cặp đó), càng lên càng khó, mỗi bước nhiều nhất 90%: Nhân tộc dù uống thuốc thúc thể khảm loại mạnh thì ba nguồn cũng chỉ khoảng 0.25%; phải là tộc có khuynh hướng đa thai cao kèm thuốc thúc thể khảm mới làm được, Xúc Tu Quái uống thuốc cũng không chắc chắn dung hợp. Nguồn cha, mẹ di truyền, chủng tộc và giới tính được trải phẳng rồi gộp suốt dọc đường (ví dụ cha của thai “Giáp × Ất × Bính”), có nam có nữ thì vẫn để lúc làm tổ mới định.
+- Thuốc thúc phân tách và thúc thể khảm mỗi loại thêm một tác dụng phụ (ba mức nhẹ / vừa / mạnh; phôi thụ thai rồi thuốc hết hiệu lực trước khi làm tổ vẫn tính):
+  - Thúc phân tách: thai cùng trứng làm tổ trong thời gian thuốc có tác dụng hay dùng chung nhau thai, chung túi ối hơn (hệ noãn sinh là cùng một quả trứng, cùng ăn một noãn hoàng). Mức mạnh thì song thai cùng trứng chung nhau thai khoảng 95%, cùng túi ối khoảng 30% (thường ngày khoảng 70% và 4%).
+  - Thúc thể khảm: nhau thai và mô bất định hình làm tổ trong thời gian thuốc có tác dụng dễ mọc thấp, bám thấp và tiền đạo nhiều hơn (mức mạnh khoảng gấp ba thường ngày).
+- Hình tử cung vẽ cơ quan nuôi dưỡng: ở thành sau thì nằm sau thai, ở thành trước thì bán trong suốt phủ phía trước, noãn hoàng và mô trôi tự do cùng lớp với thai.
+  - Bỏ dây rốn cố định trong hình thai, đổi thành vẽ dây rốn, cuống noãn hoàng hoặc sợi mô linh động nối tới cơ quan của chính nó.
+  - Nhau thai dùng chung và trứng khổng lồ chung vỏ phóng to theo số thai; chia nhiều hay ít thể hiện bằng diện tích, độ to dây rốn hoặc độ đậm noãn hoàng.
+  - Thai đã sinh hết mà nhau thai chưa thải ra thì nhau thai vẫn nằm trên thành tử cung.
+- Thẻ thai nhi ở trang theo dõi thêm một dòng “Nuôi dưỡng:”, viết cơ quan ở đâu, dùng chung với ai, và các trạng thái như vôi hóa, vỏ trứng nứt nhẹ, bị đè (không hiện con số).
+- Lời nhắc theo dõi: đa thai luôn kèm vị trí nhau thai và tình hình dùng chung của từng thai (được chia nhiều / xấp xỉ / được chia ít, có cùng túi ối không); đơn thai chỉ kèm khi ở thành trước, bám thấp, tiền đạo.
+- Lời nhắc tuyến chính chỉ đưa hệ quả ảnh hưởng tới miêu tả, ví dụ thai máy hơi trầm, nhau tiền đạo không sinh thường được, được chia ít dưỡng chất, noãn hoàng đã cạn.
+- Nhau thai ở thành trước như tấm đệm ngăn giữa thai và da bụng (mô bất định hình dính ở thành trước cũng vậy, rơi ra thì hết): ngưỡng cảm nhận thai máy của thai đó ×1.3, muộn khoảng một tới hai tuần mới thấy; trong đặc tả thân thể mang thai, chỗ gồ do thai máy rơi vào vùng có nhau thai còn khoảng một nửa, ở xa thì không ảnh hưởng.
 
-### 調整
+### Điều chỉnh
 
-- 同一顆蛋整顆一起生：卵生、胎轉卵生同殼的幾胎在子宮裡整組一起下降、一起入盆，娩出時一次產出，通知寫「同一颗蛋里还有……整颗一起产出」。胎生同羊膜囊仍逐胎娩出。
-- 卵胎生孕晚統一耗盡卵黃、破殼，同殼的解除綁定，之後逐胎娩出。破殼時胎膜跟著破（孵出的幼體才吃得到宮壁分泌），但這是在宮內孵出、宮口還堵著，不算母親破水：不播破膜動畫、不發動產程，之後不能再破、不擋延產；子宮裡全是孵出的卵胎生時，提示寫「這次不會破水」，追蹤頁不畫羊膜條。
-- 胎轉卵生孕晚統一轉殼：整塊胎盤一起轉成卵黃，卵黃存量照胎盤當時的狀態換算；同羊膜囊的硬化成同一顆蛋，各自羊膜囊的各成一顆蛋。
-- 同一羊膜囊改看獨立的胎囊編號，不再把同卵一律併成同一囊；同囊（同殼）的胎在子宮裡一定相鄰，異卵不能插在中間。
-- 胎兒位置「宫内自由」改名「宫中」。
-- 胎兒營養分配拿掉上下位置的係數（以前宮頂 1.5、宮中 1.0、低位 0.8，入盆後不分）：供養靠胎盤與臍帶，胎兒下降不影響；只留三胎以上中間最擠。子宮各層有容量後多胎孕晚固定攤開，留著它會讓宮頂那幾胎一直多拿。
-- 多胎的子宮空間有限，照總胎量收緊而不看孕期階段：總胎量在一個足月胎以內不設限，之後逐漸收緊，到足月雙胎收到底。收到底時宮頂、宮中、低位各層最多容納全部胎量的 40%／50%／40%，每層至少容得下一胎（同一顆蛋整組算一胎）。擠不下的往相鄰層挪（小的、晚來的先挪），胎動也不能挪進已滿的一層；先露胎與產兆前驅的領頭胎不被挪動。結果雙胎約孕 28 週起一高一低、三胎孕晚初各占一層、五胎孕中就開始攤開，足月 2／2／1，逾期再大也停在收到底的比例。
-- 手動修改變量後馬上同步供養器官：壞欄位清掉、器官只留現存胎兒、缺的補上，子宮圖不會讀到半套資料。
-- 不定型胎兒的史萊姆造型重畫：孕早是一小滴圓潤麻糬，孕中略長大、旁邊分出一顆不相連的小水珠，孕晚長出一對兔子短耳、底部攤成軟趴趴的三瓣波浪果凍裙擺（取代原本垂下的兩條黏液）；亮核與雙眼置中。
+- Cùng một quả trứng thì sinh cả quả: các thai chung vỏ của noãn sinh, thai chuyển noãn sinh cùng xuống, cùng vào khung chậu trong tử cung, khi sinh thì ra một lần, thông báo viết “trong cùng quả trứng còn có… cả quả cùng ra”. Thai sinh cùng túi ối thì vẫn sinh từng thai.
+- Noãn thai sinh ở thai kỳ cuối đồng loạt cạn noãn hoàng, phá vỏ, nhóm chung vỏ được gỡ ràng buộc, sau đó sinh từng thai. Khi phá vỏ thì màng thai cũng vỡ theo (ấu thể nở ra mới ăn được chất tiết của thành tử cung), nhưng đây là nở trong tử cung, miệng tử cung còn bịt, không tính là mẹ vỡ ối: không phát hoạt ảnh vỡ màng, không khởi phát chuyển dạ, sau đó không vỡ lại được, không cản diên sản; khi trong tử cung toàn là noãn thai sinh đã nở, lời nhắc viết “lần này sẽ không vỡ ối”, trang theo dõi không vẽ dải màng ối.
+- Thai chuyển noãn sinh ở thai kỳ cuối đồng loạt chuyển vỏ: cả nhau thai cùng chuyển thành noãn hoàng, lượng noãn hoàng tồn quy đổi theo trạng thái nhau thai lúc đó; cùng túi ối thì cứng lại thành một quả trứng, túi ối riêng thì mỗi thai thành một quả.
+- Cùng một túi ối đổi sang xét mã túi thai độc lập, không còn gộp hết cùng trứng vào cùng túi; thai cùng túi (cùng vỏ) nhất định liền nhau trong tử cung, thai khác trứng không chen vào giữa được.
+- Vị trí thai “tự do trong tử cung” đổi tên thành “giữa tử cung”.
+- Phân bổ dinh dưỡng thai bỏ hệ số theo vị trí trên dưới (trước đây đỉnh 1.5, giữa 1.0, thấp 0.8, vào khung chậu rồi thì không phân): nuôi dưỡng dựa vào nhau thai và dây rốn, thai xuống không ảnh hưởng; chỉ giữ việc từ tam thai trở lên thì thai giữa chật nhất. Các tầng tử cung có sức chứa rồi thì đa thai cuối thai kỳ trải ra cố định, giữ hệ số này sẽ khiến mấy thai ở đỉnh luôn được nhiều hơn.
+- Không gian tử cung của đa thai có hạn, thu lại theo tổng lượng thai chứ không xét giai đoạn thai kỳ: tổng lượng trong mức một thai đủ tháng thì không giới hạn, sau đó thu dần, tới song thai đủ tháng thì thu hết mức. Thu hết mức thì đỉnh, giữa, thấp mỗi tầng chứa nhiều nhất 40%／50%／40% tổng lượng thai, mỗi tầng ít nhất chứa được một thai (cả nhóm cùng một quả trứng tính là một thai). Không đủ chỗ thì dời sang tầng kề (thai nhỏ, tới sau dời trước), thai máy cũng không được dời vào tầng đã đầy; thai ngôi và thai dẫn đầu ở Tiền triệu chuyển dạ thì không bị dời. Kết quả là song thai từ khoảng tuần 28 một cao một thấp, tam thai đầu thai kỳ cuối mỗi thai một tầng, ngũ thai từ thai kỳ giữa đã bắt đầu trải ra, đủ tháng là 2／2／1, quá hạn lớn hơn nữa cũng dừng ở tỷ lệ thu hết mức.
+- Sửa tay biến số xong thì đồng bộ cơ quan nuôi dưỡng ngay: dọn trường hỏng, cơ quan chỉ giữ thai hiện có, thiếu thì bù, hình tử cung không đọc phải nửa bộ dữ liệu.
+- Vẽ lại tạo hình Slime của thai bất định hình: thai kỳ đầu là một giọt mochi tròn trịa, thai kỳ giữa lớn hơn, bên cạnh tách ra một giọt nước nhỏ không dính liền, thai kỳ cuối mọc đôi tai thỏ ngắn, đáy trải thành vạt váy thạch gợn sóng ba cánh mềm oặt (thay hai dải nhớt rủ xuống trước đây); nhân sáng và đôi mắt đặt giữa.
 
-### 修正
+### Sửa lỗi
 
-- 胎盤完全前置（或不定型組織沾黏堵住宮頸口）擋自然產：產程照樣走，但先露胎過不了入口、停在子宮低位，第二產程卡住，只能用 bsChildbirth 手術產；真實分娩模式開或關都擋，離場時照其他難產放行。出生紀錄記「胎盤前置（卡住約 N 小時）」。這一版不扣胎兒健康，出血等後果在 1.7.1。以前提示寫「不能順產」，系統卻照樣自然生下來。
-- 子宮圖裡宮中與低位的胎兒有時畫在同一個高度、甚至上下顛倒：同層錯開原本照陣列順序交替，會跨層抵消兩層間的距離，推擠也不分層次。改成只在同層裡錯開、推挤照層次推開，各層不越過到相鄰層的中線。
-- 孕體特寫的胎動位置改照子宮圖：以前特寫沒拿到子宮圖，胎動只照胎兒順序由上到下分段，跟子宮圖裡誰高誰低對不上。
-- 六胎以上：子宮圖畫不下的第 6 胎起，在孕體特寫與卵黃位置上不再取 mod 5 疊到前排某一胎身上，改成像金字塔堆在前排五胎後面：第二排 4 格落在前排兩兩之間、第三排 3 格、第四排 2 格、第五排 1 格，一排比一排靠背側，每排從中間往兩邊堆；特寫裡的高低照那一胎自己的層次。子宮圖照舊只畫 5 胎加「+N」。
-- 蛋殼只算一份：同一顆蛋裡各自一顆卵黃時，幾顆卵黃的蛋殼完整度同步成最破的那個（以前一顆蛋會有好幾個不同的「蛋殼微裂」）；生蛋時產程拖長、卡住、急產改扣那顆蛋的蛋殼（以前只在出生紀錄記一筆，蛋殼本身不變）；卵胎生卵黃耗盡（已破殼）後不再標蛋殼裂痕。
-- 卵生、胎轉卵生、卵胎生生完不再卡在「供养器官娩出」：第三產程改看還有幾塊胎盤或類胎盤組織留在宮壁上（共用的胎盤只排一次），沒有就直接進產後觀察。
+- Nhau tiền đạo hoàn toàn (hoặc mô bất định hình dính bịt miệng cổ tử cung) chặn sinh tự nhiên: chuyển dạ vẫn đi, nhưng thai ngôi không qua được cửa vào, dừng ở vị trí thấp của tử cung, Giai đoạn chuyển dạ 2 bị kẹt, chỉ sinh phẫu thuật bằng bsChildbirth được; chế độ sinh thật bật hay tắt đều chặn, khi rời cảnh thì cho qua như các ca đẻ khó khác. Hồ sơ ra đời ghi “nhau tiền đạo (kẹt khoảng N giờ)”. Bản này không trừ sức khỏe thai, hậu quả như xuất huyết để ở 1.7.1. Trước đây lời nhắc viết “không sinh thường được” mà hệ thống vẫn cho sinh tự nhiên.
+- Trong hình tử cung, thai ở giữa và ở thấp đôi khi vẽ cùng độ cao, thậm chí đảo trên dưới: việc xếp so le trong cùng tầng vốn luân phiên theo thứ tự mảng, triệt tiêu khoảng cách giữa hai tầng, xô đẩy cũng không phân tầng. Nay chỉ so le trong cùng tầng, đẩy ra theo tầng, các tầng không vượt qua đường giữa của tầng kề.
+- Vị trí thai máy của đặc tả thân thể mang thai đổi theo hình tử cung: trước đây đặc tả không lấy được hình tử cung, thai máy chỉ chia đoạn từ trên xuống theo thứ tự thai, không khớp với ai cao ai thấp trong hình tử cung.
+- Từ sáu thai trở lên: từ thai thứ 6 mà hình tử cung không vẽ hết, trong đặc tả thân thể mang thai và vị trí noãn hoàng không còn lấy mod 5 chồng lên một thai nào đó ở hàng trước, mà xếp như kim tự tháp sau năm thai hàng trước: hàng hai 4 ô nằm giữa từng cặp hàng trước, hàng ba 3 ô, hàng bốn 2 ô, hàng năm 1 ô, mỗi hàng một lùi về phía lưng, mỗi hàng xếp từ giữa ra hai bên; cao thấp trong đặc tả theo tầng của chính thai đó. Hình tử cung vẫn chỉ vẽ 5 thai kèm “+N”.
+- Vỏ trứng chỉ tính một phần: trong cùng một quả mà mỗi thai một noãn hoàng thì độ nguyên vẹn vỏ của các noãn hoàng đồng bộ theo cái vỡ nhất (trước đây một quả có mấy mức “vỏ trứng nứt nhẹ” khác nhau); khi đẻ trứng, chuyển dạ kéo dài, bị kẹt, sinh gấp đổi thành trừ vào vỏ của quả đó (trước đây chỉ ghi một dòng trong hồ sơ ra đời, bản thân vỏ không đổi); noãn thai sinh cạn noãn hoàng (đã phá vỏ) thì không còn ghi vết nứt vỏ.
+- Noãn sinh, thai chuyển noãn sinh, noãn thai sinh sinh xong không còn kẹt ở “Cơ quan dinh dưỡng ra ngoài”: Giai đoạn chuyển dạ 3 đổi thành xét còn mấy khối nhau thai hoặc mô giống nhau thai nằm lại trên thành tử cung (nhau thai dùng chung chỉ thải một lần), không có thì vào thẳng theo dõi hậu sản.
 
-### 存檔
+### Bản lưu
 
-- 存檔版本升到 22。舊存檔讀進來時，現有胎兒照胚型補上器官；同卵組照分裂規則補一次。同一胎在不同樓層的快照會補出同一個器官。
+- Phiên bản bản lưu lên 22. Khi đọc bản lưu cũ, thai hiện có được bù cơ quan theo phôi hình; nhóm cùng trứng được bù một lần theo quy tắc phân tách. Cùng một thai trong bản chụp ở các tầng khác nhau sẽ bù ra cùng một cơ quan.
 
 ## v1.6.7
 
-### 新增
+### Thêm mới
 
-- 經前症狀：黃體期最後 3 天到月經期頭兩天，每個週期擲一次，約六成會有一項（偶爾兩項）。
-  - 乳房脹痛（乳意累積快）、嘴饞（容易餓）、腹脹水腫（排便不順）、疲倦嗜睡（容易睏）、煩躁易怒（情壓上升）。
-  - 狀態裡以文字送給模型；進窗口後她在場的第一樓，敘事導演給一行「经前：」，劇情優先不給。
-- 症狀風味：角色身上剛出現的孕期或經前症狀，會照她是誰寫一句「長什麼樣」，之後在本階段檔位內沿用。
-  - 非人類照這一族的特點（種族介紹、衍生類型、魔力、元素、特殊器官、她本人的設定），例如精靈的孕吐寫成魔力被胎兒往裡牽、施法時指尖的光散掉、聞到甜味就反胃。
-  - 人類也命名：世界基準或她的設定裡有魔力、信仰之類的就照它寫，沒有就寫成她這個人的習慣與口味。
-  - 懷的是別的種族的胎時，孕期症狀照那一族的胎在她身上的反應寫，例如人類懷了龍胎，孕吐寫成胃裡發燙、打嗝帶著硫磺味；經前症狀只看她自己。下次懷的是另一族的胎，孕期症狀重新命名。
-  - 孕期與產後症狀分 5 個階段檔位滾動覆蓋：孕早（與假孕共用）、孕中、孕晚～產程、逾期／延產、產後恢復。跨檔時清掉上一檔的孕期命名並保留最多 3 條作語氣銜接，不會讓提示詞或存檔膨脹。
-  - 只改樣子，不改作用；模型讀到的是「風味（原文）」。
-  - 追蹤結束時另發一次小請求命名，敘事導演等命名完才提這個症狀，正文第一次寫到就是種族版；命名失敗照原文提，不會卡住。
-  - 寫實世界不命名，照原文。
-  - 種族、衍生類型改變，或長出、失去陰莖（扶他）時，舊名字作廢；身上正在生效的症狀會照新身份重新命名、重新提一次。
-- 軀體症狀（`somatic`）：獨立於八意代謝池之外的純體感症狀，不改任何數值，開啟需求免疫時仍照常生效。
-  - 寫實世界：依 5 個階段檔位從人類慣例池抽（頭暈、腰背痠痛、小腿抽筋、燒心、水腫、胸悶氣喘、恥骨撐痛、肚皮繃緊、產後宮縮痛、產後盜汗等），不發命名請求。
-  - 非寫實世界：每個階段檔位首次抽到時，由命名請求一次自由擬定該種族、衍生類型、胎兒種族與當前階段特有的 3 項原生症狀（含標題、體感與圖示分類），不硬套人類解剖學，整個檔位內直接沿用，跨檔滾動重擬。
-  - 產後恢復期新冒出的症狀也進敘事導演（「新出现的产后不适」），不觸發孕肚／身材變大提示。
-- 追蹤概覽的症狀小標列：併在「状态值」區塊底部（獨立於「代谢需求」之外，開需求免疫也看得到），統一以單色線條 SVG 小標顯示阻塞、快積、擴容、軀體與經前症狀；阻塞／快積／擴容／經前用八意專用圖示，軀體用覆蓋 129 族＋13 衍生的 17 種語意圖示（經前以虛線圓框區分）。懸停或點擊跳出單一主題氣泡顯示分類、風味與作用。
-- 導演文風：系統頁「生理描寫密度」下面新增文字框，寫生理提示「怎麼寫」（例如濕黏直白、多寫氣味與觸感，或只用暗示），跟著本樓生理提示一起送給主線；那一樓沒有提示就不送。最多 500 字。只管寫法，系統規定必須寫到的事照樣優先。
+- Triệu chứng tiền kinh: từ 3 ngày cuối của Giai đoạn hoàng thể tới hai ngày đầu kỳ kinh nguyệt, mỗi chu kỳ gieo một lần, khoảng 60% sẽ có một mục (thỉnh thoảng hai mục).
+  - Căng đau bầu ngực (căng sữa tích nhanh), thèm ăn (dễ đói), chướng bụng phù nề (đại tiện không thông), mệt mỏi buồn ngủ (dễ buồn ngủ), bực bội dễ cáu (áp lực tinh thần tăng).
+  - Trong trạng thái thì gửi cho mô hình bằng chữ; ở tầng đầu tiên có mặt sau khi vào cửa sổ này, đạo diễn trần thuật cho một dòng “Tiền kinh:”, chế độ Ưu tiên cốt truyện thì không cho.
+- Phong vị triệu chứng: triệu chứng thai kỳ hoặc tiền kinh vừa xuất hiện trên nhân vật sẽ được viết một câu “trông ra sao” theo việc nhân vật là ai, sau đó dùng tiếp trong bậc giai đoạn này.
+  - Không phải Nhân tộc thì theo đặc điểm của tộc đó (giới thiệu chủng tộc, loại phái sinh, ma lực, nguyên tố, cơ quan đặc biệt, thiết lập của chính nhân vật), ví dụ ốm nghén của Tinh Linh viết thành ma lực bị thai kéo vào trong, lúc thi pháp ánh sáng đầu ngón tay tan đi, ngửi vị ngọt là buồn nôn.
+  - Nhân tộc cũng đặt tên: chuẩn mực thế giới hoặc thiết lập của nhân vật có ma lực, tín ngưỡng thì viết theo đó, không có thì viết thành thói quen và khẩu vị của chính người này.
+  - Khi mang thai chủng tộc khác, triệu chứng thai kỳ viết theo phản ứng mà thai tộc đó gây ra trên người mang, ví dụ Nhân tộc mang thai rồng thì ốm nghén viết thành dạ dày nóng ran, ợ ra mùi lưu huỳnh; triệu chứng tiền kinh chỉ xét chính nhân vật. Lần sau mang thai tộc khác thì triệu chứng thai kỳ được đặt tên lại.
+  - Triệu chứng thai kỳ và hậu sản chia 5 bậc giai đoạn, cuốn chiếu ghi đè: thai kỳ đầu (dùng chung với giả thai), thai kỳ giữa, thai kỳ cuối～chuyển dạ, quá hạn／diên sản, hồi phục hậu sản. Sang bậc mới thì xóa tên thai kỳ của bậc trước và giữ nhiều nhất 3 mục để nối giọng, không làm phình lời nhắc hay bản lưu.
+  - Chỉ đổi dáng vẻ, không đổi tác dụng; mô hình đọc được dạng “phong vị (nguyên văn)”.
+  - Theo dõi xong thì gửi thêm một yêu cầu nhỏ để đặt tên, đạo diễn trần thuật đợi đặt tên xong mới nhắc triệu chứng này, nên lần đầu chính văn viết tới đã là bản theo chủng tộc; đặt tên thất bại thì nhắc theo nguyên văn, không bị kẹt.
+  - Thế giới tả thực thì không đặt tên, dùng nguyên văn.
+  - Khi chủng tộc, loại phái sinh đổi, hoặc mọc ra, mất đi dương vật (futa), tên cũ hết hiệu lực; triệu chứng đang có trên người sẽ được đặt tên lại theo thân phận mới và nhắc lại một lần.
+- Triệu chứng cơ thể (`somatic`): triệu chứng thuần thể cảm nằm ngoài bể chuyển hóa tám nhu cầu, không đổi trị số nào, bật miễn nhu cầu thì vẫn có hiệu lực như thường.
+  - Thế giới tả thực: rút từ bể thông lệ của Nhân tộc theo 5 bậc giai đoạn (chóng mặt, đau mỏi lưng, chuột rút bắp chân, ợ nóng, phù nề, tức ngực khó thở, đau căng xương mu, căng da bụng, đau co tử cung hậu sản, đổ mồ hôi trộm hậu sản, v.v.), không gửi yêu cầu đặt tên.
+  - Thế giới không tả thực: lần đầu rút ở mỗi bậc giai đoạn, yêu cầu đặt tên tự soạn một lần 3 triệu chứng nguyên bản riêng của chủng tộc, loại phái sinh, chủng tộc thai nhi và giai đoạn hiện tại (gồm tiêu đề, thể cảm và loại biểu tượng), không áp cứng giải phẫu Nhân tộc, dùng tiếp trong cả bậc, sang bậc mới thì soạn lại.
+  - Triệu chứng mới xuất hiện trong hồi phục hậu sản cũng vào đạo diễn trần thuật (“khó chịu hậu sản mới xuất hiện”), không kích hoạt lời nhắc bụng bầu / vóc dáng to ra.
+- Hàng nhãn triệu chứng ở Tổng quan theo dõi: gộp vào cuối khối “Trị số trạng thái” (tách khỏi “Nhu cầu chuyển hóa”, bật miễn nhu cầu vẫn thấy), thống nhất dùng nhãn nhỏ SVG nét đơn sắc để hiện tắc nghẽn, tích nhanh, nới dung lượng, triệu chứng cơ thể và tiền kinh; tắc nghẽn / tích nhanh / nới dung lượng / tiền kinh dùng biểu tượng riêng của tám nhu cầu, triệu chứng cơ thể dùng 17 biểu tượng ngữ nghĩa phủ 129 tộc＋13 loại phái sinh (tiền kinh phân biệt bằng khung tròn nét đứt). Rê chuột hoặc bấm thì hiện một bong bóng theo chủ đề, ghi loại, phong vị và tác dụng.
+- Văn phong đạo diễn: dưới mục “Mật độ miêu tả sinh lý” của trang Hệ thống thêm một ô chữ, ghi gợi ý sinh lý nên “viết thế nào” (ví dụ ướt át thẳng thừng, viết nhiều mùi và xúc giác, hoặc chỉ ám chỉ), gửi cho tuyến chính cùng gợi ý sinh lý của tầng này; tầng nào không có gợi ý thì không gửi. Nhiều nhất 500 chữ. Chỉ quản cách viết, những việc hệ thống quy định phải viết tới thì vẫn ưu tiên.
 
-### 調整
+### Điều chỉnh
 
-- 胎動改由敘事導演提醒：主線狀態裡的 `pregnant.movementCue` 只當參考，「這一輪帶一筆胎動」改放進本樓生理提示，跟描寫密度走。
-  - 劇情優先：不提醒。
-  - 平衡：有好動以上的胎兒時，每個故事日最多一次（與以前相同）。
-  - 沉浸：不是整天安靜的日子就提醒，至少隔六個故事小時，而且至少隔 5 樓（劇情跳時間也不會每樓都推）。
-  - 多人時同一樓最多一行：最好動的先，一樣好動就給最久沒提過的，其他人留到後面的樓層。
-  - 角色不在場不提醒。她還不知道自己懷孕時，提示裡直接註明寫成脹氣、腸胃蠕動。
-- 本樓生理提示的開頭說明改成「需求」不要求本輪處理，免得模型以為整段都可以不寫。
-- 系統自己結算的事改由敘事導演要求正文寫到（「刚刚发生：」，只給一次，在場才給）。以前只放在狀態的通知欄，主模型常當沒發生。
-  - 包括：自然破水、產程裡生下孩子、健康衰竭的流產與吸收、出現分娩前兆（含早產）、正式進入分娩、照週期來的月經。
-  - 提示不點名胎父。她還不知道懷孕時照她的理解寫：胚前期流產寫成月經晚來、量多；分娩前兆寫成肚子一陣陣發緊、她不明白怎麼回事。
-  - 劇情先寫、追蹤再記的（手術產、墮胎、助產破水）不給，免得主模型重寫一次。
-  - 另外也給：產程卡住（胎位不正、雙胎互鎖、肩難產，同一種卡法給一次）、宮縮變弱產程停住（真實分娩，停一段給一次）、胎盤娩出、宮壓過高（每一波給一次身體感受，不講後果）、服藥的結果（墮胎藥流掉、沒流掉卻像流掉了、沒反應，催產藥沒發動）、時間到了才完成的轉化。
-- 主線不再讀通知欄（`notify`），那是寫給追蹤模型的工具提示；主線要知道的改由敘事導演給。
-  - 破水、生產的禁令改成「限制：」一行，人在場就每樓給，不看描寫密度：還沒破水不要寫破水，還沒到第二產程不要寫經產道生下孩子（手術產照劇情寫），延產期不會破水也不會發動。
-  - 描寫密度「沉浸」的需求提醒改由導演給：在場的人每樓一行，列出到「高」以上的需求與程度（例如「需求：甲想上厕所（快到极限）、饿了（很难受了）」）。
-  - 階段變化的通知不另外提（宮縮、身體變化、刚刚发生已涵蓋）；她不知道的事照舊不給。
-- 產兆前驅與產程中，敘事導演給一行宮縮節奏：寫間隔、每陣多久，以及間歇時她能如常說話走動，不只寫痛。
-  - 各階段換用不同感受：發緊、下墜、腰痠、想用力、被撐開的灼熱感；標了痛即為爽的照快感寫。
-  - 階段一換就給；平衡每 4 樓、沉浸每 2 樓再給一次，劇情優先只在換階段時給。
-- 懷孕期間身材與穿著的變化由敘事導演提醒：孕肚、罩杯、臀部、體重升一級，衣服某一維（遮蔽、承托、容身、方便）剛被孕肚壓過，或新冒出孕期症狀，就給一行，讓她察覺到一處。
-  - 只給變大、變緊的方向，同一級不重複；她還不知道懷孕時寫成發胖、衣服縮水、腸胃不好。
-  - 平衡、沉浸才給，劇情優先不給。
-  - 孕期症狀每天重擲：同一種症狀這次懷孕第一次出現才提，之後再出現不提。
-- 需求磚左上角的阻塞／快積／擴容小圖示移除，統一收進「状态值」底部的症狀小標列。
-- 卵方基本描述預設規則拿掉「症状|月经、妊娠、分娩于角色上的影响」一欄（症狀改由獨立系統與提示管理）；沒改過舊預設的設定會自動更新，自訂的不動。
+- Thai máy đổi sang do đạo diễn trần thuật nhắc: `pregnant.movementCue` trong trạng thái tuyến chính chỉ để tham khảo, câu “lượt này đưa vào một nét thai máy” chuyển vào gợi ý sinh lý của tầng, đi theo mật độ miêu tả.
+  - Ưu tiên cốt truyện: không nhắc.
+  - Cân bằng: khi có thai từ mức hiếu động trở lên, mỗi ngày truyện nhiều nhất một lần (như trước).
+  - Nhập tâm: hễ không phải ngày yên tĩnh cả ngày thì nhắc, cách nhau ít nhất sáu giờ truyện và ít nhất 5 tầng (truyện nhảy thời gian cũng không đẩy ở mọi tầng).
+  - Nhiều người thì mỗi tầng nhiều nhất một dòng: thai hiếu động nhất trước, hiếu động bằng nhau thì cho người lâu nhất chưa được nhắc, những người khác để dành cho tầng sau.
+  - Nhân vật không có mặt thì không nhắc. Khi nhân vật chưa biết mình mang thai, gợi ý ghi thẳng là viết thành đầy hơi, nhu động ruột.
+- Phần giải thích mở đầu của gợi ý sinh lý đổi thành “nhu cầu” không đòi xử lý trong lượt này, tránh mô hình tưởng cả đoạn đều có thể không viết.
+- Những việc hệ thống tự kết toán đổi sang do đạo diễn trần thuật yêu cầu chính văn viết tới (“Vừa xảy ra:”, chỉ cho một lần, có mặt mới cho). Trước đây chỉ để ở ô thông báo của trạng thái, mô hình chính thường coi như không có.
+  - Gồm: vỡ ối tự nhiên, sinh con trong lúc chuyển dạ, sẩy thai và tiêu biến do kiệt sức khỏe, xuất hiện điềm báo trước khi sinh (kể cả sinh non), chính thức vào cuộc sinh, kinh nguyệt tới theo chu kỳ.
+  - Lời nhắc không nêu tên cha của thai. Khi nhân vật chưa biết mình mang thai thì viết theo cách nhân vật hiểu: sẩy ở Tiền phôi kỳ viết thành kinh nguyệt tới muộn, ra nhiều; điềm báo sinh viết thành bụng từng cơn thắt lại mà không hiểu vì sao.
+  - Việc truyện viết trước, theo dõi ghi sau (sinh phẫu thuật, phá thai, trợ sinh phá ối) thì không cho, tránh mô hình chính viết lại lần nữa.
+  - Ngoài ra còn cho: chuyển dạ bị kẹt (ngôi thai không thuận, song thai khóa nhau, kẹt vai, cùng một kiểu kẹt cho một lần), cơn gò yếu làm chuyển dạ dừng (sinh thật, mỗi lần dừng cho một lần), sổ nhau thai, áp lực tử cung quá cao (mỗi đợt cho một lần cảm giác cơ thể, không nói hậu quả), kết quả uống thuốc (thuốc phá thai đã ra thai, chưa ra mà giống như đã ra, không phản ứng; thuốc giục sinh chưa khởi phát), chuyển hóa tới giờ mới hoàn thành.
+- Tuyến chính không còn đọc ô thông báo (`notify`), đó là lời nhắc công cụ viết cho mô hình theo dõi; điều tuyến chính cần biết đổi sang do đạo diễn trần thuật cho.
+  - Điều cấm về vỡ ối, sinh con đổi thành một dòng “Giới hạn:”, có mặt thì tầng nào cũng cho, không xét mật độ miêu tả: chưa vỡ ối thì đừng viết vỡ ối, chưa tới Giai đoạn chuyển dạ 2 thì đừng viết sinh con qua đường sinh (sinh phẫu thuật thì viết theo truyện), trong diên sản thì không vỡ ối cũng không khởi phát.
+  - Nhắc nhu cầu ở mật độ “Nhập tâm” đổi sang do đạo diễn cho: người có mặt mỗi tầng một dòng, liệt kê nhu cầu từ “cao” trở lên và mức độ (ví dụ “Nhu cầu: Giáp muốn đi vệ sinh (gần tới cực hạn), đói (rất khó chịu)”).
+  - Thông báo đổi giai đoạn không nhắc riêng (cơn gò, thay đổi cơ thể, “Vừa xảy ra” đã bao gồm); điều nhân vật không biết thì vẫn không cho.
+- Trong Tiền triệu chuyển dạ và chuyển dạ, đạo diễn trần thuật cho một dòng nhịp cơn gò: viết khoảng cách, mỗi cơn bao lâu, và lúc nghỉ thì vẫn nói chuyện đi lại như thường, không chỉ viết đau.
+  - Mỗi giai đoạn dùng cảm giác khác nhau: thắt lại, trĩu xuống, mỏi lưng, muốn rặn, nóng rát khi bị căng ra; nhân vật có “Đau chính là sướng” thì viết theo khoái cảm.
+  - Đổi giai đoạn là cho; Cân bằng cứ 4 tầng, Nhập tâm cứ 2 tầng thì cho lại một lần, Ưu tiên cốt truyện chỉ cho khi đổi giai đoạn.
+- Thay đổi vóc dáng và ăn mặc trong thai kỳ do đạo diễn trần thuật nhắc: bụng bầu, cỡ ngực, mông, thể trọng tăng một cấp, một chiều của quần áo (che chắn, nâng đỡ, độ rộng, thuận tiện) vừa bị bụng bầu ép, hoặc vừa có triệu chứng thai kỳ mới, thì cho một dòng để nhân vật nhận ra một chỗ.
+  - Chỉ cho chiều to ra, chật đi, cùng một cấp không lặp lại; nhân vật chưa biết mang thai thì viết thành béo lên, quần áo co lại, dạ dày ruột không khỏe.
+  - Cân bằng, Nhập tâm mới cho, Ưu tiên cốt truyện thì không.
+  - Triệu chứng thai kỳ gieo lại mỗi ngày: cùng một triệu chứng chỉ nhắc ở lần xuất hiện đầu của thai này, sau đó xuất hiện lại thì không nhắc.
+- Bỏ biểu tượng nhỏ tắc nghẽn / tích nhanh / nới dung lượng ở góc trên trái ô nhu cầu, gom hết vào hàng nhãn triệu chứng ở cuối “Trị số trạng thái”.
+- Quy tắc mặc định của phần mô tả cơ bản Noãn phương bỏ cột “triệu chứng | ảnh hưởng của kinh nguyệt, thai nghén, sinh nở lên nhân vật” (triệu chứng đổi sang do hệ thống và lời nhắc riêng quản); thiết lập chưa sửa preset cũ thì tự cập nhật, bản tự định thì không động tới.
 
-### 修正
+### Sửa lỗi
 
-- 日記系統關閉後停止讀寫。系統頁的「送入分析的單角色最近日記數」設為 `0` 後，追蹤不再帶入舊日記或提示跨日寫作，執行層會拒絕模型送來的寫入指令，註冊頁也會隱藏日記分頁並跳過首篇日記。既有日記會保留，重新開啟後可接著寫。
-  - 已在 SillyTavern `1.19.0` 的隔離聊天驗證關閉、重啟後讀回存檔，以及重新開啟後追加日記。
+- Tắt hệ thống nhật ký thì ngừng đọc và ghi. Khi mục “số nhật ký gần đây của một nhân vật gửi vào phân tích” ở trang Hệ thống đặt thành `0`, theo dõi không còn mang nhật ký cũ hay nhắc viết qua ngày, tầng thực thi từ chối lệnh ghi do mô hình gửi, trang Đăng ký cũng ẩn thẻ nhật ký và bỏ qua nhật ký đầu tiên. Nhật ký đã có vẫn giữ, bật lại thì viết tiếp được.
+  - Đã kiểm chứng trong cuộc trò chuyện cách ly của SillyTavern `1.19.0`: tắt, khởi động lại rồi đọc bản lưu, và bật lại rồi viết thêm nhật ký.
 
-- 新生兒命名同步：追蹤提示詞在角色名下有未命名孩子時動態附上 `[待命名孩子]` 清單（列明 `childIndex`，全部命名後自動消失）；`bsRecordExperience(action='child')` 放寬省略 `time` 與順手附帶 `content` 的容錯；將無名孩子註冊成卵方或精方時一併補上 `child.name`，族譜對舊存檔的 `registeredAs` 也不再顯示「未命名」。
+- Đồng bộ đặt tên trẻ sơ sinh: khi nhân vật có con chưa đặt tên, lời nhắc theo dõi kèm động danh sách `[待命名孩子]` (ghi rõ `childIndex`, đặt tên hết thì tự mất); `bsRecordExperience(action='child')` nới dung sai khi thiếu `time` và khi kèm luôn `content`; đăng ký đứa con chưa tên thành Noãn phương hoặc Tinh phương thì bù luôn `child.name`, gia phả cũng không còn hiện “Chưa đặt tên” với `registeredAs` của bản lưu cũ.
 
-- 階段只差極小的零頭（比時鐘的精度還小）沒到期時，時間推進會報「混合池调度没有推进时间或产生事件」卡住。週期長度被情壓調成不整的數字時偶爾會碰到。
-- 拉桿、勾選框、下拉選單、捲動條跟著主題換外觀，十三個主題各一套。以前都是瀏覽器原生的白框、藍色拉桿與灰色捲動條。
-  - 拉桿：軌道、已拉過的那一段、拉鈕都照主題畫（復古的方塊、賽博埃及與哥德的菱形、樱花的花瓣、iPhone 的白色大圓鈕）；手機尺寸拉鈕放大，好用手指拖。
-  - 勾選框：外框與勾選記號照主題畫；iPhone 主題是 iOS 開關。
-  - 捲動條（族譜窗口、清單、說明）：顏色、粗細、圓角照主題，拿掉兩端的箭頭；iPhone 是半透明細條，賽博是嵌在槽裡的黃色方條。
-  - 下拉選單：收起來的框與箭頭照主題畫；點開的清單只換得了選項的底色與文字色，手機上點開是系統自己的選擇面板，改不了。
-- 八意需求格的顏色跟著主題：滿了用該主題的告警色，衍生類型的正極、負極用主題自己的兩個顏色（大多取日曆的孕期色與逾期色）。以前三種都是固定的霓虹紅、青、洋紅，在水墨、蒸汽、哥德這類主題上很突兀。
-  - 復古、廢土這種單色主題沒有另一個顏色可用：滿了的格子改用斜紋底加粗框標出來，負極用淡一階的墨。
-- 復古主題可以換背光顏色：綠（預設）、藍、琥珀，在主題頁選。藍色就是舊埃及主題那塊亮藍液晶。
-- 廢土主題可以換磷光顏色：綠（預設）、琥珀、白。
-- 換色後，日曆、需求格、控件、按鈕和子宮圖都會跟著變。
-- 主題清單拿掉英文副標，只留中文名（例如「5. 廢土」）。
-- 「埃及 (Cyber)」主題改名「賽博」並重做，往賽博龐克 HUD 靠：黑底霓虹黃為主，青色當訊號（勾選、已填段、滑過），桃紅當警示。
-  - 外殼左上、右下切角，底部一條黃黑警示斜紋；螢幕四角青色括號，底下疊極淡的格線與掃描線。
-  - 按鈕、首頁圖示、角色卡、分頁全改直角或切角；按鈕滑過變黃底黑字，瞬間紅青錯位閃一下（靜態模式與系統「減少動態」時不閃）。
-  - Home 鍵改成切角長方塊，右端一個青色小三角；字型換成 Chakra Petch，中文照舊。
-  - 日曆色票改成霓虹色：月經桃紅、排卵黃、孕期青、逾期紫、產後螢光綠、假孕藍紫。子宮圖原本就是黃藍霓虹，不動。
+- Khi giai đoạn còn thiếu một phần lẻ cực nhỏ (nhỏ hơn độ chính xác của đồng hồ) nên chưa tới hạn, đẩy thời gian sẽ báo “điều phối bể hỗn hợp không đẩy được thời gian hoặc không sinh sự kiện” rồi kẹt. Thỉnh thoảng gặp khi độ dài chu kỳ bị áp lực tinh thần chỉnh thành số lẻ.
+- Thanh kéo, ô đánh dấu, danh sách thả xuống, thanh cuộn đổi dáng theo chủ đề, mười ba chủ đề mỗi cái một bộ. Trước đây đều là khung trắng, thanh kéo xanh và thanh cuộn xám gốc của trình duyệt.
+  - Thanh kéo: rãnh, đoạn đã kéo, nút kéo đều vẽ theo chủ đề (khối vuông của Cổ điển, hình thoi của Cyber Ai Cập và Gothic, cánh hoa của Anh Đào, nút tròn trắng lớn của iPhone); cỡ điện thoại thì nút kéo to hơn, dễ kéo bằng ngón tay.
+  - Ô đánh dấu: khung ngoài và dấu chọn vẽ theo chủ đề; chủ đề iPhone là công tắc iOS.
+  - Thanh cuộn (cửa sổ gia phả, danh sách, phần giải thích): màu, độ dày, góc bo theo chủ đề, bỏ mũi tên hai đầu; iPhone là thanh mảnh bán trong suốt, Cyber là thanh vuông vàng nằm trong rãnh.
+  - Danh sách thả xuống: khung và mũi tên lúc thu gọn vẽ theo chủ đề; danh sách mở ra chỉ đổi được màu nền và màu chữ của lựa chọn, trên điện thoại mở ra là bảng chọn của chính hệ thống, không đổi được.
+- Màu ô nhu cầu của tám nhu cầu theo chủ đề: đầy thì dùng màu cảnh báo của chủ đề, cực dương và cực âm của loại phái sinh dùng hai màu của chính chủ đề (phần lớn lấy màu thai kỳ và màu quá hạn của lịch). Trước đây ba loại đều cố định đỏ, xanh lơ, hồng cánh sen neon, rất chói trên các chủ đề như Thủy mặc, Hơi nước, Gothic.
+  - Chủ đề đơn sắc như Cổ điển, Phế thổ không có màu thứ hai để dùng: ô đầy đổi thành nền sọc chéo kèm khung đậm, cực âm dùng mực nhạt hơn một bậc.
+- Chủ đề Cổ điển đổi được màu đèn nền: xanh lục (mặc định), xanh lam, hổ phách, chọn ở trang chủ đề. Xanh lam chính là màn tinh thể lỏng xanh sáng của chủ đề Ai Cập cũ.
+- Chủ đề Phế thổ đổi được màu lân quang: xanh lục (mặc định), hổ phách, trắng.
+- Đổi màu xong thì lịch, ô nhu cầu, nút điều khiển, nút bấm và hình tử cung đều đổi theo.
+- Danh sách chủ đề bỏ phụ đề tiếng Anh, chỉ giữ tên tiếng Trung (ví dụ “5. Phế thổ”).
+- Chủ đề “Ai Cập (Cyber)” đổi tên thành “Cyber” và làm lại, nghiêng về HUD cyberpunk: nền đen vàng neon làm chủ, xanh lơ làm tín hiệu (đánh dấu, đoạn đã đầy, rê qua), hồng đào làm cảnh báo.
+  - Vỏ ngoài cắt góc trên trái, dưới phải, đáy có một dải sọc chéo vàng đen cảnh báo; bốn góc màn hình có ngoặc xanh lơ, bên dưới phủ lưới và vạch quét rất nhạt.
+  - Nút bấm, biểu tượng trang chủ, thẻ nhân vật, thẻ phân trang đều đổi thành góc vuông hoặc cắt góc; rê qua nút thì thành nền vàng chữ đen, lóe lệch đỏ và xanh lơ trong tích tắc (không lóe ở chế độ tĩnh và khi hệ thống bật “giảm chuyển động”).
+  - Phím Home đổi thành khối chữ nhật cắt góc, đầu phải có tam giác nhỏ xanh lơ; phông chữ đổi sang Chakra Petch, chữ Trung giữ như cũ.
+  - Bảng màu lịch đổi sang màu neon: kinh nguyệt hồng đào, rụng trứng vàng, thai kỳ xanh lơ, quá hạn tím, hậu sản xanh lục huỳnh quang, giả thai xanh tím. Hình tử cung vốn đã là neon vàng lam nên không đổi.
 
 ## v1.6.6
 
-### 新增
+### Thêm mới
 
-- 胚前期：孕早期前面切出懷孕 0～5 週（35 天，與臨產期對稱），著床一律落在這一期。以前一著床就進孕早期，有人嫌剛懷上就孕吐。
-  - 這一期完全沒有症狀（孕吐、胸脹、頻尿都從孕早期才開始），不胎動，肚子不長；鏡頭外的照料事件也不抽，多半還不知道懷孕。
-  - 胎兒性別看不出來：主模型這一期拿不到性別，追蹤頁胎兒卡在自身孕齡 5 週內顯示「未分化」，進孕早期才顯示。
-  - 毒物、生病、詛咒在這一期是「全有或全無」：每一胎各擲一次，輕微 10%、明顯 35%、嚴重 70% 停止發育（多胎吸收那一胎、單胎流產，流產免疫擋得住），活下來的完全不受影響；追蹤頁的胎兒事件寫成幾胎停止發育、幾胎未受影響。外傷、過勞照一般扣健康。
-  - 異期復孕、胎中胎、儲精囊、沉睡胚胎醒來的窗口照舊算到 14 週，胚前期一起算在內；異期胎、胎中胎揭曉的時間不變。
-  - 胎兒生長曲線：胚前期胎量是 0，孕早期平滑長上來，14 週起與原本相同；孕肚在孕早期把前 5 週補回來。百科的生長圖多一段「胚前」。
-  - 體重、胸、臀與孕肚也一樣：胚前期完全不變，孕早期平滑接上，14 週起與原本相同。胚前期流產因此沒有產後回落。
-  - 胚前期整個妊娠結束（流產、墮胎）不進產後恢復，直接從月經期第 0 天開始新的一輪，那次出血就當晚來的月經；不漲奶，有育兒袋的種族也不會空等袋期。流產或墮胎經驗照記。
-  - 墮胎藥在胚前期也是全有或全無：沒流掉的胎不扣健康。
-  - 母體負擔與照料分配不補長：胚前期不吃母體，照料、疏忽都還影響不到胎兒；孕早期慢慢接上，前段長得快的卵生、卵胎生、胎轉卵生不會在 10～13 週特別累。整個孕期的總負擔因此少掉前段，早熟型約少四成，人類型幾乎不變。
-  - 著床落點超過第 34 天的（註冊時記下舊週期的角色、自訂種族）夾到 34。
-  - 胎內回歸結束、調試注入懷孕，都從胚前期第 1 天開始。
-  - 舊存檔不用處理：階段照孕日重算，孕早期 5 週內的會顯示成胚前期。
+- Tiền phôi kỳ: cắt ra tuần 0～5 của thai (35 ngày, đối xứng với lâm bồn kỳ) ở phía trước thai kỳ đầu, làm tổ luôn rơi vào kỳ này. Trước đây vừa làm tổ là vào thai kỳ đầu, có người chê vừa có thai đã ốm nghén.
+  - Kỳ này hoàn toàn không có triệu chứng (ốm nghén, căng ngực, tiểu nhiều đều bắt đầu từ thai kỳ đầu), không có thai máy, bụng không lớn; sự kiện chăm sóc ngoài ống kính cũng không rút, vì đa phần còn chưa biết mình mang thai.
+  - Chưa nhìn ra giới tính thai: kỳ này mô hình chính không nhận được giới tính, thẻ thai nhi ở trang theo dõi hiện “Chưa phân hóa” khi tuổi thai của chính nó trong vòng 5 tuần, vào thai kỳ đầu mới hiện.
+  - Độc chất, bệnh tật, lời nguyền trong kỳ này là “được cả hoặc mất cả”: mỗi thai gieo riêng một lần, nhẹ 10%, rõ rệt 35%, nặng 70% ngừng phát triển (đa thai thì thai đó tiêu biến, đơn thai thì sẩy, miễn sẩy thai thì chặn được), thai sống sót hoàn toàn không bị ảnh hưởng; sự kiện thai nhi ở trang theo dõi viết thành mấy thai ngừng phát triển, mấy thai không bị ảnh hưởng. Ngoại thương, quá sức thì trừ sức khỏe như thường.
+  - Cửa sổ của dị kỳ phục thai, thai trong thai, túi trữ tinh, phôi ngủ tỉnh dậy vẫn tính tới 14 tuần, gồm cả Tiền phôi kỳ; thời điểm hé lộ thai dị kỳ và thai trong thai không đổi.
+  - Đường cong sinh trưởng thai: Tiền phôi kỳ lượng thai là 0, thai kỳ đầu lớn lên trơn tru, từ tuần 14 giống như cũ; bụng bầu bù phần 5 tuần đầu trong thai kỳ đầu. Đồ thị sinh trưởng ở Bách khoa thêm một đoạn “tiền phôi”.
+  - Thể trọng, ngực, mông và bụng bầu cũng vậy: Tiền phôi kỳ hoàn toàn không đổi, thai kỳ đầu nối vào trơn tru, từ tuần 14 giống như cũ. Vì vậy sẩy ở Tiền phôi kỳ không có phần sụt lại hậu sản.
+  - Cả thai kỳ kết thúc trong Tiền phôi kỳ (sẩy thai, phá thai) thì không vào hồi phục hậu sản, bắt đầu vòng mới thẳng từ ngày 0 của kỳ kinh nguyệt, lần ra máu đó coi như kinh nguyệt tới muộn; không căng sữa, tộc có túi ấp cũng không phải chờ suông thời gian trong túi. Kinh nghiệm sẩy thai hoặc phá thai vẫn ghi.
+  - Thuốc phá thai trong Tiền phôi kỳ cũng là được cả hoặc mất cả: thai không bị ra thì không trừ sức khỏe.
+  - Gánh nặng lên mẹ và phân bổ chăm sóc không được bù: Tiền phôi kỳ không ăn vào cơ thể mẹ, chăm sóc hay lơ là đều chưa ảnh hưởng tới thai; thai kỳ đầu nối vào từ từ, noãn sinh, noãn thai sinh, thai chuyển noãn sinh vốn lớn nhanh ở đoạn đầu sẽ không quá mệt ở tuần 10～13. Vì vậy tổng gánh nặng cả thai kỳ mất phần đầu, loại chín sớm giảm khoảng 40%, loại Nhân tộc gần như không đổi.
+  - Điểm làm tổ vượt ngày 34 (nhân vật ghi chu kỳ cũ lúc đăng ký, chủng tộc tự định) thì kẹp về 34.
+  - Hồi quy vào thai kết thúc, tiêm mang thai khi gỡ lỗi đều bắt đầu từ ngày 1 của Tiền phôi kỳ.
+  - Bản lưu cũ không cần xử lý: giai đoạn tính lại theo ngày thai, phần trong 5 tuần của thai kỳ đầu sẽ hiện thành Tiền phôi kỳ.
 
-### 調整
+### Điều chỉnh
 
-- 七個著床太晚的種族改了週期或孕速，讓著床都落在懷孕第 5 週以前。以前孕速快、週期長的種族一著床就是第 5 週半到第 8 週。
-  - 怪鳥類：週期 7.5 → 約 5 天，孕速 20 → 10 倍（足月從 14 天變 28 天）。
-  - 原獸族：週期 28 → 約 11 天，乏情期 253 → 270 天，一季總長不變。
-  - 袋獸族：週期 21 → 約 11 天。
-  - 怪蕈類：週期 28 → 約 18 天，孕速 3.3 → 3 倍（足月約 85 → 93 天）。
-  - 怪蟲類：週期 7.5 → 約 5 天。
-  - 怪植類：週期 28 → 約 22 天。
-  - 蠅魔：週期 14 → 約 11 天。
-  - 已註冊角色的週期是註冊時記下的，照舊；新註冊的才用新值。
-- 有育兒袋的袋獸族、菌毒族產後恢復拉長，幼體在袋裡待得比較久：
-  - 袋獸族約 14 天 → 約半年（168 天），介於負鼠和袋鼠之間；
-  - 菌毒族約 14 天 → 28 天。
-  - 恢復期結束才回到月經週期，所以兩胎間隔跟著變長。
+- Bảy chủng tộc làm tổ quá muộn được đổi chu kỳ hoặc tốc độ thai, để làm tổ đều rơi vào trước tuần thứ 5. Trước đây tộc có tốc độ thai nhanh, chu kỳ dài thì vừa làm tổ đã là tuần 5 rưỡi tới tuần 8.
+  - Quái Điểu loại: chu kỳ 7.5 → khoảng 5 ngày, tốc độ thai 20 → 10 lần (đủ tháng từ 14 ngày thành 28 ngày).
+  - Nguyên Thú tộc: chu kỳ 28 → khoảng 11 ngày, kỳ nghỉ tình 253 → 270 ngày, tổng độ dài một mùa không đổi.
+  - Đại Thú tộc: chu kỳ 21 → khoảng 11 ngày.
+  - Quái Khuẩn loại: chu kỳ 28 → khoảng 18 ngày, tốc độ thai 3.3 → 3 lần (đủ tháng khoảng 85 → 93 ngày).
+  - Quái Trùng loại: chu kỳ 7.5 → khoảng 5 ngày.
+  - Quái Thực loại: chu kỳ 28 → khoảng 22 ngày.
+  - Dăng Ma: chu kỳ 14 → khoảng 11 ngày.
+  - Chu kỳ của nhân vật đã đăng ký là trị số ghi lúc đăng ký, giữ như cũ; đăng ký mới mới dùng trị số mới.
+- Đại Thú tộc, Khuẩn Độc tộc có túi ấp thì hồi phục hậu sản kéo dài hơn, ấu thể ở trong túi lâu hơn:
+  - Đại Thú tộc khoảng 14 ngày → khoảng nửa năm (168 ngày), nằm giữa chồn túi và kangaroo;
+  - Khuẩn Độc tộc khoảng 14 ngày → 28 ngày.
+  - Hết kỳ hồi phục mới trở lại chu kỳ kinh nguyệt, nên khoảng cách giữa hai lần sinh cũng dài theo.
 
-### 修正
+### Sửa lỗi
 
-- 流產、墮胎後的泌乳照懷到哪裡算：產後恢復的乳意負荷乘孕程比例（有效孕日 ÷ 280），以前孕早期流掉也照剛生完的量漲奶。
-- 延產每次都延 4 週：以前第一次一口氣延到 52 週、之後每次 4 週，兩段不一致。子宮乏力照舊是拖過 52 週才傷：延產的終點超過 52 週的那幾次，每次乏力 +1。
-- 剖腹：臨產期到第一產程，主模型收到的「禁止描寫胎兒娩出」字面上連剖腹也擋，現在只禁經產道娩出，寫明剖腹等手術產照劇情寫；追蹤模型的規則與 `bsChildbirth` 說明也寫明孕晚期排定的、產程中緊急的剖腹都用它記成手術產。
-- TauriTavern 2.5 開了新聊天就馬上註冊時，可能顯示「註冊完成」、追蹤頁卻說沒有已註冊角色：等 API 的期間聊天的 key 從檔名換成 TT 的穩定 ID，結果寫進了沒人讀的舊位置。現在註冊回來後寫進當下這個聊天的狀態，key 換過去時已寫的資料也跟著搬；等待期間切到別的聊天就不寫，提示回原聊天重註冊。
-- 孕體特寫不再在尿意爆表時畫短褲濕痕：不分物種都會漏，外陰圖已經畫了漏尿。
+- Tiết sữa sau sẩy thai, phá thai tính theo đã mang tới đâu: phụ tải căng sữa của hồi phục hậu sản nhân tỷ lệ thai trình (ngày thai hữu hiệu ÷ 280), trước đây sẩy ở thai kỳ đầu cũng căng sữa như vừa sinh xong.
+- Diên sản mỗi lần đều kéo 4 tuần: trước đây lần đầu kéo một hơi tới tuần 52, sau đó mỗi lần 4 tuần, hai đoạn không nhất quán. Đờ tử cung vẫn là kéo qua tuần 52 mới bị: những lần mà điểm cuối của diên sản vượt tuần 52 thì mỗi lần đờ tử cung +1.
+- Mổ lấy thai: từ lâm bồn kỳ tới Giai đoạn chuyển dạ 1, câu “cấm miêu tả thai ra đời” mà mô hình chính nhận được theo mặt chữ chặn luôn cả mổ, nay chỉ cấm sinh qua đường sinh, ghi rõ sinh phẫu thuật như mổ thì viết theo truyện; quy tắc của mô hình theo dõi và phần giải thích `bsChildbirth` cũng ghi rõ mổ theo lịch ở thai kỳ cuối và mổ khẩn cấp trong chuyển dạ đều dùng nó để ghi thành sinh phẫu thuật.
+- Trên TauriTavern 2.5, mở cuộc trò chuyện mới rồi đăng ký ngay thì có thể hiện “đăng ký xong” mà trang theo dõi lại nói không có nhân vật đã đăng ký: trong lúc chờ API, key của cuộc trò chuyện đổi từ tên tệp sang ID ổn định của TT, kết quả ghi vào chỗ cũ không ai đọc. Nay đăng ký trả về thì ghi vào trạng thái của cuộc trò chuyện lúc đó, key đổi thì dữ liệu đã ghi cũng dời theo; trong lúc chờ mà chuyển sang cuộc trò chuyện khác thì không ghi, nhắc quay lại cuộc trò chuyện gốc để đăng ký lại.
+- Đặc tả thân thể mang thai không còn vẽ vết ướt trên quần khi buồn tiểu quá mức: chủng tộc nào cũng rỉ, hình âm hộ đã vẽ rỉ tiểu rồi.
 
 ## v1.6.5
 
-### 新增
+### Thêm mới
 
-- 精液轉移：`bsDrainSperm` 多一個 `mode=transfer`，加 `to` 指定另一位已註冊的卵方，把她子宮裡的精液搬進對方體內（口移、磨豆腐時流過去、道具吸出再注入、觸手搬運…）。
-  - `amount` 就是搬過去的量，不另算損耗；她這邊扣掉同樣的量。給 `male` 時只搬那位精方的；她體內沒有他的就拒絕，回覆列出有誰。
-  - 搬過去的每一份保留原本的精方、種族、血統與品質，照對方的條件受孕，父親仍是原精方。對方有儲精囊且開著時，跟射進來一樣先自動收一小份。
-  - 這樣懷上的胎兒記下是經由誰轉來的，通知也寫明。
-  - 對方孕中期以後照樣灌得進去，只是不會受孕；產兆前驅中跟射進來一樣會催熟子宮頸。
-  - 她體內沒有精液時不記（單純交換愛液不算）；不碰她的儲精囊，要搬囊裡的先 `release`。任一方被劍鎖住，或對方是被收進子宮的一方時拒絕。
+- Chuyển tinh dịch: `bsDrainSperm` thêm `mode=transfer`, kèm `to` để chỉ định một Noãn phương khác đã đăng ký, dời tinh dịch trong tử cung nhân vật này sang cơ thể đối phương (chuyển bằng miệng, chảy sang khi cọ xát, dùng dụng cụ hút ra rồi bơm vào, xúc tu vận chuyển…).
+  - `amount` chính là lượng dời sang, không tính hao hụt thêm; bên này bị trừ đúng lượng đó. Cho `male` thì chỉ dời phần của Tinh phương đó; trong cơ thể không có phần của người này thì từ chối, câu trả lời liệt kê đang có của ai.
+  - Mỗi phần dời sang giữ nguyên Tinh phương, chủng tộc, huyết thống và chất lượng gốc, thụ thai theo điều kiện của đối phương, cha vẫn là Tinh phương gốc. Đối phương có túi trữ tinh và đang mở thì cũng tự thu trước một phần nhỏ như khi xuất vào.
+  - Thai có được theo cách này ghi lại là qua ai chuyển tới, thông báo cũng viết rõ.
+  - Đối phương từ thai kỳ giữa trở đi vẫn bơm vào được, chỉ là không thụ thai; trong Tiền triệu chuyển dạ thì cũng làm chín cổ tử cung như khi xuất vào.
+  - Trong cơ thể nhân vật không có tinh dịch thì không ghi (chỉ trao đổi ái dịch thì không tính); không động tới túi trữ tinh của nhân vật, muốn dời phần trong túi thì phải `release` trước. Bên nào đang bị kiếm khóa, hoặc đối phương là bên được thu vào tử cung, thì từ chối.
 
-- 契約型滯育：`bsImplantEmbryo` 多一個 `wakeOnTransform`，給「先種下，等她變成某某才孕育」的劇情（契約主趁她立約成咒縛時種下、初擁時種下、結丹時種下…）。
-  - 種下的可以是她自己的卵（`provider` 給她本人，契約主的種讓她的卵受精，孩子歸她），也可以是別人的受精卵（代孕）。
-  - 她必須正在衍生轉化：同一輪先記轉化（給 `hours`）再植入。胚體睡到轉化完成那一刻才著床，一次推進跨過去也會在那一刻醒；醒來時她已經是新的衍生，不會血脈排斥。
-  - 性轉不算；與 `sleepDays` 二擇一；世界關掉滯育時不能用。咒縛的衍生常識多一句契約主可能這樣做。
-  - 醒來時她還懷著別胎、已過異期窗口，契約胚胎不會消失，等這胎生完、恢復到週期再著床。
-  - 助孕藥叫不醒契約胚胎；它被墮胎藥或事後避孕沖掉時，轉化照樣完成。睡著時她又懷上別胎：還在等著床的就一起著床，已著床而還在異期窗口內就成異期胎。
+- Đình dục kiểu khế ước: `bsImplantEmbryo` thêm `wakeOnTransform`, dành cho cốt truyện “gieo trước, đợi nhân vật biến thành gì đó mới thai nghén” (chủ khế ước gieo lúc lập ước thành Chú Phược, gieo lúc sơ ủng, gieo lúc kết đan…).
+  - Thứ được gieo có thể là trứng của chính nhân vật (`provider` là bản thân nhân vật, giống của chủ khế ước làm trứng thụ tinh, con thuộc về nhân vật), cũng có thể là trứng thụ tinh của người khác (mang thai hộ).
+  - Nhân vật phải đang chuyển hóa phái sinh: trong cùng một lượt ghi chuyển hóa trước (cho `hours`) rồi mới cấy. Phôi ngủ tới đúng khoảnh khắc chuyển hóa hoàn thành mới làm tổ, một lần đẩy vượt qua cũng tỉnh đúng khoảnh khắc đó; khi tỉnh thì nhân vật đã là loại phái sinh mới, không bị bài xích huyết mạch.
+  - Chuyển giới thì không tính; chọn một trong hai với `sleepDays`; thế giới tắt đình dục thì không dùng được. Phần thường thức phái sinh của Chú Phược thêm một câu là chủ khế ước có thể làm vậy.
+  - Khi tỉnh mà nhân vật còn mang thai khác và đã qua cửa sổ dị kỳ thì phôi khế ước không biến mất, đợi sinh xong thai này, hồi phục về chu kỳ rồi mới làm tổ.
+  - Thuốc trợ thai không đánh thức được phôi khế ước; phôi bị thuốc phá thai hoặc tránh thai khẩn cấp cuốn đi thì chuyển hóa vẫn hoàn thành. Trong lúc ngủ mà nhân vật lại có thai khác: thai còn chờ làm tổ thì cùng làm tổ, đã làm tổ mà còn trong cửa sổ dị kỳ thì thành thai dị kỳ.
 
-- 百合妊娠：藥物名錄多一種效果「融卵」（要定義成藥才有，寫實世界不提供）。吃了的卵方暫時能像精方一樣「射」，讓另一位卵方懷上兩人的女兒。
-  - `bsAddSperm` 的 `male` 填她：沒有劍是貼合，不看體型、不算破處、不拖宮脫、不鎖、不戴套。沒吃藥、也沒有同名精方檔（不是扶她）的卵方當精方會被拒絕：兩位卵方磨蹭、交換愛液不記。
-  - 射出的是帶著她一顆卵的卵液，量照她的體型與藥效（輕 0.5、一般 1、強 2 倍；人類一般藥效約一次射精），品質是她這一輪的卵子品質；她排卵後有幾顆卵就能射幾次，沒卵就射不出。
-  - 卵液跟精液一樣要等對方排卵、會衰減、會跟其他精液搶卵，跨種照一般規則；一份只能受精一次，不能收進儲精囊或轉給別人。她子宮裡別人的精液不跟著射出去，要搬另用精液轉移。
-  - 扶她吃了也行：同一次射精多帶出一份卵液。兩人都吃、各只有一顆卵互射時，卵都給了對方，兩邊都懷不上。
-  - 卵液受孕的孩子一律是女兒（無性、雌雄同體種族照種族），族譜上有兩位「母」、沒有父，胎兒卡寫「另一位母親」，通知寫明是誰的卵液。
+- Thai bách hợp: danh mục thuốc thêm một tác dụng “Dung noãn” (phải định nghĩa thành thuốc mới có, thế giới tả thực không cung cấp). Noãn phương uống vào thì tạm thời “xuất” được như Tinh phương, khiến một Noãn phương khác mang thai con gái của hai người.
+  - `male` của `bsAddSperm` điền nhân vật này: không có kiếm thì là áp sát, không xét thể hình, không tính phá trinh, không kéo sa tử cung, không khóa, không đeo bao. Noãn phương chưa uống thuốc và cũng không có hồ sơ Tinh phương cùng tên (không phải futa) mà làm Tinh phương thì bị từ chối: hai Noãn phương cọ xát, trao đổi ái dịch thì không ghi.
+  - Thứ xuất ra là dịch noãn mang một trứng của nhân vật, lượng theo thể hình và mức thuốc (nhẹ 0.5, vừa 1, mạnh 2 lần; mức vừa của Nhân tộc khoảng một lần xuất tinh), chất lượng là chất lượng trứng của lượt này; sau rụng trứng có mấy trứng thì xuất được mấy lần, không có trứng thì không xuất được.
+  - Dịch noãn cũng như tinh dịch: phải đợi đối phương rụng trứng, có suy giảm, có tranh trứng với tinh dịch khác, khác chủng thì theo quy tắc chung; một phần chỉ thụ tinh được một lần, không thu vào túi trữ tinh hay chuyển cho người khác được. Tinh dịch của người khác trong tử cung nhân vật không xuất theo, muốn dời thì dùng chuyển tinh dịch.
+  - Futa uống cũng được: cùng một lần xuất tinh mang thêm một phần dịch noãn. Hai người đều uống, mỗi bên chỉ có một trứng mà xuất cho nhau thì trứng đều đưa cho đối phương, cả hai bên đều không mang thai.
+  - Con thụ thai bằng dịch noãn luôn là con gái (chủng tộc vô tính, lưỡng tính thì theo chủng tộc), trên gia phả có hai “mẹ”, không có cha, thẻ thai nhi viết “người mẹ còn lại”, thông báo viết rõ là dịch noãn của ai.
 
-### 修正
+### Sửa lỗi
 
-- 沉睡胚胎睡著時她轉化了衍生，醒來的胎兒照她現在的衍生起算衍生傾向，等於在新的身體裡受孕；之前沿用受精時的舊衍生。
-- 正文只說轉化「要花一整天才會完成」時，追蹤模型會連那一天一起推進，轉化當場就完成了。現在只推進劇情裡真的過去的時間，還沒過完就只記轉化。
+- Nhân vật chuyển hóa phái sinh trong lúc phôi ngủ, thì thai tỉnh dậy tính khuynh hướng phái sinh theo loại phái sinh hiện tại của nhân vật, tương đương thụ thai trong cơ thể mới; trước đây dùng loại phái sinh cũ lúc thụ tinh.
+- Khi chính văn chỉ nói chuyển hóa “phải mất cả ngày mới xong”, mô hình theo dõi đẩy luôn cả ngày đó, chuyển hóa hoàn thành ngay tại chỗ. Nay chỉ đẩy khoảng thời gian thật sự trôi qua trong truyện, chưa hết thì chỉ ghi chuyển hóa.
 
 ## v1.6.4
 
-### 新增
+### Thêm mới
 
-- 追蹤頁新增「最新一楼不追踪」（預設關）：最新一條 AI 回覆先不追，等下一條出來才追它，重 roll、用鉛筆改最新一樓都不花請求。代價是主線看到的狀態慢一樓；手動分析照樣追到最新一樓。
+- Trang theo dõi thêm “Không theo dõi tầng mới nhất” (mặc định tắt): câu trả lời AI mới nhất chưa theo dõi vội, đợi câu sau ra mới theo dõi nó, roll lại hay dùng bút chì sửa tầng mới nhất đều không tốn yêu cầu. Đổi lại trạng thái mà tuyến chính thấy sẽ chậm một tầng; phân tích tay vẫn theo tới tầng mới nhất.
 
-- 胚胎滯育：某些精方種族帶「沉睡之種」，讓她受精後胚胎先睡一段時間才著床。由精方決定，她是什麼種族都一樣，人類也會中。
-  - 必睡：熊人族、賽爾克族、鐮鼬、半人鹿、雪族、巨魔、瑪坦戈、怪蕈類、怪植類、沙蟲族、怪蟲類、怪魚類、菌毒族。每一胎都睡，睡到這族的醒來季。曆法頁多一組「滯育醒來季」可以定日子，從角色卡擬定曆法時模型照各族天性一起挑（冬眠系挑春天、孢子與沙漠系挑雨季…）；沒定的睡 60～180 天，孕期快的種族睡得短。
-  - 看處境：卡瑪佐茲、袋獸族、哥布林、深潛者、怪獸類、怪爬蟲類、絨蟲族。受精那一輪劇情裡她虛弱、情壓高、餓或渴時睡，每多一項多睡一個週期（最多 4 個）；狀況好就照常著床。受辱、被關這類同一段劇情裡的驚嚇與飢渴也算：看的是那一輪追蹤結束時、胚胎還沒著床的處境。
-  - 受精時就定好睡到哪天，之後她養好身體也不會提早醒；醒了直接著床，不會再睡。一次推進好幾個月時，照她在醒來那天所處的階段決定去處。
-  - 睡著時不算懷孕，週期照走，月經、排精都帶不走。同時最多睡 3 個。
-  - 事後避孕跟一般胚胎同一個窗口：受精後幾天內吃還冲得掉，過了原本該著床的時候就沒用了。
-  - 墮胎藥也作用在沉睡胚胎上，每個照藥的強度各擲一次，沒懷孕時吃也一樣；吃助孕藥會把沉睡胚胎叫醒，下次推進時間就著床。
-  - 醒來時她在月經週期就著床；在孕早期、還能異期復孕時成為異期胎，夠條件時成為胎中胎；產後恢復中就等恢復結束；假孕中醒來會直接著床，假孕成真；其餘孕程著不上床，胚胎就沒了。
-  - 醒來著床的胎兒多一個「滯育」標籤。
-  - 寄生植入：`bsImplantEmbryo` 多一個 `sleepDays`，給觸手怪、活體鎧甲、奪心魔這類「植入後先潛伏」的劇情用，任何階段都能種，產後恢復與假孕期也行。
-  - 生殖遊戲參數多一項「精方誘發滯育機率」，預設 1，設 0 關閉（植入的潛伏也一併關閉）。
-  - 種族常識：帶沉睡之種的種族在種族生理補充設定裡多一行「沉睡之種」，寫劇情與追蹤的模型都知道這族的胚胎會先睡（必睡型寫出醒來季）；那是天性，不由誰決定，她感覺不到，也不知道這一次有沒有。
-  - 百科：有沉睡之種的種族多一個「沉睡之種」標籤，「週期與受孕」底下多一行寫明是哪一型、什麼時候會睡。編輯器多一個「沉睡之種」選單（沒有／必睡／看處境），內建種族可以改型或關掉，自訂物種也能設，存進角色卡的百科也帶著。
-  - 跟異期胎揭曉前一樣藏著：追蹤頁不列、寫劇情的模型也看不到，只在變量頁的原始資料查得到；醒來著床後才照一般妊娠顯示；她不知道這胎睡過，「滯育」這個胎兒來歷也不送給寫劇情的模型，追蹤頁照常標出。
+- Đình dục của phôi: một số chủng tộc Tinh phương mang “Hạt giống ngủ say”, khiến phôi sau thụ tinh ngủ một thời gian rồi mới làm tổ. Do Tinh phương quyết định, người mang là tộc nào cũng vậy, Nhân tộc cũng dính.
+  - Chắc chắn ngủ: Hùng Nhân tộc, Selkie, Liêm Dữu, Nhân Lộc, Tuyết tộc, Cự Ma, Matango, Quái Khuẩn loại, Quái Thực loại, Sa Trùng tộc, Quái Trùng loại, Quái Ngư loại, Khuẩn Độc tộc. Thai nào cũng ngủ, ngủ tới mùa tỉnh của tộc đó. Trang lịch pháp thêm một nhóm “Mùa tỉnh đình dục” để định ngày, khi soạn lịch pháp từ thẻ nhân vật thì mô hình chọn luôn theo thiên tính từng tộc (hệ ngủ đông chọn mùa xuân, hệ bào tử và sa mạc chọn mùa mưa…); chưa định thì ngủ 60～180 ngày, tộc có thai kỳ nhanh thì ngủ ngắn.
+  - Tùy hoàn cảnh: Camazotz, Đại Thú tộc, Goblin, Thâm Tiềm Giả, Quái Thú loại, Quái Bò Sát loại, Nhung Trùng tộc. Ngủ khi trong truyện của lượt thụ tinh người mang suy nhược, áp lực tinh thần cao, đói hoặc khát, thêm mỗi mục thì ngủ thêm một chu kỳ (nhiều nhất 4); tình trạng tốt thì làm tổ như thường. Kinh hãi và đói khát trong cùng đoạn truyện như bị làm nhục, bị giam cũng tính: xét hoàn cảnh lúc lượt theo dõi đó kết thúc, khi phôi chưa làm tổ.
+  - Ngủ tới ngày nào đã định ngay lúc thụ tinh, sau đó người mang bồi bổ khỏe lại cũng không tỉnh sớm; tỉnh rồi thì làm tổ luôn, không ngủ lại. Một lần đẩy nhiều tháng thì quyết định nơi đi theo giai đoạn của người mang vào ngày tỉnh.
+  - Lúc ngủ không tính là mang thai, chu kỳ vẫn chạy, kinh nguyệt hay thải tinh đều không cuốn đi được. Cùng lúc nhiều nhất ngủ 3 phôi.
+  - Tránh thai khẩn cấp dùng cùng cửa sổ với phôi thường: uống trong vài ngày sau thụ tinh thì vẫn cuốn đi được, qua thời điểm đáng lẽ làm tổ thì vô dụng.
+  - Thuốc phá thai cũng tác dụng lên phôi ngủ, mỗi phôi gieo riêng một lần theo độ mạnh của thuốc, uống lúc không mang thai cũng vậy; uống thuốc trợ thai sẽ đánh thức phôi ngủ, lần đẩy thời gian sau thì làm tổ.
+  - Khi tỉnh mà người mang đang ở chu kỳ kinh nguyệt thì làm tổ; ở thai kỳ đầu còn dị kỳ phục thai được thì thành thai dị kỳ, đủ điều kiện thì thành thai trong thai; đang hồi phục hậu sản thì đợi hết hồi phục; tỉnh trong giả thai thì làm tổ luôn, giả thai thành thật; các thai trình khác thì không làm tổ được, phôi mất.
+  - Thai tỉnh dậy rồi làm tổ có thêm nhãn “Đình dục”.
+  - Cấy ký sinh: `bsImplantEmbryo` thêm `sleepDays`, dùng cho cốt truyện “cấy vào rồi ẩn nấp trước” như Xúc Tu Quái, Hoạt Thể Khải Giáp, Đoạt Tâm Ma, giai đoạn nào cũng gieo được, kể cả hồi phục hậu sản và giả thai kỳ.
+  - Tham số trò chơi sinh sản thêm “xác suất Tinh phương gây đình dục”, mặc định 1, đặt 0 thì tắt (phần ẩn nấp của cấy ghép cũng tắt theo).
+  - Thường thức chủng tộc: tộc mang hạt giống ngủ say có thêm một dòng “Hạt giống ngủ say” trong thiết lập bổ sung sinh lý chủng tộc, mô hình viết truyện và mô hình theo dõi đều biết phôi của tộc này sẽ ngủ trước (loại chắc chắn ngủ thì ghi mùa tỉnh); đó là thiên tính, không do ai quyết định, người mang không cảm thấy, cũng không biết lần này có hay không.
+  - Bách khoa: tộc có hạt giống ngủ say thêm nhãn “Hạt giống ngủ say”, dưới “Chu kỳ và thụ thai” thêm một dòng ghi rõ là loại nào, khi nào sẽ ngủ. Trình biên tập thêm danh sách chọn “Hạt giống ngủ say” (không có / chắc chắn ngủ / tùy hoàn cảnh), chủng tộc dựng sẵn đổi loại hoặc tắt được, chủng tộc tự định cũng đặt được, Bách khoa lưu trong thẻ nhân vật cũng mang theo.
+  - Giấu đi giống như thai dị kỳ trước khi hé lộ: trang theo dõi không liệt kê, mô hình viết truyện cũng không thấy, chỉ tra được trong dữ liệu gốc ở trang Biến số; tỉnh dậy làm tổ rồi mới hiện như thai kỳ thường; người mang không biết thai này từng ngủ, lai lịch “đình dục” cũng không gửi cho mô hình viết truyện, trang theo dõi thì vẫn ghi nhãn.
 
-### 修正
+### Sửa lỗi
 
-- 儲精囊在「生殖器細節」關著時，追蹤模型看不到她有囊、囊裡有誰，劇情寫她把存著的放出來也不會記。儲精囊是生殖功能、不是外觀，現在不管開關都照送。
-- 通用藥物名錄的「堕胎药」說明不再寫「只對已著床的妊娠」：她怕自己懷上了就會吃，看起來沒懷孕也照樣記下。
-- 儲精囊排卵時自己漏出的那份幾乎不會受孕：漏出的量少，又跟陰道殘精一起被清掉。現在漏出的那份受孕力乘 10 倍，刻意存滿一份讓它在排卵時自然漏出，懷上的機會約與排卵當天交配相當；只靠射進來時自動收的那一小份，仍是少見的意外。她主動放出來的不加成。
-- 沉睡胚胎醒來時已過了孕中受孕的窗口、沒能著床，追蹤現在會收到這則結算通知（之前會被同一次推進的提醒蓋掉）。
-- 混血「取占比最大那一族」的特徵，平手規則統一成一套：平常隨母（不知道母親是誰時照「父x母」的寫法取後面的），母親受孕時開著萬族相容的孩子整個反過來隨父（不知道父方時取前面的）。外口布局、外陰外觀、子宮卵巢、劍的建議、產道質感、育兒袋、儲精、水棲、獨居、胚型、伴生卵、胎兒生長型和族譜圖示都照這條。之前萬族相容只改了胚型、伴生卵和圖示，其餘仍隨母；胚型和圖示在不知道母方時取的是前面的，等於隨父。這樣的孩子註冊成角色或精方時，「隨父」一併帶過去。
-- 請求失敗後，點右上角的訊號格每次都跳到 API 日誌，要等下一次請求成功才進得去系統頁，API 設定壞著時就一直改不了。現在同一筆失敗只自動開一次日誌，再點就進系統頁。
+- Khi “Chi tiết cơ quan sinh dục” đang tắt, mô hình theo dõi không thấy nhân vật có túi, trong túi có của ai, truyện viết thả phần đã trữ ra cũng không ghi. Túi trữ tinh là chức năng sinh sản, không phải ngoại hình, nay bật hay tắt đều gửi.
+- Phần giải thích “Thuốc phá thai” trong danh mục thuốc thông dụng không còn viết “chỉ dùng cho thai đã làm tổ”: nhân vật sợ mình có thai là uống, trông như chưa mang thai cũng ghi lại như thường.
+- Phần tự rỉ từ túi trữ tinh lúc rụng trứng gần như không thụ thai: lượng rỉ ra ít, lại bị dọn cùng tinh dịch sót ở âm đạo. Nay sức thụ thai của phần rỉ ra nhân 10 lần, cố ý trữ đầy một phần để nó tự rỉ lúc rụng trứng thì cơ hội có thai tương đương giao phối đúng ngày rụng trứng; chỉ dựa vào phần nhỏ tự thu khi xuất vào thì vẫn là chuyện ngoài ý muốn hiếm gặp. Phần nhân vật chủ động thả ra thì không được nhân.
+- Phôi ngủ tỉnh dậy khi đã qua cửa sổ thụ thai trong thai kỳ nên không làm tổ được, nay theo dõi nhận được thông báo kết toán này (trước đây bị lời nhắc của cùng lần đẩy ghi đè).
+- Đặc trưng con lai “lấy tộc có tỷ lệ lớn nhất”, quy tắc khi bằng nhau thống nhất thành một bộ: bình thường theo mẹ (không biết mẹ là ai thì theo cách viết “cha x mẹ” lấy tộc viết sau), con được thụ thai khi mẹ đang bật vạn tộc tương dung thì đảo lại theo cha (không biết cha thì lấy tộc viết trước). Bố cục ngoại khẩu, dáng âm hộ, tử cung buồng trứng, gợi ý kiếm, chất liệu đường sinh, túi ấp, trữ tinh, sống dưới nước, sống đơn độc, phôi hình, noãn kèm, kiểu sinh trưởng thai và biểu tượng gia phả đều theo điều này. Trước đây vạn tộc tương dung chỉ đổi phôi hình, noãn kèm và biểu tượng, còn lại vẫn theo mẹ; phôi hình và biểu tượng khi không biết mẹ thì lấy tộc viết trước, tức là theo cha. Khi đứa con như vậy được đăng ký thành nhân vật hoặc Tinh phương thì “theo cha” cũng mang theo.
+- Sau khi yêu cầu thất bại, bấm vạch sóng góc trên phải lần nào cũng nhảy tới nhật ký API, phải đợi yêu cầu sau thành công mới vào được trang Hệ thống, nên khi cài đặt API hỏng thì mãi không sửa được. Nay cùng một lần thất bại chỉ tự mở nhật ký một lần, bấm nữa thì vào trang Hệ thống.
 
 ## v1.6.3
 
-### 新增
+### Thêm mới
 
-- 儲精囊：卵方可以把精子存起來，之後再放出來受精。
-  - 能儲精的種族：鳥（鳥族、怪鳥類、仙鶴、夜梟、天狗、賽壬約 7 天減半，雷鳥、雞蛇族 14 天）、爬蟲（蜥蜴人、怪爬蟲類 60 天，恐龍族 30 天，蛇人、梅杜莎 120 天，龜族 240 天）、蟲系（群居蟲人 730 天、爐蚜 180 天，其餘 14–120 天）、鮫人、蠑螈族、卡瑪佐茲、媚魔（30 天）、星繭族（365 天）。人類與其他種族不能。百科多一欄「储精半衰期(天)」，可覆寫、可綁卡。混血不加權，看血統佔比最大的那一族：主血統會儲精就有完整的囊，不會就沒有；角色卡寫明她能（或不能）儲精時，註冊會照卡記個人值（`base.spermStorageDays`）。註冊頁跟育兒袋一樣多一個「储精囊」選單：交給模型（照角色卡，沒寫照種族）、有（照種族多快減半，種族本來不會就約 30 天）、沒有。
-  - 囊比子宮小：容量約是未孕子宮的五分之一（人類體型 20，照體型的容積倍率增減），不跟著孕期的子宮長大。
-  - 存進去：射進產道時身體自動收 15%，這一份不進子宮；角色也能用 `bsDrainSperm` 的 `mode=store` 把子宮裡的按比例收進去。囊滿了只收得下空著的那些，全滿時 `store` 被拒絕、自動收的那份照常進子宮。
-  - 放出來：`bsDrainSperm` 的 `mode=release` 把囊裡的按比例放回輸卵管，之後推進時間照常參與受精（例如選在排卵時放）。`store` 與 `release` 可加 `male` 只收、只放某位精方的（挑誰當孩子的父親）；囊裡沒有他的會被拒絕，並列出囊裡有誰。
-  - 排卵時自己漏：每次自然排卵，囊裡各份按比例漏出兩成回輸卵管，劇情沒寫到也會發生，所以自動收的那份用得上。高潮誘發的排卵不算。用囊裡的精子受孕時，通知寫明「用的是 N 天前存進儲精囊、某某的精子」，胎兒記下存入時刻。
-  - 收放由她控制：存在囊裡的不會受孕、不算子宮容量，月經和排精（`mode=drain`，預設）都帶不走；放回子宮後就跟一般精液一樣，會受孕，也會被月經或排精帶走。囊裡只照半衰期衰減，與精子品質無關，推進怎麼切都一樣。每份照舊帶著精方、種族、血統與品質快照。
-  - 懷孕：孕早期在異期復孕窗口內照常收、放；孕中期起宮頸黏液栓封住，射進來的不自動收、也不能收或放，囊裡的照樣留著、照常衰減，等產後回到月經週期。
-  - 沒有儲精能力的角色用 `store`、`release` 會被拒絕。
-  - 子宮圖：有儲精能力的角色在左輸卵管上方畫一個帶亮面的圓囊，導管垂下接到輸卵管；照畫好的畫面找空位，不壓子宮、任何卵巢造型或左邊的量尺，導管也只走空處。孕晚期子宮撐到畫框邊、輸卵管被大卵巢蓋住時，導管改接左側宮角，空位不夠就換小一號的囊。填滿程度是囊裡的量對囊容量的比例，每位精方一層（先存的在底），跟著孕程移動。收進時精液沿宮腔、宮角、輸卵管上去，放出時從囊經輸卵管往卵巢端去；射精時也看得到自動收的那一小份。
-  - 追蹤頁多一組「储精囊」：環圖中心是囊內量／容量，每位精方那一列在種族下面另起一行寫明多久以前存的；多久減半與收放規則收進標題旁的問號對話泡，封著時標「封着」。「精液来源」的靜態預覽說明也一起收進問號，不再另佔一段。
-  - 提示詞：角色狀態多一句 `spermStore`（有儲精能力才送，含囊內量與容量），物種資料與百科頁多一行儲精說明。
+- Túi trữ tinh: Noãn phương có thể cất tinh trùng lại, sau này thả ra để thụ tinh.
+  - Chủng tộc trữ được tinh: chim (Điểu tộc, Quái Điểu loại, Tiên Hạc, Dạ Kiêu, Thiên Cẩu, Siren khoảng 7 ngày giảm nửa, Lôi Điểu, Kê Xà tộc 14 ngày), bò sát (Tích Dịch Nhân, Quái Bò Sát loại 60 ngày, Khủng Long tộc 30 ngày, Xà Nhân, Medusa 120 ngày, Quy tộc 240 ngày), hệ côn trùng (Quần Cư Trùng Nhân 730 ngày, Lô Nha 180 ngày, còn lại 14–120 ngày), Giao Nhân, Vinh Nguyên tộc, Camazotz, Mị Ma (30 ngày), Tinh Kiển tộc (365 ngày). Nhân tộc và chủng tộc khác thì không. Bách khoa thêm cột “Bán rã trữ tinh (ngày)”, ghi đè được, gắn vào thẻ được. Con lai không tính trọng số, xét tộc có tỷ lệ huyết thống lớn nhất: huyết thống chính trữ được tinh thì có túi hoàn chỉnh, không thì không có; thẻ nhân vật viết rõ là trữ được (hoặc không) thì khi đăng ký ghi trị số cá nhân theo thẻ (`base.spermStorageDays`). Trang Đăng ký cũng thêm danh sách chọn “Túi trữ tinh” giống túi ấp: để mô hình (theo thẻ nhân vật, không viết thì theo chủng tộc), có (theo tốc độ giảm nửa của chủng tộc, chủng tộc vốn không có thì khoảng 30 ngày), không có.
+  - Túi nhỏ hơn tử cung: dung lượng khoảng một phần năm tử cung chưa mang thai (thể hình Nhân tộc là 20, tăng giảm theo bội số dung tích của thể hình), không lớn theo tử cung thai kỳ.
+  - Cất vào: khi xuất vào đường sinh, cơ thể tự thu 15%, phần này không vào tử cung; nhân vật cũng dùng được `mode=store` của `bsDrainSperm` để thu phần trong tử cung vào theo tỷ lệ. Túi đầy thì chỉ thu được phần còn trống, đầy hẳn thì `store` bị từ chối, phần tự thu vẫn vào tử cung như thường.
+  - Thả ra: `mode=release` của `bsDrainSperm` thả phần trong túi về ống dẫn trứng theo tỷ lệ, sau đó đẩy thời gian thì tham gia thụ tinh như thường (ví dụ chọn thả lúc rụng trứng). `store` và `release` thêm `male` được để chỉ thu, chỉ thả phần của một Tinh phương (chọn ai làm cha đứa con); trong túi không có phần của người này thì bị từ chối và liệt kê trong túi có của ai.
+  - Tự rỉ lúc rụng trứng: mỗi lần rụng trứng tự nhiên, các phần trong túi rỉ hai phần mười theo tỷ lệ về ống dẫn trứng, truyện không viết tới cũng xảy ra, nên phần tự thu dùng được. Rụng trứng do cực khoái kích thích thì không tính. Thụ thai bằng tinh trùng trong túi thì thông báo viết rõ “dùng tinh trùng của ai đó, cất vào túi trữ tinh N ngày trước”, thai ghi lại thời điểm cất.
+  - Thu thả do nhân vật điều khiển: phần cất trong túi không thụ thai, không tính vào dung lượng tử cung, kinh nguyệt và thải tinh (`mode=drain`, mặc định) đều không cuốn đi được; thả về tử cung rồi thì như tinh dịch thường, thụ thai được, cũng bị kinh nguyệt hay thải tinh cuốn đi. Trong túi chỉ suy giảm theo bán rã, không liên quan chất lượng tinh trùng, chia lần đẩy thế nào cũng như nhau. Mỗi phần vẫn mang bản chụp Tinh phương, chủng tộc, huyết thống và chất lượng.
+  - Mang thai: thai kỳ đầu trong cửa sổ dị kỳ phục thai thì thu, thả như thường; từ thai kỳ giữa nút nhầy cổ tử cung bịt lại, xuất vào không tự thu, cũng không thu hay thả được, phần trong túi vẫn giữ và vẫn suy giảm, đợi sau sinh trở lại chu kỳ kinh nguyệt.
+  - Nhân vật không trữ được tinh mà dùng `store`, `release` thì bị từ chối.
+  - Hình tử cung: nhân vật trữ được tinh có một túi tròn có mặt bóng vẽ phía trên ống dẫn trứng trái, ống dẫn rủ xuống nối vào ống dẫn trứng; tìm chỗ trống theo hình đã vẽ xong, không đè tử cung, dáng buồng trứng nào hay thước đo bên trái, ống dẫn cũng chỉ đi chỗ trống. Thai kỳ cuối tử cung căng tới mép khung, ống dẫn trứng bị buồng trứng lớn che thì ống dẫn đổi sang nối vào sừng tử cung trái, không đủ chỗ thì đổi sang túi nhỏ hơn một cỡ. Mức đầy là tỷ lệ lượng trong túi trên dung lượng túi, mỗi Tinh phương một lớp (cất trước nằm dưới), di chuyển theo thai trình. Khi thu vào, tinh dịch đi dọc buồng tử cung, sừng tử cung, ống dẫn trứng lên trên; khi thả ra thì từ túi qua ống dẫn trứng về phía buồng trứng; lúc xuất tinh cũng thấy phần nhỏ tự thu.
+  - Trang theo dõi thêm nhóm “Túi trữ tinh”: giữa biểu đồ vành là lượng trong túi / dung lượng, hàng của mỗi Tinh phương dưới dòng chủng tộc thêm một dòng ghi cất từ bao lâu trước; bao lâu giảm nửa và quy tắc thu thả gom vào bong bóng dấu hỏi cạnh tiêu đề, khi đang bịt thì ghi “Đang bịt kín”. Phần giải thích xem trước tĩnh của “Nguồn tinh dịch” cũng gom vào dấu hỏi, không chiếm thêm một đoạn.
+  - Lời nhắc: trạng thái nhân vật thêm một câu `spermStore` (có khả năng trữ tinh mới gửi, gồm lượng trong túi và dung lượng), tư liệu chủng tộc và trang Bách khoa thêm một dòng giải thích trữ tinh.
 
-### 調整
+### Điều chỉnh
 
-- 魔像改成岩石之躯的種族總稱：除了黏土、岩石、金屬塑成的造物，也涵蓋天生於山岩礦脈的石人（人造的石質種族另有石像鬼）。仍然無性、孕期漫長，受孕難度由 6 降到 3，能與他族混血但偏難。現有的魔像角色即時照新數值。
+- Ma Tượng đổi thành tên chung của chủng tộc thân đá: ngoài tạo vật nặn bằng đất sét, đá, kim loại, còn gồm người đá sinh tự nhiên từ mạch núi quặng (chủng tộc chất đá do người tạo thì có riêng Thạch Tượng Quỷ). Vẫn vô tính, thai kỳ dài, độ khó thụ thai giảm từ 6 xuống 3, lai được với tộc khác nhưng hơi khó. Nhân vật Ma Tượng hiện có theo ngay trị số mới.
 
-### 修正
+### Sửa lỗi
 
-- 手機上的 API 日誌視窗比畫面高，標題列和關閉鈕被推到畫面上緣外、按不到。現在視窗照實際看得到的範圍決定高度，關閉鈕一律在畫面內。
+- Trên điện thoại, cửa sổ nhật ký API cao hơn màn hình, thanh tiêu đề và nút đóng bị đẩy ra ngoài mép trên, không bấm được. Nay cửa sổ định chiều cao theo phạm vi thật sự nhìn thấy, nút đóng luôn nằm trong màn hình.
 
 ## v1.6.2
 
-### 新增
+### Thêm mới
 
-- 敘事導演：生理模擬照舊精細，但日常吃喝拉撒不再每幾樓就要寫一次。
-  - 系統頁新增「生理描写密度」：劇情優先、平衡（預設）、沉浸。只調寫不寫進劇情，不改累積速度。劇情優先與平衡讓角色在鏡頭外自己處理日常需求，正文只寫她正忍著或已到極限的需求；平衡另外每 15 樓最多一則日常提示（整個對話共用，在場的人再多也一樣，同類需求合成一則，例如「甲、乙都困了」）。沉浸是 1.6.1 以前的做法。
-  - 自理檔位（`base.selfCareLevel`）：勤快到「中」、一般（預設）到「高」、拖延到「滿」、忍耐撐到「爆」才去。註冊時照角色卡的個性判斷，之後在完整變數頁可改。鏡頭外自理的是尿、便、餓、渴與衍生極性；上一趟廁所尿便一起解，一頓飯吃喝一起解。睏、乳、臭、伴不自理。
-  - 忍著：有需求卻不能或不准處理（找不到廁所、被命令不准去、考試中想睡、齋戒、被封印……），八意與衍生極性都能忍。追蹤模型照劇情用 `bsAdjustMetabolism` 的 `options.hold` 標；模型漏判時可在變量頁的調試分頁手動勾選；劇情真的處理了那一項就自動放開（偷偷釋放一點不算）；模型標的忍著要每輪續，推進了時間卻沒再標就當阻礙已經解除。忍著的需求不自理、照常累積，離場也照算。
-  - 撐到極限：忍著的需求停在「爆」一段時間後由系統自己發生，寫成不由自主的身體反應：失禁、睡著、頭暈虛弱、溢奶、衍生極性暴走或枯竭。撐多久看種族步調、活力、自理檔位（忍耐撐得久）、孕期宮壓（宮壓滿時剩六成，產兆與產程再減半）、頻尿等症狀與宮脫，人類未孕的尿意約一小時，孕晚期又頻尿時約 20 分鐘。尿、便、睏、乳、衍生極性撐不住後自動放開忍著，餓、渴照舊忍著。玩家主控的角色與 NPC 一樣，劇情硬撐不會延長時限。
-  - 寫劇情的模型多一段「本楼生理提示」：忍著的需求每升一級（高、滿、爆）給一則，同一級不重複，同一人同一個原因的幾項合成一則；撐不住的事件寫成「刚刚发生：…」，要求這一輪正文寫到；提示單獨注入在最近一則訊息之前，跟著樓層快照，刪樓、重骰會還原；離場不提示，回到場上那一輪補一則。主模型寫不寫到仍看預設：有些預設禁止替 user 決定行動，玩家扮演的角色撐不住時可能被略過。
-- 鏡頭外胎兒事件：產前護理改管推進時間時隨機發生的胎兒健康事件，悉心安胎、用心以休養、進補為主，未察覺是她不知道自己懷孕時無意間的過勞、喝了不該喝的、作息顛倒，疏忽、虐孕全是不利的。每個孕週用角色種子抽，推進怎麼切都一樣。一次推進的事件併成一條，追蹤模型照她的處境補一句內容（`bsFetalEvent` 的 `routineId`），兩輪沒補換成通用句；數值當下結算，模型不能改也不能否決。
-- 初始契合度：註冊時照角色卡判斷身體和誰已經很熟（初識、熟悉、默契、刻骨），例如多年夫妻一開始就是默契，不再從生疏開始；看實際的性生活，不看名分，公關夫婦、青梅竹馬沒做過、夫妻很久沒做的都不給。卵方註冊照她的卡寫對象（不必已建檔），精方註冊照他的設定挑已註冊的卵方；已經更熟的不降，之後照常衰減、累積。變量頁調試分頁可以手動設定。
-- API 日誌：列出最近 20 次 API 呼叫，看得到模型實際回了什麼。
-  - 打開的地方：錯誤提示最後的「点此查看 API 日志」（追蹤、註冊、技能、著衣等流程失敗時）、追蹤頁「最新工具调用」旁的「API 日志」鈕（上次追蹤失敗時標紅）、最近一次請求失敗時點機身右上角的訊號格，以及系統頁的「API 日志」鈕。日誌裡的「设定 API」回到系統頁。
-  - 每筆最上面是白話診斷：模型名稱不對、API Key 無效、額度不足、被限流、被審查、端點 404、上游出錯、連不上、超時、輸出額度用光、回了文字但不是 JSON 等，附上上游的原話與該怎麼改。
-  - 下面展開決定成敗的最後一個請求（原始回應、錯誤、請求內容），前面的重試與改道收成一行一個的摘要，要看再展開。連線路徑與改送寫成中文（例如「酒館代理回 HTTP 403，改直連上游」「拿掉格式化輸出再送一次」），先經代理失敗的那一站另列為「前一跳」，不混進這次的錯誤。
-  - 可以複製單一區塊，或把一筆／全部匯出成 JSON。
-  - 日誌只放在記憶體裡，不寫進存檔，重新整理就清空；單份請求或回應超過 20 萬字只留頭尾。
-  - API Key（含酒館後端代發時的 `proxy_password`）記錄時就換成 `***`；匯出前會提醒檔案裡有劇情原文。
-  - 「跟随酒馆设定」由酒館自己發請求，只記得到送出的提示詞與回來的正文。
+- Đạo diễn trần thuật: mô phỏng sinh lý vẫn tinh vi như cũ, nhưng ăn uống bài tiết thường ngày không còn cứ vài tầng lại phải viết một lần.
+  - Trang Hệ thống thêm “Mật độ miêu tả sinh lý”: Ưu tiên cốt truyện, Cân bằng (mặc định), Nhập tâm. Chỉ chỉnh có viết vào truyện hay không, không đổi tốc độ tích. Ưu tiên cốt truyện và Cân bằng để nhân vật tự xử lý nhu cầu thường ngày ngoài ống kính, chính văn chỉ viết nhu cầu đang nhịn hoặc đã tới cực hạn; Cân bằng ngoài ra cứ 15 tầng có nhiều nhất một gợi ý thường ngày (dùng chung cả cuộc trò chuyện, có mặt bao nhiêu người cũng vậy, nhu cầu cùng loại gộp thành một, ví dụ “Giáp, Ất đều buồn ngủ”). Nhập tâm là cách làm trước 1.6.1.
+  - Bậc tự lo (`base.selfCareLevel`): Chăm chỉ thì tới “vừa”, Thường (mặc định) tới “cao”, Trì hoãn tới “đầy”, Nhẫn nhịn thì nhịn tới “bùng” mới đi. Khi đăng ký thì xét theo tính cách trong thẻ nhân vật, sau đó sửa được ở trang Biến số đầy đủ. Tự lo ngoài ống kính gồm tiểu, đại tiện, đói, khát và cực tính phái sinh; một chuyến đi vệ sinh giải quyết cả tiểu lẫn đại, một bữa cơm giải quyết cả ăn lẫn uống. Buồn ngủ, sữa, mùi, bầu bạn thì không tự lo.
+  - Đang nhịn: có nhu cầu mà không thể hoặc không được phép giải quyết (không tìm được nhà vệ sinh, bị ra lệnh không được đi, buồn ngủ giữa giờ thi, trai giới, bị phong ấn…), tám nhu cầu và cực tính phái sinh đều nhịn được. Mô hình theo dõi đánh dấu theo truyện bằng `options.hold` của `bsAdjustMetabolism`; mô hình xét sót thì đánh dấu tay ở thẻ gỡ lỗi của trang Biến số; truyện thật sự giải quyết mục đó thì tự nhả (lén giải tỏa một chút thì không tính); phần nhịn do mô hình đánh dấu phải gia hạn mỗi lượt, đã đẩy thời gian mà không đánh dấu lại thì coi như trở ngại đã hết. Nhu cầu đang nhịn thì không tự lo, vẫn tích như thường, rời cảnh cũng tính.
+  - Chịu tới cực hạn: nhu cầu đang nhịn dừng ở “bùng” một thời gian thì hệ thống tự cho xảy ra, viết thành phản ứng cơ thể không tự chủ: tiểu không tự chủ, ngủ thiếp, chóng mặt suy nhược, trào sữa, cực tính phái sinh bạo tẩu hoặc cạn kiệt. Chịu được bao lâu tùy nhịp chủng tộc, sinh lực, bậc tự lo (Nhẫn nhịn chịu lâu), áp lực tử cung thai kỳ (áp lực đầy còn sáu phần mười, tiền triệu và chuyển dạ giảm thêm một nửa), triệu chứng như tiểu nhiều và sa tử cung; buồn tiểu của Nhân tộc chưa mang thai khoảng một giờ, thai kỳ cuối lại tiểu nhiều thì khoảng 20 phút. Tiểu, đại tiện, buồn ngủ, sữa, cực tính phái sinh khi không chịu nổi thì tự nhả nhịn, đói, khát thì vẫn nhịn. Nhân vật do người chơi điều khiển cũng như NPC, truyện cố chịu không kéo dài thời hạn.
+  - Mô hình viết truyện có thêm một đoạn “gợi ý sinh lý của tầng này”: nhu cầu đang nhịn lên mỗi cấp (cao, đầy, bùng) thì cho một mục, cùng cấp không lặp lại, cùng người cùng nguyên nhân thì gộp mấy mục thành một; sự kiện không chịu nổi viết thành “Vừa xảy ra: …”, yêu cầu chính văn lượt này viết tới; gợi ý được tiêm riêng trước tin nhắn gần nhất, đi theo bản chụp tầng, xóa tầng hay roll lại đều khôi phục; rời cảnh thì không gợi ý, lượt trở lại cảnh thì bù một mục. Mô hình chính có viết hay không vẫn tùy preset: có preset cấm quyết định hành động thay user, nhân vật do người chơi đóng khi không chịu nổi có thể bị bỏ qua.
+- Sự kiện thai nhi ngoài ống kính: chăm sóc trước sinh đổi sang quản sự kiện sức khỏe thai xảy ra ngẫu nhiên khi đẩy thời gian; Tận tâm an thai và Chu đáo chủ yếu là nghỉ dưỡng, tẩm bổ; Chưa nhận ra là quá sức vô tình, uống thứ không nên uống, sinh hoạt đảo lộn khi chưa biết mình mang thai; Bỏ bê, Hành hạ thai thì toàn điều bất lợi. Mỗi tuần thai rút theo hạt giống nhân vật, chia lần đẩy thế nào cũng như nhau. Sự kiện của một lần đẩy gộp thành một mục, mô hình theo dõi bổ sung một câu nội dung theo hoàn cảnh (`routineId` của `bsFetalEvent`), hai lượt không bổ sung thì đổi thành câu chung; trị số kết toán ngay lúc đó, mô hình không sửa cũng không phủ quyết được.
+- Độ tương hợp ban đầu: khi đăng ký thì xét theo thẻ nhân vật xem cơ thể đã quen với ai (Mới quen, Quen thuộc, Ăn ý, Khắc cốt), ví dụ vợ chồng nhiều năm thì vào là Ăn ý, không còn bắt đầu từ xa lạ; xét đời sống tình dục thật, không xét danh phận, vợ chồng hờ, thanh mai trúc mã chưa làm, vợ chồng lâu không làm đều không cho. Đăng ký Noãn phương thì ghi đối tượng theo thẻ (không cần đã lập hồ sơ), đăng ký Tinh phương thì theo thiết lập mà chọn Noãn phương đã đăng ký; đã quen hơn thì không hạ, sau đó suy giảm, tích lũy như thường. Thẻ gỡ lỗi của trang Biến số đặt tay được.
+- Nhật ký API: liệt kê 20 lần gọi API gần nhất, thấy được mô hình thật sự trả về gì.
+  - Chỗ mở: “Bấm vào đây để xem nhật ký API” ở cuối lời báo lỗi (khi các quy trình theo dõi, đăng ký, kỹ năng, mặc đồ thất bại), nút “Nhật ký API” cạnh “Lần gọi công cụ mới nhất” của trang theo dõi (đỏ lên khi lần theo dõi trước thất bại), bấm vạch sóng góc trên phải thân máy khi yêu cầu gần nhất thất bại, và nút “Nhật ký API” của trang Hệ thống. “Cài đặt API” trong nhật ký thì về trang Hệ thống.
+  - Trên cùng mỗi mục là chẩn đoán bằng lời thường: sai tên mô hình, API Key không hợp lệ, hết hạn mức, bị giới hạn lưu lượng, bị kiểm duyệt, endpoint 404, phía trên gặp lỗi, không kết nối được, quá giờ, dùng hết hạn mức đầu ra, trả về chữ nhưng không phải JSON, v.v., kèm nguyên văn của phía trên và cách sửa.
+  - Bên dưới mở ra yêu cầu cuối cùng quyết định thành bại (phản hồi gốc, lỗi, nội dung yêu cầu), các lần thử lại và đổi đường trước đó gom thành tóm tắt mỗi cái một dòng, cần xem mới mở. Đường kết nối và việc gửi lại viết bằng tiếng Trung (ví dụ “proxy SillyTavern trả HTTP 403, đổi sang nối thẳng phía trên”, “bỏ đầu ra định dạng rồi gửi lại”), trạm thất bại khi đi qua proxy trước đó liệt kê riêng là “chặng trước”, không lẫn vào lỗi lần này.
+  - Sao chép được từng khối, hoặc xuất một mục / tất cả thành JSON.
+  - Nhật ký chỉ để trong bộ nhớ, không ghi vào bản lưu, tải lại trang là trống; một yêu cầu hoặc phản hồi vượt 20 vạn chữ thì chỉ giữ đầu và đuôi.
+  - API Key (kể cả `proxy_password` khi backend SillyTavern gửi thay) được đổi thành `***` ngay lúc ghi; trước khi xuất sẽ nhắc trong tệp có nguyên văn truyện.
+  - “Theo cài đặt SillyTavern” do SillyTavern tự gửi yêu cầu, chỉ ghi được lời nhắc đã gửi và chính văn trả về.
 
-### 調整
+### Điều chỉnh
 
-- 孕期不再壓縮尿池容量（1.5.4 起宮壓滿時只剩六成）：喝一杯水就到「滿」的情況沒了，孕期改成撐到極限更快。宮脫 II 度起也改成撐尿的時間每級少一成，不再縮容量。
-- 照料分：在「爆」之前處理掉都算，處理前在「高」一份、在「中」半份（以前只有「高」算）。
-- 產前護理的週回歸六檔一律往 50 拉，檔位的差別改由鏡頭外胎兒事件帶出來；用真實引擎重新校準，足月胎重與 1.6.1 相差不到 1.5%（人類單胎：虐孕約 0.59、疏忽 0.77、未察覺 0.92、一般 1、用心 1.19、悉心安胎 1.71）。
-- 需求提醒不再寫「應優先處理」：平衡與劇情優先只提忍著的需求與到「爆」的需求；沉浸維持舊寫法。
-- 存檔結構 v21：舊角色補上自理檔位「一般」。
+- Thai kỳ không còn nén dung lượng bể tiểu (từ 1.5.4 áp lực tử cung đầy thì chỉ còn sáu phần mười): hết cảnh uống một cốc nước là “đầy”, thai kỳ đổi thành chịu tới cực hạn nhanh hơn. Sa tử cung từ độ II cũng đổi thành thời gian nhịn tiểu mỗi cấp giảm một phần mười, không co dung lượng nữa.
+- Điểm chăm sóc: giải quyết trước khi “bùng” đều tính, trước khi giải quyết ở “cao” thì một phần, ở “vừa” thì nửa phần (trước đây chỉ “cao” mới tính).
+- Sáu bậc hồi quy hằng tuần của chăm sóc trước sinh đều kéo về 50, khác biệt giữa các bậc đổi sang do sự kiện thai nhi ngoài ống kính tạo ra; hiệu chỉnh lại bằng động cơ thật, cân nặng thai đủ tháng lệch với 1.6.1 chưa tới 1.5% (đơn thai Nhân tộc: Hành hạ thai khoảng 0.59, Bỏ bê 0.77, Chưa nhận ra 0.92, Thường 1, Chu đáo 1.19, Tận tâm an thai 1.71).
+- Nhắc nhu cầu không còn viết “nên ưu tiên xử lý”: Cân bằng và Ưu tiên cốt truyện chỉ nhắc nhu cầu đang nhịn và nhu cầu đã tới “bùng”; Nhập tâm giữ cách viết cũ.
+- Cấu trúc bản lưu v21: nhân vật cũ được bù bậc tự lo “Thường”.
 
-### 修正
+### Sửa lỗi
 
-- 文本請求的回應正文是空的、答案卻在 `tool_calls` 裡（錯誤訊息寫 `finish_reason: tool_calls`）時，改照工具調用讀回，不再重試四輪後報「模型没有返回可解析的 JSON」。有些中轉會把模型寫出的調用格式轉成結構化的 `tool_calls`，換模型也一樣失敗就是這個原因。這條只用在追蹤、備裝與起始著衣（有工具定義的流程）。
+- Khi chính văn của phản hồi yêu cầu văn bản trống mà đáp án lại nằm trong `tool_calls` (thông báo lỗi ghi `finish_reason: tool_calls`), nay đọc lại theo lệnh gọi công cụ, không còn thử lại bốn vòng rồi báo “mô hình không trả về JSON đọc được”. Có trạm trung chuyển đổi định dạng gọi do mô hình viết ra thành `tool_calls` có cấu trúc, đổi mô hình vẫn thất bại chính là vì vậy. Điều này chỉ dùng cho theo dõi, chuẩn bị trang phục và mặc đồ ban đầu (quy trình có định nghĩa công cụ).
 
 ## v1.6.1
 
-### 調整
+### Điều chỉnh
 
-- 混合池成為唯一的受孕模型（原本按角色啟用的實驗性混合池，由 licy18 在 #15 貢獻）：所有角色都用共池儲精與事件積分受精，完整變數頁的「启用实验性混合池」按鈕拿掉了。舊存檔載入時自動遷移，每個角色從那一刻接上共池，現有殘精與卵照舊保留，已有胎兒不動；新註冊的角色在第一次追蹤時接上。
-- 受孕手感跟著改變：
-  - 量少更難懷，量大最多快兩倍。
-  - 每顆卵的運氣在排卵時就定了：有的很快就中，有的整段排卵期灌滿也落空；推進時間怎麼切都一樣，受精落在精確的分鐘。
-  - 子宮滿了再射是混勻後等量流出，量大的一方不論先後都佔優；雙方都很大量時，後灌滿的那個佔得多。
-  - 同一池一起流失，品質高的份額留得久。
-  - 一次推進橫跨排卵期與黃體期時，卵照實際的階段邊界過期（以前會多活到這次推進結束）。
-- 著床、同卵分裂、嵌合融合與胎兒初始特質的隨機改由每個角色的種子決定，存檔重載、推進時間怎麼切都不會改變結果。
-- 一次推進很長的時間（例如幾十年）會逐個週期推進，每推進一年約多 3.5 毫秒。
+- Bể hỗn hợp trở thành mô hình thụ thai duy nhất (vốn là bể hỗn hợp thử nghiệm bật theo từng nhân vật, do licy18 đóng góp ở #15): mọi nhân vật đều dùng trữ tinh chung bể và thụ tinh theo tích phân sự kiện, bỏ nút “bật bể hỗn hợp thử nghiệm” ở trang Biến số đầy đủ. Bản lưu cũ khi nạp thì tự chuyển đổi, mỗi nhân vật từ lúc đó nối vào bể chung, tinh dịch sót và trứng hiện có vẫn giữ, thai đã có không động tới; nhân vật mới đăng ký thì nối vào ở lần theo dõi đầu tiên.
+- Cảm giác thụ thai đổi theo:
+  - Lượng ít thì khó mang thai hơn, lượng lớn nhanh nhiều nhất gấp hai lần.
+  - Vận may của mỗi trứng đã định lúc rụng: có trứng trúng rất nhanh, có trứng cả kỳ rụng trứng rót đầy vẫn trượt; chia thời gian đẩy thế nào cũng như nhau, thụ tinh rơi đúng vào phút chính xác.
+  - Tử cung đầy rồi mà xuất nữa thì trộn đều rồi chảy ra lượng tương đương, bên lượng lớn thì trước hay sau đều có lợi; cả hai đều rất nhiều thì bên rót đầy sau chiếm nhiều hơn.
+  - Cùng một bể thì mất đi cùng nhau, phần có chất lượng cao giữ được lâu hơn.
+  - Một lần đẩy vắt qua kỳ rụng trứng và Giai đoạn hoàng thể thì trứng hết hạn theo đúng ranh giới giai đoạn thật (trước đây sống thêm tới hết lần đẩy đó).
+- Ngẫu nhiên của làm tổ, phân tách cùng trứng, dung hợp khảm và đặc điểm ban đầu của thai đổi sang do hạt giống của từng nhân vật quyết định, nạp lại bản lưu hay chia thời gian đẩy thế nào cũng không đổi kết quả.
+- Một lần đẩy khoảng thời gian rất dài (ví dụ mấy chục năm) thì đẩy từng chu kỳ một, mỗi năm đẩy thêm khoảng 3.5 mili giây.
 
 ## v1.6.0
 
-### 新增
+### Thêm mới
 
-- 生殖器細節開關：系統頁新增「生殖器細節」，**預設關**。打開後才有外陰分頁與處女膜、破處演出、外口布局與外觀、產道內壁與劍外形的提示詞、肛交／雙穴／3P 與射精後鎖住；關著時插入只記產道，提示詞只送劍的大小與精量，畫面與提示詞都不提生殖器的樣子。以下 1.6.0 的外陰、處女膜、外口與劍外形、肛交與 3P 相關項目都要先打開這個開關。
-- 子宮脫垂（宮脫）：`base.prolapse` 0–4，整數部分是分級（I–IV 度）。單純宮壓高不會脫，只有這幾件事會讓它加重：
-  - 第二產程宮壓 ≥ 66% 時用力：每小時 0.05 × 宮壓比例 ×（1 ＋ 用力疲勞／100）。
-  - 陰道娩出：每胎 0.2 × 胎重（至少 1），胎重超過 1.3 再加 0.3；卡住加 0.5、急產加 0.3。
-  - 劍比鞘大：明顯不合 0.1、很不合 0.3、嚴重不合 0.6，每一場只算一次，同一場拔出重插不再加。
-  - 劇情寫到的加重：追蹤模型用 `bsRecordExperience` 的 `prolapse`（輕／明顯／嚴重，0.25／0.6／1.2）。
-  - 加重前先乘易感：經產每次 ＋10%（最多兩倍）、宮縮無力史每次 ＋10%、產後恢復期 ×1.5、托住時減半、修復後休養期加倍。
-- 宮脫的回復：每天自然回 0.15 × 臀部係數（臀部增長傾向越高越快）÷ 種族產後恢復係數，托住時加倍；用力時不回，III 度以上不托住就不回。處理照 `bsRecordExperience` 的 `prolapse`：推回（reduce，回到 II 度）、托住（support，預設 14 天，可給時數）、修復（repair，歸零並休養 28 天）。
-- 宮脫的影響：孕中期起子宮升到骨盆上方，最多顯示 II 度，生產後才掉出來；孕早期 III 度以上每天扣每胎約 2 點健康（不低於健康下限）並提醒；發動時 III 度第一產程慢 15%、IV 度慢 20%；II 度起每級尿池少一成。寫劇情的主模型拿到分級、描寫與是否托住。
-- 快捷調試新增「宮脫免疫」，開了不會加重。
-- 肛交：`bsAddSperm` 新增 `channel`（產道／肛門），以前肛交不准呼叫本工具。射進直腸不會受孕，只有約 1% 從體外流進產道（套子照擋）；肛內殘精約 3 小時減半、排便時一起排出，有才送給模型。肛交不算破處、劍太大不算宮脫、產程中不會頂胎；性愛紀錄照算。泄殖腔與孕夫（肛門分娩）的肛門就是產道，肛交照產道算。
-- 3P：肛門分開的角色（分離開口、管狀、陰莖分娩）多了獨立的肛門那一格，產道與肛門可以同時是兩個人，各自插入、射精、拔出（肛門那邊給 `channel=anal`），精液各算各的；劍鎖住只鎖他插著的那一格，產道被球結鎖住時肛門照樣能插。外陰分頁兩邊一起撐開，肛門那一格拔出時播肛門擴張。一個精方同時插好幾個人照樣各自記，回傳訊息會提醒身體做不做得到：單劍一處、雙劍兩處、觸手不限；陰莖分娩的孕夫劍就是產道，尿道口被插著時插不了別人。
-- 外口布局：`base.outletLayout` 記產道從哪個口出來，分離開口、泄殖腔（單一外口）、管狀、陰莖分娩、肛門分娩五種，選填、沒填照種族（分離 60 族、泄殖腔 56 族、管狀 13 族，奇美拉系照袋鼠型外口歸泄殖腔，口緣是袋獸的短軟褶；雞蛇族照鳥與蛇的泄殖腔，口緣一般）。混血的外口、外陰外觀、子宮卵巢、劍的建議與育兒袋都取血統占比最大的那一族，平手從母；不知道母親是誰時，混血寫法是「父x母」，取寫在後面的那一族（原本取前面的，等於從父）。水棲、獨居的平手也照這條。純精方長出子宮時，分離開口的種族預設肛門分娩。泄殖腔兼精方的劍收在鞘裡，被插入的同時又插別人時，回傳訊息提醒單孔只能用一邊。提示詞只在不是分離開口時送一句布局；產道內壁不是血肉的 20 族（晶面、蠟滴、像素等）另送一句質感。
-- 劍的外形與鎖住：精方檔案新增劍尖（圓鈍、冠緣明顯、包皮覆蓋、尖錐、喇叭頭）、劍身（平滑、青筋、棱環、螺旋、觸手）、根部球結、冠下倒刺、雙劍、有無陰囊與射精後鎖住，不限種族，扶她與孕夫也適用；雙劍的精方可以一根插產道、一根插肛門（`channel=both`，精液各一半）；註冊時由模型照設定判斷，設定沒寫到的照種族建議補（犬系球結鎖住、馬系喇叭頭、爬蟲雙劍、龍棱環、觸手怪觸手等），非血肉種族的劍帶同樣的質感，角色庫照存。外形只影響畫面與提示詞，鎖住不綁外形（魔法也能鎖）：射精後鎖住期間精液排不出來、別人插不進來，還沒消退就硬拔（`bsAddSperm` withdraw 給 `forced=true`）會加重宮脫，肛門只算拉傷。
-- 外陰分頁：妊娠頁的子宮圖右上角多一個切換鈕，可以切到外陰正面的像素圖。畫面照角色當下的狀態：外口布局與種族外觀（129 族各有預設，外觀子頁的自訂膚色優先）、扶她與孕夫的劍（劍尖、劍身、球結、倒刺、雙劍、陰囊，陰囊大小照精子品質、飽滿度照存量）、泄殖腔的鞘內劍（被插入時收著、插入別人時翻出）、孕期、性慾、尿意與便意、宮脫分級、自然分娩次數與產後回縮、第二產程的先露。插入時播劍鞘契合（雙穴時陰道口與肛門一起撐開），射精時播射精脈衝；動畫開關沿用子宮圖的設定，切到哪一頁會記住。配色跟主題走，與孕體特寫同一套：全彩主題保留種族與自訂膚色、只換背景，半彩主題打上主題色光，單色主題整張換成子宮圖的色帶（水墨另有笔觸）。經血、精液、羊水、破處的血與尿滴也跟著主題：半彩與單色照子宮圖同一套液體色。
-- 子宮剖面的種族外觀與鎖住：卵巢照種族畫（晶簇、液滴、花苞等，肛門分娩的孕夫不畫），產道內壁不是血肉的種族換成對應質感，寶石人、核焰族這類非血肉種族的子宮肉色往種族色混約三成（水墨主題不混）；單色主題的卵巢照主題色帶。射精後鎖住時劍停在最深處，有球結的精方在入口卡一顆黑影球，沒有球結的入口兩側收緊。鎖住期間精液排不出來，外陰分頁不往外滴，剖面裡的滲漏也停在入口內側。
-- 外陰分頁的流出：照狀態一直滴的有經血、精液灌滿、懷孕浸滿、破水後的羊水續流；一次性的有破水、射精超過容量的溢出、拔出後的精液流出（肛交拔出則是肛門撐開再回縮）。肛內還有殘精時，肛門下緣留一道殘精痕跡（泄殖腔與孕夫的肛門就是產道，不另畫）。
-- 育兒袋：註冊時照角色卡決定有沒有，沒寫照種族（袋獸族、甲殼族與奇美拉系裡胎轉卵生的 7 族：奇美拉、鵺、獅鷲、斯芬克斯、白澤、麒麟、梟熊有，另外帝江（身體本來就是一個囊）與菌毒族（分裂出的子聚落在生物膜囊裡長大）也有；雞蛇族是卵生、就地孵蛋，不預設），任何角色都能有。有袋時孕體特寫的下腹多一道彎月形袋口，中心對齊胯部、不畫進側腹陰影，也不畫肚臍；空袋又懷孕時袋口順著孕肚的弧開，孕肚越大越短越淺。產後恢復期、這次有活產時，袋口以下整片下腹鼓起、隨恢復長大，胎形的幼體偶爾從袋口探出一段黑影再縮回，蛋與不定型不探頭；流產、墮胎不鼓。提示詞送一句：有袋、沒有肚臍，產後恢復期再寫袋裡有幾個幼體或蛋。
-- 註冊後鎖住：外口布局、育兒袋、劍的大小與外形會影響正文描寫，註冊時照角色卡決定（沒寫照種族），之後在變量頁手改不算數、會換回原本的；重新註冊、劇情裡的身體轉化與 `bsGrowBody` 才會改。
-  - 外口布局可以照角色卡選種族範圍內的個體差異：每族都能選分離開口（例如拉彌亞化出人腿），龍、鳳凰、雷鳥、羽蛇、海德拉與蟲系另可選泄殖腔或管狀；範圍外的不收。
-  - 性轉：精方長出子宮時，分離開口的種族照舊從肛門生（孕夫），劇情寫明時可另指定；之後也失去陰莖（完全變女）就回到種族預設的外口。
-  - 扶她第一次建精方檔時，劍的外形照她的種族建議補。
-  - 卵方註冊頁的「身材與鞘」多了「外口布局」（只列這個種族的可選範圍，只有一種的種族不顯示）與「育兒袋」兩個選單，預設交給模型。劍的外形不給選：角色卡明寫的照寫，沒寫照種族建議。外觀子頁底下列出這些鎖住的身體構造（外口布局、育兒袋、劍），只顯示不給改。
-- 外觀子頁新增外陰的畫面設定，只影響外陰分頁、不送提示詞，隨時可改：「成熟度」（未熟感 ↔ 熟成）與「外觀痕跡」（未經人事 ↔ 千人斬）兩條拉桿（外觀痕跡過 70 後小陰唇與口緣的底色也往深褐轉，到 100 是俗稱的黑木耳），以及肛門造型（小型、大型・厚口緣、放射褶、六股結環褶、四芒褶；自選、不綁布局，預設小型，孕夫的肛門產道也不會自動變大型）。
-- 處女膜：分離開口、泄殖腔與管狀的角色都有（人外娘也算；孕夫的肛門分娩、陰莖分娩沒有，瓣口與花蕊狀的管口是閉合的不畫），還是處女時外陰分頁的開口有一層中間帶小孔的薄膜，子宮剖面的產道入口也橫著一道膜；有了初次對象就只剩入口兩側的小殘痕。第一次插進產道時改播破處：膜被頂得繃緊、裂開，剖面裡劍一路送到底，入口滴下兩三滴血；孕體特寫照一般插入晃動。只是畫面，不算痛、不記出血，肛交不算。
-- 精方的調試分頁可以直接切精量的五檔（扶她在卵方的快捷調試裡）。
-- 百科的物種標籤多了身體特徵，只標跟人類不同的：泄殖腔／管狀外口、育兒袋、非血肉的產道（晶面、鱗襯等）、代謝型、水棲、獨居、有乏情／繁殖季、雌雄同體／無性／全雌／全雄、大型／小型／體型可變。
-- 百科的物種資料卡多一個「生殖器」區塊，寫這一族的外口（含個體差異，例如下身化為人形）、外觀、產道內壁、雄性的劍與育兒袋，跟外陰分頁、子宮剖面與提示詞用同一份種族表。
-- 提示詞補上外口的樣子：泄殖腔的口緣（袋獸的短軟褶、原獸的細唇）、口上方的鱗或羽、外緣的鱗邊、羽紋、切面等，跟外陰分頁畫的一致；跟人類差不多的不送。
-- 精量：精方檔新增每次射精量的倍率，少 ×0.5、一般、多 ×2、很多 ×4、誇張 ×8，疊在體型的基準量上（體型越大本來就射越多）。註冊時照角色卡判斷或在精方註冊頁選，之後可在調試分頁或變量頁改。模型照平常給量，系統乘上倍率並在回傳寫出實際量；提示詞送一句「精量很多」給模型描寫。
-- 內建物種從 121 族增加到 129 族（含人類），胎生 32 族、卵生 33 族，卵胎生、胎轉卵生、不定型各 21 族。
-  - 胎生：鼠人。直立、鼠頭覆毛的鼠類亞人，週期最短、沒有乏情、孕期約 93 天、產後恢復最快，是胎生裡周轉最快的一族；每胎數量仍是月兔最多。人臉只帶鼠耳鼠尾的照舊寫作獸耳族-鼠。
-  - 卵生：原獸族（下蛋卻以乳哺育的單孔目亞人，泄殖腔單一外口，一年一季、一窩一兩顆蛋，獨居；子項寫作原獸族-鴨嘴獸、原獸族-針鼴）、仙鶴（一年一季、一季一兩顆蛋、靈養，真身能載人）、夜梟（夜行獨居的鴞羽亞人，一窩數蛋）、恐龍族（恆溫、可生羽毛的鱗甲亞人，一年兩窩、真身是巨大的恐龍）。鶴、鴞有專屬種族，不寫作鳥族-鶴、鳥族-鴞；恐龍族沒有龍血，冷血偏小的鱗甲亞人仍歸蜥蜴人。
-  - 卵胎生：蜚蠊族。卵鞘留在體內孵化，一窩伴隨多顆背景卵，冷血。
-  - 胎轉卵生：梟熊。以熊的身體懷胎、生下梟的蛋，乏情長、難產，獨居。
-  - 不定型：電子幽靈。寄宿在網路與裝置裡的電子意識，體型可變、體態任意，非生物代謝；極難受孕，一旦成孕同卵機率五成；後代雄性約四分之一（照 VTuber 的性別比例）。
-- 地獄犬從胎轉卵生改為胎生（犬科一胎多隻、好生：孕速 2、分娩難度 1、產後恢復 1），雷鳥從卵生改為胎轉卵生、代謝改為靈養，與鳳凰、獅鷲同級（孕期長、難產、產後恢復慢，不再有伴生卵）。泌乳、胎兒生長型與蛋殼規則跟著新胚型走；已經懷上的胎照受孕當下記下的胚型走完，之後的受孕才用新參數。
-- 種族圖示：鼠人接手獸耳族原本的老鼠，獸耳族改畫髮頂與一對獸耳；蜚蠊族接手怪蟲類原本的蟑螂，怪蟲類改畫側身蟋蟀；其餘六族各有新圖。
+- Công tắc chi tiết cơ quan sinh dục: trang Hệ thống thêm “Chi tiết cơ quan sinh dục”, **mặc định tắt**. Bật lên mới có thẻ âm hộ và màng trinh, cảnh phá trinh, bố cục ngoại khẩu và dáng vẻ, lời nhắc về thành trong đường sinh và hình dạng kiếm, giao hợp hậu môn / hai lỗ / 3P và khóa lại sau xuất tinh; khi tắt thì đưa vào chỉ ghi đường sinh, lời nhắc chỉ gửi cỡ kiếm và lượng tinh, hình ảnh và lời nhắc đều không nhắc dáng vẻ cơ quan sinh dục. Các mục của 1.6.0 dưới đây về âm hộ, màng trinh, ngoại khẩu và hình dạng kiếm, giao hợp hậu môn và 3P đều phải bật công tắc này trước.
+- Sa tử cung: `base.prolapse` 0–4, phần nguyên là phân độ (độ I–IV). Chỉ áp lực tử cung cao thì không sa, chỉ mấy việc này làm nặng thêm:
+  - Rặn ở Giai đoạn chuyển dạ 2 khi áp lực tử cung ≥ 66%: mỗi giờ 0.05 × tỷ lệ áp lực tử cung ×（1 ＋ mệt do rặn／100）.
+  - Sinh qua âm đạo: mỗi thai 0.2 × cân nặng thai (ít nhất 1), cân nặng vượt 1.3 thì cộng thêm 0.3; bị kẹt cộng 0.5, sinh gấp cộng 0.3.
+  - Kiếm to hơn bao: không vừa rõ rệt 0.1, rất không vừa 0.3, không vừa nghiêm trọng 0.6, mỗi cuộc chỉ tính một lần, cùng một cuộc rút ra đưa lại không cộng thêm.
+  - Nặng thêm do truyện viết tới: mô hình theo dõi dùng `prolapse` của `bsRecordExperience` (nhẹ／rõ rệt／nghiêm trọng, 0.25／0.6／1.2).
+  - Trước khi cộng thì nhân độ dễ mắc: con rạ mỗi lần ＋10% (nhiều nhất gấp đôi), từng đờ cơn gò mỗi lần ＋10%, kỳ hồi phục hậu sản ×1.5, đang nâng đỡ thì giảm nửa, kỳ nghỉ dưỡng sau sửa chữa thì gấp đôi.
+- Hồi phục sa tử cung: mỗi ngày tự hồi 0.15 × hệ số mông (khuynh hướng nở mông càng cao càng nhanh) ÷ hệ số hồi phục hậu sản của chủng tộc, đang nâng đỡ thì gấp đôi; lúc rặn không hồi, từ độ III trở lên không nâng đỡ thì không hồi. Xử trí theo `prolapse` của `bsRecordExperience`: đẩy vào (reduce, về độ II), nâng đỡ (support, mặc định 14 ngày, cho số giờ được), sửa chữa (repair, về 0 và nghỉ dưỡng 28 ngày).
+- Ảnh hưởng của sa tử cung: từ thai kỳ giữa tử cung lên trên khung chậu, hiện nhiều nhất độ II, sinh xong mới sa ra; thai kỳ đầu từ độ III trở lên mỗi ngày trừ mỗi thai khoảng 2 điểm sức khỏe (không dưới mức sàn sức khỏe) và nhắc nhở; khi khởi phát, độ III làm Giai đoạn chuyển dạ 1 chậm 15%, độ IV chậm 20%; từ độ II mỗi cấp giảm một phần mười bể tiểu. Mô hình chính viết truyện nhận được phân độ, miêu tả và có đang nâng đỡ hay không.
+- Gỡ lỗi nhanh thêm “Miễn sa tử cung”, bật lên thì không nặng thêm.
+- Giao hợp hậu môn: `bsAddSperm` thêm `channel` (đường sinh / hậu môn), trước đây giao hợp hậu môn không được gọi công cụ này. Xuất vào trực tràng không thụ thai, chỉ khoảng 1% từ ngoài cơ thể chảy vào đường sinh (đeo bao thì vẫn chặn); tinh dịch sót trong hậu môn khoảng 3 giờ giảm nửa, đại tiện thì thải ra cùng, có thì mới gửi cho mô hình. Giao hợp hậu môn không tính phá trinh, kiếm quá to không tính sa tử cung, trong chuyển dạ không húc vào thai; ghi chép giao hợp vẫn tính. Hậu môn của lỗ huyệt và nam mang thai (sinh qua hậu môn) chính là đường sinh, giao hợp hậu môn tính theo đường sinh.
+- 3P: nhân vật có hậu môn tách riêng (mở tách biệt, dạng ống, sinh qua dương vật) có thêm một ô hậu môn độc lập, đường sinh và hậu môn có thể cùng lúc là hai người, mỗi bên tự đưa vào, xuất tinh, rút ra (phía hậu môn cho `channel=anal`), tinh dịch tính riêng; kiếm khóa thì chỉ khóa ô đang đưa vào, đường sinh bị nút thắt khóa thì hậu môn vẫn đưa vào được. Thẻ âm hộ căng ra cả hai bên, ô hậu môn khi rút ra thì phát cảnh giãn hậu môn. Một Tinh phương cùng lúc đưa vào nhiều người thì vẫn ghi riêng, tin trả về nhắc cơ thể có làm được không: kiếm đơn một chỗ, kiếm đôi hai chỗ, xúc tu không giới hạn; kiếm của nam mang thai sinh qua dương vật chính là đường sinh, miệng niệu đạo đang bị đưa vào thì không đưa vào người khác được.
+- Bố cục ngoại khẩu: `base.outletLayout` ghi đường sinh mở ra từ lỗ nào, gồm năm loại mở tách biệt, lỗ huyệt (một ngoại khẩu), dạng ống, sinh qua dương vật, sinh qua hậu môn, tùy chọn, không điền thì theo chủng tộc (tách biệt 60 tộc, lỗ huyệt 56 tộc, dạng ống 13 tộc, hệ Chimera theo ngoại khẩu kiểu kangaroo xếp vào lỗ huyệt, viền miệng là nếp mềm ngắn của thú có túi; Kê Xà tộc theo lỗ huyệt của chim và rắn, viền miệng bình thường). Ngoại khẩu, dáng âm hộ, tử cung buồng trứng, gợi ý kiếm và túi ấp của con lai đều lấy tộc có tỷ lệ huyết thống lớn nhất, bằng nhau thì theo mẹ; không biết mẹ là ai thì cách viết con lai là “cha x mẹ”, lấy tộc viết sau (trước đây lấy tộc viết trước, tức là theo cha). Sống dưới nước, sống đơn độc khi bằng nhau cũng theo điều này. Tinh phương thuần mọc tử cung thì tộc mở tách biệt mặc định sinh qua hậu môn. Kiếm của người có lỗ huyệt kiêm Tinh phương được thu trong bao, đang bị đưa vào mà lại đưa vào người khác thì tin trả về nhắc lỗ đơn chỉ dùng được một phía. Lời nhắc chỉ gửi một câu bố cục khi không phải mở tách biệt; 20 tộc có thành trong đường sinh không phải máu thịt (mặt tinh thể, giọt sáp, điểm ảnh, v.v.) gửi thêm một câu chất liệu.
+- Hình dạng kiếm và khóa: hồ sơ Tinh phương thêm mũi kiếm (tròn tù, viền quy đầu rõ, bao quy đầu phủ, chóp nhọn, đầu loa), thân kiếm (trơn nhẵn, gân xanh, vòng gờ, xoắn ốc, xúc tu), nút thắt ở gốc, gai ngược dưới viền, kiếm đôi, có bìu hay không và khóa sau xuất tinh, không giới hạn chủng tộc, futa và nam mang thai cũng dùng được; Tinh phương kiếm đôi có thể một thanh vào đường sinh, một thanh vào hậu môn (`channel=both`, tinh dịch mỗi bên một nửa); khi đăng ký mô hình xét theo thiết lập, thiết lập không viết thì bù theo gợi ý chủng tộc (hệ chó nút thắt khóa, hệ ngựa đầu loa, bò sát kiếm đôi, rồng vòng gờ, Xúc Tu Quái xúc tu, v.v.), kiếm của chủng tộc không phải máu thịt mang cùng chất liệu, kho nhân vật cũng lưu theo. Hình dạng chỉ ảnh hưởng hình ảnh và lời nhắc, khóa không gắn với hình dạng (phép thuật cũng khóa được): trong lúc khóa sau xuất tinh thì tinh dịch không thải ra được, người khác không đưa vào được, chưa xẹp mà rút cưỡng (`bsAddSperm` withdraw cho `forced=true`) thì làm nặng sa tử cung, hậu môn chỉ tính là rách căng.
+- Thẻ âm hộ: hình tử cung ở trang Thai kỳ thêm một nút chuyển ở góc trên phải, chuyển được sang hình điểm ảnh chính diện âm hộ. Hình theo trạng thái hiện tại của nhân vật: bố cục ngoại khẩu và dáng vẻ chủng tộc (129 tộc đều có preset, màu da tự định ở trang con Ngoại quan được ưu tiên), kiếm của futa và nam mang thai (mũi kiếm, thân kiếm, nút thắt, gai ngược, kiếm đôi, bìu, cỡ bìu theo chất lượng tinh trùng, độ căng theo lượng trữ), kiếm trong bao của lỗ huyệt (thu lại khi bị đưa vào, lộn ra khi đưa vào người khác), thai kỳ, ham muốn, buồn tiểu và buồn đại tiện, phân độ sa tử cung, số lần sinh tự nhiên và co lại hậu sản, phần ngôi ở Giai đoạn chuyển dạ 2. Khi đưa vào thì phát cảnh kiếm bao tương hợp (hai lỗ thì miệng âm đạo và hậu môn cùng căng ra), khi xuất tinh thì phát nhịp xuất tinh; công tắc hoạt ảnh dùng chung thiết lập của hình tử cung, chuyển tới trang nào thì được nhớ. Phối màu theo chủ đề, cùng một bộ với đặc tả thân thể mang thai: chủ đề đủ màu giữ màu chủng tộc và màu da tự định, chỉ đổi nền; chủ đề nửa màu thì phủ ánh màu chủ đề; chủ đề đơn sắc thì đổi cả hình sang dải màu của hình tử cung (Thủy mặc có thêm nét bút). Máu kinh, tinh dịch, nước ối, máu phá trinh và giọt nước tiểu cũng theo chủ đề: nửa màu và đơn sắc dùng cùng bộ màu chất lỏng với hình tử cung.
+- Dáng vẻ chủng tộc và khóa trong mặt cắt tử cung: buồng trứng vẽ theo chủng tộc (cụm tinh thể, giọt lỏng, nụ hoa, v.v., nam mang thai sinh qua hậu môn thì không vẽ), chủng tộc có thành trong đường sinh không phải máu thịt thì đổi sang chất liệu tương ứng, màu thịt tử cung của chủng tộc không phải máu thịt như Bảo Thạch Nhân, Hạch Diễm tộc pha khoảng 30% màu chủng tộc (chủ đề Thủy mặc không pha); buồng trứng ở chủ đề đơn sắc theo dải màu chủ đề. Khi khóa sau xuất tinh thì kiếm dừng ở chỗ sâu nhất, Tinh phương có nút thắt thì ở cửa vào kẹt một khối cầu bóng đen, không có nút thắt thì hai bên cửa vào siết lại. Trong lúc khóa tinh dịch không thải ra được, thẻ âm hộ không nhỏ ra ngoài, phần rỉ trong mặt cắt cũng dừng ở phía trong cửa vào.
+- Dịch chảy ra ở thẻ âm hộ: nhỏ liên tục theo trạng thái thì có máu kinh, tinh dịch rót đầy, ướt đẫm khi mang thai, nước ối tiếp tục chảy sau vỡ ối; một lần thì có vỡ ối, phần tràn khi xuất tinh vượt dung lượng, tinh dịch chảy ra sau khi rút (rút khỏi hậu môn thì là hậu môn giãn ra rồi co lại). Khi trong hậu môn còn tinh dịch sót, mép dưới hậu môn để lại một vệt (hậu môn của lỗ huyệt và nam mang thai chính là đường sinh, không vẽ riêng).
+- Túi ấp: khi đăng ký thì theo thẻ nhân vật quyết định có hay không, không viết thì theo chủng tộc (Đại Thú tộc, Giáp Xác tộc và 7 tộc thai chuyển noãn sinh trong hệ Chimera: Chimera, Dạ, Sư Thứu, Sphinx, Bạch Trạch, Kỳ Lân, Kiêu Hùng có, ngoài ra Đế Giang (cơ thể vốn là một cái túi) và Khuẩn Độc tộc (tiểu quần thể tách ra lớn lên trong túi màng sinh học) cũng có; Kê Xà tộc là noãn sinh, ấp trứng tại chỗ, không mặc định), nhân vật nào cũng có thể có. Có túi thì đặc tả thân thể mang thai thêm một miệng túi hình trăng khuyết ở bụng dưới, tâm thẳng với háng, không vẽ vào bóng hông, cũng không vẽ rốn; túi trống mà lại mang thai thì miệng túi mở theo đường cong bụng bầu, bụng càng lớn càng ngắn càng nông. Trong hồi phục hậu sản, lần này có con sống thì cả vùng bụng dưới phía dưới miệng túi phồng lên, lớn dần theo hồi phục, ấu thể dạng thai thỉnh thoảng thò một đoạn bóng đen khỏi miệng túi rồi rụt lại, trứng và bất định hình thì không thò đầu; sẩy thai, phá thai thì không phồng. Lời nhắc gửi một câu: có túi, không có rốn, trong hồi phục hậu sản thì viết thêm trong túi có mấy ấu thể hoặc trứng.
+- Khóa sau khi đăng ký: bố cục ngoại khẩu, túi ấp, cỡ và hình dạng kiếm ảnh hưởng tới miêu tả trong chính văn, khi đăng ký quyết định theo thẻ nhân vật (không viết thì theo chủng tộc), sau đó sửa tay ở trang Biến số không có giá trị, sẽ đổi về như cũ; chỉ đăng ký lại, chuyển hóa cơ thể trong truyện và `bsGrowBody` mới đổi.
+  - Bố cục ngoại khẩu có thể chọn khác biệt cá thể trong phạm vi chủng tộc theo thẻ nhân vật: tộc nào cũng chọn được mở tách biệt (ví dụ Lamia hóa ra chân người), rồng, Phượng Hoàng, Lôi Điểu, Vũ Xà, Hydra và hệ côn trùng chọn thêm được lỗ huyệt hoặc dạng ống; ngoài phạm vi thì không nhận.
+  - Chuyển giới: khi Tinh phương mọc tử cung, chủng tộc mở tách biệt vẫn sinh qua hậu môn (nam mang thai), truyện viết rõ thì chỉ định khác được; sau đó mất luôn dương vật (thành nữ hoàn toàn) thì trở về ngoại khẩu mặc định của chủng tộc.
+  - Khi futa lập hồ sơ Tinh phương lần đầu, hình dạng kiếm bù theo gợi ý của chủng tộc.
+  - Mục “vóc dáng và bao” của trang đăng ký Noãn phương thêm hai danh sách chọn “Bố cục ngoại khẩu” (chỉ liệt kê phạm vi chọn được của chủng tộc này, chỉ có một loại thì không hiện) và “Túi ấp”, mặc định để mô hình quyết. Hình dạng kiếm không cho chọn: thẻ nhân vật viết rõ thì theo thẻ, không viết thì theo gợi ý chủng tộc. Dưới trang con Ngoại quan liệt kê các cấu tạo cơ thể bị khóa này (bố cục ngoại khẩu, túi ấp, kiếm), chỉ hiện, không cho sửa.
+- Trang con Ngoại hình thêm thiết lập hình ảnh của âm hộ, chỉ ảnh hưởng thẻ âm hộ, không gửi vào lời nhắc, lúc nào cũng sửa được: hai thanh kéo “Độ trưởng thành” và “Dấu vết ngoại quan” (dấu vết ngoại quan qua 70 thì màu nền của môi bé và viền miệng cũng ngả sang nâu sẫm, tới 100 là thâm đen hẳn), cùng kiểu hậu môn (Cỡ nhỏ, Cỡ lớn · viền dày, Nếp tỏa tia, Nếp vòng 6 múi, Nếp 4 cánh; tự chọn, không gắn với bố cục, mặc định Cỡ nhỏ, đường sinh qua hậu môn của nam mang thai cũng không tự thành cỡ lớn).
+- Màng trinh: nhân vật mở tách biệt, lỗ huyệt và dạng ống đều có (kể cả nữ phi nhân; nam mang thai sinh qua hậu môn, sinh qua dương vật thì không, miệng ống dạng cánh và nhụy hoa vốn khép kín nên không vẽ), khi còn trinh thì lỗ mở ở thẻ âm hộ có một lớp màng mỏng có lỗ nhỏ ở giữa, cửa vào đường sinh trong mặt cắt tử cung cũng có một lớp màng nằm ngang; có đối tượng lần đầu rồi thì chỉ còn vết tích nhỏ hai bên cửa vào. Lần đầu đưa vào đường sinh thì đổi sang phát cảnh phá trinh: màng căng ra rồi rách, trong mặt cắt kiếm đi thẳng tới đáy, cửa vào nhỏ hai ba giọt máu; đặc tả thân thể mang thai thì rung như đưa vào bình thường. Chỉ là hình ảnh, không tính đau, không ghi ra máu, giao hợp hậu môn không tính.
+- Thẻ gỡ lỗi của Tinh phương chuyển thẳng được năm mức lượng tinh (futa thì ở phần gỡ lỗi nhanh của Noãn phương).
+- Nhãn chủng tộc ở Bách khoa thêm đặc trưng cơ thể, chỉ ghi điểm khác Nhân tộc: ngoại khẩu lỗ huyệt / dạng ống, túi ấp, đường sinh không phải máu thịt (mặt tinh thể, lót vảy, v.v.), kiểu chuyển hóa, sống dưới nước, sống đơn độc, có kỳ nghỉ tình / mùa sinh sản, lưỡng tính / vô tính / toàn cái / toàn đực, thể hình lớn / nhỏ / biến đổi được.
+- Thẻ tư liệu chủng tộc ở Bách khoa thêm khối “cơ quan sinh dục”, viết ngoại khẩu của tộc (gồm khác biệt cá thể, ví dụ nửa dưới hóa thành hình người), dáng vẻ, thành trong đường sinh, kiếm của giống đực và túi ấp, dùng cùng một bảng chủng tộc với thẻ âm hộ, mặt cắt tử cung và lời nhắc.
+- Lời nhắc bổ sung dáng vẻ của ngoại khẩu: viền miệng lỗ huyệt (nếp mềm ngắn của thú có túi, môi mảnh của nguyên thú), vảy hoặc lông phía trên miệng, mép vảy, vân lông, mặt cắt ở rìa ngoài, v.v., khớp với hình vẽ ở thẻ âm hộ; gần giống Nhân tộc thì không gửi.
+- Lượng tinh: hồ sơ Tinh phương thêm bội số lượng xuất mỗi lần, Ít ×0.5, Thường, Nhiều ×2, Rất nhiều ×4, Khoa trương ×8, chồng lên lượng chuẩn của thể hình (thể hình càng lớn vốn đã xuất càng nhiều). Khi đăng ký thì xét theo thẻ nhân vật hoặc chọn ở trang đăng ký Tinh phương, sau đó sửa được ở thẻ gỡ lỗi hoặc trang Biến số. Mô hình cho lượng như thường, hệ thống nhân bội số và ghi lượng thật trong tin trả về; lời nhắc gửi một câu “lượng tinh rất nhiều” để mô hình miêu tả.
+- Chủng tộc dựng sẵn tăng từ 121 lên 129 tộc (gồm Nhân tộc), thai sinh 32 tộc, noãn sinh 33 tộc, noãn thai sinh, thai chuyển noãn sinh, bất định hình mỗi loại 21 tộc.
+  - Thai sinh: Thử Nhân. Á nhân hệ chuột đứng thẳng, đầu chuột phủ lông, chu kỳ ngắn nhất, không có kỳ nghỉ tình, thai kỳ khoảng 93 ngày, hồi phục hậu sản nhanh nhất, là tộc xoay vòng nhanh nhất trong thai sinh; số con mỗi lứa vẫn là Nguyệt Thố nhiều nhất. Mặt người chỉ có tai và đuôi chuột thì vẫn viết là Thú Nhĩ tộc-chuột.
+  - Noãn sinh: Nguyên Thú tộc (á nhân đơn huyệt đẻ trứng mà nuôi bằng sữa, lỗ huyệt một ngoại khẩu, một năm một mùa, mỗi lứa một hai trứng, sống đơn độc; mục con viết là Nguyên Thú tộc-thú mỏ vịt, Nguyên Thú tộc-thú lông nhím), Tiên Hạc (một năm một mùa, một mùa một hai trứng, linh dưỡng, chân thân chở được người), Dạ Kiêu (á nhân lông cú sống đơn độc về đêm, mỗi lứa vài trứng), Khủng Long tộc (á nhân có vảy hằng nhiệt, có thể mọc lông, một năm hai lứa, chân thân là khủng long khổng lồ). Hạc, cú đã có chủng tộc riêng, không viết là Điểu tộc-hạc, Điểu tộc-cú; Khủng Long tộc không có máu rồng, á nhân có vảy máu lạnh cỡ nhỏ vẫn thuộc Tích Dịch Nhân.
+  - Noãn thai sinh: Phỉ Liêm tộc. Bọc trứng giữ trong cơ thể mà ấp nở, một lứa kèm nhiều noãn nền, máu lạnh.
+  - Thai chuyển noãn sinh: Kiêu Hùng. Mang thai bằng thân gấu, sinh ra trứng cú, kỳ nghỉ tình dài, đẻ khó, sống đơn độc.
+  - Bất định hình: U Linh Điện Tử. Ý thức điện tử trú trong mạng và thiết bị, thể hình biến đổi được, dáng vẻ tùy ý, chuyển hóa phi sinh vật; cực khó thụ thai, đã thành thai thì xác suất cùng trứng năm phần mười; đời sau giống đực khoảng một phần tư (theo tỷ lệ giới tính của VTuber).
+- Địa Ngục Khuyển từ thai chuyển noãn sinh đổi thành thai sinh (họ chó một lứa nhiều con, dễ sinh: tốc độ thai 2, độ khó sinh nở 1, hồi phục hậu sản 1), Lôi Điểu từ noãn sinh đổi thành thai chuyển noãn sinh, chuyển hóa đổi thành linh dưỡng, cùng bậc với Phượng Hoàng, Sư Thứu (thai kỳ dài, đẻ khó, hồi phục hậu sản chậm, không còn noãn kèm). Tiết sữa, kiểu sinh trưởng thai và quy tắc vỏ trứng theo phôi hình mới; thai đã mang thì đi hết theo phôi hình ghi lúc thụ thai, lần thụ thai sau mới dùng tham số mới.
+- Biểu tượng chủng tộc: Thử Nhân nhận con chuột vốn của Thú Nhĩ tộc, Thú Nhĩ tộc đổi thành đỉnh tóc với một đôi tai thú; Phỉ Liêm tộc nhận con gián vốn của Quái Trùng loại, Quái Trùng loại đổi thành dế nhìn nghiêng; sáu tộc còn lại đều có hình mới.
 
-### 調整
+### Điều chỉnh
 
-- 異期復孕的機率改照第 4、8、12 週（有效孕日，已照種族換算）分段：第 4 週前不打折、第 8 週緩降到六成、第 12 週陡降到一成、窗口末端歸零。原本從著床起就一路直線往下，兩胎多半只差三到五週；現在差一兩個月很常見，第 12 週還有一丁點機率。前八週不太打折，整體異期受孕會比原本多一些。預設模式與混合池同一條曲線。
-- 實驗性混合池的 `bsDrainSperm` 回覆改成跟預設模式同一套說法（體內還留著多少、誰的精液濃稠難洗），不再寫小數與結算說明。
-- 子宮圖裡插入的劍改畫成黑影加一圈亮邊，跟先露的黑影同一套畫法；不再用子宮壁的肉色，也不隨精方種族變色。套子、套尖和契合的提示照舊。
+- Xác suất dị kỳ phục thai đổi thành chia đoạn theo tuần 4, 8, 12 (ngày thai hữu hiệu, đã quy đổi theo chủng tộc): trước tuần 4 không giảm, tuần 8 giảm từ từ còn sáu phần mười, tuần 12 giảm mạnh còn một phần mười, cuối cửa sổ về 0. Vốn dĩ từ lúc làm tổ đã đi thẳng xuống, hai thai đa phần chỉ lệch ba tới năm tuần; nay lệch một hai tháng là chuyện thường, tuần 12 vẫn còn chút xác suất. Tám tuần đầu không giảm mấy nên tổng thể thụ thai dị kỳ nhiều hơn trước một chút. Chế độ mặc định và bể hỗn hợp dùng cùng một đường cong.
+- Câu trả lời `bsDrainSperm` của bể hỗn hợp thử nghiệm đổi sang cùng một cách nói với chế độ mặc định (trong cơ thể còn lại bao nhiêu, tinh dịch của ai đặc khó rửa), không còn viết số lẻ và giải thích kết toán.
+- Kiếm đưa vào trong hình tử cung đổi thành bóng đen kèm một viền sáng, cùng cách vẽ với bóng đen của phần ngôi; không còn dùng màu thịt của thành tử cung, cũng không đổi màu theo chủng tộc Tinh phương. Gợi ý về bao, đầu bao và tương hợp giữ như cũ.
 
 ## v1.5.4
 
-### 新增
+### Thêm mới
 
-- 需求改成八意：泄意＝尿意＋便意、食意（原本的「餓意」）＝餓意＋渴意，加上困意、乳意、臭意、伴意。畫面與主線仍是六條，泄意與食意顯示比較急的那一池，括號標是哪一種（「滿（便意）」「高（渴意）」）；追蹤模型看子項的數值。
-  - 新工具 `bsAdjustMetabolism` 取代 `bsExcreteMetabolism`，八意加減同一種寫法：每項給「小／明顯／大」加「升／降」（`slight_increase`、`severe_decrease`…），幅度是那一項當下容量的 15%／40%／80%，另寫一句原因。降是小解、大號、吃、喝、睡、哺乳、清洗、陪伴；升只在劇情寫到身體上的原因時用（灌了好幾杯茶、吃壞肚子、烈日下勞動、吃太鹹、熬夜、被冷落）。湯、粥算吃也算喝。衍生種族的 `flux` 仍給數值。舊名與舊的數字寫法照樣認得。
-  - 連鎖由系統算：喝水降渴會加尿意、吃東西降餓會加便意，排泄後加一點臭意。連鎖照原量，不乘頻尿這類快積症狀（快積只管隨時間累積與剛降下來的回彈），剛尿乾淨喝一壺水不會一下子又回到爆。
-  - 孕期子宮壓著膀胱：尿意的容量隨宮壓縮小，宮壓滿時剩六成。
-  - 孕期症狀改落在子項上：便秘、尿不乾淨、孕吐（阻塞）；頻尿、口渴、容易餓（快積）；腸胃變慢脹氣愛放屁、孕期怪口味（擴容，尿意不會擴容）。症狀以文字送給模型。
-  - 需求格名稱跟著主導的那一池（尿意／便意、餓意／渴意），差不多急時寫「泄意」「食意」，滑鼠停著看兩池；食意的圖示從雞腿換成濃湯，吃與喝同一個圖。孕體特寫的短褲濕痕只看尿意。
-- 需求會隨時間累積，不再只靠活力變化與懷孕：從零到「滿」大約是尿 8 小時、渴 12 小時、餓 16 小時、困 18 小時、便一天半、臭 4 天、伴 7 天（乳意照周期與泌乳另算）。懷孕的額外負擔與快積症狀照舊疊上去。
-  - 一次推進 12 小時以上，沒寫到的時段當作照常生活：每項換成「上次處理後又過了多久」（尿每 4 小時、渴每 3 小時、餓每 5 小時、便每天、醒著 16 小時、洗澡每天、見人每 3 天，種族步調慢的間隔照比例拉長），跳不同長度落點就不同，不會整整齊齊停在同一格；最多停在「中」。要寫她一直沒能處理（被關著、昏迷、趕路不停），就分段推進，每段不到 12 小時；胎兒健康「停在爆每 24 小時扣一次」也照這樣算。
-  - 角色不在場時不累積，離開 12 小時以上同樣當作照常生活。
-  - 衍生種族的極性需求也隨時間累積：沒解放就沿目前的方向（正往更正、負往更負）偏，約兩天到滿，心理壓力與快積照樣加速；照常生活約一天解放一次，原本每天自動回落 14 拿掉。懷的胎帶不帶衍生血脈、轉化進度怎麼影響極性需求，留待之後。
-  - 睡著時代謝變慢：模型替她降睏（睡了）時，最近一次推進裡累積的餓、渴、尿、便、乳退回一部分——睡飽一覺退一半、小睡退四分之一、打盹不退。`bsPassedTime` 是全域的，用降睏來認出誰在睡；先降睏再推進也認。只在同一輪追蹤裡成立，一次推進 12 小時以上不退。
-- 乳意的速度重訂：以前每小時只加 0.08 × 倍率，產後要上千小時才滿，實際上只靠性慾波動推動。現在照八意的「多久到滿」：產後單胎約 6 小時（三四小時餵一次）、產乳體質約 10 小時、孕晚期約兩天、孕早期約一週、假孕約四天；照常生活約三小時擠或餵一次。
-- 乳意與承載耐受脫鉤：以前乳量乘母親的承載耐受，龍、鳳凰這類胎轉卵生泌乳比牛娘還兇。現在看三件事——
-  - 胚型：胎生 1、卵胎生 0.6、不定型 0.5、胎轉卵生 0.4、卵生 0.3（生下來要不要吃奶），混血按血統加權；不另開種族欄位，也不進提示詞。
-  - 胎數：懷孕時看懷著幾個、產後看這次生下幾個，取 0.8 次方，雙胎約 1.7 倍、三胎約 2.4 倍。看胎數不看胎量：乳量跟著吃奶的嘴，不跟胎兒大小；伴生卵不吃奶。
-  - 胸部增長傾向（荷爾蒙體質）：÷1.5，最少 0.5、最多 2 倍。牛娘這類高產不靠種族欄位——卡上寫一懷孕胸就漲得誇張的，註冊時這項本來就高。
-  - 母體傾向：偏養母把養分存在自己身上（脂肪、胸），產後化成乳汁，乳量最多 1.4 倍；偏養寶最少 0.6 倍。
-- 新增作弊開關「產乳體質」（快捷調試）：不懷孕也產乳，約十小時滿，懷孕與產後再疊一份。追蹤模型看得到這個體質。
-- 修正快捷調試的「痛即為爽」開了之後仍顯示 OFF（畫面只讀四個免疫欄位）。
-- 種族有自己的代謝步調：121 族各歸一型，混血按血統加權。
-  - 恆溫（同人類）、高代謝（鳥族、狗頭人、半身人、蝙蝠系，餓得快）、冷血（爬蟲、兩棲、魚、蟲，四五天吃一次、便十天左右）、光合／吸收（植物、菌類、妖精、史萊姆，很少吃但要水）、靈養（龍類、神獸、天使惡魔，以及吃夢、吃情緒、吃精氣的，兩三天才要進食）、非生物（魔像、人偶、元素靈，需求理解成補給、排廢與休眠，都來得很慢）。
-  - 體型另乘係數：每級體積翻倍，代謝照 1/4 次方變慢，掌上 ×1.68、巨獸 ×0.59，只管吃、喝、尿、便。用角色自己的體型（常態，不看變化態）。
-  - 兩個天性標籤：水棲（人魚、魚人、鮫人、河童等 16 族）渴慢三倍多，獨居（阿拉克涅、蛇人、熊人族、西方龍、眼魔等 32 族）伴意約 23 天才滿。混血取血統占比最大的那一族，平手隨母（不知道母方時取種族文字裡排在前面的）。標籤是固定的天性，環境變了交給模型：水棲角色離水太久用 `bsAdjustMetabolism` 加渴，獨居角色被迫待在人群裡加心理壓力、不動伴意。
-  - 孕期多出來的負擔是基本速度的一部分：×0.3×胎兒的胃口（胎兒負荷 × 索取，不除以母親的承載耐受，與孕肚大小同理：胎兒要吃多少只看胎兒），單胎足月約多三成、雙胎 28 週約六成；耐受低的母親不會因此被疊成好幾倍，她的辛苦照舊走活力與症狀；照料加分的除數也從 (1＋胎兒耗能) 改成 (1＋胎兒胃口)，耐受低的母親照顧得好一樣拿得到分；1.5.3 以前的孕期速度是唯一來源，直接疊上去會變兩倍。這一份是胎兒在吃，照胎兒的代謝型（多胎按各胎索取量加權），不看母親的：懷鳥族胎餓得勤，懷龍胎、魔像胎幾乎不多吃；冷血母親懷人類胎，孕期胃口明顯比平時大。
-  - 種族不能豁免需求，豁免只屬於 13 種衍生類型；衍生豁免的項目照舊不累積，其餘再乘代謝步調。
-  - 百科的物種頁多一組「代謝」，編輯器可改代謝型與兩個標籤（自訂物種也有，預設恆溫）；有角色在場時，物種生理說明附一行代謝步調，恆溫又沒有標籤的就省掉。
-- 藥不分男女：生殖干預的對象也可以填精方的名字，看誰吃下去就作用在他／她身上有的那一側，同一顆避孕藥男女都能吃。
-  - 男方避孕：每次射精照避孕藥的可靠度擲一次，擲中那一次的精液進去了但沒有活性，不會讓人受孕。
-  - 強精（助孕的男方那側）：當下精子品質乘同樣的倍率，劍暫時加大（輕 +0.5、一般 +1、強 +1.5），插入照加大後的尺寸算。
-  - 新效果「催情」：女方不直接加性慾，而是藥效期間工具加的性慾被放大、減的被壓住（強效擋掉），交合的契合累積另乘一個倍率；男方存量馬上補滿、禁慾重算。預設 6 小時。
-  - 精方頁「週期與存量」標題旁顯示生效中的藥（小圓餅，與卵方同一個樣式），送給模型的精方狀態也帶著；解藥連精方那側一起清。名錄的天數可以填小數。
-  - 名錄裡的藥照名錄的天數，模型給的天數不算（與效果、強度同一個規矩）。
-  - 通用名錄從四種變六種：加上春藥（催情·輕，約一個晚上）與墮胎藥（一般），兩者現實都有，寫實世界也提供；催情因此也開放給寫實世界。
-- 停藥：劇情寫到她停了某種藥，追蹤模型用生殖干預的 `stop` 提早結束那一筆（例如停了避孕藥、想懷孕）；不算吃藥，任何世界、生殖藥物開關關著也能用。
-- 解藥效果：一次清掉身上所有生效中的藥（解毒奶、淨化術之類），名錄裡定義才有。拿掉助孕時，這一輪被拉高的卵子品質一併還原。
-- 追蹤頁「狀態值」標題右邊顯示生效中的藥：每種藥一個小圓餅，圓心是藥名第一個字，扇形照剩餘時間遞減，滑鼠停著看「避孕藥·一般（剩 29 天）」；沒吃藥就不顯示。
-- 完整變量的「調試」分頁多一塊「生殖藥物」：列出生效中的藥，可以逐筆停藥、全部清除，也能從名錄手動服用（與追蹤模型用的是同一個工具）。
-- 追蹤節奏新增**追蹤週期（每 N 條樓層自動追蹤一次）**，預設 1＝與舊行為相同（每次 AI 回覆後都更新）。設成 N 時要攢夠 N 條新的非使用者樓層才觸發一次追蹤；**不減少請求數**——逐層分析的本質不變，只是延後並集中處理，適合不想每輪都立刻更新狀態的情況。只擋自動輪詢，「立即分析當前對話」不受限制。
-- Gemini 原生格式一律用**非串流**的 `:generateContent`：反代對沒聲明串流的請求會一直等到內容出來或報錯，回一整份 JSON 最好解析（有些中轉硬回 SSE 時，解析側仍拼回整份）。
-- API 格式新增最後一項「跟随酒馆设定」：完全不碰本頁的 Base URL、API Key 與模型，直接借酒館主聊天正在用的來源、模型、代理與金鑰，由酒館自己組請求（`generateRaw`；舊版沒有就退回 `generateQuietPrompt`，會連角色卡與聊天紀錄一起送）。端點預覽會顯示借的是哪條連接；模型清單也沿用主聊天那個模型。這條路沒有原生工具調用，也不受本頁「請求超時」控制。
-- 新增開關「主连接失败时最后改用酒馆设定」（**預設關**）：開啟後，主連接徹底失敗（連不上、401／403 被攔、一直拿不到可解析的 JSON）時，用同一份提示詞借酒館設定再跑一次；請求超時與總時限錯誤不觸發，舊版酒館沒有 `generateRaw` 時也不提供兜底。
-- API 格式新增「Google AI Studio（Gemini 原生）」：請求送到 `<Base URL>/v1beta/models/<模型>:generateContent`，模型寫在路徑裡、不在請求體裡。選了它而 Base URL 留空，就直接打官方主機 `https://generativelanguage.googleapis.com`；要接反代時把反代主機連路徑一起填進 Base URL，自帶 `/v1`、`/v1beta` 或整條 `…/models/<模型>:generateContent` 貼進來都認得，不會疊成兩層。
-- 在酒館裡預設**交給酒館後端代發**：插件遞 `chat_completion_source: makersuite` + `reverse_proxy`（＝Base URL）+ `proxy_password`（＝API Key），由酒館伺服器自己拼網址、把 messages 翻成 `contents`／`systemInstruction`／`generationConfig`、再把回覆收回 OpenAI 結構——與 SillyTavern 的「Google AI Studio + 反向代理」走同一條路。瀏覽器只跟同源的酒館後端說話，沒有 CORS 問題。後端不認這個來源、或回 4xx（CSRF／來源被拒／版本太舊）時才退回瀏覽器原生協議，且**本次工作階段不再重試後端**，不必每輪先白撞一次。
-- 原生協議一律「先瀏覽器直連，直連不通才走 `/proxy/` 透傳」：對外開放的反代大多對瀏覽器放行並開著 CORS，而酒館的 `/proxy/` 與後端都是服務端 node-fetch，常被 Cloudflare 之類按瀏覽器指紋擋成 403（`error code: 1010`）。別的 API 格式仍維持原本「代理優先」的次序。
-- 原生協議的鑑權照 SillyTavern：`?key=` 與 `x-goog-api-key` 同時帶（Google 兩種都收、同時帶不衝突，反代多半只認其中一種），而且不帶 `Authorization: Bearer`（Google 會當成 OAuth 令牌而 401）。端點預覽、連線狀態列與錯誤訊息裡的 `?key=` 一律顯示成 `***`。
-- 模型清單在 Gemini 原生格式下也先問酒館後端；取不到才自己問 `…/v1beta/models`，只留 `supportedGenerationMethods` 裡有 `generateContent` 的，名字去掉 `models/` 前綴（`tunedModels/…` 保留路徑）。兩邊都拿不到時說清楚是「後端取不到清單」，而不是讓人以為網址填錯。
-- 瀏覽器原生協議的請求體按原生格式翻：`contents`（連續同角色合併成一則）+ `systemInstruction` + `generationConfig`（`maxOutputTokens`、`topP`、`topK`、`responseMimeType`）+ `safetySettings`（全部 OFF，與 SillyTavern 相同）+ `tools[].functionDeclarations` 與 `toolConfig`；回覆讀 `candidates[0].content.parts`，跳過 `thought`、`functionCall` 讀成 `tool_calls`，被封禁、被截斷或沒有 candidate 時分開報原因。工具定義裡的 `additionalProperties` 等 JSON Schema 方言會先濾掉（Gemini 只收 OpenAPI 子集，多一個欄位整份請求就 400）。
-- 走酒館後端時不試原生工具呼叫：ST 只把正文放回 `choices`，`functionCall` 留在 `responseContent` 裡讀不回來，直接用文本 JSON 協議，省掉每輪一次注定白跑的請求。
+- Nhu cầu đổi thành tám ý: nhu cầu bài tiết ＝ buồn tiểu ＋ buồn đại tiện, thèm ăn (trước là “cơn đói”) ＝ cơn đói ＋ cơn khát, cộng buồn ngủ, căng sữa, mùi cơ thể, nhu cầu bầu bạn. Giao diện và tuyến chính vẫn là sáu mục, bài tiết và thèm ăn hiện bể gấp hơn, trong ngoặc ghi là loại nào (“đầy (buồn đại tiện)”, “cao (cơn khát)”); mô hình theo dõi xem trị số từng mục con.
+  - Công cụ mới `bsAdjustMetabolism` thay cho `bsExcreteMetabolism`, tám nhu cầu tăng giảm cùng một cách viết: mỗi mục cho “nhỏ / rõ rệt / lớn” kèm “tăng / giảm” (`slight_increase`, `severe_decrease`…), biên độ là 15%／40%／80% dung lượng lúc đó của mục ấy, viết thêm một câu nguyên nhân. Giảm là đi tiểu, đại tiện, ăn, uống, ngủ, cho bú, tắm rửa, bầu bạn; tăng chỉ dùng khi truyện viết tới nguyên nhân cơ thể (uống liền mấy cốc trà, ăn hỏng bụng, lao động dưới nắng gắt, ăn quá mặn, thức khuya, bị ghẻ lạnh). Canh, cháo tính cả ăn lẫn uống. `flux` của chủng tộc phái sinh vẫn cho trị số. Tên cũ và cách viết số cũ vẫn nhận ra.
+  - Dây chuyền do hệ thống tính: uống nước giảm khát thì tăng buồn tiểu, ăn giảm đói thì tăng buồn đại tiện, bài tiết xong thì tăng chút mùi cơ thể. Dây chuyền theo lượng gốc, không nhân các triệu chứng tích nhanh như tiểu nhiều (tích nhanh chỉ quản phần tích theo thời gian và phần nảy lại sau khi vừa giảm), vừa tiểu sạch rồi uống một ấm nước không lập tức quay lại “bùng”.
+  - Thai kỳ tử cung đè bàng quang: dung lượng buồn tiểu co theo áp lực tử cung, áp lực đầy thì còn sáu phần mười.
+  - Triệu chứng thai kỳ đổi sang rơi vào mục con: táo bón, tiểu không hết, ốm nghén (tắc nghẽn); tiểu nhiều, khát, dễ đói (tích nhanh); ruột chậm lại đầy hơi hay xì hơi, khẩu vị lạ thai kỳ (nới dung lượng, buồn tiểu thì không nới). Triệu chứng gửi cho mô hình bằng chữ.
+  - Tên ô nhu cầu theo bể đang chủ đạo (buồn tiểu / buồn đại tiện, cơn đói / cơn khát), gấp ngang nhau thì viết “Nhu cầu bài tiết”, “Thèm ăn”, dừng chuột thì xem cả hai bể; biểu tượng thèm ăn đổi từ đùi gà thành bát canh, ăn và uống cùng một hình. Vết ướt trên quần của đặc tả thân thể mang thai chỉ xét buồn tiểu.
+- Nhu cầu tích theo thời gian, không còn chỉ dựa vào thay đổi sinh lực và mang thai: từ 0 tới “đầy” khoảng tiểu 8 giờ, khát 12 giờ, đói 16 giờ, buồn ngủ 18 giờ, đại tiện một ngày rưỡi, mùi 4 ngày, bầu bạn 7 ngày (căng sữa tính riêng theo chu kỳ và tiết sữa). Gánh nặng thêm của thai kỳ và triệu chứng tích nhanh vẫn chồng lên.
+  - Một lần đẩy từ 12 giờ trở lên thì khoảng không viết tới coi như sinh hoạt bình thường: mỗi mục đổi thành “đã qua bao lâu từ lần giải quyết trước” (tiểu mỗi 4 giờ, khát mỗi 3 giờ, đói mỗi 5 giờ, đại tiện mỗi ngày, thức 16 giờ, tắm mỗi ngày, gặp người mỗi 3 ngày, tộc có nhịp chậm thì khoảng cách kéo dài theo tỷ lệ), nhảy độ dài khác nhau thì rơi vào điểm khác nhau, không dừng đều tăm tắp ở cùng một ô; nhiều nhất dừng ở “vừa”. Muốn viết nhân vật mãi không giải quyết được (bị giam, hôn mê, đi đường không nghỉ) thì đẩy từng đoạn, mỗi đoạn dưới 12 giờ; sức khỏe thai “dừng ở bùng thì cứ 24 giờ trừ một lần” cũng tính như vậy.
+  - Nhân vật không có mặt thì không tích, rời đi từ 12 giờ trở lên cũng coi như sinh hoạt bình thường.
+  - Nhu cầu cực tính của chủng tộc phái sinh cũng tích theo thời gian: chưa giải tỏa thì lệch theo chiều hiện tại (dương càng dương, âm càng âm), khoảng hai ngày là đầy, áp lực tâm lý và tích nhanh vẫn làm nhanh hơn; sinh hoạt bình thường thì khoảng một ngày giải tỏa một lần, bỏ phần mỗi ngày tự hạ 14 trước đây. Thai có mang huyết mạch phái sinh hay không, tiến độ chuyển hóa ảnh hưởng nhu cầu cực tính ra sao thì để sau.
+  - Lúc ngủ chuyển hóa chậm lại: khi mô hình giảm buồn ngủ cho nhân vật (đã ngủ), đói, khát, tiểu, đại tiện, sữa tích trong lần đẩy gần nhất được hoàn lại một phần: ngủ đẫy giấc hoàn một nửa, ngủ ngắn hoàn một phần tư, chợp mắt thì không. `bsPassedTime` là toàn cục nên dùng việc giảm buồn ngủ để nhận ra ai đang ngủ; giảm trước rồi mới đẩy cũng nhận. Chỉ đúng trong cùng một lượt theo dõi, một lần đẩy từ 12 giờ trở lên thì không hoàn.
+- Định lại tốc độ căng sữa: trước đây mỗi giờ chỉ cộng 0.08 × bội số, hậu sản phải hơn nghìn giờ mới đầy, thực tế chỉ nhờ dao động ham muốn đẩy lên. Nay theo cách “bao lâu thì đầy” của tám nhu cầu: hậu sản đơn thai khoảng 6 giờ (ba bốn giờ cho bú một lần), thể chất tạo sữa khoảng 10 giờ, thai kỳ cuối khoảng hai ngày, thai kỳ đầu khoảng một tuần, giả thai khoảng bốn ngày; sinh hoạt bình thường thì khoảng ba giờ vắt hoặc cho bú một lần.
+- Căng sữa tách khỏi sức chịu tải: trước đây lượng sữa nhân sức chịu tải của mẹ, nên loại thai chuyển noãn sinh như rồng, Phượng Hoàng tiết sữa còn dữ hơn cả nữ ngưu nhân. Nay xét ba việc:
+  - Phôi hình: thai sinh 1, noãn thai sinh 0.6, bất định hình 0.5, thai chuyển noãn sinh 0.4, noãn sinh 0.3 (sinh ra có cần bú hay không), con lai tính trọng số theo huyết thống; không mở thêm cột chủng tộc, cũng không vào lời nhắc.
+  - Số thai: khi mang thai xét đang mang mấy đứa, hậu sản xét lần này sinh mấy đứa, lấy lũy thừa 0.8, song thai khoảng 1.7 lần, tam thai khoảng 2.4 lần. Xét số thai chứ không xét lượng thai: lượng sữa theo số miệng bú, không theo thai to nhỏ; noãn kèm không bú sữa.
+  - Khuynh hướng nở ngực (thể chất nội tiết): ÷1.5, ít nhất 0.5, nhiều nhất 2 lần. Loại năng suất cao như nữ ngưu nhân không dựa vào cột chủng tộc: thẻ viết hễ mang thai là ngực nở quá mức thì khi đăng ký mục này vốn đã cao.
+  - Khuynh hướng của mẹ: thiên nuôi mẹ thì dưỡng chất trữ trên cơ thể mình (mỡ, ngực), hậu sản hóa thành sữa, lượng sữa nhiều nhất 1.4 lần; thiên nuôi con thì ít nhất 0.6 lần.
+- Thêm công tắc gian lận “Thể chất tạo sữa” (gỡ lỗi nhanh): không mang thai cũng có sữa, khoảng mười giờ thì đầy, mang thai và hậu sản thì chồng thêm một phần. Mô hình theo dõi nhìn thấy thể chất này.
+- Sửa lỗi “Đau chính là sướng” ở gỡ lỗi nhanh bật rồi vẫn hiện OFF (giao diện chỉ đọc bốn trường miễn nhiễm).
+- Chủng tộc có nhịp chuyển hóa riêng: 121 tộc mỗi tộc thuộc một kiểu, con lai tính trọng số theo huyết thống.
+  - Hằng nhiệt (như Nhân tộc), chuyển hóa cao (Điểu tộc, Cẩu Đầu Nhân, Bán Thân Nhân, hệ dơi, đói nhanh), máu lạnh (bò sát, lưỡng cư, cá, côn trùng, bốn năm ngày ăn một lần, khoảng mười ngày đại tiện), quang hợp / hấp thu (thực vật, nấm, Yêu Tinh, Slime, ít ăn nhưng cần nước), linh dưỡng (loài rồng, thần thú, Thiên Sứ, Ác Ma, và loại ăn mộng, ăn cảm xúc, ăn tinh khí, hai ba ngày mới cần ăn), phi sinh vật (Ma Tượng, Nhân Ngẫu, Nguyên Tố Linh, nhu cầu hiểu thành tiếp tế, thải cặn và ngủ đông, đều tới rất chậm).
+  - Thể hình nhân thêm hệ số: mỗi cấp thể tích gấp đôi, chuyển hóa chậm lại theo lũy thừa 1/4, cỡ lòng bàn tay ×1.68, cự thú ×0.59, chỉ quản ăn, uống, tiểu, đại tiện. Dùng thể hình của chính nhân vật (thường trạng, không xét trạng thái biến hóa).
+  - Hai nhãn thiên tính: thủy cư (Nhân Ngư, Ngư Nhân, Giao Nhân, Hà Đồng… 16 tộc) khát chậm hơn ba lần, độc cư (Arachne, Xà Nhân, Hùng Nhân tộc, Tây Phương Long, Nhãn Ma… 32 tộc) nhu cầu bầu bạn khoảng 23 ngày mới đầy. Con lai lấy tộc có tỷ lệ huyết thống lớn nhất, bằng nhau thì theo mẹ (không biết mẹ thì lấy tộc đứng trước trong chữ ghi chủng tộc). Nhãn là thiên tính cố định, hoàn cảnh đổi thì giao cho mô hình: nhân vật thủy cư xa nước quá lâu thì dùng `bsAdjustMetabolism` tăng khát, nhân vật độc cư buộc phải ở giữa đám đông thì tăng áp lực tâm lý, không động tới nhu cầu bầu bạn.
+  - Gánh nặng thêm trong thai kỳ là một phần của tốc độ cơ bản: ×0.3×khẩu vị của thai (phụ tải thai × mức đòi hỏi, không chia cho sức chịu tải của mẹ, cùng lý với cỡ bụng bầu: thai ăn bao nhiêu chỉ xét thai), đơn thai đủ tháng thêm khoảng 30%, song thai tuần 28 khoảng 60%; mẹ có sức chịu thấp không vì vậy mà bị chồng thành mấy lần, sự vất vả của mẹ vẫn đi qua sinh lực và triệu chứng; số chia của điểm cộng chăm sóc cũng đổi từ (1＋thai tiêu hao) thành (1＋khẩu vị thai), mẹ sức chịu thấp mà chăm tốt vẫn lấy được điểm; trước 1.5.3 tốc độ thai kỳ là nguồn duy nhất, chồng thẳng lên sẽ thành gấp đôi. Phần này là thai đang ăn nên theo kiểu chuyển hóa của thai (đa thai thì tính trọng số theo lượng đòi của từng thai), không xét của mẹ: mang thai Điểu tộc thì đói thường xuyên, mang thai rồng, thai Ma Tượng thì gần như không ăn thêm; mẹ máu lạnh mang thai Nhân tộc thì khẩu vị thai kỳ lớn hơn hẳn ngày thường.
+  - Chủng tộc không được miễn nhu cầu, miễn chỉ thuộc về 13 loại phái sinh; mục được phái sinh miễn vẫn không tích, phần còn lại nhân thêm nhịp chuyển hóa.
+  - Trang chủng tộc của Bách khoa thêm nhóm “chuyển hóa”, trình biên tập sửa được kiểu chuyển hóa và hai nhãn (chủng tộc tự định cũng có, mặc định hằng nhiệt); khi có nhân vật có mặt, phần giải thích sinh lý chủng tộc kèm một dòng nhịp chuyển hóa, hằng nhiệt mà không có nhãn thì bỏ.
+- Thuốc không phân nam nữ: đối tượng của can thiệp sinh sản cũng điền được tên Tinh phương, ai uống thì tác dụng lên phía mà cơ thể người đó có, cùng một viên thuốc tránh thai nam nữ đều uống được.
+  - Tránh thai phía nam: mỗi lần xuất tinh gieo một lần theo độ tin cậy của thuốc tránh thai, trúng thì tinh dịch lần đó có vào nhưng không có hoạt tính, không làm ai thụ thai.
+  - Cường tinh (phía nam của trợ thai): chất lượng tinh trùng lúc đó nhân cùng bội số, kiếm tạm to ra (nhẹ +0.5, vừa +1, mạnh +1.5), đưa vào thì tính theo cỡ đã to.
+  - Tác dụng mới “Kích tình”: phía nữ không cộng thẳng ham muốn, mà trong thời gian thuốc có tác dụng phần ham muốn do công cụ cộng được khuếch đại, phần trừ bị đè lại (mức mạnh thì chặn hẳn), tương hợp tích khi giao hợp nhân thêm một bội số; phía nam lượng trữ được bù đầy ngay, cấm dục tính lại. Mặc định 6 giờ.
+  - Cạnh tiêu đề “Chu kỳ và lượng trữ” ở trang Tinh phương hiện thuốc đang có tác dụng (viên tròn nhỏ, cùng kiểu với Noãn phương), trạng thái Tinh phương gửi cho mô hình cũng mang theo; thuốc giải thì dọn luôn phía Tinh phương. Số ngày trong danh mục điền được số lẻ.
+  - Thuốc trong danh mục theo số ngày của danh mục, số ngày mô hình cho không tính (cùng quy củ với tác dụng, độ mạnh).
+  - Danh mục thông dụng từ bốn loại thành sáu: thêm xuân dược (kích tình · nhẹ, khoảng một buổi tối) và thuốc phá thai (vừa), hai thứ này ngoài đời đều có, thế giới tả thực cũng cung cấp; vì vậy kích tình cũng mở cho thế giới tả thực.
+- Ngừng thuốc: truyện viết nhân vật ngừng một loại thuốc thì mô hình theo dõi dùng `stop` của can thiệp sinh sản để kết thúc sớm mục đó (ví dụ ngừng thuốc tránh thai vì muốn có thai); không tính là uống thuốc, thế giới nào, công tắc thuốc sinh sản tắt cũng dùng được.
+- Tác dụng thuốc giải: dọn một lần mọi loại thuốc đang có tác dụng trên người (sữa giải độc, thuật thanh tẩy…), danh mục có định nghĩa mới có. Khi gỡ trợ thai thì chất lượng trứng được nâng trong lượt này cũng trở về.
+- Bên phải tiêu đề “Trị số trạng thái” của trang theo dõi hiện thuốc đang có tác dụng: mỗi loại một viên tròn nhỏ, giữa là chữ đầu của tên thuốc, hình quạt vơi dần theo thời gian còn lại, dừng chuột thì xem “thuốc tránh thai · vừa (còn 29 ngày)”; không uống thuốc thì không hiện.
+- Thẻ “gỡ lỗi” của Biến số đầy đủ thêm một khối “thuốc sinh sản”: liệt kê thuốc đang có tác dụng, ngừng từng loại, dọn hết, cũng cho uống tay từ danh mục được (dùng cùng một công cụ với mô hình theo dõi).
+- Nhịp theo dõi thêm **chu kỳ theo dõi (cứ N tầng tự theo dõi một lần)**, mặc định 1＝giống hành vi cũ (cập nhật sau mỗi câu trả lời AI). Đặt thành N thì phải gom đủ N tầng mới không phải của người dùng mới kích hoạt một lần theo dõi; **không giảm số yêu cầu**: bản chất phân tích từng tầng không đổi, chỉ là lùi lại và xử lý tập trung, hợp khi không muốn lượt nào cũng cập nhật trạng thái ngay. Chỉ chặn vòng tự động, “Phân tích hội thoại hiện tại ngay” không bị giới hạn.
+- Định dạng gốc Gemini luôn dùng `:generateContent` **không streaming**: reverse proxy gặp yêu cầu không khai streaming sẽ chờ tới khi có nội dung hoặc báo lỗi, trả một bản JSON trọn vẹn là dễ đọc nhất (trạm trung chuyển nào cứ trả SSE thì phía đọc vẫn ghép lại thành bản trọn vẹn).
+- Định dạng API thêm mục cuối “Theo cài đặt SillyTavern”: hoàn toàn không động tới Base URL, API Key và mô hình ở trang này, mượn thẳng nguồn, mô hình, proxy và khóa mà cuộc trò chuyện chính của SillyTavern đang dùng, để SillyTavern tự soạn yêu cầu (`generateRaw`; bản cũ không có thì lùi về `generateQuietPrompt`, sẽ gửi kèm cả thẻ nhân vật và lịch sử trò chuyện). Phần xem trước endpoint hiện đang mượn kết nối nào; danh sách mô hình cũng dùng mô hình của cuộc trò chuyện chính. Đường này không có gọi công cụ gốc, cũng không chịu “thời gian chờ yêu cầu” của trang này.
+- Thêm công tắc “Khi kết nối chính thất bại thì cuối cùng dùng cài đặt SillyTavern” (**mặc định tắt**): bật lên thì khi kết nối chính thất bại hẳn (không kết nối được, bị chặn 401／403, mãi không lấy được JSON đọc được), dùng cùng bản lời nhắc mượn cài đặt SillyTavern chạy thêm một lần; lỗi quá giờ yêu cầu và quá tổng thời hạn thì không kích hoạt, SillyTavern bản cũ không có `generateRaw` thì cũng không có đường dự phòng này.
+- Định dạng API thêm “Google AI Studio (gốc Gemini)”: yêu cầu gửi tới `<Base URL>/v1beta/models/<mô hình>:generateContent`, tên mô hình nằm trong đường dẫn, không nằm trong thân yêu cầu. Chọn nó mà để trống Base URL thì gọi thẳng máy chủ chính thức `https://generativelanguage.googleapis.com`; muốn nối reverse proxy thì điền cả tên máy và đường dẫn của proxy vào Base URL, dán bản có sẵn `/v1`, `/v1beta` hoặc cả dòng `…/models/<mô hình>:generateContent` đều nhận ra, không bị chồng hai lớp.
+- Trong SillyTavern mặc định **giao backend SillyTavern gửi thay**: tiện ích đưa `chat_completion_source: makersuite` + `reverse_proxy` (＝Base URL) + `proxy_password` (＝API Key), máy chủ SillyTavern tự ghép địa chỉ, đổi messages thành `contents`／`systemInstruction`／`generationConfig`, rồi thu câu trả lời về cấu trúc OpenAI, cùng đường với “Google AI Studio + reverse proxy” của SillyTavern. Trình duyệt chỉ nói chuyện với backend cùng nguồn nên không vướng CORS. Backend không nhận nguồn này, hoặc trả 4xx (CSRF / nguồn bị từ chối / bản quá cũ) thì mới lùi về giao thức gốc của trình duyệt, và **trong phiên làm việc này không thử lại backend**, khỏi phải lượt nào cũng đâm vào đó một lần vô ích.
+- Giao thức gốc luôn “trình duyệt nối thẳng trước, không được mới đi `/proxy/`”: reverse proxy mở ra ngoài đa phần cho trình duyệt qua và bật CORS, còn `/proxy/` và backend của SillyTavern đều là node-fetch phía máy chủ, thường bị Cloudflare và loại tương tự chặn 403 theo dấu vân tay trình duyệt (`error code: 1010`). Các định dạng API khác vẫn giữ thứ tự “proxy trước” như cũ.
+- Xác thực của giao thức gốc theo SillyTavern: mang cùng lúc `?key=` và `x-goog-api-key` (Google nhận cả hai, mang cùng lúc không xung đột, reverse proxy đa phần chỉ nhận một trong hai), và không mang `Authorization: Bearer` (Google sẽ coi là token OAuth rồi báo 401). `?key=` trong phần xem trước endpoint, thanh trạng thái kết nối và thông báo lỗi luôn hiện thành `***`.
+- Danh sách mô hình ở định dạng gốc Gemini cũng hỏi backend SillyTavern trước; không lấy được mới tự hỏi `…/v1beta/models`, chỉ giữ mô hình có `generateContent` trong `supportedGenerationMethods`, bỏ tiền tố `models/` khỏi tên (`tunedModels/…` thì giữ đường dẫn). Cả hai bên đều không lấy được thì nói rõ là “backend không lấy được danh sách”, chứ không để người ta tưởng điền sai địa chỉ.
+- Thân yêu cầu của giao thức gốc trình duyệt được đổi theo định dạng gốc: `contents` (nhiều mục liền nhau cùng vai thì gộp thành một) + `systemInstruction` + `generationConfig` (`maxOutputTokens`, `topP`, `topK`, `responseMimeType`) + `safetySettings` (tất cả OFF, giống SillyTavern) + `tools[].functionDeclarations` và `toolConfig`; câu trả lời đọc `candidates[0].content.parts`, bỏ qua `thought`, `functionCall` đọc thành `tool_calls`, bị chặn, bị cắt hoặc không có candidate thì báo nguyên nhân riêng. Các phương ngữ JSON Schema như `additionalProperties` trong định nghĩa công cụ được lọc trước (Gemini chỉ nhận tập con OpenAPI, thừa một trường là cả yêu cầu báo 400).
+- Đi qua backend SillyTavern thì không thử gọi công cụ gốc: ST chỉ đặt chính văn vào `choices`, `functionCall` nằm lại trong `responseContent` không đọc về được, nên dùng thẳng giao thức JSON văn bản, đỡ mỗi lượt một yêu cầu chắc chắn phí công.
 
-### 調整
+### Điều chỉnh
 
-- 空回時說清楚原因：以前只寫「模型返回為空字串」，現在接著寫 `finish_reason`、輸出了多少 token、有沒有思考內容，並照情況給建議（輸出額度被思考用光、被內容審查擋下、上游回了空殼、可改用裸請求）。正文是空的但思考內容裡有 JSON 時，直接從思考內容取用。
-- 需求不再每天自動扣（泄、餓、困）、每週清臭意與扣伴意：改由上面「照常生活」的規則處理，劇情寫的那幾個小時不會憑空變輕。
-- 機身改成單鍵：底部只留一顆 Home（回首頁），原本的齒輪與電源鍵拿掉。進 `SYSTEM` 改點右上角狀態列的訊號格，訊號格同時顯示連線狀態：打叉是還沒設定 API、滿格是最近一次請求成功、一格是失敗（使用者自己中斷的不算）。關閉 PDA 改按機身右側的側鍵；克系、哥德的機框本身是歪的，側鍵跟著機框斜，不會浮在框外。
-- Home 鍵與側鍵的形狀跟著主題：仿真是寬扁的實體鍵、修仙玉盤、奇幻金菱嵌紅寶石、賽博埃及王名框、廢土缺角鐵片、櫻花膠囊、全息光環、哥德水晶、蒸汽龐克黃銅旋鈕帶鉚釘、克系杏仁眼、水墨朱印、構成主義紅黑對角方塊、iPhone 圓鍵；側鍵用同一種材質的細長版。形狀只改外觀，可點範圍不小於 44px。幾個主題的 Home 原本貼著螢幕底邊，往下讓出約 16px（螢幕相應矮一點，機身大小不變）。
-- 機身上的品牌字改成「Bastneth」。
-- 追蹤請求改成對提示快取友善的順序：同一個聊天裡不變的內容（規則、種族名錄、工具定義、設定、角色卡）放前面，每輪會變的（角色狀態、今天的日期、最近對話）放最後；系統提示詞也不再夾著今天的日期與優先角色的名字。DeepSeek、Gemini 這類會自動快取相同開頭的服務，連續兩輪請求從開頭起相同的部分從約 6%（有設曆法）／56%（沒設）提高到約 97%，快取命中的輸入計價便宜得多。
-- 角色卡的描述與世界書每輪只送一份（以前 `current_character` 裡還夾著同樣的兩份），卡大、世界書大的時候每輪少送一整份。
-- 生效中的藥改送文字給追蹤與主線（「避孕藥·一般（剩 29 天）」），不再送帶分鐘戳的原始紀錄；欄位說明也寫明同一種效果只取最強、不疊加，避孕藥壓住排卵時促排卵多排的卵一起被壓住。
-- 失敗訊息會把「先走的那一跳」的回答一併寫出來（例如先經酒館後端也回 HTTP 403：…）：只報最後一跳時，真正的原因（CSRF、雲端攔截、key 錯）留在另一條路上，讀的人分不清該改哪一邊。
-- 系統頁的「OpenAI 兼容 API Base URL」標籤改成「API Base URL」，並補一行 Google AI Studio／反代的說明。
-- 端點預覽現在跟著網址、模型、Key 一起更新：Gemini 原生格式的模型在路徑裡、Google 的金鑰在查詢串裡，只看網址已經預覽不出真正的端點。
+- Trả về trống thì nói rõ nguyên nhân: trước đây chỉ viết “mô hình trả về chuỗi rỗng”, nay viết tiếp `finish_reason`, đã xuất bao nhiêu token, có nội dung suy nghĩ không, và đưa gợi ý theo tình huống (hạn mức đầu ra bị suy nghĩ dùng hết, bị kiểm duyệt nội dung chặn, phía trên trả vỏ rỗng, có thể đổi sang yêu cầu trần). Chính văn trống nhưng trong nội dung suy nghĩ có JSON thì lấy thẳng từ đó.
+- Nhu cầu không còn tự trừ mỗi ngày (bài tiết, đói, buồn ngủ), dọn mùi và trừ bầu bạn mỗi tuần: đổi sang xử lý theo quy tắc “sinh hoạt bình thường” ở trên, mấy giờ được truyện viết tới sẽ không tự dưng nhẹ đi.
+- Thân máy đổi thành một phím: dưới đáy chỉ còn một nút Home (về trang chủ), bỏ phím bánh răng và phím nguồn. Vào `SYSTEM` thì bấm vạch sóng ở thanh trạng thái góc trên phải, vạch sóng đồng thời hiện trạng thái kết nối: gạch chéo là chưa cài API, đầy vạch là yêu cầu gần nhất thành công, một vạch là thất bại (người dùng tự ngắt thì không tính). Tắt PDA thì bấm phím bên phải thân máy; khung máy của Cthulhu, Gothic vốn đã lệch thì phím bên cũng nghiêng theo khung, không nổi ra ngoài.
+- Hình dạng nút Home và phím bên theo chủ đề: Mô phỏng là phím vật lý dẹt rộng, Tu tiên là đĩa ngọc, Kỳ ảo là hình thoi vàng nạm hồng ngọc, Cyber Ai Cập là khung tên vua, Phế thổ là miếng sắt khuyết góc, Anh Đào là viên nhộng, Toàn ảnh là vòng sáng, Gothic là pha lê, Steampunk là núm đồng thau có đinh tán, Cthulhu là mắt hạnh nhân, Thủy mặc là ấn son, Kiến tạo là khối vuông chéo đỏ đen, iPhone là phím tròn; phím bên dùng bản dài mảnh cùng chất liệu. Hình dạng chỉ đổi dáng ngoài, vùng bấm không nhỏ hơn 44px. Nút Home của vài chủ đề vốn dính sát đáy màn hình, nay nhường ra khoảng 16px phía dưới (màn hình thấp đi tương ứng, cỡ thân máy không đổi).
+- Chữ thương hiệu trên thân máy đổi thành “Bastneth”.
+- Yêu cầu theo dõi đổi sang thứ tự thân thiện với bộ nhớ đệm lời nhắc: nội dung không đổi trong cùng cuộc trò chuyện (quy tắc, danh mục chủng tộc, định nghĩa công cụ, thiết lập, thẻ nhân vật) đặt trước, phần mỗi lượt mỗi khác (trạng thái nhân vật, ngày hôm nay, hội thoại gần nhất) đặt sau cùng; lời nhắc hệ thống cũng không còn kẹp ngày hôm nay và tên nhân vật ưu tiên. Với dịch vụ tự nhớ đệm phần mở đầu giống nhau như DeepSeek, Gemini, phần giống nhau tính từ đầu của hai yêu cầu liên tiếp tăng từ khoảng 6% (có đặt lịch pháp)／56% (không đặt) lên khoảng 97%, đầu vào trúng bộ nhớ đệm được tính rẻ hơn nhiều.
+- Mô tả thẻ nhân vật và sách thế giới mỗi lượt chỉ gửi một bản (trước đây trong `current_character` còn kẹp thêm đúng hai bản đó), thẻ lớn, sách thế giới lớn thì mỗi lượt bớt được nguyên một bản.
+- Thuốc đang có tác dụng đổi sang gửi chữ cho theo dõi và tuyến chính (“thuốc tránh thai · vừa (còn 29 ngày)”), không gửi bản ghi gốc có dấu phút nữa; phần giải thích trường cũng ghi rõ cùng một tác dụng chỉ lấy mạnh nhất, không cộng dồn, thuốc tránh thai đè rụng trứng thì trứng rụng thêm do thuốc kích rụng trứng cũng bị đè.
+- Thông báo thất bại viết luôn câu trả lời của “chặng đi trước” (ví dụ trước đó qua backend SillyTavern cũng trả HTTP 403: …): chỉ báo chặng cuối thì nguyên nhân thật (CSRF, bị đám mây chặn, key sai) nằm lại ở đường kia, người đọc không phân biệt được nên sửa bên nào.
+- Nhãn “Base URL của API tương thích OpenAI” ở trang Hệ thống đổi thành “API Base URL”, và thêm một dòng giải thích về Google AI Studio / reverse proxy.
+- Phần xem trước endpoint nay cập nhật theo cả địa chỉ, mô hình, Key: định dạng gốc Gemini có mô hình trong đường dẫn, khóa Google trong chuỗi truy vấn, chỉ nhìn địa chỉ thì không xem trước được endpoint thật.
 
 ## v1.5.3
 
-### 新增
+### Thêm mới
 
-- 卵子品質：與精子品質同一把尺（0.25～4，1 一般）。每位卵方有個人基準，註冊時模型照角色卡寫（年紀大、體弱偏低，天生多產、被祝福偏高），沒寫照活力等級；註冊頁有「手動指定卵子品質」拉桿。每開一輪週期擲一次「這一輪的卵」，當下活力過低、情壓過高各打八折；這一輪的品質決定：
-  - 著床失敗率：一般約 5%、0.5 約 14%、0.25 約 40%、2 約 1.8%。活力與情壓只透過卵子品質影響受孕，不再直接決定著床。
-  - 胎兒的起始健康與胎重（好卵偏重、差卵偏輕，最多 ±15%）。
-  - 週期準不準：品質一般以上每輪都規律；偏差的這一輪才長短不一（0.5 約 ±8.5%、0.25 約 ±17%）。日曆頁往後推算時，會浮動的月經前後另畫淡色條。
-  - 追蹤頁角色概覽顯示卵子品質分級，這一輪與平常不同時另註。
-  - 模型看到的是文字，和精方的雄風、精液狀態同一種做法：天生生育力（「體質孱弱，不易懷上」「生育力旺盛」，一般的不寫）與這一輪的狀態（「這一輪受了助孕」「這一輪的卵比平常差」「月經常常不準」）。
-- 生殖干預工具 `bsReproductiveIntervention`：吃藥、法術或外力改變生殖狀態都走這裡，取代 `bsSetMenstrualPhases` 與 `bsAbortion` 的事後避孕。效果有切換階段、事後避孕、避孕藥、調經、促排卵、助孕、促分裂、促嵌合，各分輕、一般、強（助孕同時降低受孕難度、提高這一輪的卵子品質：精靈這類難受精的、體弱卵差的都有用）；切換階段與事後避孕立即生效，其餘留在身上到期為止，角色概覽的「生效中」列出還在作用的藥與剩餘時間。保胎不是藥，照舊是胎兒事件；套子照舊走戴套。
-- 藥物名錄：百科多一個「藥物」分頁，列出這個世界有哪些生殖藥（或法術、秘方）、各帶什麼效果與幾天，可存全域或綁卡，也能「從角色卡擬定」（可填補充規矩，只填進表單，看過再保存）。追蹤模型只能用名錄裡的藥，效果、強度與天數照名錄，不能自己加碼。沒設名錄時所有世界都用通用的四種（避孕藥、事後避孕藥、促排卵藥、調經藥，世界觀裡的等效草藥、法術也算）；助孕、促分裂、促嵌合要名錄裡有藥帶這個效果才開放，寫實世界一律不提供。卡片或自訂的名錄會把藥名與說明送給主線，劇情才會用到這個世界的藥。名錄每種藥預設摺疊，只露出藥名與效果摘要（「月神露　助孕·強｜7 天」），點開才編輯。系統頁的特殊妊娠工具多一個「生殖藥物」開關，關掉後只剩切換階段與事後避孕。
-- 生日：設了曆法的角色有生日（概覽「14 歲・生日 霜月3日」，日曆頁標 ✶），也送進追蹤與主線提示。生日不另存日期，照活過的時間在目前曆法上讀出，換曆法或穿越改了今天是哪天都跟著重算，歲數不會倒退。角色卡寫明生日時註冊照填，沒寫的在這一歲裡隨機落一天（不再全都落在註冊那天）；重新註冊歲數沒變就沿用，生日不跳。卵方、精方註冊都一樣。註冊頁與精方表單有「手動指定生日」，勾下去先擲一個日子，可重擲或自己改；已註冊的角色在完整變量「調試」的「生日」區重擲或改日子，歲數不變。
-- 固膜藥：孕期中羊膜每天修復一點、受宮壓與排斥的磨損減輕（產程中無效），名錄裡有才能用。孕期被磨薄的羊膜本來回不來，進產程會更早破水。
-- 墮胎藥與催產藥：生殖干預多兩種效果，名錄裡有才能用（不放進通用四種）。墮胎藥每一胎各自擲成敗，孕期越後越難；沒流掉的胎兒照樣受傷，通知寫成「像是流掉了」，她多半以為已經流產，之後肚子照樣大、照樣有胎動。催產藥孕晚期起能用，離足月越遠越難發動，成了就進入產兆前驅（未足月就是早產），延產期也能用。`bsAbortion` 只留給結果已確定的處置（手術、正文已確認流掉），吃藥這類看機率的走生殖干預。
-- 胎動提示：感覺得到胎動後，每一胎每天擲一檔動靜（安靜、一般、好動、激烈；健康好、孕中晚偏活躍，健康危急偏安靜，母體情壓高偏好動），主線提示附上「老大今天格外好動，常往右側踢」。有好動的胎兒時，那天第一則正文要求帶一筆胎動，同一天之後只給描述。孕體特寫的胎動頻率與力道讀同一檔。
+- Phẩm chất trứng: cùng thước đo với phẩm chất tinh trùng (0.25～4, 1 là thường). Mỗi Noãn phương có chuẩn cá nhân, khi đăng ký mô hình viết theo thẻ nhân vật (lớn tuổi, yếu thì thấp hơn, trời sinh mắn, được chúc phúc thì cao hơn), không viết thì theo cấp sinh lực; trang Đăng ký có thanh kéo “tự tay chỉ định phẩm chất trứng”. Mỗi lần mở một vòng chu kỳ thì gieo một lần “trứng của lượt này”, lúc đó sinh lực quá thấp, áp lực tinh thần quá cao thì mỗi thứ giảm còn tám phần mười; phẩm chất lượt này quyết định:
+  - Tỷ lệ làm tổ thất bại: thường khoảng 5%, 0.5 khoảng 14%, 0.25 khoảng 40%, 2 khoảng 1.8%. Sinh lực và áp lực tinh thần chỉ ảnh hưởng thụ thai qua phẩm chất trứng, không còn trực tiếp quyết định làm tổ.
+  - Sức khỏe khởi đầu và cân nặng của thai (trứng tốt nặng hơn, trứng kém nhẹ hơn, nhiều nhất ±15%).
+  - Chu kỳ có đều không: phẩm chất từ thường trở lên thì vòng nào cũng đều; lượt nào kém thì mới dài ngắn không đều (0.5 khoảng ±8.5%, 0.25 khoảng ±17%). Khi trang lịch tính về sau, quanh kỳ kinh có thể xê dịch thì vẽ thêm dải màu nhạt.
+  - Tổng quan nhân vật ở trang theo dõi hiện phân cấp phẩm chất trứng, lượt này khác ngày thường thì ghi chú thêm.
+  - Mô hình thấy bằng chữ, cùng cách làm với hùng phong, trạng thái tinh dịch của Tinh phương: sức sinh sản trời sinh (“thể chất yếu ớt, khó mang thai”, “sức sinh sản dồi dào”, mức thường thì không viết) và trạng thái lượt này (“lượt này được trợ thai”, “trứng lượt này kém hơn thường ngày”, “kinh nguyệt hay không đều”).
+- Công cụ can thiệp sinh sản `bsReproductiveIntervention`: uống thuốc, phép thuật hay ngoại lực đổi trạng thái sinh sản đều đi đường này, thay cho `bsSetMenstrualPhases` và phần tránh thai khẩn cấp của `bsAbortion`. Tác dụng có chuyển giai đoạn, tránh thai khẩn cấp, thuốc tránh thai, điều kinh, kích rụng trứng, trợ thai, thúc phân tách, thúc khảm, mỗi loại chia nhẹ, vừa, mạnh (trợ thai vừa giảm độ khó thụ thai vừa tăng phẩm chất trứng của lượt này: tộc khó thụ tinh như Tinh Linh và người yếu trứng kém đều có ích); chuyển giai đoạn và tránh thai khẩn cấp có hiệu lực ngay, còn lại lưu trên người tới khi hết hạn, mục “đang có tác dụng” ở Tổng quan nhân vật liệt kê thuốc còn tác dụng và thời gian còn lại. Dưỡng thai không phải thuốc, vẫn là sự kiện thai nhi; bao cao su vẫn đi đường đeo bao.
+- Danh mục thuốc: Bách khoa thêm thẻ “thuốc”, liệt kê thế giới này có những thuốc sinh sản nào (hoặc phép thuật, bí phương), mỗi loại mang tác dụng gì và mấy ngày, lưu toàn cục hoặc gắn vào thẻ được, cũng “soạn từ thẻ nhân vật” được (điền thêm quy củ bổ sung, chỉ điền vào biểu mẫu, xem qua rồi mới lưu). Mô hình theo dõi chỉ dùng được thuốc trong danh mục, tác dụng, độ mạnh và số ngày theo danh mục, không tự tăng được. Chưa đặt danh mục thì mọi thế giới dùng bốn loại thông dụng (thuốc tránh thai, thuốc tránh thai khẩn cấp, thuốc kích rụng trứng, thuốc điều kinh, thảo dược, phép thuật tương đương trong thế giới quan cũng tính); trợ thai, thúc phân tách, thúc khảm phải có thuốc trong danh mục mang tác dụng đó mới mở, thế giới tả thực thì không cung cấp. Danh mục của thẻ hoặc tự định sẽ gửi tên thuốc và giải thích cho tuyến chính để truyện dùng tới thuốc của thế giới này. Mỗi thuốc trong danh mục mặc định gập lại, chỉ lộ tên thuốc và tóm tắt tác dụng (“Nguyệt Thần Lộ, trợ thai · mạnh｜7 ngày”), bấm mở mới sửa. Công cụ thai kỳ đặc biệt ở trang Hệ thống thêm công tắc “thuốc sinh sản”, tắt rồi thì chỉ còn chuyển giai đoạn và tránh thai khẩn cấp.
+- Sinh nhật: nhân vật có đặt lịch pháp thì có sinh nhật (Tổng quan “14 tuổi · sinh nhật ngày 3 Sương Nguyệt”, trang lịch đánh dấu ✶), cũng gửi vào lời nhắc theo dõi và tuyến chính. Sinh nhật không lưu ngày riêng, đọc ra từ thời gian đã sống trên lịch pháp hiện tại, đổi lịch pháp hoặc xuyên không đổi hôm nay là ngày nào thì tính lại theo, số tuổi không lùi. Thẻ nhân vật viết rõ sinh nhật thì khi đăng ký điền theo, không viết thì rơi ngẫu nhiên một ngày trong tuổi này (không còn rơi hết vào ngày đăng ký); đăng ký lại mà tuổi không đổi thì dùng tiếp, sinh nhật không nhảy. Đăng ký Noãn phương, Tinh phương đều vậy. Trang Đăng ký và biểu mẫu Tinh phương có “tự tay chỉ định sinh nhật”, đánh dấu vào thì gieo trước một ngày, gieo lại hoặc tự sửa được; nhân vật đã đăng ký thì gieo lại hoặc đổi ngày ở vùng “Sinh nhật” trong “gỡ lỗi” của Biến số đầy đủ, số tuổi không đổi.
+- Thuốc cố màng: trong thai kỳ màng ối mỗi ngày tự sửa một chút, hao mòn do áp lực tử cung và bài xích nhẹ đi (trong chuyển dạ thì vô hiệu), danh mục có mới dùng được. Màng ối bị mòn mỏng trong thai kỳ vốn không hồi lại, vào chuyển dạ sẽ vỡ ối sớm hơn.
+- Thuốc phá thai và thuốc giục sinh: can thiệp sinh sản thêm hai tác dụng, danh mục có mới dùng được (không đưa vào bốn loại thông dụng). Thuốc phá thai thì mỗi thai tự gieo thành bại, thai kỳ càng muộn càng khó; thai chưa ra vẫn bị thương, thông báo viết thành “hình như đã ra rồi”, nhân vật đa phần tưởng đã sẩy, sau đó bụng vẫn lớn, vẫn có thai máy. Thuốc giục sinh dùng được từ thai kỳ cuối, càng xa đủ tháng càng khó khởi phát, thành công thì vào Tiền triệu chuyển dạ (chưa đủ tháng thì là sinh non), trong diên sản cũng dùng được. `bsAbortion` chỉ để cho xử trí có kết quả chắc chắn (phẫu thuật, chính văn đã xác nhận ra thai), loại dựa vào xác suất như uống thuốc thì đi đường can thiệp sinh sản.
+- Gợi ý thai máy: khi đã cảm nhận được thai máy, mỗi thai mỗi ngày gieo một mức động tĩnh (yên tĩnh, thường, hiếu động, dữ dội; sức khỏe tốt, giữa và cuối thai kỳ thì nghiêng về hoạt bát, sức khỏe nguy cấp thì nghiêng về yên tĩnh, áp lực tinh thần của mẹ cao thì nghiêng về hiếu động), lời nhắc tuyến chính kèm “đứa cả hôm nay đặc biệt hiếu động, hay đạp sang bên phải”. Có thai hiếu động thì chính văn đầu tiên của ngày đó được yêu cầu đưa vào một nét thai máy, sau đó trong cùng ngày chỉ cho mô tả. Tần suất và lực thai máy của đặc tả thân thể mang thai đọc cùng mức đó.
 
-### 調整
+### Điều chỉnh
 
-- 宮壓危機不再一推進就定生死：孕早中期宮壓過高改成每小時扣胎兒健康（滿宮壓約 3～4 天扣到見底），流產只走健康見底那條，有示警、有緩衝，做愛衝高一下、之後降下來只會扣一點；孕晚期改成每次推進照超出的量擲會不會提前發動。劇情寫到臥床休息、情緒平復、安胎的藥草或法術讓小腹緩下來時，追蹤模型會降宮壓（以前只在產程裡降）。臨產期、逾期的發動與產程裡的宮壓照舊。原本為了避免隨手流產而常開的流產保護，可以關著玩了。
-- 主線的狀態欄把數值換成文字：活力、情壓、性欲、宮壓照各自的上限寫成「疲憊」「緊繃」「明顯發緊」這類字，需求寫成低／中／高／滿／爆，羊膜、孕肚、胎兒個頭、母胎親密度、用力疲勞也是文字；主線用不到的數值（卵子品質、週期係數、卵數等）不送。追蹤模型那份照舊是數字。主線狀態欄因此比 1.5.2 少約 220 token。
-- 生殖干預的工具說明只送開放的效果，沒開的效果不佔提示（預設約省 200 token）。
-- 歲數改成法定歲數：滿一個當地年才加一歲，畫面與提示詞都寫整數（一年 500 天的世界，20 個地球年是 14 歲）。
-- `bsGrowBody` 的「長大」門檻改成上次改變之後過了一個生日，不再是滿一年：生日一過就能記這一歲的變化。
-- 日曆色票重挑：水墨改用國畫顏料（朱砂、藤黃、花青、胭脂紫、石綠、赭石）、構成主義改用海報配色（紅、芥末黃、鋼藍、黑、橄欖綠、灰），不再只有月經一個顏色；樱花改成粉彩少女系，哥德改成深色寶石調。這兩個主題的告警色維持原本醒目的玫紅、血紅。
-- 日記寫下時就記下當時曆法的日期，之後換曆法不改舊日記。
-- `bsAbortion` 只處理已成立的妊娠（人工終止、自然流產）。
+- Nguy cơ áp lực tử cung không còn vừa đẩy là định sinh tử: đầu và giữa thai kỳ áp lực quá cao đổi thành mỗi giờ trừ sức khỏe thai (áp lực đầy thì khoảng 3～4 ngày là cạn đáy), sẩy thai chỉ đi đường sức khỏe cạn đáy, có cảnh báo, có khoảng đệm, làm tình đẩy vọt lên một lúc rồi hạ thì chỉ bị trừ chút ít; thai kỳ cuối đổi thành mỗi lần đẩy gieo xem có khởi phát sớm không theo lượng vượt. Truyện viết tới nằm nghỉ, tâm trạng bình ổn, thảo dược hay phép an thai làm bụng dưới dịu lại thì mô hình theo dõi hạ áp lực tử cung (trước đây chỉ hạ trong chuyển dạ). Khởi phát của lâm bồn kỳ, quá hạn và áp lực tử cung trong chuyển dạ giữ như cũ. Bảo vệ chống sẩy thai trước đây hay bật để khỏi sẩy tùy tiện, nay tắt đi mà chơi được.
+- Ô trạng thái của tuyến chính đổi số thành chữ: sinh lực, áp lực tinh thần, ham muốn, áp lực tử cung viết theo giới hạn của từng thứ thành chữ kiểu “mệt mỏi”, “căng thẳng”, “căng tức rõ”, nhu cầu viết thành thấp / vừa / cao / đầy / bùng, màng ối, bụng bầu, cỡ thai, độ thân thiết mẹ con, mệt do rặn cũng là chữ; trị số tuyến chính không dùng tới (phẩm chất trứng, hệ số chu kỳ, số trứng, v.v.) thì không gửi. Bản cho mô hình theo dõi vẫn là số. Ô trạng thái tuyến chính nhờ vậy ít hơn 1.5.2 khoảng 220 token.
+- Phần giải thích công cụ can thiệp sinh sản chỉ gửi tác dụng đang mở, tác dụng chưa mở không chiếm lời nhắc (mặc định bớt khoảng 200 token).
+- Số tuổi đổi thành tuổi theo luật: đủ một năm của nơi đó mới thêm một tuổi, giao diện và lời nhắc đều viết số nguyên (thế giới một năm 500 ngày thì 20 năm Trái Đất là 14 tuổi).
+- Ngưỡng “lớn lên” của `bsGrowBody` đổi thành đã qua một sinh nhật kể từ lần đổi trước, không còn là đủ một năm: qua sinh nhật là ghi được thay đổi của tuổi này.
+- Chọn lại bảng màu lịch: Thủy mặc dùng màu quốc họa (chu sa, đằng hoàng, hoa thanh, yên chi tím, thạch lục, đá son), Kiến tạo dùng màu áp phích (đỏ, vàng mù tạt, lam thép, đen, xanh ô liu, xám), không còn chỉ kinh nguyệt mới có màu; Anh Đào đổi sang tông phấn thiếu nữ, Gothic đổi sang tông đá quý sẫm. Màu cảnh báo của hai chủ đề này giữ màu đỏ hồng, đỏ máu nổi bật như cũ.
+- Nhật ký lúc viết thì ghi luôn ngày theo lịch pháp lúc đó, sau này đổi lịch pháp không sửa nhật ký cũ.
+- `bsAbortion` chỉ xử lý thai đã thành lập (chấm dứt nhân tạo, sẩy tự nhiên).
 
-### 修正
+### Sửa lỗi
 
-- `bsGrowBody` 的卵方也能改卵子品質（`eggQuality`），與精方的精子品質同一把尺、同一個門檻（上次改變後過了一個生日）：年紀大了變差、久病受傷變差、長期調養或受祝福變好。改的是天生基準，這一輪已經擲好的卵不變，下一輪起才跟著變。1.5.3 推出時卵子品質註冊後就固定，只能重新註冊或用調試改。工具說明也改正成「上次改變之後過了一個生日」，原本還寫著舊的「滿一歲」。
-- 有曆法時 `bsPassedTime` 的 month、year 改成照日曆數：下個月（明年）的同一天、同一時刻，那個月沒那麼多天就到月底；不再換算成平均月長。每月長度不一的曆法（第一個月 31 天、第二個月 20 天），15 日推一個月就是下個月 15 日；公曆 1/31 推一個月是 2/28，閏日推一年是隔年 2/28。小數的月、年（半年）照平均長度。沒設曆法照舊 30 天、365 天。
-- 繁殖季定錨的物種季內懷孕、季外才生完時，產後恢復結束不再在季外補跑剩下的發情輪數：月經結束時已過了這一季（開季日＋季內輪數的天數），就直接乏情到明年開季。
+- `bsGrowBody` của Noãn phương cũng đổi được phẩm chất trứng (`eggQuality`), cùng thước đo, cùng ngưỡng với phẩm chất tinh trùng của Tinh phương (đã qua một sinh nhật kể từ lần đổi trước): lớn tuổi thì kém đi, bệnh lâu bị thương thì kém đi, điều dưỡng lâu dài hoặc được chúc phúc thì tốt lên. Thứ được đổi là chuẩn trời sinh, trứng đã gieo của lượt này không đổi, từ lượt sau mới đổi theo. Lúc ra 1.5.3 phẩm chất trứng cố định sau khi đăng ký, chỉ đăng ký lại hoặc dùng gỡ lỗi mới sửa được. Phần giải thích công cụ cũng sửa thành “đã qua một sinh nhật kể từ lần đổi trước”, trước đó vẫn viết “đủ một tuổi” cũ.
+- Có lịch pháp thì month, year của `bsPassedTime` đổi sang đếm theo lịch: cùng ngày, cùng giờ của tháng sau (năm sau), tháng đó không đủ ngày thì tới cuối tháng; không còn quy ra độ dài tháng trung bình. Với lịch có tháng dài ngắn khác nhau (tháng thứ nhất 31 ngày, tháng thứ hai 20 ngày), ngày 15 đẩy một tháng thì là ngày 15 tháng sau; dương lịch 1/31 đẩy một tháng là 2/28, ngày nhuận đẩy một năm là 2/28 năm sau. Tháng, năm lẻ (nửa năm) thì theo độ dài trung bình. Chưa đặt lịch pháp thì vẫn 30 ngày, 365 ngày.
+- Chủng tộc có neo mùa sinh sản mà mang thai trong mùa, sinh xong ngoài mùa, thì hết hồi phục hậu sản không còn chạy bù số vòng phát tình còn lại ngoài mùa: khi kỳ kinh nguyệt kết thúc mà đã qua mùa này (ngày mở mùa ＋ số ngày của các vòng trong mùa) thì nghỉ tình thẳng tới lúc mở mùa năm sau.
 
 ## v1.5.2
 
-### 新增
+### Thêm mới
 
-- 對話曆法：百科多一個「曆法」分頁，可選公曆（有閏年）或自訂曆（紀年、每月名稱與天數、星期，1～24 個月），填故事開始那一刻或「現在」的日期；算世界基準，可存全域或綁卡。設了曆法之後：
-  - 標題列顯示故事日期，滑鼠停著看完整日期與故事第幾天。
-  - 追蹤與主線提示多送「今天是哪天、這個曆法的月與年多長」，模型寫日記、認知、胎兒事件的時間照這個曆法；註冊、一次註冊與手動寫日記的請求也帶上曆法，沒指定日期的日記照曆法寫今天。
-  - 年齡照當地的年顯示與送提示（一年 500 天的世界，20 個地球年是 14.6 歲），註冊時寫的歲數也當成當地的歲；存的值不變，換曆法不會改年齡。「長大」的滿 1 歲照當地的年。
-  - `bsPassedTime` 的 month、year 照曆法的月、年長度；沒設曆法照舊 30 天、365 天。
-  - 季節：每年固定，季數與每季開始日自訂（2～12 季，不必四季）；今天的季節送進提示詞，日曆頁標題列出這個月經過的季節。季節不規律的世界（一季長達數年、隨事件變）照舊寫在世界基準裡。
-  - 繁殖季定錨：有乏情期的物種可以在曆法裡設繁殖季開始日（隨某季或指定日期，可一次全部套用）。定了的，乏情一律到下一個開始日為止，同族的人每年同一天發情；沒定的照物種的乏情天數。已在乏情的角色從乏情開始那刻對齊，季內的等這季結束才對齊。
-  - 「從角色卡擬定」：模型照角色卡、世界書與最近對話擬出曆法、季節、開始日期與繁殖季，設定沒寫的自行補完；繁殖季照每族的短敘述（天性、棲地）各自挑日子，不整批塞同一季。按鈕上方有「補充規矩」欄，寫了就照它（例如「冬天多一個月」「獸人族初雪後發情」「星期用北歐神名」），放在系統提示詞的最後、優先於角色卡、世界書與目前的曆法，模型的說明會逐條交代落實成什麼。只填進表單，看過再保存。
-  - 種族子項（獸耳族-狼）照基種族（獸耳族）的繁殖季。
-  - 精方也跟曆法的年：純精方的繁殖季照他種族的開始日（每年那天起跑活動季，之後非繁殖季到明年那天，同族一起）；扶她照她卵方那份的乏情。有峰期的衍生（易感期、發情期這類）可另外定「精力高峰」的開始日，高峰改成每年從那天起一次、同型一起；不定的照舊約兩個月一輪。精方頁的說明會寫明照曆法。
-  - 實驗性混合池（pooled-v1）的角色也照繁殖季定錨。
-  - 生理照真實天數走，週期、孕期、產後恢復不因曆法改變。
-- 日曆頁：首頁的「變量」格換成「日曆」。月曆格從故事開始的月份起，選最多 4 位角色疊色，每格只畫重點：月經、排卵／發情、孕期、逾期／延產（另一個顏色，過期幾天一眼看得出）、產後恢復、假孕，顏色照主題的色盤挑（十三個主題各一套；復古、廢土這類單色主題用同一種墨分深淺，水墨、構成主義只留一個紅給月經），再疊一種紋理（實心、圓點、中線、交叉網、直紋、斜紋）與細框，顏色相近時靠紋理認；卵泡、黃體、乏情留白（季節性物種一年裡只有繁殖季那幾格有顏色）；☉ 標預產期、⧗ 標延產期限，滑鼠停在色條上看是誰、哪一段；扶她另標 ☿ 精力高峰（卵方階段與精方精力兩個週期分開看）。今天以後照現在的階段與天數往後排（劇情改了活力、情壓，或發生受孕、轉化，就跟著變）；以前照樓層快照回推。
-  - 已知限制：受孕、假孕、何時生產這類看機率的事不推算：今天以後的逾期、產兆、產程、回歸都不畫；快照只留最近幾十層，更早的日子與手動時間推進過的那段留白。
-  - 「全角色時間推進」搬到日曆頁底部；完整變量從追蹤頁角色的「變量」按鈕進，日曆頁底部也有入口。
+- Lịch pháp của cuộc trò chuyện: Bách khoa thêm thẻ “lịch pháp”, chọn được dương lịch (có năm nhuận) hoặc lịch tự định (niên hiệu, tên và số ngày từng tháng, tuần, 1～24 tháng), điền ngày của lúc truyện bắt đầu hoặc của “hiện tại”; tính vào chuẩn mực thế giới, lưu toàn cục hoặc gắn vào thẻ được. Đặt lịch pháp rồi thì:
+  - Thanh tiêu đề hiện ngày trong truyện, dừng chuột thì xem ngày đầy đủ và là ngày thứ mấy của truyện.
+  - Lời nhắc theo dõi và tuyến chính gửi thêm “hôm nay là ngày nào, tháng và năm của lịch này dài bao nhiêu”, mô hình viết thời gian của nhật ký, nhận thức, sự kiện thai nhi theo lịch này; yêu cầu đăng ký, đăng ký một lần và viết nhật ký bằng tay cũng mang theo lịch pháp, nhật ký không chỉ định ngày thì viết hôm nay theo lịch pháp.
+  - Tuổi hiện và gửi lời nhắc theo năm của nơi đó (thế giới một năm 500 ngày thì 20 năm Trái Đất là 14.6 tuổi), số tuổi viết khi đăng ký cũng coi là tuổi của nơi đó; giá trị lưu không đổi, đổi lịch pháp không đổi tuổi. Mốc đủ 1 tuổi của “lớn lên” theo năm của nơi đó.
+  - month, year của `bsPassedTime` theo độ dài tháng, năm của lịch pháp; chưa đặt lịch pháp thì vẫn 30 ngày, 365 ngày.
+  - Mùa: mỗi năm cố định, số mùa và ngày bắt đầu mỗi mùa tự định (2～12 mùa, không nhất thiết bốn mùa); mùa của hôm nay được gửi vào lời nhắc, tiêu đề trang lịch liệt kê các mùa đi qua trong tháng này. Thế giới có mùa không đều (một mùa dài mấy năm, đổi theo sự kiện) thì vẫn viết trong chuẩn mực thế giới.
+  - Neo mùa sinh sản: chủng tộc có kỳ nghỉ tình đặt được ngày bắt đầu mùa sinh sản trong lịch pháp (theo một mùa hoặc ngày chỉ định, áp dụng một lần cho tất cả được). Đã định thì nghỉ tình luôn kéo tới ngày bắt đầu kế tiếp, người cùng tộc năm nào cũng phát tình cùng ngày; chưa định thì theo số ngày nghỉ tình của chủng tộc. Nhân vật đang nghỉ tình thì căn từ lúc bắt đầu nghỉ, đang trong mùa thì đợi hết mùa mới căn.
+  - “Soạn từ thẻ nhân vật”: mô hình soạn lịch pháp, mùa, ngày bắt đầu và mùa sinh sản theo thẻ nhân vật, sách thế giới và hội thoại gần đây, thiết lập không viết thì tự bổ sung; mùa sinh sản chọn ngày riêng theo đoạn tả ngắn của từng tộc (thiên tính, nơi sống), không nhét cả loạt vào cùng một mùa. Trên nút có ô “quy củ bổ sung”, viết gì thì theo đó (ví dụ “mùa đông thêm một tháng”, “thú nhân phát tình sau trận tuyết đầu”, “tuần dùng tên thần Bắc Âu”), đặt ở cuối lời nhắc hệ thống, ưu tiên hơn thẻ nhân vật, sách thế giới và lịch pháp hiện tại, phần giải thích của mô hình nói rõ từng điều được thực hiện ra sao. Chỉ điền vào biểu mẫu, xem qua rồi mới lưu.
+  - Mục con của chủng tộc (Thú Nhĩ tộc-sói) theo mùa sinh sản của chủng tộc gốc (Thú Nhĩ tộc).
+  - Tinh phương cũng theo năm của lịch pháp: mùa sinh sản của Tinh phương thuần theo ngày bắt đầu của chủng tộc mình (mỗi năm từ ngày đó chạy mùa hoạt động, sau đó là ngoài mùa sinh sản tới ngày đó năm sau, cùng tộc cùng lúc); futa thì theo kỳ nghỉ tình của phần Noãn phương. Loại phái sinh có đỉnh (kỳ mẫn cảm, kỳ phát tình…) đặt riêng được ngày bắt đầu “đỉnh tinh lực”, đỉnh đổi thành mỗi năm một lần từ ngày đó, cùng loại cùng lúc; không định thì vẫn khoảng hai tháng một vòng. Phần giải thích ở trang Tinh phương ghi rõ là theo lịch pháp.
+  - Nhân vật của bể hỗn hợp thử nghiệm (pooled-v1) cũng theo neo mùa sinh sản.
+  - Sinh lý đi theo số ngày thật, chu kỳ, thai kỳ, hồi phục hậu sản không đổi vì lịch pháp.
+- Trang lịch: ô “Biến số” ở trang chủ đổi thành “Lịch”. Ô lịch tháng bắt đầu từ tháng truyện mở màn, chọn nhiều nhất 4 nhân vật để chồng màu, mỗi ô chỉ vẽ điểm chính: kinh nguyệt, rụng trứng / phát tình, thai kỳ, quá hạn / diên sản (màu khác, quá mấy ngày nhìn là thấy), hồi phục hậu sản, giả thai, màu chọn theo bảng màu chủ đề (mười ba chủ đề mỗi cái một bộ; chủ đề đơn sắc như Cổ điển, Phế thổ dùng cùng một loại mực chia đậm nhạt, Thủy mặc, Kiến tạo chỉ để một màu đỏ cho kinh nguyệt), chồng thêm một loại vân (đặc, chấm tròn, vạch giữa, lưới chéo, sọc dọc, sọc xiên) và khung mảnh, màu gần nhau thì nhận bằng vân; nang noãn, hoàng thể, nghỉ tình để trống (chủng tộc theo mùa thì một năm chỉ mấy ô mùa sinh sản có màu); ☉ đánh dấu ngày dự sinh, ⧗ đánh dấu hạn diên sản, dừng chuột trên dải màu thì xem là ai, đoạn nào; futa đánh dấu thêm ☿ đỉnh tinh lực (xem riêng hai chu kỳ là giai đoạn Noãn phương và tinh lực Tinh phương). Sau hôm nay thì xếp tiếp theo giai đoạn và số ngày hiện tại (truyện đổi sinh lực, áp lực tinh thần, hoặc có thụ thai, chuyển hóa thì đổi theo); trước hôm nay thì suy ngược theo bản chụp tầng.
+  - Giới hạn đã biết: việc dựa vào xác suất như thụ thai, giả thai, khi nào sinh thì không suy tính: quá hạn, điềm báo sinh, chuyển dạ, hồi quy sau hôm nay đều không vẽ; bản chụp chỉ giữ mấy chục tầng gần nhất, ngày cũ hơn và đoạn đã đẩy thời gian bằng tay thì để trống.
+  - “Đẩy thời gian cho mọi nhân vật” dời xuống cuối trang lịch; Biến số đầy đủ vào từ nút “Biến số” của nhân vật ở trang theo dõi, cuối trang lịch cũng có lối vào.
 
-### 調整
+### Điều chỉnh
 
-- 百科的「物種」與「衍生」併成一頁，百科剩四個分頁：物種、基準、曆法、計算。完整變量頁的分頁改成兩字：變量、調試、快照、外觀。
-- 預設技能組只剩兩組：「部位開發」併入精方的陰莖開發、新增陰囊開發（照適用身體分，扶她兩邊都能練），卵方的「性器開發」改名「外陰開發」；「精方專屬」一組拿掉。舊聊天已導入的「性器開發」不改名，照樣是卵方專屬。
-- 衣服合身的缺口條與爆表徽章改用主題的紅（與日曆月經同一個色），不再一律玫紅；復古、廢土這類單色主題用墨色本身、斜紋改用底色畫。
-- 介面不用 emoji，改用單色符號：日曆的 ☉ 預產期、⧗ 延產期限、☿ 扶她精力高峰（水星，古代的兩性符號），事件堆與認知紀錄的釘選改成 ⌖，翻頁改成 ◂ ▸，「淡去」改成 ⇘，說明閱讀器的外開改成 ⇗；族譜的 ♂ ♀ 固定文字呈現，手機上不會變成彩色 emoji。
-- 完整變量頁：從追蹤頁某位角色的「變量」進來時只看她一人，上方換成她的名字、「返回追蹤」與「所有角色」；扶她可在「卵方檔／精方檔」之間切換，精方的作弊開關（品質鎖定、胎兒守護）也併進卵方的快捷調試，在虛線下另成一組、按鈕標「精」。調試工具與外觀的區塊預設摺疊，展開過的會記著。
-- 孕中孕五種胚型都能當宿主：原本卵生（殼裡）、卵胎生（卵膜裡）不能，理由是精液進不去，但胎生也有羊膜擋著，改成一律奇幻處理。宿主是卵生、卵胎生或胎轉卵生時，內胎被封在宿主裡：胎膜不扣耐久、破膜會被拒絕，只會隨宿主一起生出來；胎生與不定型宿主照舊，內胎胎膜破了就離開宿主。自然受孕、代孕植入、註冊、調試注入都照這個規則。
-  - 已知限制：卵生宿主在子宮圖上畫成一顆不透明的蛋，封在裡面的內胎看不到（胎兒詳細裡照列）；卵胎生內胎何時放出，之後跟著卵黃耗盡走（供養器官層）。
+- “Chủng tộc” và “Phái sinh” của Bách khoa gộp thành một trang, Bách khoa còn bốn thẻ: chủng tộc, chuẩn mực, lịch pháp, tính toán. Thẻ của trang Biến số đầy đủ đổi thành hai chữ: biến số, gỡ lỗi, bản chụp, ngoại quan.
+- Nhóm kỹ năng mặc định chỉ còn hai: “khai phát bộ vị” nhận thêm khai phát dương vật của Tinh phương, thêm khai phát bìu (chia theo cơ thể phù hợp, futa luyện được cả hai bên), “khai phát tính khí” của Noãn phương đổi tên thành “khai phát âm hộ”; bỏ nhóm “riêng Tinh phương”. “Khai phát tính khí” đã nhập vào cuộc trò chuyện cũ thì không đổi tên, vẫn là riêng Noãn phương.
+- Dải thiếu hụt độ vừa của quần áo và huy hiệu “bùng” đổi sang màu đỏ của chủ đề (cùng màu với kinh nguyệt trên lịch), không còn đồng loạt đỏ hồng; chủ đề đơn sắc như Cổ điển, Phế thổ thì dùng chính màu mực, sọc chéo đổi sang vẽ bằng màu nền.
+- Giao diện không dùng emoji, đổi sang ký hiệu đơn sắc: ☉ ngày dự sinh, ⧗ hạn diên sản, ☿ đỉnh tinh lực của futa trên lịch (sao Thủy, ký hiệu lưỡng tính thời xưa), ghim ở chồng sự kiện và ghi chép nhận thức đổi thành ⌖, lật trang đổi thành ◂ ▸, “phai đi” đổi thành ⇘, nút mở ngoài của trình đọc hướng dẫn đổi thành ⇗; ♂ ♀ trong gia phả cố định hiện bằng chữ, trên điện thoại không biến thành emoji màu.
+- Trang Biến số đầy đủ: vào từ nút “Biến số” của một nhân vật ở trang theo dõi thì chỉ xem một mình nhân vật đó, phía trên đổi thành tên nhân vật, “về trang theo dõi” và “mọi nhân vật”; futa chuyển được giữa “hồ sơ Noãn phương / hồ sơ Tinh phương”, công tắc gian lận của Tinh phương (khóa phẩm chất, bảo hộ thai nhi) cũng gộp vào gỡ lỗi nhanh của Noãn phương, thành nhóm riêng dưới đường đứt, nút ghi “Tinh”. Các khối công cụ gỡ lỗi và ngoại quan mặc định gập lại, khối đã mở thì được nhớ.
+- Thai trong thai: năm phôi hình đều làm vật chủ được. Trước đây noãn sinh (trong vỏ), noãn thai sinh (trong màng trứng) thì không, lý do là tinh dịch không vào được, nhưng thai sinh cũng có màng ối chặn, nên đổi thành xử lý theo kiểu kỳ ảo hết. Vật chủ là noãn sinh, noãn thai sinh hoặc thai chuyển noãn sinh thì thai trong bị niêm trong vật chủ: màng thai không trừ độ bền, phá màng sẽ bị từ chối, chỉ ra đời cùng vật chủ; vật chủ thai sinh và bất định hình thì như cũ, màng thai trong vỡ là rời vật chủ. Thụ thai tự nhiên, cấy mang thai hộ, đăng ký, tiêm khi gỡ lỗi đều theo quy tắc này.
+  - Giới hạn đã biết: vật chủ noãn sinh trên hình tử cung vẽ thành một quả trứng đục, không thấy thai trong bị niêm bên trong (chi tiết thai nhi vẫn liệt kê); thai trong của noãn thai sinh thả ra lúc nào thì sau này đi theo lúc cạn noãn hoàng (tầng cơ quan nuôi dưỡng).
 
 ## v1.5.1
 
-### 新增
+### Thêm mới
 
-- 精方也能轉化：`bsRecordExperience` 的 transform 可以指名已註冊的精方，只改他的檔案（不會懷孕，所以沒有血脈排斥）；給 `hours` 時精方也有「轉化中」，時間推進到點才完成。精方頁多一條轉化進度條與轉化經歷，族譜的「轉化者／轉化了」也連得到精方。已懷上的胎兒與已在子宮裡的精液照當時的衍生，之後新受孕才照新的。
-- 性轉（身體轉化）：transform 加 `body`，照有沒有子宮、有沒有陰莖，不照性別：
-  - `gainSword` 卵方長出陰莖（變扶她，新建的精方檔精子品質與劍偏移先用預設，之後在變量頁改）；`loseSword` 扶她失去陰莖；`gainWomb` 只有精方檔的人長出子宮（新建卵方檔，週期從卵泡期第一天起，種族生理照種族，描述照搬）；`loseWomb` 扶她失去子宮。
-  - 失去的那份檔案停用、保留不刪：不追蹤、不進提示詞，子女與族譜照留；換回來時恢復原本的檔案（`gainWomb` 恢復時週期從卵泡期第一天重新起算）。
-  - 只剩一樣時不能再失去它（完全變男是先長出陰莖、再失去子宮）。懷孕、回歸期、產兆前驅、產程、產後恢復期不能失去子宮；失去子宮時子宮裡的精液與卵清掉。
-  - 與衍生轉化共用 `hours` 與「轉化中」，一次只做一件（同一次給了 derivedType 又給 body 就拒絕）。技能照「適用身體」：沒有那個部位時用不了，換回來還在。
-  - 特殊妊娠工具多一個「身體轉化」開關（預設開），與「衍生轉化」分開；寫實世界照樣能用。
-- 扶她併成一頁：卵方概覽最下面多一段「精方（扶她）」（精子品質、劍、胎兒守護與精力周期），不必再到精方頁；精方清單裡的扶她標「扶她（見卵方頁）」，點了跳到卵方頁。
+- Tinh phương cũng chuyển hóa được: transform của `bsRecordExperience` chỉ đích danh được Tinh phương đã đăng ký, chỉ đổi hồ sơ của người đó (không mang thai nên không có đào thải huyết mạch); cho `hours` thì Tinh phương cũng có “đang chuyển hóa”, đẩy thời gian tới lúc mới xong. Trang Tinh phương thêm thanh tiến độ chuyển hóa và trải nghiệm chuyển hóa, “Người chuyển hóa / Đã chuyển hóa” trong gia phả cũng nối tới Tinh phương được. Thai đã mang và tinh dịch đã ở trong tử cung theo loại phái sinh lúc đó, thụ thai mới về sau mới theo loại mới.
+- Chuyển giới (chuyển hóa cơ thể): transform thêm `body`, xét có tử cung không, có dương vật không, không xét giới tính:
+  - `gainSword`: Noãn phương mọc dương vật (thành futa, phẩm chất tinh trùng và độ lệch kiếm của hồ sơ Tinh phương mới lập dùng mặc định trước, sau đó sửa ở trang Biến số); `loseSword`: futa mất dương vật; `gainWomb`: người chỉ có hồ sơ Tinh phương mọc tử cung (lập hồ sơ Noãn phương mới, chu kỳ tính từ ngày đầu giai đoạn nang noãn, sinh lý chủng tộc theo chủng tộc, mô tả bê sang); `loseWomb`: futa mất tử cung.
+  - Hồ sơ của phần bị mất thì ngừng dùng, giữ lại không xóa: không theo dõi, không vào lời nhắc, con cái và gia phả vẫn giữ; đổi trở lại thì khôi phục hồ sơ cũ (`gainWomb` khôi phục thì chu kỳ tính lại từ ngày đầu giai đoạn nang noãn).
+  - Chỉ còn một thứ thì không mất nốt được (thành nam hoàn toàn là mọc dương vật trước, rồi mất tử cung). Đang mang thai, kỳ hồi quy, Tiền triệu chuyển dạ, chuyển dạ, hồi phục hậu sản thì không mất tử cung được; mất tử cung thì dọn tinh dịch và trứng trong tử cung.
+  - Dùng chung `hours` và “đang chuyển hóa” với chuyển hóa phái sinh, một lần chỉ làm một việc (cùng một lần vừa cho derivedType vừa cho body thì từ chối). Kỹ năng theo “cơ thể phù hợp”: không có bộ vị đó thì không dùng được, đổi trở lại thì vẫn còn.
+  - Công cụ thai kỳ đặc biệt thêm công tắc “chuyển hóa cơ thể” (mặc định bật), tách với “chuyển hóa phái sinh”; thế giới tả thực vẫn dùng được.
+- Futa gộp thành một trang: cuối Tổng quan Noãn phương thêm một đoạn “Tinh phương (futa)” (phẩm chất tinh trùng, kiếm, bảo hộ thai nhi và chu kỳ tinh lực), không cần sang trang Tinh phương nữa; futa trong danh sách Tinh phương ghi “futa (xem trang Noãn phương)”, bấm thì nhảy sang trang Noãn phương.
 
-### 調整
+### Điều chỉnh
 
-- 精方的精力週期改成每個人不同：基準 64 天，照檔案精子品質 ±7 天（品質 4 為 57 天、一般 64 天、0.25 為 71 天），品質好的生精快、高峰來得勤，再乘種族的週期倍率；原本一律 74 天。不取 ±8，是因為 56 天剛好是卵方 28 天的兩倍，排卵時會一直落在精力週期的同一個位置。精方頁的說明照他自己的週期天數寫。週期長度變了，已建檔的精方當下落在週期的哪個位置會跟著變，品質會跳一次，之後照常。
-- 日記變短：預設寫作規則從「通常至少三段」改成「一兩段、約 100–150 字」，追蹤模型自動寫的日記也照這個長度。設定裡還是舊預設原文的自動換新，自己改寫過的不動。
-- 主線每位角色只送最近 2 篇日記（追蹤仍照「日記篇數」設定），夠主線接上她這幾天的心境就好，不再每輪塞進好幾篇長日記。
-- 日記定位成角色的內心紀錄，不一定是她真的寫在本子上的：角色卡或世界書寫明她會寫日記的寫成日記本，沒寫或她不是會寫日記的人寫成第一人稱的心裡話，依據就是作者寫的設定。純精方不加日記。
+- Chu kỳ tinh lực của Tinh phương đổi thành mỗi người một khác: chuẩn 64 ngày, theo phẩm chất tinh trùng trong hồ sơ ±7 ngày (phẩm chất 4 là 57 ngày, thường 64 ngày, 0.25 là 71 ngày), phẩm chất tốt thì sinh tinh nhanh, đỉnh tới thường xuyên, rồi nhân bội số chu kỳ của chủng tộc; trước đây đồng loạt 74 ngày. Không lấy ±8 vì 56 ngày vừa đúng gấp đôi 28 ngày của Noãn phương, lúc rụng trứng sẽ luôn rơi vào cùng một vị trí của chu kỳ tinh lực. Phần giải thích ở trang Tinh phương viết theo số ngày chu kỳ của chính người đó. Độ dài chu kỳ đổi thì vị trí hiện tại trong chu kỳ của Tinh phương đã lập hồ sơ cũng đổi, phẩm chất nhảy một lần, sau đó bình thường.
+- Nhật ký ngắn lại: quy tắc viết mặc định đổi từ “thường ít nhất ba đoạn” thành “một hai đoạn, khoảng 100–150 chữ”, nhật ký do mô hình theo dõi tự viết cũng theo độ dài này. Thiết lập còn nguyên văn mặc định cũ thì tự thay mới, bản đã tự sửa thì không động tới.
+- Tuyến chính mỗi nhân vật chỉ gửi 2 nhật ký gần nhất (theo dõi vẫn theo thiết lập “số nhật ký”), đủ để tuyến chính nối được tâm trạng mấy ngày nay của nhân vật, không còn lượt nào cũng nhét mấy bài nhật ký dài.
+- Nhật ký được định vị là ghi chép nội tâm của nhân vật, không nhất thiết thật sự viết ra sổ: thẻ nhân vật hoặc sách thế giới viết rõ nhân vật có viết nhật ký thì viết thành sổ nhật ký, không viết hoặc nhân vật không phải người viết nhật ký thì viết thành lời trong lòng ngôi thứ nhất, căn cứ là thiết lập tác giả viết. Tinh phương thuần thì không thêm nhật ký.
 
-### 修正
+### Sửa lỗi
 
-- 剛出生的孩子註冊成精方時，0 歲被當成沒填、記成「未知」；現在 0 歲照記，之後跟著時間長大。沒填年齡的精方仍是未知、不會長大。
-- 族譜裡沒有年齡資料的人顯示成「0岁」；現在留空。
+- Đứa con vừa sinh đăng ký thành Tinh phương thì 0 tuổi bị coi là chưa điền, ghi thành “không rõ”; nay 0 tuổi vẫn ghi, sau đó lớn theo thời gian. Tinh phương chưa điền tuổi thì vẫn là không rõ, không lớn lên.
+- Người không có dữ liệu tuổi trong gia phả hiện thành “0 tuổi”; nay để trống.
 
 ## v1.5.0
 
-### 新增
+### Thêm mới
 
-- 衍生轉化：被初擁、覺醒、被淨化、改宗、修煉突破、被改造……劇情明確寫到角色的衍生類型改變時，追蹤器用 `bsRecordExperience` 的 `action: transform` 記下（不另開工具），要給轉化後的衍生類型與一句怎麼轉化的；轉化者是人時記下是誰（轉化者不必是同一種衍生，例如工程師改造出機械）。
-  - 轉化可以花時間：給 `hours` 就先進入「轉化中」，靠時間推進，時間到才改衍生類型，期間每小時多耗一點活力、不能再轉化；沒給就當下完成。
-  - 分四種：無 → 有、同一大類換子項（血族 → 血族-真祖、修煉突破）、換成另一大類、去掉衍生。同名的精方檔案跟著改。
-  - 懷孕中換成另一大類或去掉衍生，會引起血脈排斥：每胎的健康在整段期間持續下降（偏向舊血脈越多扣得越多，親密度高的扣得少、負的加重，被包著的內胎減半），母體宮壓 +15、羊膜 −10、活力加耗；生殖疼痛照急緩走（2 ＋ 1.2 × 最慘那一胎的每小時扣量，介於 2～8：6 小時的排斥約 8，72 小時約 2.5）。期間健康最低留 1%、每週的健康檢查暫停，結束時健康 10% 以下的那一胎照既有的胎兒危機流掉，熬過的親密度 +2 並記一筆胎兒事件。危機期間的親近事件另外加健康。排斥中途流產、分娩或胎兒都不在了，危機跟著撤掉。排斥時長照轉化時間走，瞬間轉化時 72 小時（除以母體妊娠變速，最少 6 小時）；扣的總量不變，所以越短越急、越長越緩，也越有時間照料。
-  - 胎兒的遺傳軸會照新的母父組合重新對位：原本偏向舊血脈、現在沒人拉的歸 0；雙親原本同型、母親轉走時只留父親那一半。同型只比大類（血族-真祖與血族算同型）。
-  - 無 → 有、換子項在懷孕中不排斥，只記一筆胎兒事件。換大類或去衍生時，還沒著床的卵清空。
-  - 回歸期、產兆前驅與產程中不能轉化。
-  - 概覽的「階段」下多一條獨立的轉化進度條（轉化不是一個「XX 期」，不佔階段條）；懷孕中換大類時排斥與轉化等長，共用這一條，條頭加「血脈排斥」氣泡；瞬間轉化時排斥自己一條。
-  - 轉化經歷每人留最近 10 筆，追蹤器只看最近 3 句；概覽多一行「轉化經歷」（最近兩筆）。
-  - 族譜：轉化者在詳細資料裡顯示「轉化者」，對方顯示「轉化了」。
-  - 特殊妊娠工具多一個「衍生轉化」開關（預設開）；關掉或寫實世界時，追蹤器的工具說明裡拿掉這一段。
+- Chuyển hóa phái sinh: được sơ ủng, thức tỉnh, bị thanh tẩy, cải đạo, tu luyện đột phá, bị cải tạo… khi truyện viết rõ loại phái sinh của nhân vật thay đổi, trình theo dõi dùng `action: transform` của `bsRecordExperience` để ghi (không mở công cụ riêng), phải cho loại phái sinh sau chuyển hóa và một câu chuyển hóa thế nào; bên chuyển hóa là người thì ghi là ai (người chuyển hóa không cần cùng loại phái sinh, ví dụ kỹ sư cải tạo ra cơ giới).
+  - Chuyển hóa có thể mất thời gian: cho `hours` thì vào “đang chuyển hóa” trước, nhờ đẩy thời gian, tới lúc mới đổi loại phái sinh, trong thời gian đó mỗi giờ hao thêm chút sinh lực, không chuyển hóa tiếp được; không cho thì xong ngay.
+  - Chia bốn loại: không → có, đổi mục con trong cùng nhóm lớn (Huyết Tộc → Huyết Tộc-Chân Tổ, tu luyện đột phá), đổi sang nhóm lớn khác, bỏ phái sinh. Hồ sơ Tinh phương cùng tên đổi theo.
+  - Đang mang thai mà đổi sang nhóm lớn khác hoặc bỏ phái sinh thì gây đào thải huyết mạch: sức khỏe từng thai giảm liên tục trong cả khoảng đó (nghiêng về huyết mạch cũ càng nhiều càng bị trừ nhiều, độ thân thiết cao thì trừ ít, âm thì nặng thêm, thai trong được bọc thì giảm nửa), áp lực tử cung của mẹ +15, màng ối −10, hao thêm sinh lực; đau sinh sản theo gấp hay chậm (2 ＋ 1.2 × mức trừ mỗi giờ của thai khổ nhất, trong khoảng 2～8: đào thải 6 giờ khoảng 8, 72 giờ khoảng 2.5). Trong thời gian đó sức khỏe thấp nhất giữ 1%, tạm dừng kiểm tra sức khỏe hằng tuần, khi kết thúc thì thai có sức khỏe từ 10% trở xuống sẩy theo nguy cơ thai nhi sẵn có, thai vượt qua được thì độ thân thiết +2 và ghi một sự kiện thai nhi. Sự kiện gần gũi trong lúc nguy cơ cộng thêm sức khỏe. Giữa chừng sẩy thai, sinh hoặc không còn thai thì nguy cơ cũng rút. Thời lượng đào thải theo thời gian chuyển hóa, chuyển hóa tức thời thì 72 giờ (chia cho biến tốc thai kỳ của mẹ, ít nhất 6 giờ); tổng lượng trừ không đổi, nên càng ngắn càng gấp, càng dài càng chậm, cũng càng có thời gian chăm sóc.
+  - Trục di truyền của thai căn lại theo tổ hợp cha mẹ mới: phần vốn nghiêng về huyết mạch cũ mà nay không còn ai kéo thì về 0; cha mẹ vốn cùng loại, mẹ chuyển đi thì chỉ giữ nửa của cha. Cùng loại chỉ xét nhóm lớn (Huyết Tộc-Chân Tổ và Huyết Tộc là cùng loại).
+  - Không → có, đổi mục con khi đang mang thai thì không đào thải, chỉ ghi một sự kiện thai nhi. Đổi nhóm lớn hoặc bỏ phái sinh thì trứng chưa làm tổ bị xóa.
+  - Kỳ hồi quy, Tiền triệu chuyển dạ và chuyển dạ thì không chuyển hóa được.
+  - Dưới “giai đoạn” của Tổng quan thêm một thanh tiến độ chuyển hóa riêng (chuyển hóa không phải một “kỳ”, không chiếm thanh giai đoạn); đang mang thai mà đổi nhóm lớn thì đào thải dài bằng chuyển hóa, dùng chung thanh này, đầu thanh thêm bong bóng “Huyết mạch đào thải”; chuyển hóa tức thời thì đào thải có thanh riêng.
+  - Trải nghiệm chuyển hóa mỗi người giữ 10 mục gần nhất, trình theo dõi chỉ xem 3 câu gần nhất; Tổng quan thêm một dòng “Trải nghiệm chuyển hóa” (hai mục gần nhất).
+  - Gia phả: trong tư liệu chi tiết, người chuyển hóa hiện “Người chuyển hóa”, phía bên kia hiện “Đã chuyển hóa”.
+  - Công cụ thai kỳ đặc biệt thêm công tắc “chuyển hóa phái sinh” (mặc định bật); tắt hoặc ở thế giới tả thực thì bỏ đoạn này khỏi phần giải thích công cụ của trình theo dõi.
 
-### 調整
+### Điều chỉnh
 
-- 懸浮球：外觀頁可以調大小（小 40、標準 56、大 68 px）；預設常駐，一進酒館就顯示，不必先從魔法棒選單打開一次面板（不想要可以在外觀頁關掉）。
-- 百科衍生頁的 Flux 說明分行排：總述一行，[平衡]、[正極]、[負極] 各一行並加上小標，不再擠成一整段。
-- 請求失敗自動重試時，提示裡附上失敗原因的第一行（例如 HTTP 狀態、上游的錯誤訊息），不再只寫「第幾次失敗」。
-- 回歸期有生殖疼痛了：一個成人的體積剛擠進子宮，撐滿之痛從 6 開始，跟著孕肚照剩餘時間降到 0。
-- 工具瘦身（每輪少送的工具說明）：
-  - 刪衣物併進 `bsChangeOutfit` 的 `discardItemIds`：同一次呼叫先換裝再刪，正在穿的衣物被毀時一次就能換下並刪除。
-  - 登記新技能併進 `bsTrainSkill` 的 `define`（說明、適用身體）：圖鑑沒有的技能同一次呼叫登記並覺醒。訓練會被拒時（沒寫原因、沒給 `awaken`、經驗不合法、身體不合）整次不做，不會只登記進圖鑑。
-  - 沒有人在妊娠階段（孕早期起，含產兆前驅與產程）時，不送 `bsExtendPregnancy`、`bsChildbirth`；`bsAbortion` 照送（事後避孕在著床前用）。
-  - 系統提示裡提到這一輪沒送的工具的那一句（延產、手術分娩）跟著拿掉，延產開關關掉時也一樣；只認預設文字，自己改寫過的系統提示照送。
-  - 舊的 `bsRemoveWardrobeItem`、`bsRegisterSkillDefinition` 仍能執行（舊對話、介面按鈕），只是不再送給模型。
+- Quả cầu nổi: trang ngoại quan chỉnh được cỡ (nhỏ 40, chuẩn 56, lớn 68 px); mặc định thường trú, vào SillyTavern là hiện, không cần mở bảng từ trình đơn đũa phép một lần trước (không muốn thì tắt ở trang ngoại quan).
+- Phần giải thích Flux ở trang phái sinh của Bách khoa xếp thành dòng riêng: tổng thuật một dòng, [cân bằng], [cực dương], [cực âm] mỗi thứ một dòng và có tiêu đề nhỏ, không còn dồn thành một khối.
+- Khi yêu cầu thất bại tự thử lại, lời báo kèm dòng đầu của nguyên nhân (ví dụ trạng thái HTTP, thông báo lỗi của phía trên), không còn chỉ viết “thất bại lần thứ mấy”.
+- Kỳ hồi quy có đau sinh sản: thể tích một người trưởng thành vừa chen vào tử cung, cơn đau căng đầy bắt đầu từ 6, giảm về 0 theo bụng bầu và thời gian còn lại.
+- Công cụ gọn lại (phần giải thích công cụ mỗi lượt bớt gửi):
+  - Xóa quần áo gộp vào `discardItemIds` của `bsChangeOutfit`: cùng một lần gọi thì thay đồ trước rồi mới xóa, đồ đang mặc bị hủy thì một lần là vừa cởi vừa xóa.
+  - Ghi danh kỹ năng mới gộp vào `define` của `bsTrainSkill` (giải thích, cơ thể phù hợp): kỹ năng chưa có trong đồ giám thì ghi danh và thức tỉnh trong cùng một lần gọi. Khi luyện tập bị từ chối (không viết nguyên nhân, không cho `awaken`, kinh nghiệm không hợp lệ, cơ thể không hợp) thì cả lần không làm, không có chuyện chỉ ghi vào đồ giám.
+  - Không ai ở giai đoạn thai nghén (từ thai kỳ đầu, gồm Tiền triệu chuyển dạ và chuyển dạ) thì không gửi `bsExtendPregnancy`, `bsChildbirth`; `bsAbortion` vẫn gửi (tránh thai khẩn cấp dùng trước khi làm tổ).
+  - Câu trong lời nhắc hệ thống nhắc tới công cụ không gửi ở lượt này (diên sản, sinh phẫu thuật) cũng bị bỏ theo, tắt công tắc diên sản cũng vậy; chỉ nhận chữ mặc định, lời nhắc hệ thống đã tự sửa thì vẫn gửi.
+  - `bsRemoveWardrobeItem`, `bsRegisterSkillDefinition` cũ vẫn thực hiện được (hội thoại cũ, nút trên giao diện), chỉ là không gửi cho mô hình nữa.
 
-### 修正
+### Sửa lỗi
 
-- 一次生完多胎時（`bsChildbirth`），出生紀錄的「第幾胎」照胎兒清單順序排，先露、已經下到產道的那一胎可能被記成第 2 胎；改成先露的先出，其餘照下降得深的先出。
-- 孕體特寫：主衣裝是「全裸」（`mainItemId=0`）時仍畫成穿著胸衣與短褲，放鬆胸型也就看不到；原本只認「沒有主衣物」或穿著狀態寫明全裸。
+- Khi sinh hết đa thai một lần (`bsChildbirth`), “thai thứ mấy” trong hồ sơ ra đời xếp theo thứ tự danh sách thai, thai ngôi đã xuống tới đường sinh có thể bị ghi thành thai thứ 2; nay thai ngôi ra trước, còn lại thai xuống sâu hơn ra trước.
+- Đặc tả thân thể mang thai: khi trang phục chính là “khỏa thân” (`mainItemId=0`) vẫn vẽ như đang mặc áo ngực và quần ngắn, nên không thấy dáng ngực thả lỏng; trước đây chỉ nhận “không có đồ chính” hoặc trạng thái mặc ghi rõ khỏa thân.
 
-### 已知限制
+### Giới hạn đã biết
 
-- 性轉（長出／失去陰莖或子宮）還沒做，之後會沿用同一個轉化（`hours`）。
-- 轉化不改種族、體型與技能。
+- Chuyển giới (mọc / mất dương vật hoặc tử cung) chưa làm, sau này sẽ dùng cùng một kiểu chuyển hóa (`hours`).
+- Chuyển hóa không đổi chủng tộc, thể hình và kỹ năng.
 
 ## v1.4.3
 
-### 新增
+### Thêm mới
 
-- 孕體特寫的放鬆胸型：全裸時胸部沒有胸罩承托，改畫成下垂的樣子（穿著時照舊是支撐胸型）。
-  - 兩邊各以胸骨上端為支點往外下方彎，整片一起彎，輪廓保持圓弧；遠側只彎到遠側乳頭，再往外到側腹收回，胸根以上與腰側不動。
-  - 取 ACG 的放鬆胸型：軟但圓、乳頭朝前，不拉成往前下方伸的圓錐。N 杯下垂約 9 格、往兩側攤 3 格，近側乳房中段往前補滿 3 格（上緣保持外凸），往前凸的長度收短 15%（下極變圓）；其餘罩杯照 (罩杯/150)^1.3 縮小，D 杯以下幾乎不動。
-  - 碰到孕肚就停在肚子上（逐欄量胸下緣到孕肚上緣的空隙；胎量 0.3 起漸漸算接觸、0.8 起全算），所以大孕肚自然把胸托住；未孕時不算接觸。
-- 孕體特寫的外觀可以照角色設定：完整變量頁新增「外觀」子頁（只有卵方）。
-  - 膚色 13 個色票（白皙、白、預設、小麥、褐、深褐；非人的慘白、墨黑；奇幻的魔紅、冰藍、苔綠、妖粉、灰紫）、乳頭色 9 個色票（粉、預設、淺褐、褐；人外的墨黑、深紫、靛藍、苔綠、血紅），另可自訂取色，按「預設」回到預設色表；下面一排顯示目前主題實際會用到的顏色。全彩主題照所選顏色；單色主題整張一個色調，不套自訂色。只訂膚色時乳暈、乳頭跟著膚色走；乳暈、乳頭懷孕時照常變深。很深的膚色（如墨黑）各階明暗留得住、輪廓線跟著變暗；很淺的（如慘白）高光不會白掉。
-  - 乳暈大小：小、中、大、很大（乳暈與乳頭一起縮放）。
-  - 肚臍：一般（孕晚期外凸）、不外凸（撐大只變平）、天生外凸、淡（卵黃囊留下的淺疤，龜、鳥一類卵生的可選）、沒有；另可選大的肚臍。照她自己是怎麼被生出來的，由玩家設，預設一般。
-  - 妊娠紋：預設關。長在哪裡因人而異，可選下腹、臍周或兩者都有，都照胎量長：
-    - 下腹：胎量 0.6 起，在腹下摺痕上方並排冒出、與摺痕垂直往孕肚裡長的細紋（下腹主要是橫向撐開，紋垂直於撐開的方向），略往肚臍彎；一排排滿再往裡長下一排，下一排錯開半格、從上一排的紋尾再往上，彼此不交叉；胎量越大越長、排數越多（五胎約滿）。沒有摺痕時沿下腹下緣；沒懷孕時（產後、生過以後）只有第一排。
-    - 臍周：胎量 0.8 起，從肚臍上下開始、沿著臍中線兩側平行冒出來的細紋，長短間距不齊，往上下延伸。
-    - 新紋是偏紅紫的暗一階，產後隨恢復淡成銀白（亮半階）；舊紋照上一次生下的胎量留著，下一胎懷上時新紋長在上面。紋的深淺照底下那一格的明暗，亮面、暗面都融得進去。
-  - 存在角色變量 `profile.display`，只給畫面用，不送提示詞，模型與工具也不會寫它；跟著樓層快照走。
-- 放鬆胸型的晃動：呼吸照舊整片起伏；胎踢後的晃動、打哈欠與打瞌睡後的回彈，沒有承托時照罩杯晃得更大、更慢、更久（N 杯幅度 ×1.6、週期 180 → 約 230 ms、衰減 260 → 約 340 ms），下極甩得比胸根多（胸根 ×1、胸下線 ×1.5）。被孕肚托住的比例越高晃得越少（全托住時減半），托住的部分還會跟著孕肚的晃動走一半。
+- Dáng ngực thả lỏng của đặc tả thân thể mang thai: khi khỏa thân ngực không có áo nâng, đổi thành vẽ dáng trễ xuống (khi mặc đồ thì vẫn là dáng ngực được nâng).
+  - Hai bên lấy đầu trên xương ức làm điểm tựa mà cong ra ngoài xuống dưới, cong cả mảng, đường viền giữ cung tròn; phía xa chỉ cong tới núm vú bên xa, ra ngoài nữa thì thu lại ở hông bụng, phần trên gốc ngực và bên eo không động.
+  - Lấy dáng ngực thả lỏng kiểu ACG: mềm nhưng tròn, núm vú hướng trước, không kéo thành hình nón vươn ra trước xuống dưới. Cúp N trễ khoảng 9 ô, tỏa sang hai bên 3 ô, đoạn giữa bầu ngực bên gần bù ra trước đủ 3 ô (mép trên giữ lồi ra), độ nhô về trước thu ngắn 15% (cực dưới tròn hơn); các cúp khác thu theo (cúp/150)^1.3, từ cúp D trở xuống gần như không đổi.
+  - Chạm bụng bầu thì dừng trên bụng (đo từng cột khoảng trống từ mép dưới ngực tới mép trên bụng; lượng thai từ 0.3 dần tính là chạm, từ 0.8 tính trọn), nên bụng lớn tự nhiên đỡ lấy ngực; chưa mang thai thì không tính chạm.
+- Ngoại quan của đặc tả thân thể mang thai theo được thiết lập nhân vật: trang Biến số đầy đủ thêm trang con “ngoại quan” (chỉ Noãn phương có).
+  - Màu da 13 ô màu (trắng mịn, trắng, mặc định, lúa mạch, nâu, nâu sẫm; phi nhân có trắng bệch, đen mực; kỳ ảo có đỏ ma, lam băng, xanh rêu, hồng yêu, tím xám), màu núm vú 9 ô màu (hồng, mặc định, nâu nhạt, nâu; phi nhân có đen mực, tím sẫm, chàm, xanh rêu, đỏ máu), ngoài ra tự chọn màu được, bấm “mặc định” thì về bảng màu mặc định; hàng dưới hiện màu thật sự dùng ở chủ đề hiện tại. Chủ đề đủ màu theo màu đã chọn; chủ đề đơn sắc thì cả hình một tông, không áp màu tự định. Chỉ định màu da thì quầng vú, núm vú đi theo màu da; quầng vú, núm vú khi mang thai vẫn sẫm đi như thường. Màu da rất sẫm (như đen mực) vẫn giữ được các bậc sáng tối, đường viền cũng tối theo; rất nhạt (như trắng bệch) thì vùng sáng không bị cháy trắng.
+  - Cỡ quầng vú: nhỏ, vừa, lớn, rất lớn (quầng vú và núm vú cùng phóng thu).
+  - Rốn: thường (thai kỳ cuối lồi ra), không lồi ra (căng ra chỉ phẳng đi), bẩm sinh lồi ra, mờ (sẹo nông do túi noãn hoàng để lại, noãn sinh như rùa, chim chọn được), không có; ngoài ra chọn được rốn lớn. Theo cách chính nhân vật được sinh ra, do người chơi đặt, mặc định là thường.
+  - Vết rạn thai kỳ: mặc định tắt. Mọc ở đâu tùy người, chọn được bụng dưới, quanh rốn hoặc cả hai, đều mọc theo lượng thai:
+    - Bụng dưới: từ lượng thai 0.6, phía trên nếp gấp dưới bụng mọc cạnh nhau những vân mảnh, vuông góc với nếp gấp và dài vào trong bụng bầu (bụng dưới chủ yếu căng theo chiều ngang, vân vuông góc với chiều căng), hơi cong về phía rốn; đầy một hàng thì mọc hàng sau vào trong, hàng sau lệch nửa ô, từ cuối vân hàng trước đi tiếp lên, không cắt nhau; lượng thai càng lớn vân càng dài, số hàng càng nhiều (năm thai thì gần đầy). Không có nếp gấp thì đi theo mép dưới bụng; không mang thai (hậu sản, từng sinh) thì chỉ có hàng đầu.
+    - Quanh rốn: từ lượng thai 0.8, vân mảnh mọc song song từ trên dưới rốn, dọc hai bên đường giữa rốn, dài ngắn thưa mau không đều, kéo lên xuống.
+    - Vân mới là sắc tối hơn một bậc, ngả đỏ tím, hậu sản nhạt dần theo hồi phục thành trắng bạc (sáng hơn nửa bậc); vân cũ giữ theo lượng thai lần sinh trước, mang thai tiếp theo thì vân mới mọc chồng lên. Độ đậm nhạt của vân theo sáng tối của ô bên dưới, mặt sáng mặt tối đều hòa vào được.
+  - Lưu ở biến nhân vật `profile.display`, chỉ dùng cho hình ảnh, không gửi vào lời nhắc, mô hình và công cụ cũng không ghi vào; đi theo bản chụp tầng.
+- Độ rung của dáng ngực thả lỏng: khi thở vẫn phập phồng cả mảng như cũ; rung sau khi thai đạp, nảy lại sau khi ngáp và ngủ gật, khi không được nâng thì theo cúp mà rung lớn hơn, chậm hơn, lâu hơn (cúp N biên độ ×1.6, chu kỳ 180 → khoảng 230 ms, suy giảm 260 → khoảng 340 ms), cực dưới văng nhiều hơn gốc ngực (gốc ngực ×1, đường dưới ngực ×1.5). Tỷ lệ được bụng bầu đỡ càng cao thì rung càng ít (được đỡ trọn thì giảm nửa), phần được đỡ còn đi theo một nửa độ rung của bụng bầu.
 
-### 調整
+### Điều chỉnh
 
-- 胸部的晃動改從胸下緣開始：每一欄在自己的胸下緣以上整段一起晃，胸下緣以下 2 格內收回 0。原本是整列一起平移、在胸下線上下 4 列漸弱，胸部下緣晃不足，胸下的肚子與背也跟著跳。呼吸照舊整片起伏。
-- 孕肚側面暗面的邊上，原本夾著一條一格寬的亮虛線（暗面減一階時，底下的明暗交界正好落在那一欄），現在併回鄰格。
-- 放鬆胸型兩邊垂一樣多：下垂量各自以那一側的乳頭為準（斜側面裡近側乳尖離胸骨遠得多，原本近側掉得多、遠側幾乎不動）；被孕肚托住時兩邊取兩個乳頭那一欄可以掉的較小值，不會一個乳頭貼在肚皮上、另一個還在高處。
-- 胸部輪廓修圓：有幾張參考（如 N 杯三胎、五胎）近側乳房上緣是一串小鼓包，乳房的球面明暗又沿距離場的中軸分岔，看起來像幾道折痕。胸部那幾列只填鼓包之間的凹處（不削鼓包），球面高度的距離場先平滑兩次再算明暗。
-- 產後恢復中，下腹橫過一條亮帶：產後鬆軟的孕肚原本是把孕肚範圍整個壓低，孕肚下緣和身體之間留下一階高低差、受光成一條亮線。現在改成把孕肚的起伏往大範圍平滑過的表面拉近（圓鼓處變平），邊緣兩邊接得上，不再有那條線。
-- 特寫「有穿」時的無肩帶胸衣與短褲是通用的代表（不是角色真正的衣服），顏色不開放自訂：改成照膚色自動拉開對比——膚色很深（墨黑、深褐）時布料換成淺色、很淺時換成深色，並加上 2×2 的馬賽克方格紋（每格隔一塊暗一階），跟光滑的皮膚分得開。
-- 半彩主題（修仙、奇幻、賽博埃及、全息、蒸汽、克系）的身體改成寫實膚色打上主題的色光：像隔著一片宮壁顏色的濾光片看，每個顏色的 RGB 各乘上宮壁顏色的六成，明度照寫實。原本直接拿宮壁色帶當膚色，像玉雕、銅像；現在讀得出是皮膚，自訂的膚色、乳頭色也看得出差別，冰藍、苔綠這類奇幻膚色只是染上主題色、不會被轉成別的顏色。仿真、廢土照舊用宮壁色帶。
-- 雙胎以上的孕肚光影改成橢球：原本圓頂只照上下變化，離輪廓夠遠的地方每一列同高，明暗分界成了水平直線；現在每列也照那一列孕肚的寬度往兩側落下，分界是斜的弧帶。
+- Độ rung của ngực đổi thành bắt đầu từ mép dưới ngực: mỗi cột từ mép dưới ngực của mình trở lên rung cả đoạn, trong 2 ô dưới mép thì thu về 0. Trước đây dời ngang cả hàng, yếu dần trong 4 hàng trên dưới đường dưới ngực, nên mép dưới ngực rung thiếu, bụng và lưng phía dưới cũng nảy theo. Khi thở vẫn phập phồng cả mảng.
+- Ở mép mặt tối bên hông bụng bầu vốn kẹp một vạch đứt sáng rộng một ô (khi mặt tối giảm một bậc thì ranh giới sáng tối bên dưới rơi đúng cột đó), nay gộp vào ô bên cạnh.
+- Dáng ngực thả lỏng trễ đều hai bên: lượng trễ lấy núm vú của từng bên làm chuẩn (ở góc nghiêng thì đầu ngực bên gần xa xương ức hơn nhiều, trước đây bên gần rơi nhiều, bên xa gần như không động); khi được bụng bầu đỡ thì hai bên lấy trị số nhỏ hơn của mức rơi được ở cột hai núm vú, không còn cảnh một núm vú áp vào da bụng mà núm kia còn trên cao.
+- Sửa tròn đường viền ngực: vài hình tham chiếu (như cúp N tam thai, ngũ thai) mép trên bầu ngực bên gần là một chuỗi chỗ gồ nhỏ, sáng tối mặt cầu bầu ngực lại rẽ theo trục giữa của trường khoảng cách, trông như mấy nếp gấp. Mấy hàng ở ngực chỉ lấp chỗ lõm giữa các chỗ gồ (không gọt chỗ gồ), trường khoảng cách của độ cao mặt cầu được làm mượt hai lần rồi mới tính sáng tối.
+- Trong hồi phục hậu sản, có một dải sáng vắt ngang bụng dưới: bụng mềm nhão sau sinh trước đây được làm bằng cách hạ thấp cả vùng bụng bầu, để lại một bậc chênh giữa mép dưới bụng và cơ thể, bắt sáng thành một đường sáng. Nay đổi thành kéo độ gồ của bụng bầu lại gần mặt đã làm mượt trên phạm vi rộng (chỗ phồng phẳng đi), hai bên mép nối liền, không còn đường đó.
+- Áo ngực không dây và quần ngắn khi đặc tả “có mặc” là hình đại diện chung (không phải quần áo thật của nhân vật), màu không mở cho tự định: đổi thành tự kéo tương phản theo màu da: màu da rất sẫm (đen mực, nâu sẫm) thì vải đổi sang màu nhạt, rất nhạt thì đổi sang màu sẫm, và thêm vân ô vuông khảm 2×2 (mỗi ô cách một ô tối hơn một bậc), tách bạch với làn da trơn.
+- Cơ thể ở chủ đề nửa màu (Tu tiên, Kỳ ảo, Cyber Ai Cập, Toàn ảnh, Hơi nước, Cthulhu) đổi thành màu da tả thực phủ ánh màu chủ đề: như nhìn qua tấm kính lọc màu thành tử cung, RGB mỗi màu nhân với sáu phần mười màu thành tử cung, độ sáng theo tả thực. Trước đây lấy thẳng dải màu thành tử cung làm màu da, giống tượng ngọc, tượng đồng; nay nhìn ra là da, màu da, màu núm vú tự định cũng thấy khác biệt, màu da kỳ ảo như lam băng, xanh rêu chỉ nhuốm màu chủ đề chứ không bị đổi thành màu khác. Mô phỏng, Phế thổ vẫn dùng dải màu thành tử cung.
+- Sáng tối của bụng bầu từ song thai trở lên đổi thành ellipsoid: vòm tròn trước đây chỉ xét thay đổi trên dưới, chỗ đủ xa đường viền thì mỗi hàng cao bằng nhau, ranh giới sáng tối thành đường thẳng ngang; nay mỗi hàng cũng hạ dần sang hai bên theo bề rộng bụng ở hàng đó, ranh giới là dải cung xiên.
 
-- 有些中轉對沒寫 `stream` 的請求預設用串流（SSE）回，插件把一串 `data: {...}` 當成一整份 JSON 讀，報「Unexpected token 'd' … is not valid JSON」。直連請求現在明說 `stream: false`；中轉仍硬回串流時，把串流拼回一份完整回應（文字、思考、工具呼叫照順序合併）再照常處理。
+- Có trạm trung chuyển mặc định trả lời bằng streaming (SSE) với yêu cầu không ghi `stream`, tiện ích đọc cả chuỗi `data: {...}` như một bản JSON trọn vẹn nên báo “Unexpected token 'd' … is not valid JSON”. Yêu cầu nối thẳng nay nói rõ `stream: false`; trạm trung chuyển vẫn cứ trả streaming thì ghép streaming lại thành một phản hồi đầy đủ (chữ, suy nghĩ, gọi công cụ gộp theo thứ tự) rồi xử lý như thường.
 
-### 存檔
+### Bản lưu
 
-- 升到 v18：每個角色補上空的 `profile.display`（膚色、乳頭色、乳暈大小、肚臍、妊娠紋照預設）。
+- Lên v18: mỗi nhân vật được bù `profile.display` rỗng (màu da, màu núm vú, cỡ quầng vú, rốn, vết rạn theo mặc định).
 
-### 已知限制
+### Giới hạn đã biết
 
-- 放鬆胸型是照支撐胸型的參考算出來的形變，沒有逐格的裸身參考；托住時的晃動減幅是整片一起算，不分哪幾欄貼著肚子。
+- Dáng ngực thả lỏng là biến dạng tính ra từ hình tham chiếu của dáng ngực được nâng, không có hình tham chiếu cơ thể trần từng ô; mức giảm rung khi được đỡ tính chung cả mảng, không phân cột nào áp vào bụng.
 
 ## v1.4.2
 
-### 新增
+### Thêm mới
 
-- 產程會傷到胎兒（扣的是健康上限的比例，產程中不會因此流產，最低停在 1%）：
-  - 肩難產、雙胎互鎖、橫位卡住時，被卡住的那一胎前 2 小時每小時 −2%，之後每小時 −4%（缺氧加重）。只有開了「真實產程」才會卡住。
-  - 胎體下降拖過這一族預期時數的 2 倍，超出的每小時 −1%。
-  - 肩難產被助產拉出一次 −2.5%，15% 留下產傷；急產一次 −1.5%，10% 留下產傷。產傷只記「卡住時」或「急產」留下的，不寫部位與症狀：121 族的身體各不相同，交給模型依那一族的身體構造與這次分娩的整體情況（卡了多久、多急、是不是助產）推想。卡住的時數也會寫出來，例如「橫位難產（卡住約 3 小時）」。產傷只是紀錄與描寫，不進數值。
-  - 生蛋的胚型不會缺氧，改記「蛋殼受損」；不定型的影響減半。手術產不扣。
-  - 追蹤時這一胎遇到的事會寫在 `labor` 一欄（例如「肩難產、第二產程延長」）。
-- 孩子多一份出生紀錄：生產方式（自然產、助產、手術產）、出生孕週與早產／足月／過期（以自身有效孕齡 259／294 天為界）、第幾胎出生（共幾胎）、併發症、產傷、出生健康。族譜與孩子資料顯示成「第 2 胎（共 3 胎），孕 38 週足月，助產，肩難產，卡住時留下的產傷，出生健康 72%」。
-- 孩子多一段孕期 log：分娩當下用這次妊娠的摘要要點、跟這一胎有關的胎兒事件與分娩經過拼成固定格式，下一輪追蹤後由紀錄摘要整理改寫成通順的一段（上限 300 字）；改寫失敗就留固定格式，下次再送。
-- 孩子可以註冊成精方：精方分頁也能選「註冊來源」，種族、血統、衍生類型、天賦照孩子，孩子記下「已註冊為」。體型、精子品質、劍照註冊模型與表單。刪掉這份精方檔案時，孩子的「已註冊為」一併清掉。卵方與精方註冊時，模型都會拿到孩子的出生紀錄與孕期 log。
-- 技能分「適用身體」：卵方專屬（要有陰道、子宮，如性器開發、子宮開發）、精方專屬（要有陰莖，如陰莖開發）、通用（其餘，包括胸部開發與整組行為與傾向）。看身體不看身分：扶她（同名也是精方）兩邊都能有。天賦不分身體，因為會隔代遺傳。
-  - 技能圖鑑多一組預設「精方專屬」（陰莖開發），技能定義可以改適用身體。
-  - 追蹤模型練技能時，純卵方練不了精方專屬；註冊時身體不合的技能會被略過並提示。
-- 隱性天賦：天賦不分身體、會隔代遺傳，兒子可能帶著子宮開發、女兒可能帶著陰莖開發的天賦。天賦對應的部位本人身體沒有時，提示詞說明這是隱性的：本人無從表現，只會遺傳給孩子；精方的這類天賦直接標成「隱性」。
-- 孩子長大後註冊（卵方或精方）：註冊模型會照孩子在故事裡實際經過的年數決定年齡，把出生紀錄與孕期 log 當成長背景（例如早產、難產生下的孩子小時候較弱；產傷依那一族的身體與經過的年數判斷已痊癒或留下痕跡），不寫成現在的病；技能照本人的身體給。父母（母親與孩子記錄裡的胎父）不管在不在場都會附給註冊模型參考：已註冊的給種族、年齡、外貌描述與天賦，沒註冊的父親給孩子記錄裡的種族與體型；外貌、體型可以像父母，家庭背景照角色卡，卡上沒寫時可以從父母的設定合理推想。
-- 精方可以有技能：註冊時由模型照角色卡判斷（只會給通用與精方專屬的），或在技能圖鉴的技能頁手動設定等級；精方在場時送進提示詞。精方不追蹤，技能不會自己成長。
-- 生殖疼痛：分娩、妊娠、月經的痛統一成一個 0–10 的疼痛，追蹤時有痛才送，例如「3（月經）」。來源：
-  - 產程：照現有的分娩痛。
-  - 月經期前兩天：3、2。
-  - 胎動：感覺得到胎動時，取最用力那一胎的踢力換算（孕晚期約 1），和孕體特寫的胎動用同一條力道公式；胎兒互踢、推擠另有一下瞬時痛。
-  - 假宮縮：子宮撐得越大越痛、宮壓越高越緊：1 ＋ 0.5 × 整窩胎量（最多 +2）＋ 0.5 × 宮壓比例，人類單胎足月約 1.5、雙胎約 2；之後每故事小時減半。
-  - 產後宮縮痛：產後恢復前三成，起點照這次生下的胎量放大（單胎 2、雙胎 2.5，最多 3），線性降到 0。
-  - 產程以外的來源都加上和分娩痛同一套的個人修正（權重一半）：活力越低、情壓越高越痛。
-  - 只給描寫，不改任何數值。
-- 痛即為爽：追蹤頁快捷調試多一個開關。打開的角色天生把分娩、妊娠、月經的痛感受為快感：疼痛照常計算，只改描寫，不會自動加性慾；和技能「M 傾向」（從被施加的痛、被支配中得到快感）是兩回事。
+- Chuyển dạ làm tổn thương thai nhi (trừ theo tỷ lệ của giới hạn sức khỏe, trong chuyển dạ không vì vậy mà sẩy, thấp nhất dừng ở 1%):
+  - Kẹt vai, song thai khóa nhau, ngôi ngang bị kẹt: thai bị kẹt 2 giờ đầu mỗi giờ −2%, sau đó mỗi giờ −4% (thiếu oxy nặng thêm). Chỉ bật “Chuyển dạ chân thực” mới bị kẹt.
+  - Thai xuống kéo quá 2 lần số giờ dự kiến của tộc này thì phần vượt mỗi giờ −1%.
+  - Kẹt vai được trợ sinh kéo ra thì một lần −2.5%, 15% để lại tổn thương khi sinh; sinh gấp thì một lần −1.5%, 10% để lại tổn thương. Tổn thương chỉ ghi là do “lúc bị kẹt” hay “sinh gấp” để lại, không ghi bộ vị và triệu chứng: cơ thể 121 tộc mỗi tộc một khác, giao cho mô hình suy theo cấu tạo cơ thể của tộc đó và tình hình chung của lần sinh này (kẹt bao lâu, gấp tới đâu, có trợ sinh không). Số giờ bị kẹt cũng được viết ra, ví dụ “đẻ khó ngôi ngang (kẹt khoảng 3 giờ)”. Tổn thương chỉ để ghi và miêu tả, không vào trị số.
+  - Phôi hình đẻ trứng không thiếu oxy, đổi thành ghi “Vỏ trứng tổn thương”; bất định hình thì ảnh hưởng giảm nửa. Sinh phẫu thuật thì không trừ.
+  - Khi theo dõi, việc thai này gặp phải viết ở cột `labor` (ví dụ “kẹt vai, Giai đoạn chuyển dạ 2 kéo dài”).
+- Con có thêm một bản hồ sơ ra đời: cách sinh (sinh tự nhiên, trợ sinh, sinh phẫu thuật), tuần thai lúc sinh và sinh non / đủ tháng / quá hạn (lấy mốc tuổi thai hữu hiệu của chính nó 259／294 ngày), ra đời thứ mấy (tổng mấy thai), biến chứng, tổn thương khi sinh, sức khỏe lúc sinh. Gia phả và tư liệu con hiện thành “thai thứ 2 (tổng 3 thai), thai 38 tuần đủ tháng, trợ sinh, kẹt vai, tổn thương để lại lúc bị kẹt, sức khỏe lúc sinh 72%”.
+- Con có thêm một đoạn nhật ký thai kỳ: ngay lúc sinh ghép các điểm chính trong tóm tắt của lần mang thai này, sự kiện thai nhi liên quan tới thai này và diễn biến sinh nở thành định dạng cố định, sau lượt theo dõi kế tiếp thì bộ tóm tắt ghi chép viết lại thành một đoạn trôi chảy (giới hạn 300 chữ); viết lại thất bại thì giữ định dạng cố định, lần sau gửi lại.
+- Con đăng ký thành Tinh phương được: thẻ Tinh phương cũng chọn được “nguồn đăng ký”, chủng tộc, huyết thống, loại phái sinh, thiên phú theo đứa con, hồ sơ con ghi “đã đăng ký thành”. Thể hình, phẩm chất tinh trùng, kiếm theo mô hình đăng ký và biểu mẫu. Xóa hồ sơ Tinh phương này thì “đã đăng ký thành” của con cũng được dọn. Khi đăng ký Noãn phương và Tinh phương, mô hình đều nhận hồ sơ ra đời và nhật ký thai kỳ của con.
+- Kỹ năng chia theo “cơ thể phù hợp”: riêng Noãn phương (phải có âm đạo, tử cung, như khai phát tính khí, khai phát tử cung), riêng Tinh phương (phải có dương vật, như khai phát dương vật), dùng chung (còn lại, gồm khai phát ngực và cả nhóm hành vi và khuynh hướng). Xét cơ thể, không xét thân phận: futa (cùng tên cũng là Tinh phương) có được cả hai bên. Thiên phú không phân cơ thể, vì di truyền cách đời.
+  - Đồ giám kỹ năng thêm một nhóm mặc định “riêng Tinh phương” (khai phát dương vật), định nghĩa kỹ năng đổi được cơ thể phù hợp.
+  - Khi mô hình theo dõi luyện kỹ năng, Noãn phương thuần không luyện được loại riêng Tinh phương; khi đăng ký, kỹ năng không hợp cơ thể bị bỏ qua và có báo.
+- Thiên phú ẩn: thiên phú không phân cơ thể, di truyền cách đời, con trai có thể mang thiên phú khai phát tử cung, con gái có thể mang thiên phú khai phát dương vật. Khi cơ thể người đó không có bộ vị tương ứng, lời nhắc giải thích đây là tính ẩn: bản thân không thể hiện ra được, chỉ di truyền cho con; thiên phú loại này của Tinh phương ghi thẳng là “ẩn”.
+- Con trưởng thành rồi đăng ký (Noãn phương hoặc Tinh phương): mô hình đăng ký quyết định tuổi theo số năm thật sự đã trôi qua trong truyện, lấy hồ sơ ra đời và nhật ký thai kỳ làm bối cảnh trưởng thành (ví dụ đứa sinh non, sinh khó thì hồi nhỏ yếu hơn; tổn thương khi sinh thì theo cơ thể tộc đó và số năm đã qua mà xét đã lành hay để lại dấu vết), không viết thành bệnh hiện tại; kỹ năng theo cơ thể của chính người đó. Cha mẹ (người mẹ và người cha trong hồ sơ con) dù có mặt hay không đều kèm cho mô hình đăng ký tham khảo: đã đăng ký thì cho chủng tộc, tuổi, mô tả ngoại hình và thiên phú, người cha chưa đăng ký thì cho chủng tộc và thể hình trong hồ sơ con; ngoại hình, thể hình có thể giống cha mẹ, hoàn cảnh gia đình theo thẻ nhân vật, thẻ không viết thì suy hợp lý từ thiết lập của cha mẹ.
+- Tinh phương có kỹ năng được: khi đăng ký thì mô hình xét theo thẻ nhân vật (chỉ cho loại dùng chung và riêng Tinh phương), hoặc đặt cấp bằng tay ở trang kỹ năng của đồ giám; Tinh phương có mặt thì gửi vào lời nhắc. Tinh phương không theo dõi nên kỹ năng không tự tăng.
+- Đau sinh sản: đau do sinh nở, thai nghén, kinh nguyệt thống nhất thành một mức đau 0–10, khi theo dõi có đau mới gửi, ví dụ “3 (kinh nguyệt)”. Nguồn:
+  - Chuyển dạ: theo đau sinh nở hiện có.
+  - Hai ngày đầu kỳ kinh: 3, 2.
+  - Thai máy: khi cảm nhận được thai máy, lấy lực đạp của thai mạnh nhất quy đổi (thai kỳ cuối khoảng 1), dùng cùng công thức lực với thai máy của đặc tả thân thể mang thai; thai đạp nhau, xô đẩy thì có thêm một cơn đau tức thời.
+  - Cơn gò giả: tử cung căng càng lớn càng đau, áp lực càng cao càng thắt: 1 ＋ 0.5 × tổng lượng thai cả lứa (nhiều nhất +2) ＋ 0.5 × tỷ lệ áp lực tử cung, đơn thai Nhân tộc đủ tháng khoảng 1.5, song thai khoảng 2; sau đó mỗi giờ truyện giảm nửa.
+  - Đau co tử cung hậu sản: ba phần mười đầu của hồi phục hậu sản, điểm bắt đầu phóng theo lượng thai sinh lần này (đơn thai 2, song thai 2.5, nhiều nhất 3), giảm tuyến tính về 0.
+  - Nguồn ngoài chuyển dạ đều cộng cùng bộ hiệu chỉnh cá nhân như đau sinh nở (trọng số một nửa): sinh lực càng thấp, áp lực tinh thần càng cao thì càng đau.
+  - Chỉ để miêu tả, không đổi trị số nào.
+- Đau chính là sướng: gỡ lỗi nhanh ở trang theo dõi thêm một công tắc. Nhân vật được bật thì trời sinh cảm nhận đau do sinh nở, thai nghén, kinh nguyệt thành khoái cảm: đau vẫn tính như thường, chỉ đổi miêu tả, không tự tăng ham muốn; khác với kỹ năng “khuynh hướng M” (được khoái cảm từ cái đau bị gây ra, từ việc bị chi phối).
 
-### 調整
+### Điều chỉnh
 
-- 孕體特寫的孕中參考（單胎 20 週那一張）改對齊 1.4.1 的人類型生長曲線：錨點從舊算法的孕肚 3.2 改成 2.76，人類單胎 20 週畫出來就是那張參考；1.4.1 到這次之前要到約 22～23 週才畫到。孕肚數值本身不變。
-- 子宮圖上孕中孕的內胎照它自己的生長型長大（剛嵌進去時很小），最多畫到宿主的六成；原本不分孕齡一律畫成宿主的 45%。內胎的胎量本來就照它自己的族與生長型算進孕肚。
+- Hình tham chiếu thai kỳ giữa của đặc tả thân thể mang thai (tấm đơn thai 20 tuần) đổi thành khớp với đường cong sinh trưởng kiểu Nhân tộc của 1.4.1: điểm neo từ bụng bầu 3.2 theo cách tính cũ đổi thành 2.76, đơn thai Nhân tộc 20 tuần vẽ ra đúng tấm đó; từ 1.4.1 tới trước lần này phải khoảng 22～23 tuần mới vẽ tới. Trị số bụng bầu không đổi.
+- Thai trong của thai trong thai trên hình tử cung lớn theo kiểu sinh trưởng của chính nó (vừa gắn vào thì rất nhỏ), nhiều nhất vẽ tới sáu phần mười vật chủ; trước đây không phân tuổi thai, luôn vẽ bằng 45% vật chủ. Lượng thai của thai trong vốn đã tính vào bụng bầu theo tộc và kiểu sinh trưởng của chính nó.
 
-### 存檔
+### Bản lưu
 
-- 升到 v17：舊孩子沒有出生紀錄，從孕期摘要補得到的出生健康，其餘當作沒有紀錄；舊技能圖鑑裡的內建預設補上適用身體（性器開發、子宮開發改為卵方專屬，其餘通用），自訂技能一律通用。
+- Lên v17: con cũ không có hồ sơ ra đời, bù được sức khỏe lúc sinh từ tóm tắt thai kỳ, còn lại coi như không có ghi chép; preset dựng sẵn trong đồ giám kỹ năng cũ được bù cơ thể phù hợp (khai phát tính khí, khai phát tử cung đổi thành riêng Noãn phương, còn lại dùng chung), kỹ năng tự định đều dùng chung.
 
-### 已知限制
+### Giới hạn đã biết
 
-- 出生紀錄沒有胎動活力檔：系統目前沒有每胎的活力資料。
-- 宮脫（子宮脫垂）延後到外陰可視化那一版。
+- Hồ sơ ra đời không có mức hoạt bát của thai máy: hệ thống hiện chưa có dữ liệu sinh lực từng thai.
+- Sa tử cung lùi tới phiên bản có hình ảnh âm hộ.
 
 ## v1.4.1
 
-### 新增
+### Thêm mới
 
-- 胎兒生長型：胎量（肚子裝了多少）不再隨孕齡直線增加，改照胎兒所屬族的生長型長。每一型足月都一樣大，所以足月的孕肚（單胎 7、雙胎 8.5、三胎 10）與出生胎重不變，只差在什麼時候長得快：
-  - 人類型：孕早幾乎不長、孕中加速、孕晚暴漲。
-  - 早熟型：一開始就長得快，越長越慢。
-  - 均勻型：等速。
-  - 晚成型：比人類更集中在最後一段。
-  - 中段型：集中在孕中段長，前後兩端都慢。
-  - 兩段型：孕早、孕晚兩段長，孕中停滯。
-- 沒寫的物種照胚型給預設：胎生人類型、卵生早熟型、卵胎生與不定型均勻型、胎轉卵生兩段型。有依據的另外指定，例如桃子是雙 S 生長，華根蘊桃為兩段型；海豹延遲著床，賽爾克族為晚成型；馬、鹿的幼崽一落地就能站，半人馬、半人鹿為晚成型；子實體一夜冒出，怪蕈類為晚成型。百科物種頁可改。
-- 生長型看胎兒自己的族：混血取血統佔比最大那一族的型；佔比相同時隨母，並列的族都不在母體血統裡就用母體自己的型。
-- 生長型只管孕肚；魔力、靈魂之類的成長寫在物種短敘述裡，由劇情發揮。
-- 百科物種頁的參數編輯器多一欄「胎兒生長型」，附六型的小曲線，點一張就選那一型。
-- 新增 11 族，內建物種共 121 族（胎生人外 30、卵生 30、卵胎生 20、胎轉卵生 20、不定型 20）：
-  - 胎生：卡瑪佐茲（瑪雅蝙蝠神之裔，蝙蝠娘歸此；幼仔大，胎兒份量 1.4）、熊人族（能在人形與整隻大熊之間變身，各地熊傳說都借一點；只有熊耳熊尾的仍寫獸耳族-熊；幼崽極小，胎兒份量 0.4）、夢貘（吞食惡夢的貘，孕期漫長）。
-  - 卵生：瑪坦戈（蕈類的類人，雄核、雌雄同體，孢子讓他族受孕才生出瑪坦戈）、雷鳥（北美神鳥，真身 7 級）。
-  - 卵胎生：雙生螳螂（只限與鐵線蟲共生的那一支，一般螳螂娘仍是獨居蟲人）、棘皮族（海參、海星，體腔育幼）。
-  - 胎轉卵生：聖甲蟲（凱布利，推動日輪的重生之蟲）、帝江（山海經裡無面六足雙翼的毛球）。
-  - 不定型：灰人（無性，天然受孕極難，靠植入推行混血計畫）、寧芙（泉水妖精，全雌、雌核）。
-  - 雄核、雌核各 15 族（瑪坦戈、寧芙各加一）。族譜圖示是第一版。
+- Dạng tăng trưởng thai: lượng thai (bụng chứa bao nhiêu) không còn tăng thẳng theo tuổi thai, đổi thành lớn theo dạng tăng trưởng của tộc mà thai thuộc về. Dạng nào đủ tháng cũng to như nhau, nên bụng bầu đủ tháng (đơn thai 7, song thai 8.5, tam thai 10) và cân nặng lúc sinh không đổi, chỉ khác lúc nào lớn nhanh:
+  - Kiểu Nhân tộc: thai kỳ đầu gần như không lớn, thai kỳ giữa tăng tốc, thai kỳ cuối lớn vọt.
+  - Kiểu chín sớm: lớn nhanh ngay từ đầu, càng về sau càng chậm.
+  - Kiểu đều: tốc độ đều.
+  - Kiểu chín muộn: dồn vào đoạn cuối hơn cả Nhân tộc.
+  - Kiểu trung đoạn: lớn tập trung ở giữa thai kỳ, hai đầu đều chậm.
+  - Kiểu hai đoạn: lớn ở đầu và cuối thai kỳ, giữa thai kỳ đình trệ.
+- Chủng tộc không ghi thì cho mặc định theo phôi hình: thai sinh kiểu Nhân tộc, noãn sinh kiểu chín sớm, noãn thai sinh và bất định hình kiểu đều, thai chuyển noãn sinh kiểu hai đoạn. Có căn cứ thì chỉ định riêng, ví dụ quả đào lớn theo hai chữ S nên Hoa Căn Uẩn Đào là kiểu hai đoạn; hải cẩu làm tổ muộn nên Selkie là kiểu chín muộn; con non của ngựa, hươu chạm đất là đứng được nên Nhân Mã, Nhân Lộc là kiểu chín muộn; quả thể mọc trong một đêm nên Quái Khuẩn loại là kiểu chín muộn. Sửa được ở trang chủng tộc của Bách khoa.
+- Dạng tăng trưởng xét tộc của chính thai: con lai lấy dạng của tộc có tỷ lệ huyết thống lớn nhất; bằng nhau thì theo mẹ, các tộc ngang nhau đều không có trong huyết thống mẹ thì dùng dạng của chính mẹ.
+- Dạng tăng trưởng chỉ quản bụng bầu; sự trưởng thành về ma lực, linh hồn thì viết trong đoạn tả ngắn của chủng tộc, để truyện phát huy.
+- Trình sửa tham số ở trang chủng tộc của Bách khoa thêm cột “Dạng tăng trưởng thai”, kèm đường cong nhỏ của sáu dạng, bấm tấm nào là chọn dạng đó.
+- Thêm 11 tộc, chủng tộc dựng sẵn tổng cộng 121 tộc (thai sinh phi nhân 30, noãn sinh 30, noãn thai sinh 20, thai chuyển noãn sinh 20, bất định hình 20):
+  - Thai sinh: Camazotz (hậu duệ thần dơi Maya, nữ dơi thuộc về đây; con non to, phần lượng thai 1.4), Hùng Nhân tộc (biến thân được giữa hình người và gấu lớn nguyên con, mượn chút truyền thuyết gấu khắp nơi; chỉ có tai và đuôi gấu thì vẫn viết Thú Nhĩ tộc-gấu; con non cực nhỏ, phần lượng thai 0.4), Mộng Mô (con mạc nuốt ác mộng, thai kỳ dài).
+  - Noãn sinh: Matango (loài giống người từ nấm, Hùng hạch, lưỡng tính, bào tử khiến tộc khác thụ thai mới sinh ra Matango), Lôi Điểu (chim thần Bắc Mỹ, chân thân cấp 7).
+  - Noãn thai sinh: Song Sinh Đường Lang (chỉ nhánh cộng sinh với giun lông ngựa, nữ bọ ngựa thường vẫn là Độc Cư Trùng Nhân), Cức Bì tộc (hải sâm, sao biển, nuôi con trong khoang cơ thể).
+  - Thai chuyển noãn sinh: Thánh Giáp Trùng (Khepri, bọ tái sinh đẩy vầng mặt trời), Đế Giang (quả cầu lông không mặt, sáu chân hai cánh trong Sơn Hải Kinh).
+  - Bất định hình: Hôi Nhân (vô tính, thụ thai tự nhiên cực khó, nhờ cấy ghép mà đẩy kế hoạch lai giống), Nymph (Yêu Tinh suối nước, toàn cái, Thư hạch).
+  - Hùng hạch, Thư hạch mỗi loại 15 tộc (Matango, Nymph mỗi bên thêm một). Biểu tượng gia phả là bản đầu.
 
-### 調整
+### Điều chỉnh
 
-- 百科物種頁重新排版：上方是族譜圖示、名稱與胚型、生長型（特殊核型另標）的標籤，接著是短敘述，再分「週期與受孕」「妊娠」「分娩與恢復」「體型」四組，每一欄是欄名、簡短數值與一行白話。生長型那一欄附胎量曲線（實線是這一族、虛線是人類型）。胚型的長篇設定放在最後一組。每一組預設收起，點標題展開。衍生類型頁照同樣的樣式。送給模型的種族提示詞不變。
-- 種族提示詞裡，同一種生長型的說明只出一次，各種族只寫型名。
-- 決策模型的接口設定（地址、API Key、模型名與測試按鈕）搬到系統頁的「決策模型接口（選填）」，之後用到決策模型的功能共用這一組；追蹤頁的修改後重追判斷設置只留開關、門檻與保留樓數。已填過的值照舊。
-- 母體的能量負擔改跟成長速度走：長得快的那段最吃力，整個孕期的總負擔與以前相同。中段型的母體在孕中段最辛苦，兩段型在孕中段輕鬆。營養照料的分配同樣看成長速度。
-- 逾期與延產期：胎兒的成長速度從足月當下平滑降成緩升，負擔也跟著降下來，不再照足月前的速度一直漲。
-- 人類型改成 S 曲線，所以**孕中期的孕肚比以前小**（人類單胎 20 週約 2.8，以前約 3.2；28 週約 4.3，以前約 4.6），越接近足月差得越少，足月一樣。
-- 胎量與胎重分清楚：胎重是這一胎足月時比同族標準胎大多少（1.0 就是該族理想的足月大小，不跨族比較），受精時定下、孕期不變；各族孕肚的差別看胎量；胎量是現在肚子裡裝了多少，等於生長型份量 × 胎重 × 胎兒份量倍率。
-- 感覺得到胎動、會不會有假宮縮，改看胎量而不是孕龄：人類型單胎約孕 18–19 週感覺得到胎動（經產婦早一點）、約 20 週起有假宮縮，早熟型的物種更早，晚成型或幼崽小的更晚。追蹤時多送一欄「感覺得到胎動」，模型照它寫。孕體特寫的胎動從什麼時候開始、多用力也看胎量。子宮圖的胎兒圖塊大小照生長型。
-- 逾期與延產期用同一段緩升曲線，胎兒照舊長大。
-- 註冊提示詞裡「種族體型依個體、必須填寫」的名單改成照種族表自動產生：原本寫死的還是 1.2.1 以前的舊名（植物族、真菌族、獨居蟲族），而且漏了怪蟲類、怪爬蟲類。
-- 怪菌類改名怪蕈類（「菌」容易讓人想到細菌），蕈類的類人改歸瑪坦戈；米戈仍是克系的猶格斯真菌生物。舊名照樣認得。
+- Trang chủng tộc của Bách khoa sắp lại bố cục: trên cùng là biểu tượng gia phả, tên và nhãn phôi hình, dạng tăng trưởng (nhân hình đặc biệt ghi riêng), tiếp theo là đoạn tả ngắn, rồi chia bốn nhóm “chu kỳ và thụ thai”, “thai nghén”, “sinh nở và hồi phục”, “thể hình”, mỗi cột gồm tên cột, trị số gọn và một dòng lời thường. Cột dạng tăng trưởng kèm đường cong lượng thai (nét liền là tộc này, nét đứt là kiểu Nhân tộc). Thiết lập dài của phôi hình đặt ở nhóm cuối. Mỗi nhóm mặc định thu lại, bấm tiêu đề thì mở. Trang loại phái sinh theo cùng kiểu. Lời nhắc chủng tộc gửi cho mô hình không đổi.
+- Trong lời nhắc chủng tộc, phần giải thích của cùng một dạng tăng trưởng chỉ ra một lần, từng tộc chỉ viết tên dạng.
+- Cài đặt giao tiếp của mô hình quyết định (địa chỉ, API Key, tên mô hình và nút thử) dời sang mục “giao tiếp mô hình quyết định (tùy chọn)” ở trang Hệ thống, sau này chức năng nào dùng mô hình quyết định đều chung nhóm này; phần cài đặt phán định theo dõi lại sau khi sửa ở trang theo dõi chỉ giữ công tắc, ngưỡng và số tầng giữ lại. Giá trị đã điền thì như cũ.
+- Gánh nặng năng lượng của mẹ đổi theo tốc độ lớn: đoạn lớn nhanh thì vất vả nhất, tổng gánh nặng cả thai kỳ bằng trước. Mẹ mang kiểu trung đoạn vất vả nhất ở giữa thai kỳ, kiểu hai đoạn thì nhẹ nhàng ở giữa. Phân bổ chăm sóc dinh dưỡng cũng xét tốc độ lớn.
+- Quá hạn và diên sản: tốc độ lớn của thai từ lúc đủ tháng hạ mượt xuống thành tăng chậm, gánh nặng cũng hạ theo, không còn tăng mãi theo tốc độ trước đủ tháng.
+- Kiểu Nhân tộc đổi thành đường cong S, nên **bụng bầu ở thai kỳ giữa nhỏ hơn trước** (đơn thai Nhân tộc 20 tuần khoảng 2.8, trước khoảng 3.2; 28 tuần khoảng 4.3, trước khoảng 4.6), càng gần đủ tháng càng ít chênh, đủ tháng thì như nhau.
+- Phân biệt rõ lượng thai và cân nặng thai: cân nặng thai là khi đủ tháng thai này to hơn thai chuẩn cùng tộc bao nhiêu (1.0 là cỡ đủ tháng lý tưởng của tộc đó, không so giữa các tộc), định lúc thụ tinh, trong thai kỳ không đổi; khác biệt bụng bầu giữa các tộc thì xét lượng thai; lượng thai là hiện trong bụng chứa bao nhiêu, bằng phần lượng theo dạng tăng trưởng × cân nặng thai × bội số phần lượng thai.
+- Có cảm nhận được thai máy không, có cơn gò giả không, đổi thành xét lượng thai chứ không xét tuổi thai: đơn thai kiểu Nhân tộc khoảng tuần 18–19 cảm nhận được thai máy (con rạ sớm hơn chút), khoảng từ tuần 20 có cơn gò giả, chủng tộc kiểu chín sớm thì sớm hơn, kiểu chín muộn hoặc con non nhỏ thì muộn hơn. Khi theo dõi gửi thêm một cột “cảm nhận được thai máy”, mô hình viết theo đó. Thai máy của đặc tả thân thể mang thai bắt đầu lúc nào, mạnh bao nhiêu cũng xét lượng thai. Cỡ hình thai trong hình tử cung theo dạng tăng trưởng.
+- Quá hạn và diên sản dùng chung một đường cong tăng chậm, thai vẫn lớn như thường.
+- Danh sách “thể hình chủng tộc tùy cá thể, bắt buộc điền” trong lời nhắc đăng ký đổi thành tự sinh theo bảng chủng tộc: trước đây viết cứng tên cũ từ trước 1.2.1 (Thực Vật tộc, Chân Khuẩn tộc, Độc Cư Trùng tộc), lại còn sót Quái Trùng loại, Quái Bò Sát loại.
+- Tên gốc tiếng Trung của Quái Khuẩn loại đổi chữ “khuẩn” thành chữ “nấm” (chữ “khuẩn” dễ khiến người ta nghĩ tới vi khuẩn), loài giống người từ nấm chuyển sang thuộc Matango; Mi-go vẫn là sinh vật nấm Yuggoth của Cthulhu. Tên cũ vẫn nhận ra.
 
-### 存檔
+### Bản lưu
 
-- 升到 v16：存檔、精方檔案與樓層快照裡的「怪菌類」改寫成「怪蕈類」。生長型是物種設定，不改存檔結構。
+- Lên v16: tên cũ của Quái Khuẩn loại trong bản lưu, hồ sơ Tinh phương và bản chụp tầng được viết lại thành tên mới. Dạng tăng trưởng là thiết lập chủng tộc, không đổi cấu trúc bản lưu.
 
-### 已知限制
+### Giới hạn đã biết
 
-- 新族的胎兒像素圖先照胚型用預設圖。
-- 孕中孕、宮內破殼、轉卵分歧等特殊機制還沒有接上生長型。
+- Hình điểm ảnh thai nhi của tộc mới tạm dùng hình mặc định theo phôi hình.
+- Cơ chế đặc biệt như thai trong thai, phá vỏ trong tử cung, phân nhánh chuyển trứng thì chưa nối vào dạng tăng trưởng.
 
 ## v1.4.0
 
-### 新增
+### Thêm mới
 
-- 孕體特寫：追蹤頁「描述」分頁最上面多一張身體側面的像素畫，直接畫出角色當下的體型、胸、臀、體重與孕肚。
-  - 身體量沿用 1.3.1 的結果，不另外計算：體型是偏離種族平均幾個標準差，胸臀體重是孕前基準加孕期（或產後）的變化，孕肚照孕肚大小 0～15。
-  - 平時畫無肩帶胸衣加短褲；衣櫃開著、而且身上沒有主衣物（或穿著狀態寫明全裸）才畫全裸。衣櫃沒開或只脫一部分，照有穿畫。
-  - 非人形的角色沒有特寫，體型改顯示在「角色概覽」。設定頁「孕體特寫」可關，預設開。
-  - 按住畫面（滑鼠或手指）會浮現孕前的身體：範圍鋪一層斜向的點陣、外輪廓是點線，放開就收起來。妊娠到產後恢復期間才有。
-  - 左邊一支量尺標出身體的高度，中間的數字是體型級數。畫框只取身體所在的高度，所以嬌小的角色畫框比較矮。
-- 特寫的動畫，都跟著追蹤器的狀態走：
-  - 一直有的：呼吸，節奏與深度看活力、性慾、餓意、困意。
-  - 條件在就反覆發生的：胎動（每一胎依份量、健康自己動，位置照子宮圖裡的高低；入盆的不動）、產程宮縮與用力、產後前三成進度的宮縮痛、困意過滿的哈欠與過爆的打瞌睡、洩意過滿的扭動與過爆的短褲濕痕、餓意過滿的咕嚕波紋、乳意過滿的漏奶（有穿時是胸衣濕斑）、臭意過滿的臭煙。
-  - 由事件帶出的：假宮縮（`bsAssistFetalPosition action=tighten` 之後三分鐘內不規律地來幾次）、插入與射精時的乳搖（頂得到宮頸口時，最下面還會動的那一胎每一下被頂得晃一下，停了之後回踢一腳；劍只進一半、進不去或鞘比劍大時夠不到，胎兒不受驚動）、高潮（乳搖三下、孕肚繃緊一次，全裸且會泌乳、乳意過滿時噴乳）、兩胎互動（踢、推擠、依偎，兩胎的位置先後有動靜）。
-  - 子宮圖只畫得下 5 胎，特寫上每一胎都會動：第 6 胎起排在前 5 胎的背後（依序對應第 1～5 胎的高低，再往背側退一段），抽送時頂不到。
-  - 孕中孕還包在宿主體內的內胎，力道傳不出來：它的胎動在孕肚上只看得到宿主在原地輕縮一下，力道約宿主平常的四成。內胎和宿主互動時，孕肚上也只有宿主在原地動（被踢連縮兩下再扭一扭、推擠扭兩次、依偎輕扭一次）。
-  - 宮縮時側腹的暗面往前推寬，並沿孕肚上緣與下緣各往前伸出一道漸薄的暗邊，三者連成一片；產後恢復期的孕肚照產後進度縮回。
-  - 動畫開關沿用「子宮圖待機動畫」；分頁隱藏、或系統設定為減少動態效果時只畫靜止畫面。
-- 子宮圖畫出鞘與劍的體型差：
-  - 陰道（鞘）的長度照她自己的身體比例畫，相稱是 22 像素，每差一級長度乘約 1.26，夾在 14～32；高挑的人相對偏短、嬌小的偏長，鞘偏移與經產擴張照加。經產鬆寬的再寬 1 像素。孕晚期子宮往下佔位置時，畫面放不下的部分會縮短，結算不受影響。
-  - 劍的粗細與長度照「劍對鞘」的落差分五段：恰好契合 9×22，劍大每段加寬 2 像素（最粗 17×42），鞘大每段減 2 像素（最細是一根 1×6 的細針）。魔法消弭體型差與可變體型一律畫成相稱。
-  - 劍大：略有落差在入口頓一下才進去；明顯不合把壁往外撐、分三段擠進去，頂到宮頸時子宮被頂高 1 像素；極不相稱只進一半、兩側出現受壓線；體型懸殊進不去，入口被頂得往外翻。撐開的壁在演出結束後 2.5 秒內縮回。
-  - 鞘大：劍整支在畫面裡，劍根留在入口、頭只到它自己的長度夠得著的地方；明顯不合起在裡面左右晃；極不相稱以上冒問號。
-  - 射精從劍頭實際停住的位置噴出。劍頂到宮頸時，最靠近宮頸的那一胎往上彈一下。
-  - 子宮圖左側兩支量尺：子宮那支中間是當下的精液容量，產道那支中間是鞘的級數；插入中在產道下方寫這次的體型契合。
-- 特寫附一份手修的修正點（`assets/belly/closeup-patches.json`）：在指定的體型、罩杯、孕肚大小修正前緣與乳頭的位置，並在鄰近的狀態之間漸變套用。
+- Đặc tả thân thể mang thai: trên cùng thẻ “Mô tả” của trang theo dõi thêm một tấm hình điểm ảnh nhìn nghiêng cơ thể, vẽ thẳng thể hình, ngực, mông, thể trọng và bụng bầu hiện tại của nhân vật.
+  - Số đo cơ thể dùng kết quả của 1.3.1, không tính riêng: thể hình là lệch mấy độ lệch chuẩn so với trung bình chủng tộc, ngực mông thể trọng là chuẩn trước thai cộng thay đổi thai kỳ (hoặc hậu sản), bụng bầu theo cỡ bụng 0～15.
+  - Bình thường vẽ áo ngực không dây với quần ngắn; tủ đồ đang bật và trên người không có đồ chính (hoặc trạng thái mặc ghi rõ khỏa thân) mới vẽ khỏa thân. Tủ đồ chưa bật hoặc chỉ cởi một phần thì vẽ như có mặc.
+  - Nhân vật phi nhân hình không có đặc tả, thể hình đổi sang hiện ở “tổng quan nhân vật”. Mục “đặc tả thân thể mang thai” ở trang cài đặt tắt được, mặc định bật.
+  - Nhấn giữ hình (chuột hoặc ngón tay) thì hiện cơ thể trước khi mang thai: trong phạm vi phủ một lớp chấm xiên, đường viền ngoài là nét chấm, thả ra thì thu lại. Từ lúc mang thai tới hồi phục hậu sản mới có.
+  - Bên trái có thước đo ghi chiều cao cơ thể, số ở giữa là cấp thể hình. Khung hình chỉ lấy chiều cao có cơ thể, nên nhân vật nhỏ nhắn thì khung thấp hơn.
+- Hoạt ảnh của đặc tả, đều đi theo trạng thái của trình theo dõi:
+  - Luôn có: hơi thở, nhịp và độ sâu xét sinh lực, ham muốn, đói, buồn ngủ.
+  - Còn điều kiện thì lặp lại: thai máy (mỗi thai tự động theo phần lượng, sức khỏe, vị trí theo cao thấp trong hình tử cung; đã vào khung chậu thì không động), cơn gò và rặn khi chuyển dạ, đau co tử cung trong ba phần mười đầu tiến độ hậu sản, ngáp khi buồn ngủ quá đầy và ngủ gật khi quá bùng, vặn vẹo khi buồn bài tiết quá đầy và vết ướt trên quần khi quá bùng, gợn sóng réo khi đói quá đầy, rỉ sữa khi căng sữa quá đầy (có mặc thì là vệt ướt trên áo ngực), khói mùi khi mùi cơ thể quá đầy.
+  - Do sự kiện mang tới: cơn gò giả (trong ba phút sau `bsAssistFetalPosition action=tighten` tới vài lần không đều), ngực rung khi đưa vào và khi xuất tinh (khi húc tới miệng cổ tử cung thì thai thấp nhất còn động được bị húc lắc theo từng nhịp, dừng rồi thì đạp trả một cú; kiếm chỉ vào nửa chừng, không vào được hoặc bao to hơn kiếm thì không với tới, thai không bị kinh động), cực khoái (ngực rung ba nhịp, bụng căng lại một lần, khỏa thân mà có tiết sữa, căng sữa quá đầy thì phun sữa), hai thai tương tác (đạp, xô đẩy, nép vào, vị trí hai thai lần lượt có động tĩnh).
+  - Hình tử cung chỉ vẽ được 5 thai, trên đặc tả thì thai nào cũng động: từ thai thứ 6 xếp sau lưng 5 thai đầu (lần lượt theo cao thấp của thai 1～5, lùi thêm một đoạn về phía lưng), khi đưa đẩy thì không húc tới.
+  - Thai trong của thai trong thai còn được bọc trong vật chủ thì lực không truyền ra được: thai máy của nó trên bụng bầu chỉ thấy vật chủ co nhẹ tại chỗ, lực khoảng bốn phần mười ngày thường của vật chủ. Khi thai trong và vật chủ tương tác, trên bụng cũng chỉ vật chủ động tại chỗ (bị đạp thì co liền hai cái rồi vặn một cái, xô đẩy thì vặn hai lần, nép vào thì vặn nhẹ một lần).
+  - Khi co thắt, mặt tối bên hông đẩy rộng ra trước, và dọc mép trên, mép dưới bụng bầu mỗi bên vươn ra một viền tối mỏng dần, ba phần nối liền; trong hồi phục hậu sản bụng bầu thu lại theo tiến độ hậu sản.
+  - Công tắc hoạt ảnh dùng chung “hoạt ảnh chờ hình tử cung”; thẻ bị ẩn, hoặc hệ thống đặt giảm hiệu ứng chuyển động thì chỉ vẽ hình tĩnh.
+- Hình tử cung vẽ chênh lệch thể hình giữa bao và kiếm:
+  - Độ dài âm đạo (bao) vẽ theo tỷ lệ cơ thể của chính nhân vật, cân xứng là 22 điểm ảnh, mỗi cấp chênh thì độ dài nhân khoảng 1.26, kẹp trong 14～32; người cao thì tương đối ngắn, nhỏ nhắn thì tương đối dài, độ lệch bao và giãn do con rạ vẫn cộng. Con rạ giãn thì rộng thêm 1 điểm ảnh. Thai kỳ cuối tử cung chiếm chỗ xuống dưới, phần hình không chứa hết thì rút ngắn, kết toán không bị ảnh hưởng.
+  - Độ to và dài của kiếm chia năm đoạn theo chênh lệch “kiếm so với bao”: vừa khớp 9×22, kiếm to thì mỗi đoạn rộng thêm 2 điểm ảnh (to nhất 17×42), bao to thì mỗi đoạn bớt 2 điểm ảnh (mảnh nhất là một cây kim 1×6). Phép thuật xóa chênh lệch thể hình và thể hình biến đổi được thì luôn vẽ cân xứng.
+  - Kiếm to: hơi chênh thì khựng ở cửa vào rồi mới vào; rõ ràng không hợp thì căng thành ra ngoài, chia ba đoạn chen vào, húc tới cổ tử cung thì tử cung bị đẩy cao 1 điểm ảnh; cực không cân xứng thì chỉ vào nửa chừng, hai bên hiện vạch chịu ép; thể hình cách biệt thì không vào được, cửa vào bị húc lộn ra ngoài. Thành bị căng thu lại trong 2.5 giây sau khi diễn xong.
+  - Bao to: cả thanh kiếm nằm trong hình, gốc kiếm ở lại cửa vào, đầu chỉ tới chỗ mà độ dài của nó với tới; từ rõ ràng không hợp thì lắc trái phải bên trong; từ cực không cân xứng trở lên thì hiện dấu hỏi.
+  - Tinh dịch phun ra từ vị trí mũi kiếm thật sự dừng lại. Khi kiếm húc tới cổ tử cung, thai gần cổ tử cung nhất nảy lên một cái.
+  - Bên trái hình tử cung có hai thước đo: giữa thước tử cung là dung lượng tinh dịch hiện tại, giữa thước đường sinh là cấp của bao; đang đưa vào thì ghi độ khớp thể hình lần này dưới đường sinh.
+- Đặc tả kèm một bản điểm hiệu chỉnh sửa tay (`assets/belly/closeup-patches.json`): sửa mép trước và vị trí núm vú ở thể hình, cúp, cỡ bụng bầu chỉ định, và áp dụng chuyển dần giữa các trạng thái lân cận.
 
-### 調整
+### Điều chỉnh
 
-- 追蹤頁「描述」分頁的「身體」區拿掉：身材、孕期變化與孕肚大小改看特寫，體型標在特寫的量尺、鞘標在子宮圖的量尺。給追蹤與主線模型的文字不變。
-- 畫面事件一輪只留一個，同一輪裡順位低的不蓋掉順位高的：破水 ＞ 套子破裂、撐爆 ＞ 射精 ＞ 插入 ＞ 排卵、受精、著床等 ＞ 高潮 ＞ 兩胎互動 ＞ 假宮縮。高潮與兩胎互動只在特寫上演；兩胎互動的事件會記下是哪兩胎（動手的與被動的），特寫照著演；舊事件沒記、或那兩胎已經不會動時，從能動的胎裡挑兩胎。
-- 特寫的顏色跟主題：仿真、廢土、水墨、建構是單色（水墨另有筆觸處理）；修仙、奇幻、賽博埃及、全息、蒸汽、克系把身體換成該主題的宮壁色相；iPhone、櫻花、哥特維持寫實膚色。
-- 兩胎互動（`bsAssistFetalPosition action=sibling`）不再限定相鄰的兩胎：子宮裡任何兩胎都能互動，例如三胎排成三角時的兩端。推擠只有挨著的兩胎會換左右位置，隔著別的胎時不換。特寫上兩胎各在自己的位置動，凸起朝對方實際所在的方向滑過去。孕中孕還包在宿主體內的內胎原本不能互動，現在可以和自己的宿主互動，但只限宿主，也不改任何一胎的胎位。
-- 建構主題的子宮圖改成單色：宮壁與胎囊從紅色改為黑灰，紅色只留給經血與警示。
+- Bỏ khu “cơ thể” ở thẻ “Mô tả” của trang theo dõi: vóc dáng, thay đổi thai kỳ và cỡ bụng đổi sang xem đặc tả, thể hình ghi ở thước đo của đặc tả, bao ghi ở thước đo của hình tử cung. Chữ gửi cho mô hình theo dõi và tuyến chính không đổi.
+- Sự kiện hình ảnh một lượt chỉ giữ một, trong cùng lượt cái thứ tự thấp không ghi đè cái thứ tự cao: vỡ ối ＞ rách bao, căng nổ ＞ xuất tinh ＞ đưa vào ＞ rụng trứng, thụ tinh, làm tổ… ＞ cực khoái ＞ hai thai tương tác ＞ cơn gò giả. Cực khoái và hai thai tương tác chỉ diễn trên đặc tả; sự kiện hai thai tương tác ghi lại là hai thai nào (thai ra tay và thai bị động), đặc tả diễn theo đó; sự kiện cũ không ghi, hoặc hai thai đó không động được nữa, thì chọn hai thai trong các thai còn động.
+- Màu của đặc tả theo chủ đề: Mô phỏng, Phế thổ, Thủy mặc, Kiến tạo là đơn sắc (Thủy mặc có thêm xử lý nét bút); Tu tiên, Kỳ ảo, Cyber Ai Cập, Toàn ảnh, Hơi nước, Cthulhu đổi cơ thể sang sắc thành tử cung của chủ đề đó; iPhone, Anh Đào, Gothic giữ màu da tả thực.
+- Hai thai tương tác (`bsAssistFetalPosition action=sibling`) không còn giới hạn ở hai thai liền kề: hai thai bất kỳ trong tử cung đều tương tác được, ví dụ hai đầu khi ba thai xếp thành tam giác. Xô đẩy thì chỉ hai thai áp nhau mới đổi vị trí trái phải, cách thai khác thì không đổi. Trên đặc tả hai thai động ở vị trí của mình, chỗ gồ trượt về phía vị trí thật của bên kia. Thai trong của thai trong thai còn được bọc trong vật chủ trước đây không tương tác được, nay tương tác được với vật chủ của mình, nhưng chỉ với vật chủ, cũng không đổi ngôi của thai nào.
+- Hình tử cung của chủ đề Kiến tạo đổi thành đơn sắc: thành tử cung và túi thai từ đỏ đổi thành đen xám, màu đỏ chỉ để cho máu kinh và cảnh báo.
 
-### 存檔
+### Bản lưu
 
-- 不升版（仍是 v15）。插入時結算的體型契合多記一個帶正負號的差距、畫面事件多記套用當下的時間，兩胎互動的事件另記是哪兩胎；舊存檔沒有這些值時分別照相稱、照上一輪、由特寫自己挑兩胎處理。
+- Không lên phiên bản (vẫn là v15). Độ khớp thể hình kết toán khi đưa vào ghi thêm một mức chênh có dấu dương âm, sự kiện hình ảnh ghi thêm thời điểm áp dụng, sự kiện hai thai tương tác ghi thêm là hai thai nào; bản lưu cũ không có các giá trị này thì lần lượt xử lý là cân xứng, theo lượt trước, để đặc tả tự chọn hai thai.
 
-### 已知限制
+### Giới hạn đã biết
 
-- 特寫的輪廓資料只有胸衣托住的胸型，全裸時也畫這個外形，沒有下垂的胸型。
-- 參考圖之間的體型（尤其 −1.5σ 到 0σ 的大罩杯加大孕肚）是混合出來的，外形可能不夠圓順；可用修正點手修。
-- 手機寬度的畫面放不下 2 倍，特寫等比縮成約 1.9 倍，像素粗細會略不均。
+- Dữ liệu đường viền của đặc tả chỉ có dáng ngực được áo ngực nâng, khỏa thân cũng vẽ dáng này, không có dáng ngực trễ.
+- Thể hình nằm giữa các hình tham chiếu (nhất là −1.5σ tới 0σ với cúp lớn cộng bụng lớn) là pha trộn ra, đường nét có thể chưa đủ mượt; sửa tay bằng điểm hiệu chỉnh được.
+- Bề rộng điện thoại không chứa nổi 2 lần, đặc tả thu cùng tỷ lệ còn khoảng 1.9 lần, độ thô của điểm ảnh sẽ hơi không đều.
 
 ## v1.3.1
 
-### 新增
+### Thêm mới
 
-- 母胎分配：每次懷孕的養分偏給誰，同時影響胎兒健康與母體身材。
-  - 母體傾向（−1 偏養母～+1 偏養寶）是個人體質，註冊時照角色卡填，沒寫就抽樣。每胎另有索取：與母體的種族承載耐受差得越多越吃力（人類懷龍胎、龍娘懷人類胎都一樣），雄核胎 ×1.25、雌核胎 ×0.8。兩者合成本胎的分配，不存檔、即時算出。
-  - 偏養寶時胎兒得到的照料加分多四成、需求爆掉時母體先扛（胎兒少扣四成）、週回歸目標 +8，母體的需求也漲得快；偏養母反之。同族、傾向 0 時與 1.3.0 完全相同。只靠一般護理的人類單胎，偏養母足月約 0.86、偏養寶約 1.17。
-  - 追蹤與主線模型看到「平衡」「偏養母」「極度偏養寶」這類文字。母體傾向、分配與增長傾向是隱藏數值，追蹤頁不顯示，要看或改到變量頁。
-- 身材：體重比例、胸部（每 10 一個罩杯，0＝AAA、40＝C、100＝I，孕期最多到 N）、臀部，加上胸部與臀部的增長傾向。一律填人類等效值：半人形按人身上半部（或化人形時），形體不定按平常的擬人形，非人形只看胖瘦（不寫罩杯與臀）。
-  - 孕期變化即時算出：體重隨孕程增加，偏養母的人多長、偏養寶的人少長，偏養寶又照料差時母體被榨瘦；胸部早長、臀部晚長，各看自己的增長傾向，多胎最多兩倍；體重的增減有一部分外溢到臀與胸。人類單胎足月、一般護理約體重 +8、胸 +1.6 罩杯、臀 +8。假孕只長到孕早期的程度，胎內回歸的回歸期不長。
-  - 生產、流產、墮胎後，胸 25%、臀 40%、體重 30% 留下成為新的基準，其餘在產後恢復期間退去。
-  - 給模型只送文字（例如「匀称，F罩杯（比孕前大了约3个罩杯），臀部丰满」），數值不外露；規則寫明胸部大小與奶量無關。追蹤頁「描述」分頁最上面多一個「身體」區：體型與鞘（從概覽移過來）、身材（孕期時同一格第二行寫變化，例如「胸+3罩杯、體重+8、臀+11」，滑鼠停在上面看孕前）、孕肚大小（以 15 為滿格，超過 10 註明一般衣服包不住）；有孕肚又穿著衣服時，「衣著」區附上衣服合身的四維量表（衣櫃頁也照舊有）。
-  - 註冊頁的「身材与鞘」摺疊區有六條「手動指定」拉桿（鞘偏移也收進這裡），勾了就蓋過模型；另有「只补身材」，已註冊的角色重新照角色卡判斷這幾項，其他資料不動。變量頁「調試工具」多一個「身材」區，可直接調孕前基準、傾向與鞘偏移。「此角色使用妊娠变速」收進「妊娠变速」摺疊區。
-- 新工具 `bsGrowBody`：記下身材與體質的長期變化（發育長高、發福或消瘦、長年鍛鍊、經產後恢復）。卵方可改活力與情壓等級、體重、胸、臀、體型，成功時記一條「身材變化」的經歷認知；已建檔的精方（`male`）可改體型、劍偏移與檔案精子品質（年紀大了變差、調養變好），扶她的體型照舊在卵方那份。距上次改變至少長了 1 歲才生效，之後任何時候都能記；幅度由模型照種族與年齡判斷，只夾在欄位範圍內。
-- 假宮縮：`bsAssistFetalPosition` 的 `action=tighten`，劇情寫到肚子一陣陣發緊時用。孕 20 週起到延產期有效，只記一個畫面事件留給 1.4.0 的孕體特寫（子宮圖已隨宮壓反映收縮，不另演）；不推產程、不改宮壓與健康。
-- 衣服合身多兩個修正，都只改衣服余裕：同樣的孕肚，高挑、結實、豐腴、大胸的人遮蔽較晚失效，瘦小、經產婦較早，足月前人人藏不住；胸部在孕期長大會壓低承托。
+- Phân phối mẹ con: dưỡng chất của mỗi lần mang thai nghiêng cho ai, ảnh hưởng cùng lúc tới sức khỏe thai và vóc dáng mẹ.
+  - Khuynh hướng của mẹ (−1 thiên nuôi mẹ～+1 thiên nuôi con) là thể chất cá nhân, khi đăng ký điền theo thẻ nhân vật, không viết thì lấy mẫu ngẫu nhiên. Mỗi thai có mức đòi hỏi riêng: lệch với sức chịu tải của chủng tộc mẹ càng nhiều thì càng vất vả (Nhân tộc mang thai rồng, nữ long nhân mang thai Nhân tộc đều vậy), thai Hùng hạch ×1.25, thai Thư hạch ×0.8. Hai thứ hợp thành phân phối của thai này, không lưu, tính ra ngay lúc cần.
+  - Thiên nuôi con thì thai được cộng thêm 40% điểm chăm sóc, nhu cầu bùng thì cơ thể mẹ gánh trước (thai bị trừ ít hơn 40%), mục tiêu hồi quy hằng tuần +8, nhu cầu của mẹ cũng tăng nhanh; thiên nuôi mẹ thì ngược lại. Cùng tộc, khuynh hướng 0 thì hoàn toàn giống 1.3.0. Đơn thai Nhân tộc chỉ nhờ chăm sóc thường: thiên nuôi mẹ đủ tháng khoảng 0.86, thiên nuôi con khoảng 1.17.
+  - Mô hình theo dõi và tuyến chính thấy chữ kiểu “cân bằng”, “thiên nuôi mẹ”, “cực độ thiên nuôi con”. Khuynh hướng mẹ, phân phối và khuynh hướng tăng trưởng là trị số ẩn, trang theo dõi không hiện, muốn xem hay sửa thì tới trang Biến số.
+- Vóc dáng: tỷ lệ thể trọng, ngực (mỗi 10 là một cúp, 0＝AAA, 40＝C, 100＝I, thai kỳ nhiều nhất tới N), mông, cộng khuynh hướng nở ngực và mông. Luôn điền giá trị tương đương Nhân tộc: bán nhân hình thì theo nửa trên thân người (hoặc lúc hóa hình người), hình thể bất định thì theo dáng giống người ngày thường, phi nhân hình thì chỉ xét béo gầy (không viết cúp và mông).
+  - Thay đổi thai kỳ tính ra tức thời: thể trọng tăng theo thai trình, người thiên nuôi mẹ tăng nhiều, thiên nuôi con tăng ít, thiên nuôi con mà chăm kém thì cơ thể mẹ bị vắt gầy; ngực lớn sớm, mông lớn muộn, mỗi thứ theo khuynh hướng của mình, đa thai nhiều nhất gấp đôi; phần tăng giảm thể trọng tràn một phần sang mông và ngực. Đơn thai Nhân tộc đủ tháng, chăm sóc thường: thể trọng khoảng +8, ngực khoảng +1.6 cúp, mông khoảng +8. Giả thai chỉ lớn tới mức thai kỳ đầu, kỳ hồi quy của hồi quy vào thai thì không lớn.
+  - Sau sinh, sẩy thai, phá thai, ngực 25%, mông 40%, thể trọng 30% ở lại thành chuẩn mới, còn lại lui đi trong hồi phục hậu sản.
+  - Cho mô hình thì chỉ gửi chữ (ví dụ “cân đối, cúp F (lớn hơn trước thai khoảng 3 cúp), mông đầy đặn”), không lộ trị số; quy tắc ghi rõ cỡ ngực không liên quan lượng sữa. Trên cùng thẻ “Mô tả” của trang theo dõi thêm khu “cơ thể”: thể hình và bao (dời từ Tổng quan sang), vóc dáng (thai kỳ thì dòng hai của cùng ô viết thay đổi, ví dụ “ngực +3 cúp, thể trọng +8, mông +11”, dừng chuột thì xem trước thai), cỡ bụng bầu (15 là đầy ô, vượt 10 thì ghi chú quần áo thường không bao nổi); có bụng bầu mà đang mặc đồ thì khu “trang phục” kèm thước bốn chiều về độ vừa của quần áo (trang tủ đồ vẫn có như cũ).
+  - Khối gập “vóc dáng và bao” của trang Đăng ký có sáu thanh kéo “tự tay chỉ định” (độ lệch bao cũng gom vào đây), đánh dấu thì đè lên mô hình; ngoài ra có “chỉ bù vóc dáng”, nhân vật đã đăng ký thì xét lại mấy mục này theo thẻ nhân vật, dữ liệu khác không động. “Công cụ gỡ lỗi” của trang Biến số thêm khu “vóc dáng”, chỉnh thẳng được chuẩn trước thai, khuynh hướng và độ lệch bao. “Nhân vật này dùng biến tốc thai kỳ” gom vào khối gập “biến tốc thai kỳ”.
+- Công cụ mới `bsGrowBody`: ghi thay đổi lâu dài của vóc dáng và thể chất (dậy thì cao lên, béo ra hay gầy đi, rèn luyện nhiều năm, hồi phục sau sinh nở). Noãn phương đổi được cấp sinh lực và áp lực tinh thần, thể trọng, ngực, mông, thể hình, thành công thì ghi một mục nhận thức trải nghiệm “thay đổi vóc dáng”; Tinh phương đã lập hồ sơ (`male`) đổi được thể hình, độ lệch kiếm và phẩm chất tinh trùng trong hồ sơ (lớn tuổi thì kém đi, điều dưỡng thì tốt lên), thể hình của futa vẫn nằm ở phần Noãn phương. Phải lớn thêm ít nhất 1 tuổi kể từ lần đổi trước mới có hiệu lực, sau đó lúc nào ghi cũng được; biên độ do mô hình xét theo chủng tộc và tuổi, chỉ kẹp trong phạm vi của trường.
+- Cơn gò giả: `action=tighten` của `bsAssistFetalPosition`, dùng khi truyện viết bụng từng cơn thắt lại. Có hiệu lực từ tuần 20 tới diên sản, chỉ ghi một sự kiện hình ảnh để dành cho đặc tả thân thể mang thai của 1.4.0 (hình tử cung đã co theo áp lực tử cung, không diễn thêm); không đẩy chuyển dạ, không đổi áp lực tử cung và sức khỏe.
+- Độ vừa của quần áo thêm hai hiệu chỉnh, đều chỉ đổi phần dư của quần áo: cùng một bụng bầu, người cao, rắn chắc, đẫy đà, ngực lớn thì che chắn mất tác dụng muộn hơn, người gầy nhỏ, con rạ thì sớm hơn, trước đủ tháng thì ai cũng không giấu được; ngực lớn lên trong thai kỳ làm giảm nâng đỡ.
 
-### 調整
+### Điều chỉnh
 
-- 產前護理改為六檔：悉心安胎 80、用心 60、一般 50、未察覺 45、疏忽 35、虐孕 20（週回歸目標）。沒設定時當「未察覺」：還不知道懷孕、照平常過日子；她知道或相信懷孕的那條認知要附護理，沒什麼特別就給一般。只靠護理的人類單胎足月：安胎約 1.78、未察覺 0.91、虐孕 0.56。虐孕單獨不會讓胎兒見底，要再加鏡頭內的傷害或需求拖到爆；不在場時照舊不結算。追蹤模型一律看到護理檔位。
-- 孕服壓改名為「孕肚大小」，成為身體量：衣櫃關著也算、也送給追蹤模型（`pregnant.bellySize`），衣服余裕改成扣減它。四維量表改名「衣服合身」，滿格跟著這套衣服的上限（一般 10、穿特製孕婦用品時 15），每一維的刻線畫它實際要撐的量（遮蔽另乘顯懷係數、承托另加胸部長大的那份），不再四條共用一條。
-- 察覺分娩交給認知：規則寫明產程是系統結果、不等於她知道自己在生，並給出判斷參考（經產婦、初產婦、第二產程、急產）；認出時記一條認知，直到生下來都沒認出也照常結算。產程即將開始的提醒改成「她未必意識到」。
-- 活力等級第 3、5 級改名為「體弱易累」「健康有餘」，數值與效果不變。
-- 「海妖」改名「斯庫拉」（介紹本來就是 Scylla），免得和賽壬（Siren）撞名；舊存檔、精方檔案與樓層快照自動換新名，模型寫「海妖」也對得上斯庫拉。觸手怪、活體鎧甲、米戈的體態從「任意」改為「非人形」。
-- 精方的年齡跟著故事時間增加，以前一直停在建檔時的歲數。
+- Chăm sóc trước sinh đổi thành sáu bậc: Tận tâm an thai 80, Chu đáo 60, Thường 50, Chưa nhận ra 45, Bỏ bê 35, Hành hạ thai 20 (mục tiêu hồi quy hằng tuần). Chưa đặt thì coi là “Chưa nhận ra”: còn chưa biết mang thai, sống như ngày thường; mục nhận thức lúc nhân vật biết hoặc tin mình có thai phải kèm chăm sóc, không có gì đặc biệt thì cho Thường. Đơn thai Nhân tộc đủ tháng chỉ nhờ chăm sóc: an thai khoảng 1.78, chưa nhận ra 0.91, hành hạ 0.56. Chỉ hành hạ thai thì không làm thai chạm đáy, phải thêm tổn thương trong ống kính hoặc để nhu cầu tới bùng; không có mặt thì vẫn không kết toán. Mô hình theo dõi luôn thấy bậc chăm sóc.
+- Áp lực đồ bầu đổi tên thành “cỡ bụng bầu”, trở thành số đo cơ thể: tủ đồ tắt cũng tính, cũng gửi cho mô hình theo dõi (`pregnant.bellySize`), phần dư của quần áo đổi thành trừ đi nó. Thước bốn chiều đổi tên “độ vừa của quần áo”, mức đầy theo giới hạn của bộ đồ này (thường 10, mặc đồ bầu đặc chế thì 15), vạch của mỗi chiều vẽ đúng lượng nó phải căng ra (che chắn nhân thêm hệ số lộ bụng, nâng đỡ cộng thêm phần ngực lớn lên), không còn bốn thước chung một vạch.
+- Nhận ra mình đang sinh thì giao cho nhận thức: quy tắc ghi rõ chuyển dạ là kết quả của hệ thống, không đồng nghĩa nhân vật biết mình đang sinh, và cho tham khảo để xét (con rạ, con so, Giai đoạn chuyển dạ 2, sinh gấp); khi nhận ra thì ghi một mục nhận thức, tới lúc sinh ra vẫn chưa nhận ra thì vẫn kết toán như thường. Lời nhắc chuyển dạ sắp bắt đầu đổi thành “nhân vật chưa chắc đã ý thức được”.
+- Cấp sinh lực 3, 5 đổi tên thành “thể nhược dễ mệt”, “khỏe mạnh dư sức”, trị số và hiệu quả không đổi.
+- “Hải Yêu” đổi tên thành “Scylla” (giới thiệu vốn là Scylla), tránh trùng tên với Siren; bản lưu cũ, hồ sơ Tinh phương và bản chụp tầng tự đổi sang tên mới, mô hình viết “Hải Yêu” cũng khớp với Scylla. Thể thái của Xúc Tu Quái, Hoạt Thể Khải Giáp, Mi-go đổi từ “tùy ý” thành “phi nhân hình”.
+- Tuổi của Tinh phương tăng theo thời gian truyện, trước đây luôn dừng ở số tuổi lúc lập hồ sơ.
 
-### 存檔
+### Bản lưu
 
-- 存檔自動升到 v15，不用重開聊天：既有卵方補上身材（體重 50、胸 40、臀 50），母體傾向與增長傾向按名字固定抽樣（主檔與樓層快照一致），身材錨點填當下年齡（精方檔案同樣補上）；進行中、沒設產前護理的妊娠補成一般。要照角色卡重填身材，用註冊頁的「只补身材」。
+- Bản lưu tự lên v15, không cần mở lại cuộc trò chuyện: Noãn phương sẵn có được bù vóc dáng (thể trọng 50, ngực 40, mông 50), khuynh hướng mẹ và khuynh hướng tăng trưởng lấy mẫu cố định theo tên (tệp chính và bản chụp tầng giống nhau), điểm neo vóc dáng điền tuổi hiện tại (hồ sơ Tinh phương cũng được bù); thai kỳ đang diễn ra mà chưa đặt chăm sóc trước sinh thì bù Thường. Muốn điền lại vóc dáng theo thẻ nhân vật thì dùng “chỉ bù vóc dáng” ở trang Đăng ký.
 
 ## v1.3.0
 
-### 新增
+### Thêm mới
 
-- 胎兒健康，取代每週歸零的供養力。
-  - 每胎一條健康量表，上限 100。受精時 ＝ 50 × 精子品質^0.25 × 受孕時機係數 × 天生變異，夾在 35～70，一律從平穩起步。精子品質取射精當下的快照；受孕時機係數為乏情期 0.8、月經期 0.875、卵泡期 0.95、排卵期 1、黃體期 1.05。同卵分裂複製量表，嵌合取兩邊平均。
-  - 健康來自需求照料與胎兒事件。需求照料照舊計分（在「高」時處理到「無」加分、拖到「爆」扣分），換成健康時加分 × 0.18、扣分 × 0.9，再乘孕速，孕期長短不同的物種每個孕週效果相同。停在「爆」的扣分在單次時間推進裡最多算 7 天份：長時間跳過代表鏡頭外照常生活，要寫成疏於照料就分段推進。
-  - 按孕週結算，一次推進跨幾週就結算幾次，所有物種同一把尺。每次結算先按健康換算胎重（一半時照標準曲線，滿檔與見底各是每週 ±0.03），再往產前護理的目標拉回兩成，所以沒人照料也沒人疏忽時會回到平穩，一次跳過幾個月不會餓死。
-  - 見底：結算時健康 ≤ 10 先警告，追蹤提醒寫明後果；警告後至少再過一個日曆天、結算仍見底才中斷。孕早中期單胎流產、多胎只吸收那一胎（角色還不知道的那一胎只寫成下腹隱痛、少量出血），孕晚期起早產。流產免疫、延產期與產程中不中斷，健康停在 1%。
-  - 耐受：疏忽扣分與傷害事件乘「母體體質 × 胎兒頑強度」，照料加分不乘，總值夾在 0.2～2.5。體質看活力等級（7 級 ×0.5 到 1 級 ×1.5）；頑強度看受孕時的精子品質（品質^−0.5，夾在 0.5～1.5）、胎兒那一族的繁育耐受（耐受^−0.3，夾在 0.6～1.4）與核型（雄核發生 ×0.75、雌核發生 ×1.33，嵌合胎兩種都有時當一般）。7 級的母體懷著品質 4 的胎兒，完全不處理需求也不會見底；1 級配品質 0.25 兩週就見底。明顯偏離時模型看到該胎「頑強」或「脆弱」，但傷害程度一律照事件本身判斷，耐受由系統換算。各種族對特定東西的差異（矮人照常豪飲、魔族遇聖水）交給模型判斷記不記、記多重。
-  - 用真實引擎模擬人類單胎：需求一到「高」就處理，足月胎重約 1.20；拖到「滿」才處理約 0.8；完全不處理約第 4 個孕週見底。
-  - 模型只看到每胎的文字刻度：健壯、平穩、虛弱、危急。追蹤頁胎兒卡的縮圖下方有健康小條，數值、耐受分項與產前護理在滑鼠提示。
-- 產前護理：角色知道自己懷孕後整體怎麼養胎，分用心、一般、疏忽三檔，模型照劇情在認知紀錄附 `prenatalCare` 設定，態度改變時再設。它決定每週往哪裡拉回：用心 60、一般 50、疏忽 35，所以鏡頭外一次跳很久也照它養。只靠護理時人類單胎足月胎重約 1.19、1、0.77，逐日推進或一次跳完結果相同。單獨作用不會讓胎兒見底；還不知道懷孕時當一般，妊娠結束時清掉。
-- 新工具 `bsFetalEvent`，取代 `bsMaternalFetalInteraction`：一次記一件影響胎兒的事。
-  - 類別決定方向，模型只給程度（輕微、明顯、嚴重）。親和有母胎親近、母胎疏離；傷害有有害物質、腹部外傷、過勞、生病、詛咒、其他；照料有安胎藥或補品、產檢治療、休養、祝福、其他。
-  - 健康輕微 3、明顯 8、嚴重 18；親和 0.5、1、2，延產期加倍。毒物、生病、詛咒在孕早期 ×1.5、孕晚期 ×0.7；外傷、過勞在孕早期 ×0.7、孕晚期與產程中 ×1.3，另加宮壓。孕中孕被包著的那一胎減半。
-  - 可指定第幾胎；省略時傷害與照料作用於全部已著床胎兒，親和作用於隨機一胎。角色不知道自己懷孕也照樣結算。
-  - 防刷以故事日記帳：同一天同一胎同一類只結算一次，親和與照料 7 天內遞減，每胎每天親和最多 ±2、照料最多 +10，傷害不遞減。親和從 0 到頂至少要 25 天。
-- 紀錄堆：胎兒事件與認知紀錄都有保存上限與送出窗口，長孕期的提示不會一直變長。
-  - 胎兒事件記進妊娠紀錄，每次妊娠預設最多存 30 條；認知紀錄每個週期預設最多存 40 條。超過時最舊、沒釘選的併進摘要，近 7 天內的事件不併。追蹤模型每輪只收最近幾條（事件 5、認知 8）、釘選的條目與一行摘要；主線不收胎兒事件。
-  - 併進摘要時，追蹤結束後另發一次請求，把併掉的條目整理成要點：事件寫診察結論、醫囑、祝福詛咒、還沒好的傷病；認知照角色的理解寫她目前相信什麼，錯的不更正。要點隨摘要送給追蹤模型。
-  - 重要的認知（確認或否認懷孕、得知胎數、性別、胎父、預產期、診斷與醫囑、推翻先前的信念）與大事件可以釘選（`pin`），每輪都送。
-  - 妊娠結束時事件堆清掉，孩子身上留孕期摘要（受傷害與照料次數、最重的一件、出生時的健康），族譜詳情與註冊頁看得到。
-  - 追蹤頁妊娠分頁與心情分頁各有一條時間軸。節點按類型換形狀、附圖例，不靠顏色：胎兒事件是傷害▲、照料●、親近◆、疏離◇；認知紀錄是感知●、猜測（虛線圈）、告知□、檢測■、診察◆、經歷◇。釘選的條目標 ★，被防刷擋下的條目變淡，已併掉的部分在上方顯示一行「更早…」與要點。展開的條目與捲動位置在追蹤頁重繪後保留。
-  - 百科「生殖世界基準」可調五個條數：兩種保存上限、兩種每輪送出條數與釘選上限，可綁卡。送出條數只影響模型這一輪看得到多少，效果與防刷照樣按完整紀錄計算。
-- 精方作弊「胎兒守護」：開啟後，這位精方在場（母體也在場）時，他的胎兒健康每小時回復 2%，回到平穩為止，不會讓胎兒長得更大；嵌合胎有一位父方在場就算。追蹤模型看到該胎「父方在場庇護」，傷害照常記。
-- 聊天狀態跟著聊天檔走：另存一份在聊天檔的 metadata，含全部快照。匯出再匯入、改名、分支後打開，就接回原本的角色與進度，回溯照常。SillyTavern 另外會採用別台電腦存過的較新版本；TauriTavern 與 Luker 平常照舊以聊天旁存檔為準，匯入的聊天讀不到聊天旁存檔時才從聊天檔接回。
-- 全域角色庫：追蹤頁卵方與精方的「存入角色庫」把基礎資料（種族、體型、體質、精子品質、劍偏移、作弊開關、天賦、穩定的外貌描述）存進全域；別的聊天在註冊頁帶入，不必重新註冊。懷孕、經期、存量等進度不帶；同名的卵方與精方存在同一筆，精卵都可能是使用者本人。
+- Sức khỏe thai nhi, thay cho sức cung dưỡng về 0 mỗi tuần.
+  - Mỗi thai một thước sức khỏe, giới hạn 100. Lúc thụ tinh ＝ 50 × phẩm chất tinh trùng^0.25 × hệ số thời điểm thụ thai × biến dị bẩm sinh, kẹp trong 35～70, luôn khởi đầu từ mức ổn định. Phẩm chất tinh trùng lấy bản chụp lúc xuất tinh; hệ số thời điểm thụ thai là kỳ nghỉ tình 0.8, kỳ kinh nguyệt 0.875, nang noãn 0.95, rụng trứng 1, hoàng thể 1.05. Phân tách cùng trứng thì sao chép thước, thể khảm thì lấy trung bình hai bên.
+  - Sức khỏe tới từ chăm sóc nhu cầu và sự kiện thai nhi. Chăm sóc nhu cầu vẫn tính điểm như cũ (xử lý từ “cao” về “không” thì cộng, để tới “bùng” thì trừ), khi đổi ra sức khỏe thì phần cộng × 0.18, phần trừ × 0.9, rồi nhân tốc độ thai, nên chủng tộc có thai kỳ dài ngắn khác nhau vẫn cho hiệu quả như nhau ở mỗi tuần thai. Phần trừ khi dừng ở “bùng” nhiều nhất tính 7 ngày trong một lần đẩy: nhảy dài tức là ngoài ống kính vẫn sinh hoạt bình thường, muốn viết thành thiếu chăm sóc thì đẩy từng đoạn.
+  - Kết toán theo tuần thai, một lần đẩy vượt mấy tuần thì kết toán mấy lần, mọi chủng tộc cùng một thước. Mỗi lần kết toán thì quy đổi cân nặng thai theo sức khỏe trước (một nửa thì theo đường cong chuẩn, đầy và chạm đáy lần lượt là mỗi tuần ±0.03), rồi kéo hai phần mười về mục tiêu chăm sóc trước sinh, nên không ai chăm cũng không ai bỏ bê thì trở về ổn định, nhảy một lần mấy tháng không bị đói chết.
+  - Chạm đáy: khi kết toán mà sức khỏe ≤ 10 thì cảnh báo trước, lời nhắc theo dõi ghi rõ hậu quả; sau cảnh báo ít nhất qua thêm một ngày lịch, kết toán vẫn chạm đáy mới gián đoạn. Đầu và giữa thai kỳ thì đơn thai sẩy, đa thai chỉ tiêu biến thai đó (thai mà nhân vật chưa biết thì chỉ viết thành đau âm ỉ bụng dưới, ra máu ít), từ thai kỳ cuối thì sinh non. Miễn sẩy thai, diên sản và trong chuyển dạ thì không gián đoạn, sức khỏe dừng ở 1%.
+  - Sức chịu: phần trừ do bỏ bê và sự kiện tổn thương nhân “thể chất mẹ × độ ngoan cường của thai”, phần cộng chăm sóc thì không nhân, tổng kẹp trong 0.2～2.5. Thể chất xét cấp sinh lực (cấp 7 ×0.5 tới cấp 1 ×1.5); độ ngoan cường xét phẩm chất tinh trùng lúc thụ thai (phẩm chất^−0.5, kẹp trong 0.5～1.5), sức chịu sinh sản của tộc thai nhi (sức chịu^−0.3, kẹp trong 0.6～1.4) và nhân hình (Hùng hạch phát sinh ×0.75, Thư hạch phát sinh ×1.33, thai khảm có cả hai thì coi là thường). Mẹ cấp 7 mang thai phẩm chất 4 thì hoàn toàn không xử lý nhu cầu cũng không chạm đáy; cấp 1 với phẩm chất 0.25 thì hai tuần là chạm đáy. Lệch rõ thì mô hình thấy thai đó “ngoan cường” hoặc “mong manh”, nhưng mức tổn thương luôn xét theo bản thân sự kiện, sức chịu do hệ thống quy đổi. Khác biệt của từng tộc với thứ đặc biệt (Ải Nhân vẫn uống thả cửa, Ma tộc gặp nước thánh) thì giao mô hình xét có ghi không, ghi nặng bao nhiêu.
+  - Mô phỏng đơn thai Nhân tộc bằng động cơ thật: nhu cầu vừa tới “cao” là xử lý thì cân nặng đủ tháng khoảng 1.20; để tới “đầy” mới xử lý khoảng 0.8; hoàn toàn không xử lý thì khoảng tuần thai thứ 4 chạm đáy.
+  - Mô hình chỉ thấy thang chữ của từng thai: cường tráng, ổn định, suy nhược, nguy cấp. Dưới hình thu nhỏ của thẻ thai nhi ở trang theo dõi có thanh sức khỏe nhỏ, trị số, các phần của sức chịu và chăm sóc trước sinh nằm trong gợi ý chuột.
+- Chăm sóc trước sinh: sau khi nhân vật biết mình mang thai thì nhìn chung dưỡng thai thế nào, chia ba bậc Chu đáo, Thường, Bỏ bê, mô hình đặt bằng cách kèm `prenatalCare` vào ghi chép nhận thức theo truyện, thái độ đổi thì đặt lại. Nó quyết định mỗi tuần kéo về đâu: Chu đáo 60, Thường 50, Bỏ bê 35, nên ngoài ống kính nhảy một lần rất lâu cũng nuôi theo đó. Chỉ nhờ chăm sóc thì cân nặng đủ tháng của đơn thai Nhân tộc khoảng 1.19, 1, 0.77, đẩy từng ngày hay nhảy một lần đều cùng kết quả. Tác dụng riêng của nó không làm thai chạm đáy; chưa biết mang thai thì coi là Thường, thai kỳ kết thúc thì dọn.
+- Công cụ mới `bsFetalEvent`, thay cho `bsMaternalFetalInteraction`: mỗi lần ghi một việc ảnh hưởng tới thai.
+  - Loại quyết định chiều, mô hình chỉ cho mức độ (nhẹ, rõ rệt, nghiêm trọng). Thân thiết có mẹ con gần gũi, mẹ con xa cách; tổn thương có chất độc hại, chấn thương bụng, quá sức, bệnh, lời nguyền, khác; chăm sóc có thuốc an thai hoặc đồ bổ, khám chữa, nghỉ dưỡng, chúc phúc, khác.
+  - Sức khỏe: nhẹ 3, rõ rệt 8, nghiêm trọng 18; thân thiết 0.5, 1, 2, trong diên sản thì gấp đôi. Chất độc, bệnh, lời nguyền ở thai kỳ đầu ×1.5, thai kỳ cuối ×0.7; ngoại thương, quá sức ở thai kỳ đầu ×0.7, thai kỳ cuối và trong chuyển dạ ×1.3, còn cộng áp lực tử cung. Thai được bọc của thai trong thai thì giảm nửa.
+  - Chỉ định được thai thứ mấy; bỏ trống thì tổn thương và chăm sóc tác dụng lên mọi thai đã làm tổ, thân thiết tác dụng lên một thai ngẫu nhiên. Nhân vật không biết mình mang thai cũng vẫn kết toán.
+  - Chống cày bằng sổ theo ngày truyện: cùng ngày, cùng thai, cùng loại chỉ kết toán một lần, thân thiết và chăm sóc giảm dần trong 7 ngày, mỗi thai mỗi ngày thân thiết nhiều nhất ±2, chăm sóc nhiều nhất +10, tổn thương thì không giảm dần. Thân thiết từ 0 tới đỉnh mất ít nhất 25 ngày.
+- Chồng ghi chép: sự kiện thai nhi và ghi chép nhận thức đều có giới hạn lưu và cửa sổ gửi, lời nhắc của thai kỳ dài không dài mãi ra.
+  - Sự kiện thai nhi ghi vào hồ sơ thai kỳ, mỗi thai kỳ mặc định lưu nhiều nhất 30 mục; ghi chép nhận thức mỗi chu kỳ mặc định nhiều nhất 40 mục. Vượt thì mục cũ nhất, chưa ghim được gộp vào tóm tắt, sự kiện trong 7 ngày gần nhất thì không gộp. Mô hình theo dõi mỗi lượt chỉ nhận vài mục gần nhất (sự kiện 5, nhận thức 8), mục đã ghim và một dòng tóm tắt; tuyến chính không nhận sự kiện thai nhi.
+  - Khi gộp vào tóm tắt, theo dõi xong thì gửi thêm một yêu cầu để sắp các mục bị gộp thành điểm chính: sự kiện thì viết kết luận khám, dặn dò của thầy thuốc, chúc phúc và lời nguyền, thương bệnh chưa lành; nhận thức thì viết theo cách nhân vật hiểu là hiện đang tin điều gì, sai cũng không đính chính. Điểm chính gửi cho mô hình theo dõi cùng tóm tắt.
+  - Nhận thức quan trọng (xác nhận hoặc phủ nhận mang thai, biết số thai, giới tính, cha của thai, ngày dự sinh, chẩn đoán và dặn dò, lật lại niềm tin trước đó) và sự kiện lớn ghim được (`pin`), lượt nào cũng gửi.
+  - Thai kỳ kết thúc thì dọn chồng sự kiện, trên người con giữ tóm tắt thai kỳ (số lần bị tổn thương và được chăm sóc, việc nặng nhất, sức khỏe lúc ra đời), xem được ở chi tiết gia phả và trang Đăng ký.
+  - Thẻ thai kỳ và thẻ Tâm trạng của trang theo dõi mỗi nơi có một trục thời gian. Nút đổi hình theo loại, có chú giải, không dựa vào màu: sự kiện thai nhi là tổn thương ▲, chăm sóc ●, gần gũi ◆, xa cách ◇; ghi chép nhận thức là cảm nhận ●, phỏng đoán (vòng nét đứt), được báo □, xét nghiệm ■, khám ◆, trải nghiệm ◇. Mục đã ghim đánh ★, mục bị chống cày chặn thì nhạt đi, phần đã gộp hiện một dòng “Trước đó…” cùng điểm chính ở phía trên. Mục đang mở và vị trí cuộn được giữ sau khi trang theo dõi vẽ lại.
+  - “Chuẩn mực sinh sản của thế giới” ở Bách khoa chỉnh được năm số mục: hai giới hạn lưu, hai số mục gửi mỗi lượt và giới hạn ghim, gắn vào thẻ được. Số mục gửi chỉ ảnh hưởng mô hình lượt này thấy bao nhiêu, hiệu quả và chống cày vẫn tính theo ghi chép đầy đủ.
+- Gian lận Tinh phương “Bảo hộ thai nhi”: bật rồi thì khi Tinh phương này có mặt (mẹ cũng có mặt), sức khỏe thai của người đó mỗi giờ hồi 2%, tới mức ổn định thì thôi, không làm thai to hơn; thai khảm có một người cha có mặt là tính. Mô hình theo dõi thấy thai đó “được cha có mặt che chở”, tổn thương vẫn ghi như thường.
+- Trạng thái cuộc trò chuyện đi theo tệp trò chuyện: lưu thêm một bản trong metadata của tệp, gồm mọi bản chụp. Xuất rồi nhập lại, đổi tên, tách nhánh rồi mở ra thì nối lại đúng nhân vật và tiến độ cũ, quay lui như thường. SillyTavern còn dùng bản mới hơn được lưu từ máy khác; TauriTavern và Luker bình thường vẫn lấy bản lưu cạnh cuộc trò chuyện làm chuẩn, cuộc trò chuyện nhập vào không đọc được bản lưu bên cạnh thì mới nối lại từ tệp trò chuyện.
+- Kho nhân vật toàn cục: “Lưu vào kho nhân vật” của Noãn phương và Tinh phương ở trang theo dõi lưu dữ liệu nền (chủng tộc, thể hình, thể chất, phẩm chất tinh trùng, độ lệch kiếm, công tắc gian lận, thiên phú, mô tả ngoại hình ổn định) vào toàn cục; cuộc trò chuyện khác mang vào ở trang Đăng ký, không phải đăng ký lại. Tiến độ như mang thai, kinh kỳ, lượng trữ thì không mang; Noãn phương và Tinh phương cùng tên lưu trong cùng một mục, tinh hay noãn đều có thể là chính người dùng.
 
-### 調整
+### Điều chỉnh
 
-- 心理六維的變化改掛在認知紀錄上，拿掉 `bsUpdatePsychology`：`bsRecordExperience` 的 `cognition` 附 `psychology`，每軸給程度（輕微 2、明顯 5、嚴重 10 點），只能動當前這一側的三軸，同一軸同一個故事日只算一次。每次變化都附帶一條寫明原因的認知，不再每輪隨手微調。認知紀錄多一種方式「經歷」（`experience`），記不限於懷孕的心境經歷：性愛裡的主導或被迫、看到別人的孩子、愛人的話、失去孩子的陰影，月經側的掌控、欲望、自主多半由它帶動；追蹤頁的認知卡片顯示「心理：接受 +5」。刷新時機不變：進入妊娠（含假孕）重推妊娠側，產後恢復暫停，回到月經期重推未孕側。
-- 妊娠側心理的「接納與聯結」改成「接受度」：只看她想不想要這次懷孕，分堅決抗拒、抗拒、猶豫、接受、接納期待、全心接納。她和胎兒之間的感情交給胎兒親和度，不再混在一起。
-- 精方的作弊開關（品質鎖定、胎兒守護）移到變量頁：選這位精方、切到「調試工具」分頁，和卵方的免疫開關同一種按鈕。重新註冊保留原本的開關。
-- 腹中兩胎互踢、推擠、依偎改由 `bsAssistFetalPosition`（`action=sibling`）處理：可指定動手與被動的胎兒（`fetusIndex`、`otherFetusIndex`），`interaction` 為 `kick`、`shove`、`cuddle`。只改胎位，每故事小時一次，不佔胎兒事件的額度。
-- 受孕時機與天生變異從初始胎重移到胎兒的初始健康；初始胎重只看性別與體型，大小差異在孕期中隨健康長出來。計算器的後代預測改列初始胎重與初始健康的範圍。
-- 介面：滑鼠提示一律改用主題配色，不再出現瀏覽器的白框；觸控時點一下非按鈕的元素也會顯示。追蹤頁的日記改成日記本排版：日期當標題、標出頁碼，內文照原本分段、首行縮排、行距加大。
-- 送給模型的寫作規則與提示文字集中到 `scripts/prompts/rules.js`，工具說明集中到 `scripts/prompts/tool_definitions.js`，方便檢閱。用同一個懷孕情境量，追蹤請求比 1.2.4 多約 2.1k token，多的是固定說明，渠道有前綴快取時大多命中；懷孕拉長後因為紀錄有上限，追蹤請求與 1.2.4 持平，主線注入少約 2.3k。
+- Thay đổi sáu chiều tâm lý đổi sang gắn trên ghi chép nhận thức, bỏ `bsUpdatePsychology`: `cognition` của `bsRecordExperience` kèm `psychology`, mỗi trục cho mức độ (nhẹ 2, rõ rệt 5, nghiêm trọng 10 điểm), chỉ động được ba trục của phía hiện tại, cùng một trục trong cùng một ngày truyện chỉ tính một lần. Mỗi thay đổi đều kèm một mục nhận thức ghi rõ nguyên nhân, không còn lượt nào cũng tiện tay chỉnh chút ít. Ghi chép nhận thức thêm một cách “trải nghiệm” (`experience`), ghi tâm cảnh không chỉ về mang thai: chủ động hay bị ép trong chuyện chăn gối, thấy con người khác, lời người yêu, bóng ma mất con; làm chủ, dục vọng, tự chủ ở phía kinh nguyệt đa phần do nó dẫn dắt; thẻ nhận thức ở trang theo dõi hiện “Tâm lý: chấp nhận +5”. Thời điểm làm mới không đổi: vào thai kỳ (kể cả giả thai) thì suy lại phía thai kỳ, hồi phục hậu sản thì tạm dừng, trở lại kỳ kinh nguyệt thì suy lại phía chưa mang thai.
+- “Tiếp nhận và kết nối” của tâm lý phía thai kỳ đổi thành “độ chấp nhận”: chỉ xét nhân vật có muốn lần mang thai này không, chia kiên quyết kháng cự, kháng cự, do dự, chấp nhận, đón nhận mong chờ, toàn tâm đón nhận. Tình cảm với thai nhi thì giao cho độ thân thiết với thai, không còn lẫn vào nhau.
+- Công tắc gian lận của Tinh phương (khóa phẩm chất, bảo hộ thai nhi) dời sang trang Biến số: chọn Tinh phương đó, chuyển tới thẻ “công cụ gỡ lỗi”, cùng kiểu nút với công tắc miễn nhiễm của Noãn phương. Đăng ký lại vẫn giữ công tắc cũ.
+- Hai thai trong bụng đạp nhau, xô đẩy, nép vào nhau đổi sang do `bsAssistFetalPosition` (`action=sibling`) xử lý: chỉ định được thai ra tay và thai bị động (`fetusIndex`, `otherFetusIndex`), `interaction` là `kick`, `shove`, `cuddle`. Chỉ đổi ngôi thai, mỗi giờ truyện một lần, không chiếm hạn mức sự kiện thai nhi.
+- Thời điểm thụ thai và biến dị bẩm sinh dời từ cân nặng ban đầu sang sức khỏe ban đầu của thai; cân nặng ban đầu chỉ xét giới tính và thể hình, chênh lệch to nhỏ lớn dần theo sức khỏe trong thai kỳ. Phần dự đoán đời sau của máy tính đổi thành liệt kê khoảng cân nặng ban đầu và sức khỏe ban đầu.
+- Giao diện: gợi ý chuột luôn dùng phối màu của chủ đề, không còn khung trắng của trình duyệt; khi chạm, chạm vào phần tử không phải nút cũng hiện. Nhật ký ở trang theo dõi đổi sang bố cục sổ nhật ký: ngày làm tiêu đề, có số trang, nội dung giữ phân đoạn gốc, dòng đầu thụt vào, giãn dòng rộng hơn.
+- Quy tắc viết và chữ lời nhắc gửi cho mô hình gom về `scripts/prompts/rules.js`, phần giải thích công cụ gom về `scripts/prompts/tool_definitions.js`, tiện rà soát. Đo bằng cùng một tình huống mang thai, yêu cầu theo dõi nhiều hơn 1.2.4 khoảng 2.1k token, phần thêm là giải thích cố định, kênh có bộ nhớ đệm tiền tố thì đa phần trúng; thai kỳ kéo dài thì vì ghi chép có giới hạn nên yêu cầu theo dõi ngang 1.2.4, phần tiêm vào tuyến chính ít hơn khoảng 2.3k.
 
-### 修正
+### Sửa lỗi
 
-- 同一輪追蹤裡，事件提醒被後面的工具改寫或被推進時間洗掉時，這一輪結束會把先發生的補回前面，例如一胎被吸收後又跳宮壓提醒，主線兩件都看得到。刻意清除的提醒（難產解除）不補。
-- 兩個分頁開同一個聊天時，閒著的分頁會拿舊副本蓋掉另一個分頁的追蹤結果；現在等待正文穩定時記的暫存欄位不算改動，每輪追蹤開始前也先讀回較新的狀態。
-- 註冊時模型沒給胎兒性別，孩子出生後性別一直是「未知」；改為按胎兒種族的性別比補上，同卵的幾胎共用一個。
+- Trong cùng lượt theo dõi, khi lời nhắc sự kiện bị công cụ sau viết đè hoặc bị đẩy thời gian xóa mất thì cuối lượt sẽ bù cái xảy ra trước lên đầu, ví dụ một thai tiêu biến rồi lại hiện nhắc áp lực tử cung thì tuyến chính thấy cả hai việc. Lời nhắc cố ý dọn (đẻ khó đã gỡ) thì không bù.
+- Khi hai thẻ trình duyệt mở cùng một cuộc trò chuyện, thẻ để không sẽ lấy bản sao cũ đè lên kết quả theo dõi của thẻ kia; nay trường tạm ghi trong lúc chờ chính văn ổn định không tính là sửa đổi, và trước khi bắt đầu mỗi lượt theo dõi cũng đọc lại trạng thái mới hơn trước.
+- Khi đăng ký mà mô hình không cho giới tính thai, đứa con sinh ra mãi là “không rõ”; đổi thành bù theo tỷ lệ giới tính của chủng tộc thai, mấy thai cùng trứng thì dùng chung một kết quả.
 
-### 存檔
+### Bản lưu
 
-- 存檔自動升到 v14，不用重開聊天：既有胎兒的健康 ＝ 50 ＋ 舊供養池換算，事件堆從空開始；妊娠側心理的 `bonding` 改名為 `acceptance`，數值、解釋與角色專屬的階段解釋照搬；母胎互動與心理工具的冷卻欄位丟棄。樓層快照一併遷移。
+- Bản lưu tự lên v14, không cần mở lại cuộc trò chuyện: sức khỏe của thai sẵn có ＝ 50 ＋ quy đổi từ bể cung dưỡng cũ, chồng sự kiện bắt đầu từ trống; `bonding` của tâm lý phía thai kỳ đổi tên thành `acceptance`, trị số, giải thích và giải thích giai đoạn riêng của nhân vật thì bê sang; bỏ trường hồi chiêu của công cụ tương tác mẹ con và công cụ tâm lý. Bản chụp tầng cũng chuyển theo.
 
 ## v1.2.4
 
-### 新增
+### Thêm mới
 
-- 新物種「蠅魔」（卵胎生，內建第 110 族）：蠅王別西卜的眷屬，複眼、薄翅的嬌小蠅娘，魔力強、能高速飛行。生殖仿采采蠅：一次只懷一隻幼體，卵在宮內孵化後由子宮裡的乳腺分泌餵養，臨盆時產下幾乎與母體等重、落地就能爬行的幼蟲。所以不額外排卵、沒有伴生卵、不同卵分裂，胎兒份量倍率 1.5（單胎孕肚就大），分娩難度 3；孕速 5（約 56 天）、產後恢復快，很快又能再孕。體型 3（嬌小）。繁體「蠅魔」也認得；族譜有自己的圖示（戴冠的蠅王）。
-- 回覆格式四選一（shuiyue-cmyk，#18），取代原本的「格式化輸出」勾選框，隨 API 配置組保存。預設「格式化輸出」，與舊版相同；舊版關掉格式化輸出的設定自動改成「原生聊天消息」。
-  - **原生聊天消息**：模型在正文輸出 JSON，請求不帶額外參數，任何渠道都能用。
-  - **格式化輸出**：請求附加 `response_format`（Responses 格式寫成 `text.format`）。渠道回 400 時先只去掉這個參數重送；成功的話，本次工作階段裡這個模型不再帶它，不必每次先白費一個請求。DeepSeek 系模型的追蹤請求另附一段輸出結構說明。Claude Messages、Gemini Interactions 沒有對應參數，照原生聊天消息送出。
-  - **工具調用退回原生消息**、**工具調用退回格式化輸出**：追蹤改用原生工具調用，四種 API 格式都適用，逐角色檢查清單也以一個工具提交；備裝與起始著衣各用一個提交工具交整份結果。兩者只差在不用工具的請求（註冊、日記、技能、繁育、精方這些推演，以及自動退回時）用哪一種格式。上游不接受 `tools`、追蹤沒交完檢查清單、沒用工具也沒回 JSON、或任一工具參數解析不了時，同一輪改送一次不帶工具的請求；前兩種情況在本次工作階段裡記住不再試，按「端點 + API 格式 + 模型」分開記。帶工具定義的請求看起來像程式代理，禁止代碼用途的公益站請勿選用。
-- 實驗性事件積分混合池（licy18，#15），**預設關閉、按角色啟用**：在完整變量頁選取卵方後按「启用实验性混合池」，只從當下往後計算，不補抽過去、不重抽既有胎兒；其他角色照舊用預設模式。要回到預設模式，請還原啟用前的快照或備份。這是遊戲模型的取捨，不是醫學預測。
-  - 同一子宮裡的精液共用一個池：每次接觸的量、品質與父系快照各自保存，共用自然流失，所以多記一筆接觸不會多一份流失；池滿後新流入按「混勻、等量流出」擠掉舊量。
-  - 受精改成連續風險積分：每顆卵建立一次固定門檻，累積風險跨過門檻的那個連續時刻才是受精點，父方按那一刻各來源的瞬時風險選出。同樣的生殖事件下，時間怎麼拆著推進、中途存檔重開，受精時刻、父方與受精時凍結的特質都相同。
-  - 階段期限、後繼、季節輪數與零日乏情和預設模式共用同一套規則；乏情誘發排卵、著床等待照舊。
-  - 清空精液時連同各筆接觸的量一起歸零、使積分錨點失效，清空後推進時間不會冒出殘留或新受精；已有的胚胎與父系關聯保留。
-  - 追蹤頁的 24 小時受孕率是「目前已有卵」的靜態預覽，不含未來排卵、階段切換或新行動。代謝、分娩等其他系統仍按批次結算，不承諾整份角色狀態在任意拆時下完全相同。
+- Chủng tộc mới “Dăng Ma” (noãn thai sinh, tộc dựng sẵn thứ 110): quyến thuộc của chúa ruồi Beelzebub, nữ ruồi nhỏ nhắn mắt kép, cánh mỏng, ma lực mạnh, bay được tốc độ cao. Sinh sản phỏng theo ruồi tsetse: mỗi lần chỉ mang một ấu thể, trứng nở trong tử cung rồi được tuyến sữa trong tử cung tiết ra nuôi, lúc lâm bồn sinh ấu trùng nặng gần bằng mẹ, chạm đất là bò được. Vì vậy không rụng trứng thêm, không có noãn kèm, không phân tách cùng trứng, bội số phần lượng thai 1.5 (đơn thai bụng đã to), độ khó sinh nở 3; tốc độ thai 5 (khoảng 56 ngày), hồi phục hậu sản nhanh, sớm mang thai lại được. Thể hình 3 (nhỏ nhắn). Tên phồn thể của “Dăng Ma” cũng nhận ra; gia phả có biểu tượng riêng (chúa ruồi đội vương miện).
+- Chọn một trong bốn định dạng trả lời (shuiyue-cmyk, #18), thay cho ô đánh dấu “đầu ra định dạng” trước đây, lưu cùng nhóm cấu hình API. Mặc định “đầu ra định dạng”, giống bản cũ; thiết lập bản cũ đã tắt đầu ra định dạng thì tự đổi thành “tin nhắn trò chuyện gốc”.
+  - **Tin nhắn trò chuyện gốc**: mô hình xuất JSON trong chính văn, yêu cầu không mang tham số thêm, kênh nào cũng dùng được.
+  - **Đầu ra định dạng**: yêu cầu kèm `response_format` (định dạng Responses viết thành `text.format`). Kênh trả 400 thì chỉ bỏ tham số này rồi gửi lại trước; thành công thì trong phiên làm việc này mô hình đó không mang nó nữa, khỏi mỗi lần phí một yêu cầu. Yêu cầu theo dõi của mô hình họ DeepSeek kèm thêm một đoạn giải thích cấu trúc đầu ra. Claude Messages, Gemini Interactions không có tham số tương ứng, gửi theo tin nhắn trò chuyện gốc.
+  - **Gọi công cụ, lùi về tin nhắn gốc**, **gọi công cụ, lùi về đầu ra định dạng**: theo dõi đổi sang dùng gọi công cụ gốc, cả bốn định dạng API đều áp dụng, danh sách kiểm từng nhân vật cũng nộp bằng một công cụ; chuẩn bị trang phục và mặc đồ ban đầu mỗi thứ dùng một công cụ nộp để giao trọn kết quả. Hai lựa chọn chỉ khác ở chỗ yêu cầu không dùng công cụ (các phép suy đăng ký, nhật ký, kỹ năng, sinh sản, Tinh phương, và khi tự lùi) dùng định dạng nào. Khi phía trên không nhận `tools`, theo dõi chưa nộp đủ danh sách kiểm, không dùng công cụ mà cũng không trả JSON, hoặc có tham số công cụ không đọc được, thì trong cùng lượt đổi sang gửi một yêu cầu không mang công cụ; hai trường hợp đầu được nhớ trong phiên làm việc này để không thử nữa, ghi riêng theo “endpoint + định dạng API + mô hình”. Yêu cầu mang định nghĩa công cụ trông giống tác tử lập trình, trạm công ích cấm dùng cho lập trình thì xin đừng chọn.
+- Bể hỗn hợp tích phân sự kiện thử nghiệm (licy18, #15), **mặc định tắt, bật theo từng nhân vật**: ở trang Biến số đầy đủ chọn Noãn phương rồi bấm “bật bể hỗn hợp thử nghiệm”, chỉ tính từ lúc đó về sau, không rút bù quá khứ, không rút lại thai đã có; nhân vật khác vẫn dùng chế độ mặc định. Muốn về chế độ mặc định thì khôi phục bản chụp hoặc bản sao lưu trước khi bật. Đây là lựa chọn của mô hình trò chơi, không phải dự đoán y học.
+  - Tinh dịch trong cùng một tử cung dùng chung một bể: lượng, phẩm chất và bản chụp bên cha của mỗi lần tiếp xúc lưu riêng, dùng chung mức mất tự nhiên, nên ghi thêm một lần tiếp xúc không làm mất thêm một phần; bể đầy rồi thì phần mới vào đẩy phần cũ ra theo cách “trộn đều, chảy ra lượng tương đương”.
+  - Thụ tinh đổi thành tích phân rủi ro liên tục: mỗi trứng lập một ngưỡng cố định một lần, thời khắc liên tục mà rủi ro tích lũy vượt ngưỡng mới là điểm thụ tinh, bên cha được chọn theo rủi ro tức thời của các nguồn ở thời khắc đó. Với cùng sự kiện sinh sản, chia thời gian đẩy thế nào, lưu giữa chừng rồi mở lại, thì thời khắc thụ tinh, bên cha và đặc điểm đóng băng lúc thụ tinh đều giống nhau.
+  - Hạn của giai đoạn, giai đoạn kế, số vòng trong mùa và kỳ nghỉ tình 0 ngày dùng chung một bộ quy tắc với chế độ mặc định; rụng trứng do kích thích trong kỳ nghỉ tình, chờ làm tổ vẫn như cũ.
+  - Làm sạch tinh dịch thì lượng của các lần tiếp xúc cũng về 0 và điểm neo tích phân hết hiệu lực, làm sạch xong đẩy thời gian không hiện ra phần sót hay thụ tinh mới; phôi đã có và liên hệ bên cha thì giữ lại.
+  - Tỷ lệ thụ thai 24 giờ ở trang theo dõi là phép xem trước tĩnh với “trứng hiện đang có”, không gồm rụng trứng, đổi giai đoạn hay hành động mới trong tương lai. Các hệ thống khác như chuyển hóa, sinh nở vẫn kết toán theo đợt, không cam kết toàn bộ trạng thái nhân vật giống hệt nhau khi chia thời gian tùy ý.
 
-- 劍與鞘的尺寸：插入時的體型契合改成劍對鞘，不再只比兩人的體型。
-  - 劍 ＝ 精方體型 ＋ 剑偏移。偏移 −2～+2、步長 0.5，存在精方檔案（扶她也存在精方那份），表現「小個子大劍」；變身成變化態時劍跟著體型縮放。註冊模型照角色卡填，精方分頁也能手動指定。一次性對象為 0。
-  - 鞘 ＝ 種族平均 ＋ 0.25 ×（個體 − 種族平均）＋ 鞘偏移 ＋ 經產擴張。鞘長與身高只有弱相關：人類 ±2 個標準差的身高只讓鞘差 ±0.2 級，1.8 公尺的人可能比 1.5 公尺的人淺；跨物種仍隨種族體型縮放。
-  - 鞘偏移 `base.sheathOffset`：−1～+1、步長 0.25，代表實際舒適的深度。子宮後傾、子宮頸偏低、角色卡寫「很淺」「一頂就到底」都寫成負的，寫明很深寫成正的；卡上沒寫就是 0，不按身材猜。
-  - 追蹤頁卵方概覽的體型改成「體型／鞘」一行（例如「4 級（常人）·鞘偏淺」），精方單頁改成「體型／劍」一行（「·劍相稱」「·劍偏大」），計算值與偏移在滑鼠提示。給模型看的一律是文字：卵方狀態送 `sheath`（偏淺、很淺、偏深、很深，適中不送）、精方送 `sword`，契合訊息寫「鞘偏淺」「劍偏大」，不寫偏移數字。註冊頁拉桿的讀數也附上同樣的文字。
-  - 註冊頁有「手動指定鞘偏移」拉桿，精方分頁的精子品質與剑偏移也改成拉桿；不勾就交給模型。
-- 精方週期：射精當下記的精子品質改成「當下品質」＝ 檔案品質 × 季節 × 精力週期 × 存量 × 禁慾，夾在 0.25～4。
-  - 存量：每次射精（戴套也算）扣掉 40%，按半衰期回復（人類 12 小時，乘物種經期倍率）；剛連射過品質明顯下降，休息一天回到正常。存量只影響品質，不縮小精液量，提示詞會寫出存量，讓模型照劇情寫小一點的量。
-  - 禁慾：超過 7 天沒射，每天 −1%，最低 0.85。
-  - 繁殖季：有乏情的物種，精方有自己的季節時鐘，非繁殖季品質 ×0.6（不歸零），交界兩側各 1.5 天過渡。人類與沒有乏情的物種不受影響。扶她的繁殖季讀她卵方那份週期。
-  - 精力週期：每位精方都有，一輪約 74 天 × 經期倍率，起點按名字錯開（有季節的跟著同族的季節起點）。形狀看衍生類型：沒有衍生類型是平滑起伏，波峰 ×1.1、波谷 ÷1.1；序列（ABO 易感期）平時持平、每輪約 3 天衝到 ×2；獸化（發情期）每輪約 5 天衝到 ×1.5；神祇、不死、機械、器靈沒有精力週期，品質恆定；其餘衍生同預設。百科衍生類型的「調整參數」可覆寫精力週期幅度、峰期天數與「精力週期短敘述」，也能綁卡，例如寫哨兵／向導、Dom／Sub 的卡把序列的幅度改成 0。衝到高峰時摘要行寫該衍生的短敘述（序列「正值易感期：信息素浓烈失控……」、獸化「正值发情期……」），短敘述留空就寫「正值精力高峰，精液浓稠量多」；平時的小起伏不寫。
-  - 一次性對象（沒有精方檔案）品質照舊是 1。
-  - 作弊開關：精方分頁可勾「品質不受繁殖週期與存量影響」，當下品質恆等於檔案品質，無視繁殖季、精力週期、存量與禁慾，射精也不扣存量；品質本身到變量頁改。只有使用者能開，模型不會判斷。
-  - 精方摘要行的品質分級（`virility`）只寫天生的精力與繁殖力，另以 `condition` 寫此刻的狀態，例如「刚射过不久，存量偏低，精液比平时稀、量偏少」「正值繁殖季」「非繁殖季，精力较弱」；追蹤提示要求存量偏低時這次的 `amount` 比平時少（偏低約七成、很低約一半）。精液此刻的稀稠多寡只看 `condition`，兩邊不會一個說濃稠、一個說稀。分級不再影射陽物大小（那是剑偏移，提示詞另送 `sword`：偏大、碩大、偏小、短小）。
-  - 追蹤頁精方單頁：「精子品質」一行寫分級文字（稀薄、偏弱、一般、旺盛、極旺），當下和檔案不同級時寫「一般，當下偏弱」，數字與分項在滑鼠提示，下方有一個「周期與存量」區塊，標題標出繁殖季、非繁殖季或全年可育：繁殖季是一條整季時間軸（實心段是繁殖季、斜紋是乏情、豎線是現在，另寫幾天後結束或回季），精力週期照衍生類型的形狀畫成一條波、圓點是現在（平滑型寫偏高、平穩、偏低與第幾天；尖峰型寫「約 N 天後高峰」「高峰中」；沒有精力週期寫「無精力週期·恆定」），存量是十格，不滿時標出「渐稀·品质 −20%」。
-  - 百科「生殖世界基準」可調存量的回復半衰期與每次耗掉的比例，也能綁卡。
-  - 精方描述規則預設的「性器」欄改成寫形狀、顏色、特徵與勃起狀態，大小跟著劍的分級寫觀感、不寫數字；設定裡還是舊預設、沒改過的會自動換成新的。
-- 同族週期對齊：註冊有乏情的物種時，若已有主血統相同、還在月經週期中的已註冊角色（取註冊順序最早的一位，懷孕或產後恢復的跳過），新角色照對方在一季裡走到的比例對齊「在不在乏情、本季第幾輪」；這一輪裡在哪一期、第幾天仍各自隨機，排卵日不會整齊劃一。倍率不同也按比例對齊。主血統是血統比例最大的成分，子項併入母類（獸耳族-貓跟著獸耳族-兔）。精方建檔時的季節時鐘也照這個規則對齊。只在註冊當下對齊一次，之後各自漂移；人類與沒有乏情的物種不對齊。
+- Cỡ của kiếm và bao: độ khớp thể hình khi đưa vào đổi thành kiếm so với bao, không còn chỉ so thể hình hai người.
+  - Kiếm ＝ thể hình Tinh phương ＋ độ lệch kiếm. Độ lệch −2～+2, bước 0.5, lưu trong hồ sơ Tinh phương (futa cũng lưu ở phần Tinh phương), thể hiện “người nhỏ kiếm lớn”; biến thân thành trạng thái biến hóa thì kiếm phóng thu theo thể hình. Mô hình đăng ký điền theo thẻ nhân vật, thẻ Tinh phương cũng chỉ định tay được. Đối tượng một lần thì là 0.
+  - Bao ＝ trung bình chủng tộc ＋ 0.25 ×（cá thể − trung bình chủng tộc）＋ độ lệch bao ＋ giãn do con rạ. Độ dài bao chỉ tương quan yếu với chiều cao: chiều cao ±2 độ lệch chuẩn của Nhân tộc chỉ làm bao chênh ±0.2 cấp, người 1.8 mét có thể nông hơn người 1.5 mét; giữa các chủng tộc thì vẫn phóng thu theo thể hình chủng tộc.
+  - Độ lệch bao `base.sheathOffset`: −1～+1, bước 0.25, là độ sâu thật sự dễ chịu. Tử cung ngả sau, cổ tử cung thấp, thẻ nhân vật viết “rất nông”, “húc một cái là tới đáy” đều viết thành số âm, viết rõ là rất sâu thì viết số dương; thẻ không viết thì là 0, không đoán theo vóc dáng.
+  - Thể hình ở Tổng quan Noãn phương của trang theo dõi đổi thành một dòng “thể hình / bao” (ví dụ “cấp 4 (người thường) · bao hơi nông”), trang riêng Tinh phương đổi thành một dòng “thể hình / kiếm” (“· kiếm cân xứng”, “· kiếm hơi lớn”), giá trị tính và độ lệch nằm trong gợi ý chuột. Cho mô hình thì luôn là chữ: trạng thái Noãn phương gửi `sheath` (hơi nông, rất nông, hơi sâu, rất sâu, vừa phải thì không gửi), Tinh phương gửi `sword`, tin tương hợp viết “bao hơi nông”, “kiếm hơi lớn”, không viết số độ lệch. Số đọc của thanh kéo ở trang Đăng ký cũng kèm chữ như vậy.
+  - Trang Đăng ký có thanh kéo “tự tay chỉ định độ lệch bao”, phẩm chất tinh trùng và độ lệch kiếm của thẻ Tinh phương cũng đổi thành thanh kéo; không đánh dấu thì giao cho mô hình.
+- Chu kỳ Tinh phương: phẩm chất tinh trùng ghi lúc xuất tinh đổi thành “phẩm chất hiện tại” ＝ phẩm chất hồ sơ × mùa × chu kỳ tinh lực × lượng trữ × cấm dục, kẹp trong 0.25～4.
+  - Lượng trữ: mỗi lần xuất tinh (đeo bao cũng tính) trừ 40%, hồi theo bán rã (Nhân tộc 12 giờ, nhân bội số kinh kỳ của chủng tộc); vừa xuất liên tiếp thì phẩm chất giảm rõ, nghỉ một ngày thì về bình thường. Lượng trữ chỉ ảnh hưởng phẩm chất, không giảm lượng tinh dịch, lời nhắc sẽ viết lượng trữ để mô hình viết lượng nhỏ hơn theo truyện.
+  - Cấm dục: quá 7 ngày không xuất thì mỗi ngày −1%, thấp nhất 0.85.
+  - Mùa sinh sản: chủng tộc có nghỉ tình thì Tinh phương có đồng hồ mùa riêng, ngoài mùa sinh sản phẩm chất ×0.6 (không về 0), hai bên ranh giới mỗi bên chuyển tiếp 1.5 ngày. Nhân tộc và chủng tộc không nghỉ tình thì không bị ảnh hưởng. Mùa sinh sản của futa đọc theo chu kỳ phần Noãn phương.
+  - Chu kỳ tinh lực: Tinh phương nào cũng có, một vòng khoảng 74 ngày × bội số kinh kỳ, điểm bắt đầu so le theo tên (có mùa thì theo điểm bắt đầu mùa của cùng tộc). Hình dạng theo loại phái sinh: không có loại phái sinh thì lên xuống mượt, đỉnh ×1.1, đáy ÷1.1; Tự Liệt (kỳ mẫn cảm ABO) bình thường đi ngang, mỗi vòng khoảng 3 ngày vọt lên ×2; Thú Hóa (kỳ phát tình) mỗi vòng khoảng 5 ngày vọt lên ×1.5; Thần Kỳ, Bất Tử, Cơ giới, Khí Linh không có chu kỳ tinh lực, phẩm chất không đổi; loại phái sinh còn lại như mặc định. “Chỉnh tham số” của loại phái sinh ở Bách khoa ghi đè được biên độ chu kỳ tinh lực, số ngày đỉnh và “đoạn tả ngắn chu kỳ tinh lực”, cũng gắn vào thẻ được, ví dụ thẻ viết lính gác / dẫn đường, Dom／Sub thì đổi biên độ của Tự Liệt thành 0. Lên tới đỉnh thì dòng tóm tắt viết đoạn tả ngắn của loại phái sinh đó (Tự Liệt “đang trong kỳ mẫn cảm: tin tức tố nồng đậm mất kiểm soát…”, Thú Hóa “đang trong kỳ phát tình…”), đoạn tả ngắn để trống thì viết “đang ở đỉnh tinh lực, tinh dịch đặc và nhiều”; dao động nhỏ ngày thường thì không viết.
+  - Đối tượng một lần (không có hồ sơ Tinh phương) phẩm chất vẫn là 1.
+  - Công tắc gian lận: thẻ Tinh phương đánh dấu được “phẩm chất không bị chu kỳ sinh sản và lượng trữ ảnh hưởng”, phẩm chất hiện tại luôn bằng phẩm chất hồ sơ, bỏ qua mùa sinh sản, chu kỳ tinh lực, lượng trữ và cấm dục, xuất tinh cũng không trừ lượng trữ; bản thân phẩm chất thì sửa ở trang Biến số. Chỉ người dùng bật được, mô hình không tự xét.
+  - Phân cấp phẩm chất trong dòng tóm tắt Tinh phương (`virility`) chỉ viết tinh lực và sức sinh sản trời sinh, còn `condition` viết trạng thái lúc này, ví dụ “vừa xuất không lâu, lượng trữ thấp, tinh dịch loãng và ít hơn ngày thường”, “đang trong mùa sinh sản”, “ngoài mùa sinh sản, tinh lực yếu hơn”; lời nhắc theo dõi yêu cầu lượng trữ thấp thì `amount` lần này ít hơn thường (thấp khoảng 70%, rất thấp khoảng một nửa). Tinh dịch lúc này loãng hay đặc, nhiều hay ít chỉ xét `condition`, hai bên không còn cảnh một bên nói đặc một bên nói loãng. Phân cấp không còn ám chỉ cỡ dương vật (đó là độ lệch kiếm, lời nhắc gửi riêng `sword`: hơi lớn, to lớn, hơi nhỏ, ngắn nhỏ).
+  - Trang riêng Tinh phương ở trang theo dõi: dòng “phẩm chất tinh trùng” viết chữ phân cấp (loãng, hơi yếu, thường, dồi dào, cực thịnh), hiện tại khác cấp với hồ sơ thì viết “thường, hiện tại hơi yếu”, con số và các phần nằm trong gợi ý chuột, phía dưới có khối “chu kỳ và lượng trữ”, tiêu đề ghi mùa sinh sản, ngoài mùa sinh sản hay quanh năm: mùa sinh sản là trục thời gian cả mùa (đoạn đặc là mùa sinh sản, sọc chéo là nghỉ tình, vạch dọc là hiện tại, viết thêm mấy ngày nữa kết thúc hoặc trở lại mùa), chu kỳ tinh lực vẽ thành sóng theo hình dạng của loại phái sinh, chấm tròn là hiện tại (loại mượt viết hơi cao, ổn định, hơi thấp và ngày thứ mấy; loại đỉnh nhọn viết “khoảng N ngày nữa tới đỉnh”, “đang ở đỉnh”; không có chu kỳ tinh lực thì viết “không có chu kỳ tinh lực · không đổi”), lượng trữ là mười ô, chưa đầy thì ghi “loãng dần · phẩm chất −20%”.
+  - “Chuẩn mực sinh sản của thế giới” ở Bách khoa chỉnh được bán rã hồi phục lượng trữ và tỷ lệ hao mỗi lần, cũng gắn vào thẻ được.
+  - Cột “tính khí” trong quy tắc mô tả mặc định của Tinh phương đổi thành viết hình dạng, màu, đặc trưng và trạng thái cương, cỡ thì viết cảm quan theo phân cấp kiếm, không viết số; thiết lập còn là mặc định cũ, chưa sửa thì tự thay bằng bản mới.
+- Căn chu kỳ cùng tộc: khi đăng ký chủng tộc có nghỉ tình mà đã có nhân vật đăng ký cùng huyết thống chính, còn trong chu kỳ kinh nguyệt (lấy người đăng ký sớm nhất, đang mang thai hoặc hồi phục hậu sản thì bỏ qua), nhân vật mới căn “có đang nghỉ tình không, vòng thứ mấy của mùa” theo tỷ lệ mà người kia đã đi trong một mùa; trong vòng này đang ở kỳ nào, ngày thứ mấy thì vẫn ngẫu nhiên riêng, ngày rụng trứng không đều tăm tắp. Bội số khác nhau cũng căn theo tỷ lệ. Huyết thống chính là thành phần có tỷ lệ lớn nhất, mục con gộp vào loại mẹ (Thú Nhĩ tộc-mèo theo Thú Nhĩ tộc-thỏ). Đồng hồ mùa khi lập hồ sơ Tinh phương cũng căn theo quy tắc này. Chỉ căn một lần lúc đăng ký, sau đó mỗi người tự trôi; Nhân tộc và chủng tộc không nghỉ tình thì không căn.
 
-### 調整
+### Điều chỉnh
 
-- 獨居蟲人改為卵生：它涵蓋的蛾、螳螂與把卵寄入宿主的寄生蜂，在自然界都是產卵，和群居蟲人一致。只影響之後的受孕，已懷上的胎兒保留原本的胚型，不需要遷移。內建物種現在是胎生 28（含人類）、卵生 28、卵胎生、胎轉卵生、不定型各 18。
-- 個體體型偏離種族平均的角色，鞘值會往種族平均靠攏（0.25 係數），既有角色的體型契合可能跟 1.2.3 不同；偏移都是 0、個體等於平均時結果不變。
-- 存檔升到 v12：精方檔案補上剑偏移 0 與滿存量，季節起點對齊同族已註冊的卵方，沒有就由名字決定；角色的鞘偏移為 0。不重算任何既有角色的週期與契合。
+- Độc Cư Trùng Nhân đổi thành noãn sinh: các loài nó bao gồm là ngài, bọ ngựa và ong ký sinh gửi trứng vào vật chủ, trong tự nhiên đều đẻ trứng, nhất quán với Quần Cư Trùng Nhân. Chỉ ảnh hưởng thụ thai về sau, thai đã mang giữ phôi hình cũ, không cần chuyển đổi. Chủng tộc dựng sẵn nay là thai sinh 28 (gồm Nhân tộc), noãn sinh 28, noãn thai sinh, thai chuyển noãn sinh, bất định hình mỗi loại 18.
+- Nhân vật có thể hình cá thể lệch khỏi trung bình chủng tộc thì trị số bao kéo lại gần trung bình (hệ số 0.25), độ khớp thể hình của nhân vật cũ có thể khác 1.2.3; độ lệch đều là 0, cá thể bằng trung bình thì kết quả không đổi.
+- Bản lưu lên v12: hồ sơ Tinh phương được bù độ lệch kiếm 0 và lượng trữ đầy, điểm bắt đầu mùa căn theo Noãn phương cùng tộc đã đăng ký, không có thì do tên quyết định; độ lệch bao của nhân vật là 0. Không tính lại chu kỳ và tương hợp của nhân vật cũ nào.
 
-### 修正
+### Sửa lỗi
 
-- 乏情期誘發排卵的異種占比算錯（licy18，#15）：同名精方在不同時間留下不同種族的精液時，占比會被匯總誤算成 0% 或 100%。現在預設模式與混合池都按每次接觸各自的來源計，已失活但仍在體內的精液照樣占份量、不參與受精。
-- 註冊時的初始階段沒有照物種抽：1.2.3 起註冊應按乏情佔一季的比例落在乏情期（天使八成多），但預設狀態的階段是按人類先抽好的，註冊沿用了它，所以從來不會落在乏情期。現在第一次註冊會照角色自己的物種重抽；重新註冊已有角色仍沿用原本的階段。
+- Tính sai tỷ lệ dị chủng của rụng trứng do kích thích trong kỳ nghỉ tình (licy18, #15): khi Tinh phương cùng tên để lại tinh dịch của chủng tộc khác nhau ở các thời điểm khác nhau, phép tổng hợp tính nhầm tỷ lệ thành 0% hoặc 100%. Nay chế độ mặc định và bể hỗn hợp đều tính theo nguồn riêng của từng lần tiếp xúc, tinh dịch đã mất hoạt tính nhưng còn trong cơ thể vẫn chiếm phần, không tham gia thụ tinh.
+- Giai đoạn ban đầu khi đăng ký không rút theo chủng tộc: từ 1.2.3, đăng ký phải rơi vào kỳ nghỉ tình theo tỷ lệ nghỉ tình trong một mùa (Thiên Sứ hơn 80%), nhưng giai đoạn trong trạng thái mặc định đã được rút sẵn theo Nhân tộc và đăng ký dùng luôn, nên không bao giờ rơi vào kỳ nghỉ tình. Nay đăng ký lần đầu thì rút lại theo chủng tộc của chính nhân vật; đăng ký lại nhân vật đã có thì vẫn dùng giai đoạn cũ.
 
 ## v1.2.3
 
-### 新增
+### Thêm mới
 
-- 月經乏情期：月經期之後、下一輪卵泡期之前多一個「乏情期」，天數是新的物種欄位「乏情天數」（人類與大多數物種為 0，直接跳過）。乏情期不會自然排卵；精液照常衰減。追蹤頁的階段選單、子宮圖、追蹤提示與 `bsSetMenstrualPhases` 都認得這個階段。
-- 乏情期的誘發排卵：子宮被灌滿（子宮圖顯示灌滿）、且至少八成是異種精液時，高潮會照常規則排卵，人仍留在乏情期，排出的卵照日程過期。同族精液再多也不會觸發；衍生類型（[血族]精靈）與子項算同族，混血按血統重疊算一部分異種。這樣受孕的胎兒初始胎重係數 0.6，比月經期受孕（0.75）更弱。
-- 每季輪數：另一個新物種欄位，表示繁殖季內連續跑幾輪週期才進入乏情期（人類為 1）。馬、鹿、貓、鳥在發情季會反覆發情，一年只發情一次的狐、海豹為 1。
-- 兩個欄位都能在百科覆寫、綁卡，混血按血統加權。
-- 追蹤頁的「階段」標題旁標出本季第幾輪、這一輪結束後是否進入乏情期（例如「第 3／8 輪」「之後乏情」）；計算機的受精階段選單加上乏情期。
-- 註冊時的初始階段按物種實際的時間比例抽：天使一年有八成多在乏情期，註冊時也多半落在乏情期；季內多輪的物種同時抽本季已跑幾輪。沒有乏情期的物種照舊。
+- Kỳ nghỉ tình của kinh nguyệt: sau kỳ kinh nguyệt, trước giai đoạn nang noãn của vòng sau có thêm “kỳ nghỉ tình”, số ngày là trường chủng tộc mới “số ngày nghỉ tình” (Nhân tộc và đa số chủng tộc là 0, bỏ qua luôn). Trong kỳ này không rụng trứng tự nhiên; tinh dịch vẫn suy giảm. Danh sách chọn giai đoạn ở trang theo dõi, hình tử cung, lời nhắc theo dõi và `bsSetMenstrualPhases` đều nhận giai đoạn này.
+- Rụng trứng do kích thích trong kỳ nghỉ tình: tử cung bị rót đầy (hình tử cung hiện đầy) và ít nhất tám phần mười là tinh dịch dị chủng thì cực khoái làm rụng trứng theo quy tắc thường, người vẫn ở lại kỳ nghỉ tình, trứng rụng ra hết hạn theo lịch. Tinh dịch cùng tộc nhiều mấy cũng không kích hoạt; loại phái sinh ([Huyết Tộc]Tinh Linh) và mục con tính là cùng tộc, con lai tính một phần dị chủng theo mức trùng huyết thống. Thai thụ theo cách này có hệ số cân nặng ban đầu 0.6, yếu hơn thụ thai trong kỳ kinh nguyệt (0.75).
+- Số vòng mỗi mùa: một trường chủng tộc mới khác, là số vòng chu kỳ chạy liên tiếp trong mùa sinh sản trước khi vào kỳ nghỉ tình (Nhân tộc là 1). Ngựa, hươu, mèo, chim phát tình nhiều lần trong mùa, cáo và hải cẩu một năm chỉ một lần thì là 1.
+- Hai trường này đều ghi đè được ở Bách khoa, gắn vào thẻ được, con lai tính trọng số theo huyết thống.
+- Cạnh tiêu đề “giai đoạn” ở trang theo dõi ghi vòng thứ mấy của mùa, hết vòng này có vào kỳ nghỉ tình không (ví dụ “vòng 3／8”, “sau đó nghỉ tình”); danh sách chọn giai đoạn thụ tinh của máy tính thêm kỳ nghỉ tình.
+- Giai đoạn ban đầu khi đăng ký rút theo tỷ lệ thời gian thật của chủng tộc: Thiên Sứ hơn 80% của năm ở kỳ nghỉ tình thì khi đăng ký cũng đa phần rơi vào đó; chủng tộc nhiều vòng trong mùa thì rút luôn đã chạy mấy vòng của mùa này. Chủng tộc không có kỳ nghỉ tình thì như cũ.
 
-### 調整
+### Điều chỉnh
 
-- 經期倍率改成只管活動週期（卵泡、排卵、黃體、月經）。以前倍率會把四期一起拉長，天使、惡魔的受孕窗口長達 26 天、月經流兩個月。現在「很久才有一次機會」改由乏情表達，物種數值全面複查，共 56 族：
-  - 季節性繁殖、一年一次：妖狐 1＋乏情 337 天、化狸 0.75＋344、鐮鼬 0.75＋344、賽爾克族 1＋337、鮫人 1＋337、蛇人 1＋337、龜族 2→1＋337、華根蘊桃 1.5→1＋337。
-  - 獸娘系：奇幻作品的獸娘幾乎都有發情期，取常見原型（貓、犬、狐、狼、兔）的眾數，一年兩次發情季：連續 3 輪後乏情 120 天，倍率維持原值。獸耳族、米諾陶族、薩堤爾族每輪 21 天（約半年一季）；月兔每輪 14 天，一季約 162 天，仍是其中最多產的。
-  - 季節性繁殖、季內多輪（倍率／輪數／乏情）：精靈 3→1.25／2／295（春季祭典，一年一季兩次機會）、甲殼族 3→1／3／281（蝦蟹繁殖季）、妖精 3→1／3／281（花季）、半人馬 0.75／8／197、獨角獸與天馬 0.75／4／281、半人鹿 0.65／6／257、貓又 0.75／12／113、鳥族與天狗 1／4／253、賽壬 1／3／281（崖邊產卵的海鳥，歌聲即求偶季）、愛那溫 1／3／281、蜥蜴人 0.75／4／281、魚人 1／3／281、蠑螈族 1／3／281、蛙族 0.5／6／281、海馬族 0.5／10／225、絨蟲族 1／3／281；地獄犬 0.75＋161（一年兩次）。
-  - 長壽低產、神話稀有（總長不變，多出的轉成乏情）：天使、惡魔 13→1.5＋322；西方龍、東方龍 4→1.5＋70；獅鷲 3.5→1.25＋63；卓爾、斯芬克斯、空鯨、寶石人、羽蛇 3→1.25＋49；巨人、杜拉罕、魔族、海德拉、修格斯、奪心魔、眼魔 2→1.25＋21；麒麟、鳳凰、白澤 1.75→1.25＋14；米戈、深潛者、星繭族、燈神、梅杜莎 1.5→1.25＋7。
-- 著床前天數與產科偏移只看活動週期，天使著床時的孕齡從約 71 天回到約 23 天；孕速很快的物種仍由 1.2.1 的飽和曲線壓在孕早期。
-- 乏情期的子宮圖：兩側卵巢小一圈、內芯不再發光，性慾再高也只微微泛紅，表示這段時間不排卵；宮壁與內膜改成偏灰的褐色調，和卵泡期的亮粉一眼就能分開。被異種精液灌滿誘發排卵時，照常播排卵特寫。
-- 孕期衣著壓力的上限由 10 放寬到 15：刻度不變（足月單胎 7、雙胎 8.5、三胎 10），10 仍是衣服的極限，超過 10 為「爆表」，足月五胎約 13，過期再撐到 15 為止。衣櫃量表以 10 為滿格，爆表時刻線釘在最右並標出爆表徽章；追蹤提示會說明爆表代表孕肚已大到衣服完全包不住。產後恢復與胎內回歸仍以 10 為頂。
-- 特製孕婦用品：衣物可標成「特製」（孕肚托、魔法伸縮布料等），衣櫃頁新增或編輯時勾選，模型新建衣物時也能標。一般衣著四維最高 10，壓不住爆表；穿著任一件特製品時上限放寬到 15，主衣與配件疊得夠高就壓得住。衣物清單上會標出「特製」。
-- 伴生卵佔肚子的份量依物種縮小：以前每顆一律 0.15 胎，蛙族足月一窩 35 顆就多出 5 胎份、孕服壓直接爆表。現在單顆份量＝0.15 ÷ (1 ＋ 典型卵數 ÷ 8)，看胎兒自己的族（混血按血統加權）：賽壬約 0.13、蜥蜴人 0.10、阿拉克涅 0.06、甲殼族約 0.04、蛙族約 0.03，典型一窩總共多 0.13～1 胎份。孕服壓、足月宮壓累積與子宮容量一起套用。
-- 窩仔物種的孕肚較小：百科新增「胎兒份量倍率」，每胎佔肚子的份量乘上它，胎重本身不動。留空時依一窩的大小自動推算：(1 ＋ 額外排卵 ÷ 2) × (1 ＋ 同卵率) × √(1 ＋ 典型伴生卵 ÷ 8) 越大，每只越小（開根號，一窩總量仍比單胎大）。月兔約 0.68（足月四胞胎從 4 胎份降到約 2.7）、獸耳族約 0.74、阿拉克涅約 0.49、蛙族約 0.44；多產性不高於人類的為 1。典型一窩足月就爆表的物種從 24 族降到 11 族，都是多卵型。填了數字就覆寫，混血按血統加權；物種提示詞會寫出「一窩幼崽個頭小，孕肚比同胎數的人類小」。
-- 名錄、物種資料與百科編輯器寫出乏情：例如「經期長度 21 天左右；繁殖季連續約 8 輪（約 168 天），之後乏情約 197 天，約 365 天一季」。
-- 存檔升到 v11：已註冊的上述物種角色，經期倍率仍是舊內建值的換成新倍率、乏情天數與每季輪數，正處於某一期中間的已過天數等比縮放；百科或手動改過倍率的不動。百科裡覆寫過這些物種經期倍率的，覆寫照舊生效，乏情天數與輪數則用新內建值，要不要調整請自行檢查。
-- 乏情期不對齊故事裡的季節：乏情從角色自己的週期起算，沒有曆法上的「春天」。
+- Bội số kinh kỳ đổi thành chỉ quản chu kỳ hoạt động (nang noãn, rụng trứng, hoàng thể, kinh nguyệt). Trước đây bội số kéo dài cả bốn kỳ, cửa sổ thụ thai của Thiên Sứ, Ác Ma dài tới 26 ngày, hành kinh hai tháng. Nay “lâu lắm mới có một cơ hội” đổi sang thể hiện bằng nghỉ tình, rà soát toàn diện trị số chủng tộc, tổng cộng 56 tộc:
+  - Sinh sản theo mùa, một năm một lần: Yêu Hồ 1＋nghỉ tình 337 ngày, Hóa Ly 0.75＋344, Liêm Dữu 0.75＋344, Selkie 1＋337, Giao Nhân 1＋337, Xà Nhân 1＋337, Quy tộc 2→1＋337, Hoa Căn Uẩn Đào 1.5→1＋337.
+  - Hệ thú nương: thú nương trong tác phẩm kỳ ảo gần như đều có kỳ phát tình, lấy số đông của các nguyên mẫu thường gặp (mèo, chó, cáo, sói, thỏ), một năm hai mùa phát tình: liên tiếp 3 vòng rồi nghỉ tình 120 ngày, bội số giữ trị số cũ. Thú Nhĩ tộc, Minotaur, Satyr mỗi vòng 21 ngày (khoảng nửa năm một mùa); Nguyệt Thố mỗi vòng 14 ngày, một mùa khoảng 162 ngày, vẫn là tộc mắn nhất trong số đó.
+  - Sinh sản theo mùa, nhiều vòng trong mùa (bội số／số vòng／nghỉ tình): Tinh Linh 3→1.25／2／295 (lễ hội mùa xuân, một năm một mùa hai cơ hội), Giáp Xác tộc 3→1／3／281 (mùa sinh sản của tôm cua), Yêu Tinh 3→1／3／281 (mùa hoa), Nhân Mã 0.75／8／197, Độc Giác Thú và Thiên Mã 0.75／4／281, Nhân Lộc 0.65／6／257, Miêu Hựu 0.75／12／113, Điểu tộc và Thiên Cẩu 1／4／253, Siren 1／3／281 (chim biển đẻ trứng bên vách đá, tiếng hát chính là mùa tìm bạn), Alraune 1／3／281, Tích Dịch Nhân 0.75／4／281, Ngư Nhân 1／3／281, Vinh Nguyên tộc 1／3／281, Oa tộc 0.5／6／281, Hải Mã tộc 0.5／10／225, Nhung Trùng tộc 1／3／281; Địa Ngục Khuyển 0.75＋161 (một năm hai lần).
+  - Sống lâu ít con, hiếm trong thần thoại (tổng độ dài không đổi, phần dư chuyển thành nghỉ tình): Thiên Sứ, Ác Ma 13→1.5＋322; Tây Phương Long, Đông Phương Long 4→1.5＋70; Sư Thứu 3.5→1.25＋63; Drow, Sphinx, Không Kình, Bảo Thạch Nhân, Vũ Xà 3→1.25＋49; Cự Nhân, Dullahan, Ma tộc, Hydra, Shoggoth, Đoạt Tâm Ma, Nhãn Ma 2→1.25＋21; Kỳ Lân, Phượng Hoàng, Bạch Trạch 1.75→1.25＋14; Mi-go, Thâm Tiềm Giả, Tinh Kiển tộc, Đăng Thần, Medusa 1.5→1.25＋7.
+- Số ngày trước làm tổ và độ lệch sản khoa chỉ xét chu kỳ hoạt động, tuổi thai lúc làm tổ của Thiên Sứ từ khoảng 71 ngày về khoảng 23 ngày; chủng tộc có tốc độ thai rất nhanh thì vẫn do đường cong bão hòa của 1.2.1 ép trong thai kỳ đầu.
+- Hình tử cung trong kỳ nghỉ tình: buồng trứng hai bên nhỏ hơn một vòng, lõi trong không phát sáng, ham muốn cao mấy cũng chỉ hơi ửng đỏ, cho biết thời gian này không rụng trứng; thành tử cung và nội mạc đổi sang tông nâu ngả xám, nhìn là phân biệt được với hồng sáng của giai đoạn nang noãn. Khi bị tinh dịch dị chủng rót đầy gây rụng trứng thì vẫn phát đặc tả rụng trứng.
+- Giới hạn áp lực trang phục thai kỳ nới từ 10 lên 15: thang chia không đổi (đủ tháng đơn thai 7, song thai 8.5, tam thai 10), 10 vẫn là cực hạn của quần áo, vượt 10 là “bùng thước”, năm thai đủ tháng khoảng 13, quá hạn thì căng thêm tới 15 là hết. Thước tủ đồ lấy 10 làm đầy, bùng thước thì vạch ghim ở tận cùng bên phải và hiện huy hiệu bùng thước; lời nhắc theo dõi giải thích bùng thước nghĩa là bụng đã to tới mức quần áo hoàn toàn không bao nổi. Hồi phục hậu sản và hồi quy vào thai vẫn lấy 10 làm đỉnh.
+- Đồ bầu đặc chế: quần áo đánh dấu được là “đặc chế” (đai đỡ bụng, vải co giãn phép thuật…), chọn khi thêm hoặc sửa ở trang tủ đồ, mô hình tạo quần áo mới cũng đánh dấu được. Quần áo thường bốn chiều cao nhất 10, không đè được bùng thước; đang mặc bất kỳ món đặc chế nào thì giới hạn nới lên 15, đồ chính và phụ kiện chồng đủ cao thì đè được. Danh sách quần áo ghi “đặc chế”.
+- Phần noãn kèm chiếm trong bụng thu nhỏ theo chủng tộc: trước đây mỗi quả luôn 0.15 thai, Oa tộc đủ tháng một lứa 35 quả thì thêm hơn 5 phần thai, áp lực đồ bầu bùng ngay. Nay phần mỗi quả＝0.15 ÷ (1 ＋ số trứng điển hình ÷ 8), xét tộc của chính thai (con lai tính trọng số theo huyết thống): Siren khoảng 0.13, Tích Dịch Nhân 0.10, Arachne 0.06, Giáp Xác tộc khoảng 0.04, Oa tộc khoảng 0.03, một lứa điển hình tổng cộng thêm 0.13～1 phần thai. Áp dụng cùng lúc cho áp lực đồ bầu, tích áp lực tử cung đủ tháng và dung lượng tử cung.
+- Bụng bầu của chủng tộc đẻ theo lứa nhỏ hơn: Bách khoa thêm “bội số phần lượng thai”, phần mỗi thai chiếm trong bụng nhân với nó, cân nặng thai không động tới. Để trống thì tự suy theo cỡ một lứa: (1 ＋ rụng trứng thêm ÷ 2) × (1 ＋ tỷ lệ cùng trứng) × √(1 ＋ noãn kèm điển hình ÷ 8) càng lớn thì mỗi con càng nhỏ (lấy căn, tổng cả lứa vẫn lớn hơn đơn thai). Nguyệt Thố khoảng 0.68 (tứ thai đủ tháng từ 4 phần giảm còn khoảng 2.7), Thú Nhĩ tộc khoảng 0.74, Arachne khoảng 0.49, Oa tộc khoảng 0.44; độ mắn không cao hơn Nhân tộc thì là 1. Số chủng tộc mà một lứa điển hình đủ tháng đã bùng thước giảm từ 24 xuống 11 tộc, đều là loại nhiều trứng. Điền số thì ghi đè, con lai tính trọng số theo huyết thống; lời nhắc chủng tộc viết ra “con non một lứa nhỏ, bụng bầu nhỏ hơn Nhân tộc cùng số thai”.
+- Danh mục, tư liệu chủng tộc và trình biên tập Bách khoa viết ra nghỉ tình: ví dụ “độ dài kinh kỳ khoảng 21 ngày; mùa sinh sản liên tiếp khoảng 8 vòng (khoảng 168 ngày), sau đó nghỉ tình khoảng 197 ngày, khoảng 365 ngày một mùa”.
+- Bản lưu lên v11: nhân vật đã đăng ký thuộc các chủng tộc trên, bội số kinh kỳ còn là trị số dựng sẵn cũ thì đổi sang bội số, số ngày nghỉ tình và số vòng mỗi mùa mới, số ngày đã qua của kỳ đang ở giữa thì phóng thu cùng tỷ lệ; bội số đã sửa ở Bách khoa hoặc sửa tay thì không động. Đã ghi đè bội số kinh kỳ của các chủng tộc này trong Bách khoa thì ghi đè vẫn có hiệu lực, số ngày nghỉ tình và số vòng thì dùng trị số dựng sẵn mới, có cần chỉnh hay không xin tự kiểm tra.
+- Kỳ nghỉ tình không căn theo mùa trong truyện: nghỉ tình tính từ chu kỳ của chính nhân vật, không có “mùa xuân” theo lịch.
 
-### 修正
+### Sửa lỗi
 
-- 連不上 API 時錯誤訊息有狀態碼可看：先經酒館代理、代理回了錯誤（401、403、404、5xx）再改走瀏覽器直連時，直連多半被 CORS 擋成「Failed to fetch」，以前只報這一句，代理拿到的上游狀態碼與錯誤內容（例如 Key 錯、模型或網址錯）就丟了；現在以代理的狀態碼與內容為準一起報出。完全沒有回應時也會說明「沒有 HTTP 狀態碼」代表請求沒送達或在瀏覽器端被擋，並列出常見原因與連線的主機。
-- 乳意「擴容」症狀給追蹤模型的描述原本是「胸部變得沉重飽滿」，容易被寫成胸部變大；改成乳房儲奶量變大、要脹得更滿才需排解，胸部尺寸不變（胸大不等於奶多）。
-- 受精與排精不再因為記錄筆數或呼叫次數而改變結果（licy18，#16）：
-  - 同一位精方的同量精液，記成一筆或拆成多筆，受孕率、父方權重都相同。以前拆成兩筆受孕率反而較低（22.88% 變 18.20%）。
-  - 追蹤頁的 24 小時受孕率與正式判定讀同一份來源；各次射精的品質、遺傳快照與「萬族相容」都照各自的紀錄算，被事後避孕擋下的那份仍佔量、會流失與排出，只是不參與受精。
-  - 多位精方同時在體內時，各自的受孕機會改為相加後封頂，不再相乘，所以總受孕率略升（例如 40＋20 由約 34.8% 變 37.8%）；只有一位精方時與以前相同。
-  - `bsDrainSperm` 改成連續計算：拆成多次呼叫與合計一次的結果相同，不再逐筆取整、也不封頂單次排出量；品質高的仍較難排。
-- 子宮圖的「重播」按了沒反應：系統開了「減少動態效果」時，特寫連使用者按重播也一起跳過。TauriTavern 的 WebView2 跟著 Windows 的「動畫效果」設定，關掉的人不少。現在只有新事件的自動播放會照這個偏好跳過，按重播一律照播。（布卡回報）
+- Không kết nối được API thì thông báo lỗi có mã trạng thái để xem: khi đi qua proxy SillyTavern trước, proxy trả lỗi (401, 403, 404, 5xx) rồi mới đổi sang trình duyệt nối thẳng, thì nối thẳng đa phần bị CORS chặn thành “Failed to fetch”, trước đây chỉ báo mỗi câu này, mã trạng thái và nội dung lỗi của phía trên mà proxy lấy được (ví dụ sai Key, sai mô hình hoặc địa chỉ) thì mất; nay lấy mã trạng thái và nội dung của proxy làm chuẩn mà báo cùng. Khi hoàn toàn không có phản hồi thì cũng giải thích “không có mã trạng thái HTTP” nghĩa là yêu cầu chưa tới nơi hoặc bị chặn ở trình duyệt, và liệt kê nguyên nhân thường gặp cùng máy chủ đang nối.
+- Triệu chứng “nới dung lượng” của căng sữa gửi cho mô hình theo dõi vốn mô tả là “ngực trở nên nặng và đầy”, dễ bị viết thành ngực to ra; đổi thành lượng sữa trữ trong bầu vú tăng, phải căng đầy hơn mới cần giải tỏa, cỡ ngực không đổi (ngực to không đồng nghĩa nhiều sữa).
+- Thụ tinh và thải tinh không còn đổi kết quả vì số mục ghi hay số lần gọi (licy18, #16):
+  - Cùng một lượng tinh dịch của cùng một Tinh phương, ghi một mục hay tách thành nhiều mục thì tỷ lệ thụ thai, trọng số bên cha đều như nhau. Trước đây tách hai mục thì tỷ lệ lại thấp hơn (22.88% thành 18.20%).
+  - Tỷ lệ thụ thai 24 giờ ở trang theo dõi và phép phán chính thức đọc cùng một nguồn; phẩm chất, bản chụp di truyền và “vạn tộc tương dung” của từng lần xuất tinh đều tính theo ghi chép riêng, phần bị tránh thai khẩn cấp chặn vẫn chiếm lượng, vẫn mất đi và thải ra, chỉ là không tham gia thụ tinh.
+  - Khi nhiều Tinh phương cùng có trong cơ thể, cơ hội thụ thai của từng người đổi thành cộng lại rồi chặn trần, không còn nhân với nhau, nên tổng tỷ lệ thụ thai tăng nhẹ (ví dụ 40＋20 từ khoảng 34.8% thành 37.8%); chỉ có một Tinh phương thì như trước.
+  - `bsDrainSperm` đổi thành tính liên tục: tách thành nhiều lần gọi và gộp một lần cho cùng kết quả, không còn làm tròn từng mục, cũng không chặn trần lượng thải mỗi lần; phẩm chất cao vẫn khó thải hơn.
+- Nút “phát lại” của hình tử cung bấm không phản ứng: khi hệ thống bật “giảm hiệu ứng chuyển động”, đặc tả bỏ qua cả lúc người dùng bấm phát lại. WebView2 của TauriTavern đi theo thiết lập “hiệu ứng hoạt ảnh” của Windows, người tắt không ít. Nay chỉ phần tự phát của sự kiện mới bỏ qua theo tùy chọn này, bấm phát lại thì luôn phát. (Bố Tạp báo lỗi)
 
 ## v1.2.2
 
-### 新增
+### Thêm mới
 
-- 物種擴充到 109 族（人類加 108 個人外），五個胚型配平成胎生 27（不含人類）＝卵生 27、卵胎生＝胎轉卵生＝不定型＝18，雄核、雌核各 14：
-  - 胎生：鬣狗族（母系社會，雌性經偽陰莖分娩，分娩難度為胎生最高；雌核）、賽爾克族（海豹人外，脫下海豹皮化出人腿；一胎一仔）、半人鹿（與半人馬對照：偏女、好生、孕期短、雙胎常見）。
-  - 卵生：奪心魔（自然受孕極難，靠蝌蚪植入宿主繁衍；雌雄同體、雄核）。
-  - 卵胎生：絨蟲族（外形像陸生蛞蝓的柔軟蟲娘，蛞蝓、鼻涕蟲一類的陸生軟體人外歸此）。
-  - 胎轉卵生：羽蛇（有羽有翼的蛇神）、鵺（以猴為主體的日本合成妖獸）。
-  - 不定型：菌毒族（細菌、病毒擬人，分裂增殖，同卵率高；無性）。
-- 族譜為 8 個新物種各畫一個圖示。
-- 自訂物種：百科物種頁新增「自訂物種」區塊。輸入名稱、選一個既有物種當範本（複製全部數值）、選一個內建物種借用族譜圖示，就能新增名錄外的物種（例如寶可夢），之後在名錄、調色盤、註冊、追蹤、計算機與族譜都當正式物種，欄位與內建物種完全相同，具體種類照樣寫子項（宝可梦-皮卡丘）。
-  - 存在上方選的編輯範圍：全域的每個聊天都有，角色卡的只在那張卡生效並隨卡片匯出，卡片作者可以把整套世界觀的物種打包進卡。
-  - 名稱不能和內建物種、舊名、衍生類型同名，也不能含子項、混血與衍生用的符號（`-`、`x`、`×`、`[]`、`%`、`/`、空白），最多 12 字。
-  - 名錄自訂過勾選時新物種自動勾上；自訂物種排在各胚型分組最後，胎兒圖照胚型的預設圖。
-  - 選中自訂物種可匯出成一段 JSON（同時複製到剪貼簿），貼到別人的框裡就能匯入。
-  - 刪除前會說明這個聊天裡有幾筆角色、胎兒、孩子或精方用到它；刪除後它們保留種族名稱，但變回名錄外。
+- Mở rộng lên 109 tộc (Nhân tộc cộng 108 phi nhân), năm phôi hình cân bằng thành thai sinh 27 (không tính Nhân tộc)＝noãn sinh 27, noãn thai sinh＝thai chuyển noãn sinh＝bất định hình＝18, Hùng hạch, Thư hạch mỗi loại 14:
+  - Thai sinh: Liệp Cẩu tộc (xã hội mẫu hệ, giống cái sinh qua dương vật giả, độ khó sinh nở cao nhất trong thai sinh; Thư hạch), Selkie (phi nhân hải cẩu, cởi bộ da hải cẩu thì hóa ra chân người; mỗi lứa một con), Nhân Lộc (đối chiếu với Nhân Mã: nghiêng về nữ, dễ sinh, thai kỳ ngắn, hay có song thai).
+  - Noãn sinh: Đoạt Tâm Ma (thụ thai tự nhiên cực khó, sinh sôi nhờ cấy nòng nọc vào vật chủ; lưỡng tính, Hùng hạch).
+  - Noãn thai sinh: Nhung Trùng tộc (trùng nương mềm mại, dáng ngoài như sên trên cạn, phi nhân thân mềm trên cạn như sên trần thuộc về đây).
+  - Thai chuyển noãn sinh: Vũ Xà (thần rắn có lông có cánh), Dạ (yêu thú ghép của Nhật Bản, chủ thể là khỉ).
+  - Bất định hình: Khuẩn Độc tộc (nhân hóa vi khuẩn, virus, tăng sinh bằng phân chia, tỷ lệ cùng trứng cao; vô tính).
+- Gia phả vẽ mỗi tộc một biểu tượng cho 8 chủng tộc mới.
+- Chủng tộc tự định: trang chủng tộc của Bách khoa thêm khối “chủng tộc tự định”. Nhập tên, chọn một chủng tộc sẵn có làm mẫu (sao chép mọi trị số), chọn một chủng tộc dựng sẵn để mượn biểu tượng gia phả, là thêm được chủng tộc ngoài danh mục (ví dụ Pokémon), sau đó trong danh mục, bảng pha, đăng ký, theo dõi, máy tính và gia phả đều coi là chủng tộc chính thức, các trường hoàn toàn giống chủng tộc dựng sẵn, loài cụ thể thì vẫn viết mục con (Pokémon-Pikachu).
+  - Lưu ở phạm vi chỉnh sửa chọn phía trên: toàn cục thì cuộc trò chuyện nào cũng có, của thẻ nhân vật thì chỉ có hiệu lực ở thẻ đó và xuất theo thẻ, tác giả thẻ đóng gói được cả bộ chủng tộc của thế giới quan vào thẻ.
+  - Tên không được trùng chủng tộc dựng sẵn, tên cũ, loại phái sinh, cũng không được chứa ký hiệu dùng cho mục con, con lai và phái sinh (`-`, `x`, `×`, `[]`, `%`, `/`, khoảng trắng), nhiều nhất 12 chữ.
+  - Danh mục đã tự chọn đánh dấu thì chủng tộc mới tự được đánh dấu; chủng tộc tự định xếp cuối nhóm phôi hình, hình thai nhi theo hình mặc định của phôi hình.
+  - Chọn chủng tộc tự định thì xuất được thành một đoạn JSON (đồng thời sao chép vào bộ nhớ tạm), dán vào ô của người khác là nhập được.
+  - Trước khi xóa sẽ nói rõ trong cuộc trò chuyện này có mấy nhân vật, thai nhi, con hoặc Tinh phương dùng tới nó; xóa xong thì chúng giữ tên chủng tộc, nhưng trở lại thành ngoài danh mục.
 
-### 調整
+### Điều chỉnh
 
-- 修格斯從胎轉卵生改成卵生，與深潛者、拜亞基、米戈同組；改為單胎型（不再同卵分裂、沒有高潮額外排卵與伴生卵），短敘述補上「常化作人形女僕」。已經懷上的照原本的胚型走完。
-- 觸手怪、海蛞蝓族、史萊姆的短敘述補上與奪心魔、絨蟲族、菌毒族的區隔。
-- 歐克的短敘述補上「日系作品裡豬頭的オーク亦歸此類（欧克-猪）」。
-- 百科參數編輯器每一欄底下都加上白話說明（影響什麼、越大越怎樣、人類是多少），並即時換算目前的數值：例如孕速 0.8 顯示「足月 350 天左右」、產後恢復係數 2.5 顯示產後約幾天、承載耐受與分娩難度顯示負擔與難產程度，改數字就跟著變。原本寫在輸入框提示文字裡的說明，有填數值時根本看不到。
-- 物種參數複查，修正和設定矛盾的數值：
-  - 史萊姆孕速 0.5 → 3（約 93 天），符合無性分裂、繁殖策略多樣的設定；修格斯孕速 0.3 → 1，仍比史萊姆慢。
-  - 歐克同卵率 50% → 20%；蜥蜴人性別比從雌雄同體改成 50。
-  - 袋獸族產後恢復係數 6 → 0.25（全表最快）：幼體極早產出、轉入育兒袋，母體很快就能再懷。
-  - 妖精恢復係數 3.8 → 1.3、人魚 5 → 2.5，照公式統一。
-  - 羽蛇照神話調整：母親吞玉成孕所以易受孕（受精難度 1），難產而亡所以分娩難度 4.5，與昏星之神為孿生所以同卵率 40%，孕期約一個金星會合週期（孕速 0.5）。
-  - 絨蟲族照櫛蠶調整：一胎多仔（高潮排卵 2）、雌多雄少（性別比 30）、較易受精（0.8）；孕期一年多的晚熟維持。
-  - 夢魔的短敘述改成和雌核遺傳一致：與異族所生的孩子隨母族，只有族中極少數的女性夢魔才生得出夢魔。
-- 射精沿用插入時的型態：以變化態交合（龍的真身、人魚化出人腿等）時，射精的套子尺寸與卵方子宮當下的容量照變化態體型算，變回常態後裝不下的在下次時間推進時流出。精液紀錄與受孕胎重仍照常態體型。
+- Shoggoth từ thai chuyển noãn sinh đổi thành noãn sinh, cùng nhóm với Thâm Tiềm Giả, Byakhee, Mi-go; đổi thành loại đơn thai (không còn phân tách cùng trứng, không rụng trứng thêm do cực khoái và không có noãn kèm), đoạn tả ngắn bổ sung “thường hóa thành hầu gái hình người”. Thai đã mang thì đi hết theo phôi hình cũ.
+- Đoạn tả ngắn của Xúc Tu Quái, Hải Quát Du tộc, Slime bổ sung phần phân biệt với Đoạt Tâm Ma, Nhung Trùng tộc, Khuẩn Độc tộc.
+- Đoạn tả ngắn của Orc bổ sung “オーク đầu heo trong tác phẩm Nhật Bản cũng thuộc loại này (Orc-heo)”.
+- Dưới mỗi cột của trình sửa tham số Bách khoa thêm giải thích bằng lời thường (ảnh hưởng gì, càng lớn thì sao, Nhân tộc là bao nhiêu), và quy đổi ngay trị số hiện tại: ví dụ tốc độ thai 0.8 hiện “đủ tháng khoảng 350 ngày”, hệ số hồi phục hậu sản 2.5 hiện khoảng mấy ngày sau sinh, sức chịu tải và độ khó sinh nở hiện mức gánh nặng và đẻ khó, đổi số thì đổi theo. Giải thích trước đây viết trong chữ gợi ý của ô nhập, đã điền số thì hoàn toàn không thấy.
+- Rà soát tham số chủng tộc, sửa trị số mâu thuẫn với thiết lập:
+  - Tốc độ thai của Slime 0.5 → 3 (khoảng 93 ngày), hợp với thiết lập phân chia vô tính, chiến lược sinh sản đa dạng; tốc độ thai của Shoggoth 0.3 → 1, vẫn chậm hơn Slime.
+  - Tỷ lệ cùng trứng của Orc 50% → 20%; tỷ lệ giới tính của Tích Dịch Nhân từ lưỡng tính đổi thành 50.
+  - Hệ số hồi phục hậu sản của Đại Thú tộc 6 → 0.25 (nhanh nhất cả bảng): ấu thể sinh ra rất sớm, chuyển vào túi ấp, mẹ sớm mang thai lại được.
+  - Hệ số hồi phục của Yêu Tinh 3.8 → 1.3, Nhân Ngư 5 → 2.5, thống nhất theo công thức.
+  - Vũ Xà chỉnh theo thần thoại: mẹ nuốt ngọc mà thành thai nên dễ thụ thai (độ khó thụ tinh 1), chết vì đẻ khó nên độ khó sinh nở 4.5, song sinh với thần sao Hôm nên tỷ lệ cùng trứng 40%, thai kỳ khoảng một chu kỳ giao hội của sao Kim (tốc độ thai 0.5).
+  - Nhung Trùng tộc chỉnh theo giun nhung: một lứa nhiều con (rụng trứng do cực khoái 2), cái nhiều đực ít (tỷ lệ giới tính 30), dễ thụ tinh hơn (0.8); vẫn giữ thai kỳ chín muộn hơn một năm.
+  - Đoạn tả ngắn của Mộng Ma đổi cho khớp di truyền Thư hạch: con sinh với tộc khác theo tộc mẹ, chỉ Mộng Ma nữ cực hiếm trong tộc mới sinh ra Mộng Ma.
+- Xuất tinh dùng tiếp hình thái lúc đưa vào: khi giao hợp bằng trạng thái biến hóa (chân thân của rồng, Nhân Ngư hóa ra chân người…), cỡ bao và dung lượng hiện tại của tử cung Noãn phương lúc xuất tinh tính theo thể hình biến hóa, trở về thường trạng thì phần không chứa nổi chảy ra ở lần đẩy thời gian sau. Ghi chép tinh dịch và cân nặng thai lúc thụ thai vẫn theo thể hình thường trạng.
 
-### 修正
+### Sửa lỗi
 
-- 角色卡綁定的物種覆寫會丟掉「可變」「依個體」體型、沒有變化態與沒有標準差的設定（null 與字串值被濾掉），存進卡片後讀回來就變成內建值；現在照常保留。
+- Phần ghi đè chủng tộc gắn vào thẻ nhân vật làm mất các thiết lập thể hình “biến đổi được”, “tùy cá thể”, không có trạng thái biến hóa và không có độ lệch chuẩn (giá trị null và chuỗi bị lọc bỏ), lưu vào thẻ rồi đọc lại thì thành trị số dựng sẵn; nay giữ lại như thường.
 
 ## v1.2.1
 
-### 新增
+### Thêm mới
 
-- 物種從 81 族擴充到 101 族（人類加 100 個人外），新物種按胚型插進原本的分組，名錄、調色盤與百科照這個順序排列：
-  - 胎生：薩堤爾族（羊系亞人，從羊蹄薩堤爾到捲角綿羊娘）、巨魔（食人妖、山怪皆歸此類，雄核）、鐮鼬、化狸（與妖狐、貓又同為沾妖的獸族）。
-  - 卵生：雞蛇族（雄核）、賽壬（全雌、雌核，可化出人腿）、愛那溫（花中少女，雌雄同體、雌核）、怪蟲類、沙蟲族（巨蟲口中探出人形上身，雌雄同體、雄核）、怪爬蟲類、米戈（克系真菌生物，性別不定）。怪蟲類、怪爬蟲類與怪獸類、怪鳥類、怪魚類同為異種情境的完整動物系列：雄核、依個體體型、非人形、一窩多卵。
-  - 卵胎生：鮫人（鯊、鰩系的海中亞人，伴生的營養卵）、爐蚜（全雌、雌核的四臂蚜蟲娘，見下方植入胎兒）、蠑螈族（子項沙羅曼達、六角恐龍）。
-  - 胎轉卵生：斯芬克斯、地獄犬、天馬（上位幻獸，人態與完全態轉換）。
-  - 不定型：魔像、燒瓶小人（無性；燒瓶小人受精難度 8 為全表最高，繁衍靠 `bsImplantEmbryo` 把燒瓶植入他族代孕）、墨靈。
-- 族譜為 20 個新物種各畫一個圖示；夜叉的圖示從鬼之金棒改為般若面，棒子留給巨魔的瘤節木棒。
-- 卵方新增「萬族相容」：追蹤頁快捷調試的開關，和流產免疫一樣按個人設定。開啟後任何物種的種她都懷得上：跨種與胚型不同都不再加受精難度，和同族一樣只看她自己的受精難度；受孕時也不受雄核、雌核約束，一律混血（例如懷上哥布林的孩子是哥布林x人類，不會只得哥布林）；血脈比例相同時，胚型、伴生卵與族譜圖示改隨父方，這一點記在胎兒上並帶到出生的孩子。代孕時看遺傳母方（已註冊的 provider）的設定，承載者自己的不算。
-- `bsImplantEmbryo` 新增 `hostFetusIndex`：劇情寫到把胚胎放進腹中某一胎體內時，胚胎成為那一胎的孕中孕。只限孕早期的異期窗口，宿主須是胎生、胎轉卵生或不定型，但不受自然孕中孕的有效孕日、宿主胎重與精源總量門檻限制；這時 `provider` 可以是承載者自己，孩子出生後留在她名下。血緣、揭曉時機與分娩照孕中孕處理：宿主胎兒是新胎的母親，代孕的委託方成了祖輩。爐蚜就是這樣先替他族代孕，再把自己的受精卵嵌進代孕胎兒當外殼。
+- Chủng tộc mở rộng từ 81 lên 101 tộc (Nhân tộc cộng 100 phi nhân), chủng tộc mới chen vào nhóm cũ theo phôi hình, danh mục, bảng pha và Bách khoa xếp theo thứ tự này:
+  - Thai sinh: Satyr (á nhân hệ dê cừu, từ satyr chân dê tới cừu nương sừng cuộn), Cự Ma (yêu ăn thịt người, sơn quái đều thuộc loại này, Hùng hạch), Liêm Dữu, Hóa Ly (cùng là thú tộc nhuốm yêu với Yêu Hồ, Miêu Hựu).
+  - Noãn sinh: Kê Xà tộc (Hùng hạch), Siren (toàn cái, Thư hạch, hóa ra chân người được), Alraune (thiếu nữ trong hoa, lưỡng tính, Thư hạch), Quái Trùng loại, Sa Trùng tộc (thân trên hình người thò ra từ miệng trùng khổng lồ, lưỡng tính, Hùng hạch), Quái Bò Sát loại, Mi-go (sinh vật nấm hệ Cthulhu, giới tính bất định). Quái Trùng loại, Quái Bò Sát loại cùng Quái Thú loại, Quái Điểu loại, Quái Ngư loại là bộ động vật hoàn chỉnh cho tình huống dị chủng: Hùng hạch, thể hình tùy cá thể, phi nhân hình, một lứa nhiều trứng.
+  - Noãn thai sinh: Giao Nhân (á nhân biển hệ cá mập, cá đuối, có noãn dinh dưỡng đi kèm), Lô Nha (rệp nương bốn tay toàn cái, Thư hạch, xem phần cấy thai bên dưới), Vinh Nguyên tộc (mục con Salamander, kỳ giông sáu sừng).
+  - Thai chuyển noãn sinh: Sphinx, Địa Ngục Khuyển, Thiên Mã (huyễn thú bậc trên, đổi giữa dạng người và dạng hoàn chỉnh).
+  - Bất định hình: Ma Tượng, Tiểu Nhân Bình Thí Nghiệm (vô tính; độ khó thụ tinh 8 của Tiểu Nhân Bình Thí Nghiệm cao nhất cả bảng, sinh sôi nhờ `bsImplantEmbryo` cấy bình thí nghiệm vào tộc khác mang thai hộ), Mặc Linh.
+- Gia phả vẽ mỗi tộc một biểu tượng cho 20 chủng tộc mới; biểu tượng Dạ Xoa từ gậy sắt của quỷ đổi thành mặt nạ Hannya, cây gậy để lại cho gậy gỗ u nần của Cự Ma.
+- Noãn phương thêm “vạn tộc tương dung”: công tắc ở gỡ lỗi nhanh của trang theo dõi, đặt theo từng người như miễn sẩy thai. Bật rồi thì giống của chủng tộc nào nhân vật cũng mang thai được: khác chủng và khác phôi hình đều không cộng độ khó thụ tinh, như cùng tộc, chỉ xét độ khó của chính nhân vật; lúc thụ thai cũng không bị Hùng hạch, Thư hạch ràng buộc, luôn là con lai (ví dụ mang thai con của Goblin thì là GoblinxNhân tộc, không chỉ ra Goblin); tỷ lệ huyết mạch bằng nhau thì phôi hình, noãn kèm và biểu tượng gia phả đổi theo cha, điểm này ghi trên thai và mang theo đứa con sinh ra. Mang thai hộ thì xét thiết lập của mẹ di truyền (provider đã đăng ký), của người mang thì không tính.
+- `bsImplantEmbryo` thêm `hostFetusIndex`: truyện viết đặt phôi vào trong cơ thể một thai trong bụng thì phôi trở thành thai trong thai của thai đó. Chỉ giới hạn trong cửa sổ dị kỳ của thai kỳ đầu, vật chủ phải là thai sinh, thai chuyển noãn sinh hoặc bất định hình, nhưng không bị ngưỡng ngày thai hữu hiệu, cân nặng vật chủ và tổng nguồn tinh của thai trong thai tự nhiên hạn chế; lúc này `provider` có thể là chính người mang, con sinh ra thì ở dưới tên người đó. Huyết thống, thời điểm hé lộ và sinh nở xử lý theo thai trong thai: thai vật chủ là mẹ của thai mới, bên ủy thác mang thai hộ thành bậc ông bà. Lô Nha chính là như vậy: mang thai hộ cho tộc khác trước, rồi gắn trứng thụ tinh của mình vào thai mang hộ để làm vỏ ngoài.
 
-### 調整
+### Điều chỉnh
 
-- 改名（舊存檔、樓層快照與精方檔案自動改寫，存檔版本升到 10；模型寫舊名也認得）：
-  - 植物族 → 怪植類、真菌族 → 怪菌類，改成異種情境的非人形植物、菌類魔物（體態改為非人形），具體物種寫作怪植類-食人花、怪菌類-寄生菇等。花中少女改用愛那溫，菌類的類人改用米戈。已註冊成植物族、真菌族的人形角色（樹精、菇娘）會變成怪植類、怪菌類，請到完整變量頁手動改成愛那溫或米戈。
-  - 社會蟲族 → 群居蟲人、獨居蟲族 → 獨居蟲人，與完整蟲形的怪蟲類區隔。
-  - 「植物亞人」改指愛那溫；「真菌亞人」不再對到任何內建物種。
-- 獨居蟲人的體型從「依個體」改成 3 級（標準差 0.6）：一人高的大蟑螂這類完整巨蟲改寫作怪蟲類。沒記體型的獨居蟲人精方，之後按種族平均 3 級結算契合與胎重。
-- 阿拉克涅、海妖改為雌核遺傳（孩子隨母族），性別比不變；雄核、雌核各 13 族。
-- 短敘述：巨人不再收巨魔、山怪（改歸巨魔）；魚人限定硬骨魚系，鯊、鰩歸鮫人；空鯨註明是鯨類，鯨鯊歸鮫人。
-- 百科名錄若自訂過勾選，新物種預設不在勾選內，要用的請到百科勾上。
-- 追蹤頁經歷的「契合」改版：契合度是份額，所以上方改成一條分段條，看身體被誰佔了多少、剩多少還陌生，新對象會稀釋舊的；下面前三名各一行，寫稱呼與五格（生疏、初識、熟悉、默契、刻骨，一夜情一次是初識）、次數與多久前，一週以上沒有再做標「↘ 淡去」。百分比與最近一場的體型相容改在滑鼠提示。
-- 著床當下的孕齡不再衝出孕早期：原本是（著床天數 + 半個週期）× 妊娠速度，經期約一年的天使、惡魔一著床就是 208 天（孕晚期），孕速 20 倍的怪鳥類是 115 天（孕中期）。現在壓進孕早期的飽和曲線，人類照舊第 20 天，天使、惡魔約 71 天，怪鳥類約 58 天，各物種的先後不變。察覺懷孕時扣掉的產科偏移按同一比例縮。已經懷上的不受影響。
+- Đổi tên (bản lưu cũ, bản chụp tầng và hồ sơ Tinh phương tự viết lại, phiên bản bản lưu lên 10; mô hình viết tên cũ cũng nhận ra):
+  - Thực Vật tộc → Quái Thực loại, Chân Khuẩn tộc → Quái Khuẩn loại, đổi thành ma vật thực vật, nấm phi nhân hình cho tình huống dị chủng (thể thái đổi thành phi nhân hình), loài cụ thể viết là Quái Thực loại-hoa ăn thịt người, Quái Khuẩn loại-nấm ký sinh, v.v. Thiếu nữ trong hoa đổi dùng Alraune, loài giống người từ nấm đổi dùng Mi-go. Nhân vật hình người đã đăng ký là Thực Vật tộc, Chân Khuẩn tộc (thụ tinh cây, nấm nương) sẽ thành Quái Thực loại, Quái Khuẩn loại, xin tới trang Biến số đầy đủ sửa tay thành Alraune hoặc Mi-go.
+  - Xã Hội Trùng tộc → Quần Cư Trùng Nhân, Độc Cư Trùng tộc → Độc Cư Trùng Nhân, phân biệt với Quái Trùng loại mang hình côn trùng hoàn chỉnh.
+  - “Á nhân thực vật” đổi sang chỉ Alraune; “á nhân nấm” không còn khớp với chủng tộc dựng sẵn nào.
+- Thể hình của Độc Cư Trùng Nhân từ “tùy cá thể” đổi thành cấp 3 (độ lệch chuẩn 0.6): trùng khổng lồ hoàn chỉnh như gián to bằng người đổi sang viết Quái Trùng loại. Tinh phương Độc Cư Trùng Nhân chưa ghi thể hình thì sau này kết toán tương hợp và cân nặng thai theo trung bình chủng tộc cấp 3.
+- Arachne, Hải Yêu đổi thành di truyền Thư hạch (con theo tộc mẹ), tỷ lệ giới tính không đổi; Hùng hạch, Thư hạch mỗi loại 13 tộc.
+- Đoạn tả ngắn: Cự Nhân không nhận Cự Ma, sơn quái nữa (chuyển sang Cự Ma); Ngư Nhân giới hạn ở hệ cá xương cứng, cá mập, cá đuối thuộc Giao Nhân; Không Kình ghi chú là loài cá voi, cá nhám voi thuộc Giao Nhân.
+- Danh mục Bách khoa đã tự chọn đánh dấu thì chủng tộc mới mặc định không nằm trong phần đánh dấu, muốn dùng xin tới Bách khoa đánh dấu.
+- “Tương hợp” ở phần Trải nghiệm của trang theo dõi làm lại: độ tương hợp là phần chia, nên phía trên đổi thành một thanh chia đoạn, xem cơ thể bị ai chiếm bao nhiêu, còn bao nhiêu xa lạ, đối tượng mới sẽ làm loãng người cũ; phía dưới ba người đầu mỗi người một dòng, viết cách gọi và năm ô (xa lạ, mới quen, quen thuộc, ăn ý, khắc cốt, tình một đêm một lần là mới quen), số lần và cách đây bao lâu, hơn một tuần không làm nữa thì ghi “↘ phai đi”. Phần trăm và độ tương dung thể hình của lần gần nhất đổi sang nằm trong gợi ý chuột.
+- Tuổi thai lúc làm tổ không còn vọt ra khỏi thai kỳ đầu: vốn là (số ngày làm tổ + nửa chu kỳ) × tốc độ thai kỳ, Thiên Sứ, Ác Ma có kinh kỳ khoảng một năm thì vừa làm tổ đã là ngày 208 (thai kỳ cuối), Quái Điểu loại có tốc độ thai 20 lần là ngày 115 (thai kỳ giữa). Nay ép vào đường cong bão hòa của thai kỳ đầu, Nhân tộc vẫn ngày 20, Thiên Sứ, Ác Ma khoảng ngày 71, Quái Điểu loại khoảng ngày 58, thứ tự trước sau giữa các chủng tộc không đổi. Độ lệch sản khoa bị trừ khi nhận ra mang thai cũng co theo cùng tỷ lệ. Thai đã mang thì không bị ảnh hưởng.
 
-### 修正
+### Sửa lỗi
 
-- 受精後一次推進很多天，孕齡會多算一次：著床時已把這段時間記進孕齡，同一次推進的孕期又加了一次。例如人類受精後一口氣推進一個月，孕早期顯示約 75 天，實際應是 45 天（受精 30 天加產科偏移 14 天）。每天推進時著床那天也多算 1 天。
-- 追蹤提示裡「異種精液」的受精難度算式和實際計算不一致：原本寫「母體 + 精方，胚型不同再 ×1.5」，實際是雙方難度的幾何平均 × 跨種 1.5，胚型不同再 ×1.25。提示詞改成和計算同一套，倍率直接讀計算用的常數。
+- Thụ tinh xong mà một lần đẩy nhiều ngày thì tuổi thai bị tính thừa một lần: khi làm tổ đã ghi khoảng thời gian này vào tuổi thai, thai kỳ của cùng lần đẩy lại cộng thêm lần nữa. Ví dụ Nhân tộc thụ tinh xong đẩy một hơi một tháng thì thai kỳ đầu hiện khoảng 75 ngày, thật ra phải là 45 ngày (thụ tinh 30 ngày cộng độ lệch sản khoa 14 ngày). Đẩy từng ngày thì ngày làm tổ cũng bị tính thừa 1 ngày.
+- Công thức độ khó thụ tinh của “tinh dịch dị chủng” trong lời nhắc theo dõi không khớp phép tính thật: trước đây viết “mẹ + Tinh phương, khác phôi hình thì ×1.5”, thật ra là trung bình nhân độ khó hai bên × 1.5 khi khác chủng, khác phôi hình thì ×1.25 nữa. Lời nhắc đổi thành cùng bộ với phép tính, bội số đọc thẳng hằng số dùng để tính.
 
 ## v1.2.0
 
-### 新增
+### Thêm mới
 
-- 精方檔案：需要長期追蹤的精液提供者（男主、使用者角色、轉正的路人）可以建檔，存種族、血脈、衍生類型、年齡、體型、在場與描述；一次性對象照舊不建檔。精方跟卵方一樣進樓層快照，刪樓回溯時一起還原。
-  - 註冊頁新增「精方」分頁，和卵方註冊一樣：名字與種族沿用上方兩欄（可用種族調色盤），另填「角色补充设定」；按「注册精方」由模型讀角色卡、世界書、最近對話與補充設定，判斷年齡、體型、在場、描述與精子品質後直接建檔，之後到完整變量頁改。精子品質是唯一手動指定的值，填了以使用者為準，留空才用模型依設定裡精力與雄風描寫的推估。「精方描述规则」在精方分頁、按鈕上方。
-  - 追蹤列表分「卵方」「精方」兩頁，點精方開他的單頁，區塊與卵方相同：精方概覽、基本描述、血緣；血緣只計子女數，詳情按族譜（以他為中心），另有預設摺疊的「孕中胎儿」，標出哪些是他的骨肉、哪些只是母親認定是他的；修改和卵方一樣到完整變量頁，那裡的清單另有一組「精方」，可改 JSON、看快照歷史、刪除。
-  - 追蹤頁胎兒卡的父方旁有小按鈕：路人是「建档」，帶這胎的父方快照開精方分頁；已建檔是「精方」，開他的單頁。嵌合胎、胎內回歸與父方是已註冊卵方時不放。
-  - 精方分頁填入已註冊卵方的名字（扶她）時，「注册精方」不請模型，只存精子品質；先建精方、後註冊同名卵方時，精方檔案清成只剩精子品質，技能與天賦一律看卵方。
-  - 族譜點選父方可直接「建立精方檔案」，帶入名字與種族，子女記錄裡的父方快照在注册時交給模型參考；已建檔的精方在族譜上改讀檔案資料，按鈕改成「变量」，還沒有子女也找得到。
-  - `bsAddSperm` 的 `male` 命中檔案時，種族、血脈、衍生類型與體型以檔案為準：模型漏寫 `[血族]` 這類前綴，那胎也不會掉父方衍生；傳入的 `race` 與檔案不同時照檔案記錄並在回傳訊息提示。同名卵方已註冊（扶她）時一律讀卵方，這點對既有的扶她角色也生效。
-  - 追蹤模型可用 `bsSetDescription` 改精方描述（只有 `normalDescription`）、用 `bsSetCharacterPresence` 切精方在場；在場精方也列進逐角色檢查清單（只核對在場），出門、告別才會記得切離場。
-  - 提示詞只送這一輪用得到的精方（沒有在場精方時，追蹤提示的精方說明只送精簡版）：在場的送完整檔案與描述，不在場的只在是當前胎兒的父方或認定父親、或最近訊息提到名字時送一行摘要；主流只看在場精方。
-  - 描述規則的欄位名前加 `*` 代表即時狀態：在場時每輪追蹤都提醒「變了就改」，超過一天沒更新另點名確認；精方預設只有「行動」帶 `*`。
-- 追蹤頁卵方概覽底部加「变量」按鈕，直接跳到完整變量頁的這名角色，與精方單頁相同。
-- 體型顯示：有個體體型直接寫「4.5 级（高大）」；只有種族平均時寫「约 4 级（常人）」，不再接「种族平均」。第 4 級在畫面上改叫「常人」，免得放在人類角色身上像種族名寫兩次，提示詞仍叫「人类」。級別名看四捨五入後的整數級（3.9 仍是常人）。有變化態的物種另起一行「变化态体型」，不再接在同一行後面。卵方概覽、精方單頁、族譜一致。
-- 完整變量頁的「历史」分頁改名「快照历史」。
-- 孕態預設描述規則從七欄改成五欄：羊水併進「供养」（另寫胎盤與臍帶的樣子與觸感）；「胎况」拿掉，胎位與胎重系統已經算，健康併進「风险」；「动作」「反应」改帶 `*`，並補上各胎偏好的動法與胎內氛圍。既有角色已建立的欄位照樣保留與更新；沒改過的舊預設自動換成新的。給模型看的規則一律不露 `*`，模型把 `*` 抄進欄位名也照常寫入。
-- 卵方預設描述規則的「状态」「表情」「行动」改帶 `*`：在場時每輪追蹤提示列出這些即時欄位（只列她已有的欄位），提醒動作、表情變了就更新，不必等一天沒更新才被點名；不在場的注明「若本轮登场」，登場那一輪一併更新。所有欄位仍照舊一天點名。沒改過的舊預設自動換成新預設，改過的不動；給註冊模型看的規則拿掉 `*`。
-- 描述規則的編輯框不再顯示開頭的空行與每行縮排；比對舊預設時忽略空白。
-- 畫面上的血脈不再加「（比例推定）」，提示詞照舊保留，讓模型知道均分的比例不是定論。
-- 追蹤頁經歷的「血緣」不再逐一列出子女與選定父親，只留子女數與族譜按鈕；子女的認定父親改到完整變量頁查看。
-- 註冊頁分頁有六個時排成兩列各三個；關掉著衣或技能時其餘分頁排一列，不留空格。
-- 精子品質：精方檔案可設 0.25–4（預設 1，未註冊對象一律 1），射精當下記在精液紀錄上。品質高的受孕機會較高（同量有效量 ×品質^0.5）、在體內留得久（每天衰減 ×品質^-0.5）、難洗淨（`bsDrainSperm` 實際排掉 ×品質^-0.25，回覆寫明還留多少）；提示詞按品質寫成精力與雄風的分級描述，只影射，不改體型契合。品質 1 時一切照舊。
-- 性愛紀錄與契合度：每次可受孕生殖道的插入記在卵方身上，按體型相容加權（差 2.5 級以上不累積），內射再按精子品質加減，90 天半衰期衰減；契合度 = 有效次數 ÷（總和 + 3），一夜情一次 25%。同一對象 6 小時內重複插入算同一場。追蹤與主流提示送前三名「身体最熟悉谁」，只描述身體記憶、不代表感情；追蹤頁經歷新增「契合」區塊。半衰期、基準值與去重間隔可在百科生殖世界基準調整，也能綁角色卡。一次性對象也照名字累計。高潮時正在插入的若是契合度最高的對象，每顆卵的高潮排卵機率 ×(1 + 0.5 × 契合度)。
-- 衍生類型遺傳改成孕期拉鋸：母胎親密度往母方拉、母親與胎父的契合度往父方拉，方向可以中途翻轉，分娩時仍是越過 ±75 才遺傳。母胎親密度一律從 0 起，只代表母子感情，不再隨衍生組合預設 +30／+15／−30；雙方衍生相同時遺傳軸仍先起跑 +30。沒有對手衍生競爭的血脈（只有一方有衍生，或雙方同型）另得無競爭底力 0.5 × 遺傳速度，異型時兩邊硬拼。結果：母親沒有衍生時，普通衍生的一夜情父親仍拉不過中立的母親，強勢衍生（血族以上）一夜就能留下血脈；與長期伴侶的孩子較容易繼承父系；母親很疼的孩子會被拉向母方。既有胎兒的遺傳軸與親密度保留，之後照新規則推進。計算器「衍生」頁加上契合度欄並顯示兩邊拉力。追蹤頁的胎兒卡在父母任一方有衍生時顯示「衍生遗传」：偏哪一方與進度（那一方沒有衍生時寫「偏向不遗传」，越線後直接寫出生會不會遺傳）、以中間為 0 的雙向小條，正被拉向另一邊時標「↺」，滑鼠停留看兩邊拉力與幾天越線。
-- 先天天賦：受孕當下胎兒從父母雙方各承接 25% 的天賦經驗（同一技能相加、正負都算），之後再由胎教加減。原本胎兒的天賦只來自胎教，現在母親自己的資質也會傳一部分給孩子。精方只有天賦、沒有技能：註冊精方時模型依角色卡與技能圖鑑一併推論，精方單頁顯示，在場時送進追蹤提示；扶她讀卵方的天賦，未註冊的一次性對象沒有天賦。刪除技能定義時也會檢查精方的天賦。
-- 經產擴張：每次自然分娩讓體型契合的女方那側永久 +0.125 級，最多 +1，剖腹產不算；生過幾胎後與原本對象的契合會改變。
-- 存檔結構升到第 9 版，舊存檔載入時補上空的精方表，舊快照還原成空表。
+- Hồ sơ Tinh phương: người cung cấp tinh dịch cần theo dõi lâu dài (nam chính, nhân vật của người dùng, người qua đường được lên chính thức) lập được hồ sơ, lưu chủng tộc, huyết mạch, loại phái sinh, tuổi, thể hình, có mặt và mô tả; đối tượng một lần thì vẫn không lập. Tinh phương cũng vào bản chụp tầng như Noãn phương, xóa tầng quay lui thì khôi phục cùng.
+  - Trang Đăng ký thêm thẻ “Tinh phương”, giống đăng ký Noãn phương: tên và chủng tộc dùng hai ô phía trên (dùng được bảng pha chủng tộc), điền thêm “thiết lập bổ sung của nhân vật”; bấm “Đăng ký Tinh phương” thì mô hình đọc thẻ nhân vật, sách thế giới, hội thoại gần đây và thiết lập bổ sung, xét tuổi, thể hình, có mặt, mô tả và phẩm chất tinh trùng rồi lập hồ sơ luôn, sau đó sửa ở trang Biến số đầy đủ. Phẩm chất tinh trùng là trị số duy nhất chỉ định tay, điền thì lấy theo người dùng, để trống mới dùng phần mô hình ước theo miêu tả tinh lực và hùng phong trong thiết lập. “Quy tắc mô tả Tinh phương” nằm ở thẻ Tinh phương, phía trên nút.
+  - Danh sách theo dõi chia hai trang “Noãn phương”, “Tinh phương”, bấm Tinh phương thì mở trang riêng, các khối giống Noãn phương: tổng quan Tinh phương, mô tả cơ bản, huyết thống; huyết thống chỉ đếm số con cái, chi tiết thì bấm gia phả (lấy người đó làm trung tâm), ngoài ra có phần “thai nhi đang mang” mặc định gập, ghi thai nào là cốt nhục của người đó, thai nào chỉ là mẹ nhận định của người đó; sửa thì tới trang Biến số đầy đủ như Noãn phương, danh sách ở đó có thêm nhóm “Tinh phương”, sửa được JSON, xem lịch sử bản chụp, xóa.
+  - Cạnh bên cha ở thẻ thai nhi của trang theo dõi có nút nhỏ: người qua đường thì là “lập hồ sơ”, mang bản chụp bên cha của thai này mở thẻ Tinh phương; đã lập hồ sơ thì là “Tinh phương”, mở trang riêng của người đó. Thai khảm, hồi quy vào thai và bên cha là Noãn phương đã đăng ký thì không đặt nút.
+  - Khi điền tên Noãn phương đã đăng ký vào thẻ Tinh phương (futa), “Đăng ký Tinh phương” không mời mô hình, chỉ lưu phẩm chất tinh trùng; lập Tinh phương trước, đăng ký Noãn phương cùng tên sau thì hồ sơ Tinh phương được dọn chỉ còn phẩm chất tinh trùng, kỹ năng và thiên phú luôn xét theo Noãn phương.
+  - Bấm bên cha trong gia phả thì “lập hồ sơ Tinh phương” được ngay, mang theo tên và chủng tộc, bản chụp bên cha trong hồ sơ con cái được giao cho mô hình tham khảo khi đăng ký; Tinh phương đã lập hồ sơ thì gia phả đọc dữ liệu hồ sơ, nút đổi thành “Biến số”, chưa có con cái cũng tìm được.
+  - Khi `male` của `bsAddSperm` khớp hồ sơ, chủng tộc, huyết mạch, loại phái sinh và thể hình lấy theo hồ sơ: mô hình viết sót tiền tố kiểu `[Huyết Tộc]` thì thai đó cũng không mất phái sinh bên cha; `race` truyền vào khác hồ sơ thì ghi theo hồ sơ và nhắc trong tin trả về. Noãn phương cùng tên đã đăng ký (futa) thì luôn đọc Noãn phương, điểm này cũng có hiệu lực với nhân vật futa sẵn có.
+  - Mô hình theo dõi dùng `bsSetDescription` để sửa mô tả Tinh phương (chỉ có `normalDescription`), dùng `bsSetCharacterPresence` để chuyển trạng thái có mặt của Tinh phương; Tinh phương có mặt cũng được đưa vào danh sách kiểm từng nhân vật (chỉ kiểm có mặt), nên ra ngoài, từ biệt mới nhớ chuyển sang rời cảnh.
+  - Lời nhắc chỉ gửi Tinh phương cần dùng trong lượt này (không có Tinh phương có mặt thì phần giải thích Tinh phương trong lời nhắc theo dõi chỉ gửi bản rút gọn): có mặt thì gửi hồ sơ và mô tả đầy đủ, không có mặt thì chỉ khi là cha hoặc người cha được nhận định của thai hiện tại, hoặc tin nhắn gần đây nhắc tên, mới gửi một dòng tóm tắt; tuyến chính chỉ xem Tinh phương có mặt.
+  - Thêm `*` trước tên trường trong quy tắc mô tả nghĩa là trạng thái tức thời: khi có mặt thì lượt theo dõi nào cũng nhắc “đổi rồi thì sửa”, quá một ngày chưa cập nhật thì điểm tên xác nhận thêm; mặc định của Tinh phương chỉ có “hành động” mang `*`.
+- Cuối Tổng quan Noãn phương ở trang theo dõi thêm nút “Biến số”, nhảy thẳng tới nhân vật này ở trang Biến số đầy đủ, giống trang riêng Tinh phương.
+- Hiển thị thể hình: có thể hình cá thể thì viết thẳng “cấp 4.5 (cao lớn)”; chỉ có trung bình chủng tộc thì viết “khoảng cấp 4 (người thường)”, không nối thêm “trung bình chủng tộc”. Cấp 4 trên giao diện đổi gọi là “người thường”, tránh đặt trên nhân vật Nhân tộc thì như viết tên chủng tộc hai lần, trong lời nhắc vẫn gọi là “Nhân tộc”. Tên cấp xét theo cấp nguyên sau khi làm tròn (3.9 vẫn là người thường). Chủng tộc có trạng thái biến hóa thì thêm dòng riêng “thể hình trạng thái biến hóa”, không nối sau cùng dòng. Tổng quan Noãn phương, trang riêng Tinh phương, gia phả đều nhất quán.
+- Thẻ “lịch sử” của trang Biến số đầy đủ đổi tên thành “lịch sử bản chụp”.
+- Quy tắc mô tả mặc định khi mang thai đổi từ bảy cột thành năm cột: nước ối nhập vào “nuôi dưỡng” (viết thêm dáng vẻ và xúc giác của nhau thai, dây rốn); bỏ “tình trạng thai”, vì ngôi thai và cân nặng thai hệ thống đã tính, sức khỏe nhập vào “rủi ro”; “động tác”, “phản ứng” đổi thành mang `*`, và bổ sung cách động ưa thích của từng thai cùng không khí trong bụng. Trường mà nhân vật cũ đã lập thì vẫn giữ và cập nhật; mặc định cũ chưa sửa thì tự thay bản mới. Quy tắc cho mô hình xem luôn không lộ `*`, mô hình chép `*` vào tên trường thì vẫn ghi như thường.
+- “Trạng thái”, “biểu cảm”, “hành động” trong quy tắc mô tả mặc định của Noãn phương đổi thành mang `*`: khi có mặt thì lời nhắc theo dõi mỗi lượt liệt kê các trường tức thời này (chỉ liệt kê trường nhân vật đã có), nhắc động tác, biểu cảm đổi thì cập nhật, không phải đợi một ngày chưa cập nhật mới bị điểm tên; không có mặt thì ghi “nếu lượt này lên cảnh”, lượt lên cảnh thì cập nhật cùng. Mọi trường vẫn điểm tên một ngày một lần như cũ. Mặc định cũ chưa sửa thì tự đổi sang mặc định mới, đã sửa thì không động; quy tắc cho mô hình đăng ký xem thì bỏ `*`.
+- Ô sửa quy tắc mô tả không còn hiện dòng trống ở đầu và thụt lề từng dòng; khi so với mặc định cũ thì bỏ qua khoảng trắng.
+- Huyết mạch trên giao diện không còn thêm “(tỷ lệ suy đoán)”, lời nhắc thì vẫn giữ để mô hình biết tỷ lệ chia đều không phải kết luận.
+- “Huyết thống” ở phần Trải nghiệm của trang theo dõi không còn liệt kê từng đứa con và người cha được chọn, chỉ giữ số con cái và nút gia phả; người cha được nhận định của con cái đổi sang xem ở trang Biến số đầy đủ.
+- Trang Đăng ký có sáu thẻ thì xếp thành hai hàng mỗi hàng ba; tắt trang phục hoặc kỹ năng thì các thẻ còn lại xếp một hàng, không để ô trống.
+- Phẩm chất tinh trùng: hồ sơ Tinh phương đặt được 0.25–4 (mặc định 1, đối tượng chưa đăng ký luôn là 1), ghi vào ghi chép tinh dịch ngay lúc xuất tinh. Phẩm chất cao thì cơ hội thụ thai cao hơn (cùng lượng thì lượng hữu hiệu ×phẩm chất^0.5), lưu trong cơ thể lâu hơn (suy giảm mỗi ngày ×phẩm chất^-0.5), khó rửa sạch hơn (`bsDrainSperm` thực thải ×phẩm chất^-0.25, câu trả lời ghi rõ còn lại bao nhiêu); lời nhắc theo phẩm chất viết thành miêu tả phân cấp về tinh lực và hùng phong, chỉ ám chỉ, không đổi độ khớp thể hình. Phẩm chất 1 thì mọi thứ như cũ.
+- Ghi chép giao hợp và độ tương hợp: mỗi lần đưa vào đường sinh dục có thể thụ thai thì ghi trên Noãn phương, tính trọng số theo tương dung thể hình (chênh từ 2.5 cấp trở lên không tích), xuất bên trong thì cộng trừ thêm theo phẩm chất tinh trùng, suy giảm bán rã 90 ngày; độ tương hợp = số lần hữu hiệu ÷ (tổng + 3), tình một đêm một lần là 25%. Cùng đối tượng đưa vào lặp lại trong 6 giờ tính là một cuộc. Lời nhắc theo dõi và tuyến chính gửi ba người đầu “cơ thể quen ai nhất”, chỉ mô tả ký ức cơ thể, không đại diện tình cảm; phần Trải nghiệm của trang theo dõi thêm khối “Tương hợp”. Bán rã, trị số chuẩn và khoảng loại trùng chỉnh được ở chuẩn mực sinh sản của thế giới trong Bách khoa, cũng gắn vào thẻ được. Đối tượng một lần cũng tích theo tên. Khi cực khoái mà người đang đưa vào là đối tượng có độ tương hợp cao nhất, xác suất rụng trứng do cực khoái của mỗi trứng ×(1 + 0.5 × độ tương hợp).
+- Di truyền loại phái sinh đổi thành giằng co trong thai kỳ: độ thân thiết mẹ con kéo về phía mẹ, độ tương hợp giữa mẹ và cha của thai kéo về phía cha, chiều có thể đảo giữa chừng, lúc sinh vẫn là vượt ±75 mới di truyền. Độ thân thiết mẹ con luôn bắt đầu từ 0, chỉ đại diện tình cảm mẹ con, không còn mặc định +30／+15／−30 theo tổ hợp phái sinh; hai bên cùng loại phái sinh thì trục di truyền vẫn xuất phát trước +30. Huyết mạch không có phái sinh đối thủ cạnh tranh (chỉ một bên có phái sinh, hoặc hai bên cùng loại) được thêm lực nền không cạnh tranh 0.5 × tốc độ di truyền, khác loại thì hai bên đấu cứng. Kết quả: mẹ không có phái sinh thì người cha tình một đêm thuộc phái sinh thường vẫn không kéo nổi người mẹ trung lập, phái sinh mạnh (Huyết Tộc trở lên) một đêm là để lại được huyết mạch; con với bạn đời lâu năm dễ kế thừa phía cha hơn; đứa con được mẹ rất thương sẽ bị kéo về phía mẹ. Trục di truyền và độ thân thiết của thai sẵn có thì giữ lại, sau đó đẩy theo quy tắc mới. Trang “Phái sinh” của máy tính thêm cột độ tương hợp và hiện lực kéo hai bên. Thẻ thai nhi ở trang theo dõi, khi cha hoặc mẹ có phái sinh, hiện “di truyền phái sinh”: nghiêng về bên nào và tiến độ (bên đó không có phái sinh thì viết “nghiêng về không di truyền”, vượt vạch thì viết thẳng khi sinh có di truyền không), thanh nhỏ hai chiều lấy giữa làm 0, đang bị kéo sang bên kia thì ghi “↺”, dừng chuột thì xem lực kéo hai bên và mấy ngày nữa vượt vạch.
+- Thiên phú tiên thiên: lúc thụ thai, thai nhận từ mỗi bên cha mẹ 25% kinh nghiệm thiên phú (cùng kỹ năng thì cộng lại, dương âm đều tính), sau đó mới cộng trừ theo thai giáo. Trước đây thiên phú của thai chỉ tới từ thai giáo, nay tư chất của chính người mẹ cũng truyền một phần cho con. Tinh phương chỉ có thiên phú, không có kỹ năng: khi đăng ký Tinh phương thì mô hình suy luôn theo thẻ nhân vật và đồ giám kỹ năng, trang riêng Tinh phương có hiện, có mặt thì gửi vào lời nhắc theo dõi; futa đọc thiên phú của Noãn phương, đối tượng một lần chưa đăng ký thì không có thiên phú. Khi xóa định nghĩa kỹ năng cũng kiểm tra thiên phú của Tinh phương.
+- Giãn do con rạ: mỗi lần sinh tự nhiên làm phía nữ của độ khớp thể hình vĩnh viễn +0.125 cấp, nhiều nhất +1, mổ lấy thai thì không tính; sinh vài lần rồi thì tương hợp với đối tượng cũ sẽ thay đổi.
+- Cấu trúc bản lưu lên bản 9, bản lưu cũ khi nạp thì được bù bảng Tinh phương trống, bản chụp cũ khôi phục thành bảng trống.
 
-追蹤模型不會自動註冊精方。精子品質還沒接到胎兒活力。
+Mô hình theo dõi không tự đăng ký Tinh phương. Phẩm chất tinh trùng chưa nối vào sinh lực của thai.
 
-驗證範圍與實機結果見 [v120 驗證紀錄](docs/v120-verification.md)。
+Phạm vi kiểm chứng và kết quả trên máy thật xem [ghi chép kiểm chứng v120](docs/v120-verification.md).
 
 ## v1.1.8
 
-### 新增
+### Thêm mới
 
-- 胎父認定：追蹤模型以 `bsRecordExperience` 的 `claim` 記錄角色認定胎兒或已出生孩子是誰的。認定的父親（`selectedFather`）是角色自己心裡認定的那一位，可以與真相不符或是未註冊人物，只能一位，胎兒與孩子都能改；每次另附一句白描，寫她怎麼認定、為什麼，告訴了誰、對方相信、懷疑、否認還是認領也寫在這句，不必一定有告知對象。對外謊稱或隱瞞時，認定的父親仍記心裡那一位，對外怎麼說寫進白描。改認定或對方態度改變就再記一筆，舊紀錄不改。認定不改實際遺傳父方，也不代表任何人知道真相；紀錄跟著胎兒與孩子長期保留，月經不會清掉（認知紀錄會），出生時原樣帶到孩子。提示詞只送最近三筆。族譜照舊依實際父方連線；追蹤頁胎兒卡顯示「认定父亲」，與實際父方不同時反白標出，滑鼠停留看最近一筆紀錄。
+- Nhận định cha của thai: mô hình theo dõi dùng `claim` của `bsRecordExperience` để ghi nhân vật nhận định thai nhi hoặc đứa con đã sinh là của ai. Người cha được nhận định (`selectedFather`) là người mà trong lòng nhân vật cho là vậy, có thể không đúng sự thật hoặc là người chưa đăng ký, chỉ một người, thai và con đều đổi được; mỗi lần kèm thêm một câu bạch miêu, viết nhân vật nhận định thế nào, vì sao, đã nói với ai, bên kia tin, nghi, phủ nhận hay nhận con cũng viết trong câu này, không nhất thiết phải có người được báo. Khi nói dối hoặc giấu giếm bên ngoài thì người cha được nhận định vẫn ghi người trong lòng, nói ra ngoài thế nào thì viết vào câu bạch miêu. Đổi nhận định hoặc thái độ bên kia đổi thì ghi thêm một mục, ghi chép cũ không sửa. Nhận định không đổi người cha di truyền thật, cũng không có nghĩa là có ai biết sự thật; ghi chép đi theo thai và con lâu dài, kinh nguyệt không dọn (ghi chép nhận thức thì có), khi sinh thì mang nguyên sang con. Lời nhắc chỉ gửi ba mục gần nhất. Gia phả vẫn nối theo người cha thật; thẻ thai nhi ở trang theo dõi hiện “người cha được nhận định”, khác với cha thật thì đảo màu để đánh dấu, dừng chuột thì xem ghi chép gần nhất.
 
-### 修正
+### Sửa lỗi
 
-- 註冊與心情推演會在孕 12 週就寫出胎動：兩者一次寫完整份檔案，描述範本又要求寫胎動狀態，模型照填。現在兩份提示都加上硬性界線：按人類產科孕週換算，母體通常要到 18–20 週（經產婦約 16–18 週，多胎大致相同）才感覺得到胎動，之前只有產檢、超音波或世界觀裡的診察手段看得到；推演也會拿到目前的孕週。過了這個時間點，還不知道自己懷孕或拒絕承認的角色只會以為是脹氣、腸胃蠕動、抽筋，心情與認知照她的理解寫，不寫成她認出是胎動。追蹤期的系統胎動在孕早期本來就不發生，不受影響。
-- 孕早期的角色可能被寫成溢乳：懷孕時的乳意說明不分孕期，「乳意快升」症狀又直接寫成溢乳，而這個症狀孕早期也抽得到。現在追蹤與主流的說明都按孕期分開：孕晚期以前是乳房脹痛、敏感，孕晚期起才可能溢出初乳。乳意的累積數值不變。
+- Đăng ký và suy diễn tâm trạng viết ra thai máy ngay ở tuần 12: cả hai viết trọn hồ sơ trong một lần, mẫu mô tả lại yêu cầu viết trạng thái thai máy nên mô hình cứ điền. Nay cả hai lời nhắc đều thêm ranh giới cứng: quy đổi theo tuần thai sản khoa của Nhân tộc, người mẹ thường phải tới tuần 18–20 (con rạ khoảng tuần 16–18, đa thai đại khái như nhau) mới cảm nhận được thai máy, trước đó chỉ khám thai, siêu âm hoặc cách chẩn đoán có trong thế giới quan mới thấy được; phần suy diễn cũng nhận được tuần thai hiện tại. Qua thời điểm này, nhân vật chưa biết mình mang thai hoặc không chịu thừa nhận thì chỉ nghĩ là đầy hơi, nhu động ruột, chuột rút, tâm trạng và nhận thức viết theo cách nhân vật hiểu, không viết thành nhận ra thai máy. Thai máy do hệ thống tạo trong lúc theo dõi vốn không xảy ra ở thai kỳ đầu nên không bị ảnh hưởng.
+- Nhân vật ở thai kỳ đầu có thể bị viết thành rỉ sữa: phần giải thích căng sữa khi mang thai không phân giai đoạn, triệu chứng “căng sữa tăng nhanh” lại viết thẳng thành rỉ sữa, mà triệu chứng này rút được cả ở thai kỳ đầu. Nay giải thích của theo dõi và tuyến chính đều tách theo giai đoạn: trước thai kỳ cuối là căng đau, nhạy cảm bầu ngực, từ thai kỳ cuối mới có thể rỉ sữa non. Trị số tích của căng sữa không đổi.
 
-### 調整
+### Điều chỉnh
 
-- 孩子的選定父親改由 `claim` 設定，`bsRecordExperience` 的 `child` 只留改名。既有孩子的選定父親照舊保留。
-- 族譜改在手機面板的螢幕裡開啟，不再另外蓋滿整個畫面：和機制說明閱讀器一樣蓋在螢幕上，跟著面板移動與縮放，按實體鍵回首頁或換頁時自動收起。版面按螢幕寬度調整：手機模式上下堆疊（上面世代圖、下面詳情），螢幕夠寬時並排；每一代仍可各自左右捲動。
-- 物種短敘述拿掉重複的分家說明：精靈不再寫「暗精靈另列為卓爾」、獸耳族不再寫「牛系另列為米諾陶族」、惡魔不再寫「與媚魔、夢魔、魔族不同」，這些關係在卓爾、米諾陶族、媚魔、夢魔、魔族自己的短敘述裡已經寫明。燈神的「願望精靈」改成「願望之靈」、杜拉罕的「近於妖精」改成「近於精怪」，免得模型把普通詞讀成精靈、妖精這兩個物種。星繭族的「寰宇蟲娘」改成「能撕開蟲洞在星際間穿行的蛾娘」，外形有明確的辨識點。
-- 星繭族定位成蟲族裡的精靈：受精難度 0.1 → 2（原本是全表最容易受孕，與「慢、少生」的定位相反），承載耐受 1 → 0.25（身體纖弱，懷孕負擔重，呼應以假孕分攤孕育能量的設定）；孕速寫成 0.667，孕期仍約 60 週。已註冊角色的承載耐受在註冊時寫定，不受影響。
-- 巨人預設體型 6 → 7 級（巨獸級）：子宮容積倍率跟著加倍、與人類的體型差從 2 級變 3 級（插入時寫成「極不相稱」，巨人父親的受精胎重係數 √2 → 2^0.75）。已註冊角色的個體體型在註冊時寫定，不受影響。
-- 物種預設的產後恢復係數改為一位小數（例如精靈 4.86 → 4.9、狗頭人 0.39 → 0.4），共 32 種，恢復天數最多差約 3 天；最低值 0.25 維持不變。百科裡自行覆寫過的數值不受影響。
+- Người cha được chọn của con đổi sang đặt bằng `claim`, `child` của `bsRecordExperience` chỉ còn đổi tên. Người cha được chọn của con sẵn có vẫn giữ như cũ.
+- Gia phả đổi sang mở trong màn hình của bảng điện thoại, không phủ kín cả giao diện nữa: phủ lên màn hình như trình đọc hướng dẫn cơ chế, di chuyển và phóng thu theo bảng, bấm phím vật lý về trang chủ hoặc đổi trang thì tự thu lại. Bố cục chỉnh theo bề rộng màn hình: chế độ điện thoại xếp trên dưới (trên là sơ đồ thế hệ, dưới là chi tiết), màn hình đủ rộng thì đặt cạnh nhau; mỗi thế hệ vẫn cuộn ngang riêng được.
+- Đoạn tả ngắn của chủng tộc bỏ phần giải thích phân nhánh lặp lại: Tinh Linh không còn viết “ám tinh linh xếp riêng thành Drow”, Thú Nhĩ tộc không còn viết “hệ bò xếp riêng thành Minotaur”, Ác Ma không còn viết “khác với Mị Ma, Mộng Ma, Ma tộc”, các quan hệ này đã viết rõ trong đoạn tả của chính Drow, Minotaur, Mị Ma, Mộng Ma, Ma tộc. “Tinh linh điều ước” của Đăng Thần đổi thành “linh thể của điều ước”, “gần với yêu tinh” của Dullahan đổi thành “gần với tinh quái”, tránh mô hình đọc từ thường thành hai chủng tộc Tinh Linh, Yêu Tinh. “Trùng nương hoàn vũ” của Tinh Kiển tộc đổi thành “ngài nương xé được lỗ sâu mà đi lại giữa các vì sao”, dáng ngoài có điểm nhận ra rõ ràng.
+- Tinh Kiển tộc được định vị là Tinh Linh trong loài trùng: độ khó thụ tinh 0.1 → 2 (vốn dễ thụ thai nhất cả bảng, trái với định vị “chậm, sinh ít”), sức chịu tải 1 → 0.25 (cơ thể mảnh yếu, gánh nặng mang thai lớn, ứng với thiết lập dùng giả thai để chia sẻ năng lượng thai nghén); tốc độ thai viết thành 0.667, thai kỳ vẫn khoảng 60 tuần. Sức chịu tải của nhân vật đã đăng ký được ghi cố định lúc đăng ký nên không bị ảnh hưởng.
+- Thể hình mặc định của Cự Nhân từ cấp 6 → 7 (cấp cự thú): bội số dung tích tử cung tăng gấp đôi theo, chênh thể hình với Nhân tộc từ 2 cấp thành 3 cấp (khi đưa vào viết thành “cực không cân xứng”, hệ số cân nặng thai lúc thụ tinh của người cha Cự Nhân √2 → 2^0.75). Thể hình cá thể của nhân vật đã đăng ký được ghi cố định lúc đăng ký nên không bị ảnh hưởng.
+- Hệ số hồi phục hậu sản mặc định của chủng tộc đổi thành một chữ số thập phân (ví dụ Tinh Linh 4.86 → 4.9, Cẩu Đầu Nhân 0.39 → 0.4), tổng cộng 32 loại, số ngày hồi phục chênh nhiều nhất khoảng 3 ngày; trị số thấp nhất 0.25 giữ nguyên. Trị số đã tự ghi đè trong Bách khoa thì không bị ảnh hưởng.
 
-驗證範圍與實機結果見 [v118 驗證紀錄](docs/v118-verification.md)。
+Phạm vi kiểm chứng và kết quả trên máy thật xem [ghi chép kiểm chứng v118](docs/v118-verification.md).
 
 ## v1.1.7
 
-### 新增
+### Thêm mới
 
-- 體型影響子宮容積：以人類 4 級為 1，女方體型每差一級翻倍（1 級 0.125、6 級 4、7 級 8）。子宮圖的精液容量、殘留每天排掉的量都乘這個倍率；受孕的劑量加成、伴生卵與孕中孕門檻先換成人類尺度再算，同體型的一對與人類一樣難易。追蹤模型的射精建議量改成「人類 10–30，按精方體型每級翻倍」；套子照精方的尺寸做，容量也按精方體型翻倍。
-- 超過子宮容量的精液當場流出：射精沉積後與每次時間推進後檢查，各來源按比例縮到剛好裝滿，大體型射進小體型不會留上好幾週。容量與子宮圖同一套算法；追蹤頁精液來源圖環的中央改成「目前量／容量」。
-- 產程新增推／休：追蹤模型以 `bsAssistFetalPosition` 的 `push`／`rest` 切換產婦自己用力或停下來喘口氣，切換後維持到下次切換。推的時候累積用力疲勞，胎越大累得越快，疲勞 60 以上越推越沒效果，要停下來喘口氣才會消退；越冷靜消退越快。疲勞不隨換階段歸零，每次分娩從零算。各階段效果不同：
-  - **第二產程的胎體下降與娩出**：要產婦自己用力，休息時產程幾乎不前進；下降開始時自動換成推。原本「大胎活力不足就減慢下降」的規則由推／休取代。
-  - **第三產程娩出胎盤**：用力快一倍，不用力也照常娩出。
-  - **第一產程與多胎間歇期**：宮口還沒開全、下一胎還沒開始下降，用力是白費力氣，只累積疲勞、進度照常；提早白推累的疲勞會帶進第二產程。進入時預設休。
+- Thể hình ảnh hưởng dung tích tử cung: lấy cấp 4 của Nhân tộc làm 1, thể hình bên nữ mỗi cấp chênh thì gấp đôi (cấp 1 là 0.125, cấp 6 là 4, cấp 7 là 8). Dung lượng tinh dịch của hình tử cung, lượng tinh dịch sót thải ra mỗi ngày đều nhân bội số này; phần cộng theo liều của thụ thai, ngưỡng noãn kèm và thai trong thai thì đổi về thang Nhân tộc trước rồi mới tính, một cặp cùng thể hình thì khó dễ như Nhân tộc. Lượng xuất tinh gợi ý cho mô hình theo dõi đổi thành “Nhân tộc 10–30, mỗi cấp thể hình của Tinh phương thì gấp đôi”; bao làm theo cỡ của Tinh phương, dung lượng cũng gấp đôi theo thể hình Tinh phương.
+- Tinh dịch vượt dung lượng tử cung thì chảy ra ngay: kiểm tra sau khi xuất và sau mỗi lần đẩy thời gian, các nguồn thu theo tỷ lệ tới vừa đủ đầy, thể hình lớn xuất vào thể hình nhỏ sẽ không lưu lại nhiều tuần. Dung lượng dùng cùng cách tính với hình tử cung; giữa vòng biểu đồ nguồn tinh dịch ở trang theo dõi đổi thành “lượng hiện tại / dung lượng”.
+- Chuyển dạ thêm rặn / nghỉ: mô hình theo dõi dùng `push`／`rest` của `bsAssistFetalPosition` để chuyển sản phụ sang tự rặn hoặc dừng lại lấy hơi, chuyển rồi thì giữ tới lần chuyển sau. Lúc rặn thì tích mệt do rặn, thai càng to càng mau mệt, mệt từ 60 trở lên thì càng rặn càng kém hiệu quả, phải dừng lấy hơi mới lui; càng bình tĩnh càng lui nhanh. Mệt không về 0 khi đổi giai đoạn, mỗi lần sinh tính từ 0. Hiệu quả ở từng giai đoạn khác nhau:
+  - **Thai xuống và sinh ra ở Giai đoạn chuyển dạ 2**: phải tự sản phụ rặn, lúc nghỉ thì chuyển dạ gần như không tiến; khi thai bắt đầu xuống thì tự chuyển sang rặn. Quy tắc cũ “thai to mà sinh lực không đủ thì xuống chậm” được thay bằng rặn / nghỉ.
+  - **Sổ nhau ở Giai đoạn chuyển dạ 3**: rặn thì nhanh gấp đôi, không rặn vẫn sổ như thường.
+  - **Giai đoạn chuyển dạ 1 và khoảng nghỉ của đa thai**: cổ tử cung chưa mở hết, thai kế chưa bắt đầu xuống, rặn là phí sức, chỉ tích mệt, tiến độ như thường; mệt do rặn sớm vô ích sẽ mang vào Giai đoạn chuyển dạ 2. Khi vào thì mặc định là nghỉ.
 
-  系統不替角色扣活力，活力照劇情由模型增減。疼痛也開始看胎重：大胎下降與娩出更痛，下降與娩出時休息減一；任何階段推到力竭都更痛。
-- 產程中的宮壓變成取捨：原本模型進產程後把宮壓拉滿，進度倍率就固定在最高，宮壓不再有意義，還能靠「宮壓達上限、產程突然加速」一輪跳一個階段。現在宮壓越高產程越快，但越痛（滿宮壓 +1、半宮壓 −1）、休息時疲勞也消退得慢（滿宮壓只剩一半）；追蹤提示鼓勵照劇情降宮壓。宮壓的改變要排在那段時間的推進之前才會生效，提示也照此要求。產程突然加速要產婦先緩過來（用力疲勞 20 以下）才觸發，每觸發一次疲勞 +30，所以不能連跳，中間一定要休息；而且只在推進跨過整點時判定，幾分鐘的推進不會一輪跳一個階段。真實分娩模式沒有這條快速通道，但宮壓低於上限 66% 時可能停滯：原本每次推進只判一次、一停就整段沒進度，推進越久結果越極端；現在跟著每小時事件，每跨過一個整點判定一次，只有停滯的那幾小時沒進度。停滯與硬性難產（例如肩難產）時進度不動，推／休的疲勞照樣結算，卡住時還在推一樣會累。追蹤頁的階段區塊顯示「用力中／休息中」，以發光強弱表示疲勞，推到快力竭時閃爍。
+  Hệ thống không trừ sinh lực thay nhân vật, sinh lực do mô hình tăng giảm theo truyện. Đau cũng bắt đầu xét cân nặng thai: thai to thì lúc xuống và sinh ra đau hơn, lúc xuống và sinh ra mà nghỉ thì giảm một; giai đoạn nào rặn tới kiệt sức cũng đau hơn.
+- Áp lực tử cung trong chuyển dạ trở thành sự đánh đổi: trước đây vào chuyển dạ mô hình kéo áp lực tử cung lên đầy, bội số tiến độ cố định ở mức cao nhất, áp lực không còn ý nghĩa, lại còn nhờ “áp lực đạt giới hạn, chuyển dạ đột ngột tăng tốc” mà mỗi lượt nhảy một giai đoạn. Nay áp lực càng cao chuyển dạ càng nhanh, nhưng càng đau (đầy +1, một nửa −1), lúc nghỉ mệt cũng lui chậm (đầy thì chỉ còn một nửa); lời nhắc theo dõi khuyến khích hạ áp lực theo truyện. Thay đổi áp lực phải đặt trước lần đẩy của khoảng thời gian đó mới có hiệu lực, lời nhắc cũng yêu cầu vậy. Chuyển dạ đột ngột tăng tốc chỉ kích hoạt khi sản phụ đã lại sức (mệt do rặn từ 20 trở xuống), mỗi lần kích hoạt thì mệt +30, nên không nhảy liền được, ở giữa nhất định phải nghỉ; và chỉ phán khi lần đẩy vượt qua giờ chẵn, đẩy vài phút thì không nhảy một giai đoạn mỗi lượt. Chế độ sinh thật không có đường nhanh này, nhưng áp lực dưới 66% giới hạn thì có thể đình trệ: trước đây mỗi lần đẩy chỉ phán một lần, đã dừng là cả đoạn không tiến, đẩy càng lâu kết quả càng cực đoan; nay đi theo sự kiện mỗi giờ, mỗi lần vượt giờ chẵn phán một lần, chỉ mấy giờ đình trệ mới không tiến. Khi đình trệ và đẻ khó cứng (ví dụ kẹt vai) thì tiến độ đứng yên, mệt của rặn / nghỉ vẫn kết toán, bị kẹt mà còn rặn thì vẫn mệt. Khối giai đoạn ở trang theo dõi hiện “đang rặn / đang nghỉ”, độ sáng mạnh yếu cho biết mức mệt, rặn tới gần kiệt sức thì nhấp nháy.
 
-### 修正
+### Sửa lỗi
 
-- 搭配資料庫（shujuku／shujuku-rebuild）開啟正文優化時，替換寫回後不再多追蹤一輪。資料庫在 SillyTavern 與 TauriTavern 上都改正文、蓋戳記後發一次更新通知，原本被當成「有人編輯過」而重新追蹤；現在只認剛蓋上的戳記、每個戳記抵消一次，之後的腳本或手動改寫照常重新追蹤。（PR #14，shuiyue-cmyk）
-- 追蹤提示新增：回憶、倒敘、夢境、假設或想像的段落沒有發生在現在，不推進時間、也不結算其中的事件；時間線穿越（回到過去、跳到未來、時間回溯、魂穿等）時，日曆的跳躍本身不推進，穿越前後實際度過的時間照常推進。原本倒敘一段過去的親密場景，可能被當成現在發生而記一次受孕機會。
-- 插件與 MVU、小白 X、資料庫等其他插件的資料互不干擾：
-  - **MVU 不再讀到插件的狀態**：插件注入給主流的狀態是一段 JSON，路徑長得像變數，MVU 額外解析曾把插件的欄位寫成 JSONPatch 附在訊息後，MVU 套不上而報錯。現在 MVU 額外解析的請求不帶插件的狀態，注入裡也註明這不是 MVU、小白 X 或任何變數系統的變數。修正前已被寫進 MVU 變數的插件欄位不會自動清掉。
-  - **追蹤不讀變數更新區塊**：送給追蹤模型的訊息去掉 MVU 的 `<UpdateVariable>`，小白 X 載入時也去掉 `<state>`；原本追蹤模型讀到 MVU 寫進來的插件欄位更新，會誤判成狀態沒有變化。
-  - **主流快照只收酒館正式生成的那一份**：世界書主流模式原本把其他插件的請求也收成主流快照。搭配資料庫時，追蹤拿到的是填表 AI 的提示詞，裡面夾著 MVU 的更新區塊，曾有一句 MVU 誤寫的「生產已完成」送到追蹤模型。現在請求要在酒館生成期間送出、本身也標明是正式生成才收；資料庫回覆前的劇情推進與紀要召回、回覆後的填表、背景生成（quiet）、只算 token 的試算、MVU 額外解析都不收。主流由酒館助手腳本代為生成的卡收不到快照，改走酒館的觸發試算。
-- 追蹤模型有時把這一輪的新訊息也當成已結算，整輪回報沒有變化：近期訊息原本只在已結算的樓層標上 `already_settled`，新訊息靠「沒有標記」辨認。實測一段「歇了四十分鐘」連續三次被跳過，連時間都沒推進。現在新訊息另外明確標上 `new_message`，提示改成只為帶這個標記的訊息結算；同一份請求加上標記後兩次都正確。
-- 時間零頭每一輪都被清掉：追蹤每一輪開始會從最近的樓層快照還原狀態，而快照不保存不滿一小時、一天、一週的零頭分鐘。每輪推進短於這些週期時永遠湊不滿，按小時、天、週結算的事就都不會發生：
-  - **每小時**：產程中的胎動（入盆、枕後位自己轉正等）、停滯與快速通道、孕期的每小時代謝、臨產期的分娩發動檢查，以及心理更新與母胎互動「每小時一次」的冷卻不會重置（用過一次就一直被擋）。
-  - **每天**：孕期的胎位與胎動、孕期症狀、臨產期宮壓、代謝的每日恢復、「已跨入新的一天」的日記提醒。
-  - **每週**：生活習慣結算。
+- Khi dùng cùng tiện ích cơ sở dữ liệu (shujuku／shujuku-rebuild) có bật tối ưu chính văn, thay thế và ghi lại xong thì không còn theo dõi thừa một lượt. Cơ sở dữ liệu trên SillyTavern và TauriTavern đều sửa chính văn, đóng dấu rồi phát một lần thông báo cập nhật, trước đây bị coi là “có người sửa” nên theo dõi lại; nay chỉ nhận dấu vừa đóng, mỗi dấu triệt tiêu một lần, sau đó script hay người sửa tay thì vẫn theo dõi lại như thường. (PR #14, shuiyue-cmyk)
+- Lời nhắc theo dõi thêm: đoạn hồi tưởng, kể ngược, giấc mơ, giả định hoặc tưởng tượng không xảy ra ở hiện tại, không đẩy thời gian, cũng không kết toán sự kiện trong đó; khi xuyên dòng thời gian (trở về quá khứ, nhảy tới tương lai, quay ngược thời gian, hồn xuyên…), bản thân bước nhảy trên lịch không đẩy, thời gian thật sự trải qua trước và sau khi xuyên thì đẩy như thường. Trước đây kể ngược một cảnh thân mật trong quá khứ có thể bị coi là đang xảy ra rồi ghi một cơ hội thụ thai.
+- Dữ liệu của tiện ích này và của MVU, 小白X (LittleWhiteBox), cơ sở dữ liệu và các tiện ích khác không can thiệp nhau:
+  - **MVU không còn đọc phải trạng thái của tiện ích**: trạng thái tiện ích tiêm cho tuyến chính là một đoạn JSON, đường dẫn trông giống biến số, phần giải tích thêm của MVU từng viết trường của tiện ích thành JSONPatch gắn sau tin nhắn, MVU áp không được nên báo lỗi. Nay yêu cầu giải tích thêm của MVU không mang trạng thái của tiện ích, phần tiêm cũng ghi rõ đây không phải biến của MVU, 小白X hay hệ thống biến nào. Trường của tiện ích đã lỡ ghi vào biến MVU trước khi sửa thì không tự dọn.
+  - **Theo dõi không đọc khối cập nhật biến**: tin nhắn gửi cho mô hình theo dõi được bỏ `<UpdateVariable>` của MVU, có nạp 小白X thì bỏ cả `<state>`; trước đây mô hình theo dõi đọc phải bản cập nhật trường của tiện ích do MVU viết vào nên xét nhầm là trạng thái không đổi.
+  - **Bản chụp tuyến chính chỉ thu đúng bản SillyTavern sinh chính thức**: chế độ sách thế giới theo tuyến chính trước đây thu cả yêu cầu của tiện ích khác thành bản chụp tuyến chính. Dùng cùng cơ sở dữ liệu thì theo dõi nhận phải lời nhắc của AI điền bảng, bên trong kẹp khối cập nhật của MVU, từng có một câu MVU viết nhầm “sinh nở đã xong” gửi tới mô hình theo dõi. Nay yêu cầu phải được gửi trong lúc SillyTavern đang sinh, và tự nó ghi là sinh chính thức thì mới thu; đẩy cốt truyện và gọi lại kỷ yếu trước khi trả lời của cơ sở dữ liệu, điền bảng sau khi trả lời, sinh nền (quiet), phép thử chỉ tính token, giải tích thêm của MVU đều không thu. Thẻ mà tuyến chính do script trợ thủ SillyTavern sinh thay thì không thu được bản chụp, đổi sang đường thử kích hoạt của SillyTavern.
+- Mô hình theo dõi đôi khi coi cả tin nhắn mới của lượt này là đã kết toán, cả lượt báo không có thay đổi: trước đây tin nhắn gần đây chỉ đánh dấu `already_settled` ở tầng đã kết toán, tin mới thì nhận ra nhờ “không có dấu”. Đo thật một đoạn “nghỉ bốn mươi phút” liên tiếp ba lần bị bỏ qua, thời gian cũng không đẩy. Nay tin mới được đánh dấu rõ thêm `new_message`, lời nhắc đổi thành chỉ kết toán cho tin mang dấu này; cùng một yêu cầu thêm dấu rồi thì hai lần đều đúng.
+- Phần lẻ thời gian bị dọn sạch mỗi lượt: mỗi lượt theo dõi bắt đầu thì khôi phục trạng thái từ bản chụp tầng gần nhất, mà bản chụp không lưu số phút lẻ chưa đủ một giờ, một ngày, một tuần. Khi mỗi lượt đẩy ngắn hơn các chu kỳ này thì mãi không gom đủ, việc kết toán theo giờ, ngày, tuần đều không xảy ra:
+  - **Mỗi giờ**: thai máy trong chuyển dạ (vào khung chậu, tự xoay từ chẩm sau về đúng…), đình trệ và đường nhanh, chuyển hóa mỗi giờ của thai kỳ, kiểm tra khởi phát sinh nở ở lâm bồn kỳ, và hồi chiêu “mỗi giờ một lần” của cập nhật tâm lý và tương tác mẹ con không được đặt lại (dùng một lần là bị chặn mãi).
+  - **Mỗi ngày**: ngôi thai và thai máy của thai kỳ, triệu chứng thai kỳ, áp lực tử cung ở lâm bồn kỳ, hồi phục chuyển hóa mỗi ngày, lời nhắc nhật ký “đã sang ngày mới”.
+  - **Mỗi tuần**: kết toán thói quen sinh hoạt.
 
-  一輪推進超過一小時（或一天、一週）時照常發生，所以只有短回合的遊玩受影響。現在零頭跟著快照保存，回溯樓層時也還原到那一樓的值；舊快照沒有零頭，從 0 開始。
-- 蒸汽主題機身上方兩角各疊了兩顆球（金屬角飾與螺絲擺在同一位置），拿掉角飾，只留四顆螺絲。
+  Một lượt đẩy hơn một giờ (hoặc một ngày, một tuần) thì vẫn xảy ra như thường, nên chỉ lối chơi lượt ngắn bị ảnh hưởng. Nay phần lẻ được lưu cùng bản chụp, quay lui tầng cũng khôi phục về giá trị của tầng đó; bản chụp cũ không có phần lẻ thì bắt đầu từ 0.
+- Hai góc trên thân máy của chủ đề Hơi nước mỗi bên chồng hai quả cầu (ốp góc kim loại và ốc vít đặt cùng chỗ), bỏ ốp góc, chỉ giữ bốn con ốc.
 
-### 調整
+### Điều chỉnh
 
-- 受孕時胎重的天生變異改得接近真實：原本只有 ±8.7% 的均勻波動（約等於 5% 的標準差），比真實新生兒體重窄得多，正常配對幾乎不會自然出現大胎。現在改成對數常態分布、標準差 0.13，約 68% 落在 ±14% 內，重 20% 以上約 8%，輕 20% 以上約 4%；截在 ±3 個標準差。所有種族共用。週期、性別與父母體型差的係數照舊乘上去，例如一米四的女性懷一米九五壯漢的孩子，體型係數約 ×1.22，孩子平均就比她配一般身材男性時重兩成多，變異再疊在這之上。異種百科計算機的「初始胎重」改為顯示約 95% 會落在的範圍。
-- 受精當下的週期階段係數改以排卵期為基準。胎重 1.0 是「這位母體正常妊娠的胎重」，但自然受孕幾乎都在排卵期，原本排卵期是 1.1、黃體期 1.2，一般懷孕的胎重平均其實偏重一成，分娩時間、用力疲勞與孕期消耗都多算了一點。現在月經期 0.75、卵泡期 0.9、排卵期 1.0、黃體期 1.1；產後恢復期認知系統清空、不會受孕，從表裡拿掉，計算機的受精階段選單也不再有這一項。引擎與計算機改用同一張表。
-- 異種百科計算機的胎重係數改成與實際受孕同一套。原本計算機用的是另一條舊公式（1 + 承載耐受差 × 0.65），和懷上之後的胎重對不起來，有體型差的配對差得最多。現在兩邊共用：雙方種族都有數值體型時看種族平均體型差，有一方是可變（史萊姆、觸手怪等 8 族）或依個體（怪獸類、獨居蟲族等 7 族）時改看承載耐受；計算機會標明用的是哪一套。
-- 追蹤頁新增「時間推進」開關。關掉就凍結整條時間軸：追蹤不再推進時間，經期、孕期、受孕判定都停住，性行為、衣著、技能、日記等照常結算；模型照樣呼叫時間推進也會被忽略並記在工具紀錄。適合時間線穿越、回到過去這類劇情，回到原時間線再打開；手動「全角色時間推進」不受影響。
-- 百科的套子可靠度與事後避孕成功率會告訴追蹤模型與主流模型：只給分級描述（很不牢靠、不太牢靠、大致可靠、必定有效），不給確切數字。設成 0 表示這個世界沒有這種手段，提示會註明「本世界不存在，劇情不得出現」，追蹤模型也不再為它戴套或呼叫事後避孕。原本兩邊都看不到這兩個數值，奇幻卡設成 0 時模型仍會拿出套子，只是必定破。成敗一律由系統結算：主流模型知道套子很不牢靠後，曾在同一輪自己寫出滑脫、漏出，追蹤模型再照正文改記成沒戴套，可靠度抽籤沒機會發生；所以主流提示註明「破沒破下一輪才會告訴你，這一輪正文不要自己寫破裂、滑脫或漏出，可以寫擔心」、事後避孕「有沒有效角色當下不會知道」，追蹤提示註明戴著套就照傳 `hasCondom=true`，不要改記成沒戴套。
+- Biến dị bẩm sinh của cân nặng thai lúc thụ thai đổi cho gần thực tế: trước đây chỉ dao động đều ±8.7% (khoảng tương đương độ lệch chuẩn 5%), hẹp hơn nhiều so với cân nặng trẻ sơ sinh thật, cặp bình thường gần như không tự nhiên có thai to. Nay đổi thành phân phối log chuẩn, độ lệch chuẩn 0.13, khoảng 68% rơi trong ±14%, nặng hơn từ 20% khoảng 8%, nhẹ hơn từ 20% khoảng 4%; cắt ở ±3 độ lệch chuẩn. Mọi chủng tộc dùng chung. Hệ số chu kỳ, giới tính và chênh thể hình cha mẹ vẫn nhân thêm, ví dụ người nữ một mét tư mang thai con của tráng hán một mét chín lăm thì hệ số thể hình khoảng ×1.22, con trung bình nặng hơn hơn hai phần mười so với khi cặp với người nam vóc thường, biến dị lại chồng thêm lên trên. “Cân nặng ban đầu” ở máy tính bách khoa dị chủng đổi thành hiện khoảng mà chừng 95% sẽ rơi vào.
+- Hệ số giai đoạn chu kỳ lúc thụ tinh đổi sang lấy kỳ rụng trứng làm chuẩn. Cân nặng thai 1.0 là “cân nặng thai bình thường của người mẹ này”, nhưng thụ thai tự nhiên gần như đều ở kỳ rụng trứng, trước đây kỳ rụng trứng là 1.1, hoàng thể 1.2, nên cân nặng trung bình của thai thường thật ra nặng hơn một phần mười, giờ sinh, mệt do rặn và tiêu hao thai kỳ đều tính dư một chút. Nay kỳ kinh nguyệt 0.75, nang noãn 0.9, rụng trứng 1.0, hoàng thể 1.1; hồi phục hậu sản thì hệ thống nhận thức được dọn trống, không thụ thai nên bỏ khỏi bảng, danh sách chọn giai đoạn thụ tinh của máy tính cũng không còn mục này. Động cơ và máy tính dùng chung một bảng.
+- Hệ số cân nặng thai của máy tính bách khoa dị chủng đổi thành cùng bộ với thụ thai thật. Trước đây máy tính dùng một công thức cũ khác (1 + chênh sức chịu tải × 0.65), không khớp với cân nặng sau khi mang thai, cặp có chênh thể hình thì lệch nhiều nhất. Nay hai bên dùng chung: chủng tộc hai bên đều có thể hình dạng số thì xét chênh thể hình trung bình của chủng tộc, một bên là biến đổi được (Slime, Xúc Tu Quái… 8 tộc) hoặc tùy cá thể (Quái Thú loại, Độc Cư Trùng tộc… 7 tộc) thì đổi sang xét sức chịu tải; máy tính ghi rõ đang dùng bộ nào.
+- Trang theo dõi thêm công tắc “đẩy thời gian”. Tắt đi thì đóng băng cả trục thời gian: theo dõi không đẩy thời gian nữa, kinh kỳ, thai kỳ, phán định thụ thai đều dừng, giao hợp, trang phục, kỹ năng, nhật ký… vẫn kết toán; mô hình vẫn gọi đẩy thời gian thì bị bỏ qua và ghi vào nhật ký công cụ. Hợp với cốt truyện xuyên dòng thời gian, trở về quá khứ, về lại dòng thời gian gốc thì mở lại; “đẩy thời gian cho mọi nhân vật” bằng tay thì không bị ảnh hưởng.
+- Độ tin cậy của bao và tỷ lệ thành công của tránh thai khẩn cấp trong Bách khoa được cho mô hình theo dõi và mô hình tuyến chính biết: chỉ cho mô tả phân cấp (rất không chắc, không chắc lắm, đại khái đáng tin, chắc chắn hiệu quả), không cho con số chính xác. Đặt 0 nghĩa là thế giới này không có cách đó, lời nhắc ghi rõ “thế giới này không tồn tại, truyện không được xuất hiện”, mô hình theo dõi cũng không đeo bao hay gọi tránh thai khẩn cấp cho nhân vật nữa. Trước đây hai bên đều không thấy hai trị số này, thẻ kỳ ảo đặt 0 thì mô hình vẫn lấy bao ra, chỉ là chắc chắn rách. Thành bại luôn do hệ thống kết toán: mô hình tuyến chính sau khi biết bao rất không chắc thì từng tự viết tuột, rỉ ra ngay trong cùng lượt, mô hình theo dõi lại theo chính văn mà ghi thành không đeo bao, phép rút độ tin cậy không có dịp xảy ra; vì vậy lời nhắc tuyến chính ghi rõ “rách hay không thì lượt sau mới cho biết, chính văn lượt này đừng tự viết rách, tuột hoặc rỉ, có thể viết lo lắng”, tránh thai khẩn cấp thì “có hiệu quả không nhân vật lúc đó không biết”, lời nhắc theo dõi ghi rõ đã đeo bao thì cứ truyền `hasCondom=true`, đừng ghi thành không đeo bao.
 
-驗證範圍與實機結果見 [v117 驗證紀錄](docs/v117-verification.md)。
+Phạm vi kiểm chứng và kết quả trên máy thật xem [ghi chép kiểm chứng v117](docs/v117-verification.md).
 
 ## v1.1.6
 
-### 修正
+### Sửa lỗi
 
-- 世界書主流模式：沒有主流快照時（重新整理或切換聊天後、文字補全），原本要交給酒館自己判斷觸發的那一步一直出錯，退回插件自己掃最近十幾則對話，關鍵字條目幾乎全部送出，排除名單也像沒填一樣。現在改由酒館照它自己的規則試算觸發（掃描深度、包含組、機率等），排除名單在這時就生效；酒館沒有這個功能時，插件自己的比對也改成只掃最近 2 則、照次要關鍵字的邏輯判斷。有主流快照時仍以快照為準，保留 EJS、酒館助手／MVU 等擴充處理後的樣子，另外修了三處：追蹤還沒跑完就送出下一句時快照不再漏抓；被排除的條目會從快照裡刪掉（含 `<% %>` 或巨集的條目刪不掉）；回覆裡才觸發、快照裡沒有的條目會另外附上，例如新登場人物的種族設定。
+- Chế độ sách thế giới theo tuyến chính: khi không có bản chụp tuyến chính (sau khi tải lại hoặc đổi cuộc trò chuyện, hoàn thành văn bản), bước vốn giao cho SillyTavern tự xét kích hoạt cứ báo lỗi mãi, lùi về tiện ích tự quét hơn mười tin gần nhất, mục theo từ khóa gần như gửi hết, danh sách loại trừ cũng như chưa điền. Nay để SillyTavern thử kích hoạt theo quy tắc của chính nó (độ sâu quét, nhóm bao gồm, xác suất…), danh sách loại trừ có hiệu lực ngay lúc này; SillyTavern không có chức năng này thì phép so của tiện ích cũng đổi thành chỉ quét 2 tin gần nhất, xét theo logic từ khóa phụ. Có bản chụp tuyến chính thì vẫn lấy bản chụp làm chuẩn, giữ dáng sau khi EJS, trợ thủ SillyTavern／MVU và tiện ích mở rộng khác xử lý, ngoài ra sửa ba chỗ: theo dõi chưa chạy xong mà đã gửi câu sau thì bản chụp không bị sót; mục bị loại trừ được xóa khỏi bản chụp (mục có `<% %>` hoặc macro thì không xóa được); mục chỉ kích hoạt trong câu trả lời, bản chụp không có thì kèm thêm, ví dụ thiết lập chủng tộc của nhân vật mới lên cảnh.
 
-### 調整
+### Điều chỉnh
 
-- 世界書傳輸模式只留「主流」與「參考」。原本的「正常模式」（送全部啟用條目再扣掉排除名單）拿掉：主流模式現在照酒館的觸發結果送，排除名單也在主流模式生效，兩者重疊。舊設定選的正常模式會自動改成主流模式，排除名單照舊保留；需要送特定條目時用參考模式勾選。
-- 開關拆成兩層：系統頁的「啟用 BioTracker」是總開關，關掉時不注入狀態、不追蹤（手動分析也不跑），資料保留；追蹤頁「立即分析當前對話」旁新增「AI 回覆後自動追蹤」，關掉後重 roll 正文不會再自動分析，要分析時手動按，狀態注入照常。兩個開關切了立即生效。原本的「啟用異步生理狀態追蹤」其實只管自動追蹤，舊設定關著的，更新後換成總開關開、自動追蹤關，行為不變。
+- Chế độ truyền sách thế giới chỉ giữ “tuyến chính” và “tham khảo”. Bỏ “chế độ thường” trước đây (gửi mọi mục đang bật rồi trừ danh sách loại trừ): chế độ tuyến chính nay gửi theo kết quả kích hoạt của SillyTavern, danh sách loại trừ cũng có hiệu lực ở đó, hai thứ trùng nhau. Thiết lập cũ chọn chế độ thường thì tự đổi thành chế độ tuyến chính, danh sách loại trừ giữ như cũ; cần gửi mục nhất định thì dùng chế độ tham khảo mà đánh dấu.
+- Tách công tắc thành hai tầng: “bật BioTracker” ở trang Hệ thống là công tắc tổng, tắt thì không tiêm trạng thái, không theo dõi (phân tích tay cũng không chạy), dữ liệu giữ lại; cạnh “Phân tích hội thoại hiện tại ngay” ở trang theo dõi thêm “tự động theo dõi sau khi AI trả lời”, tắt rồi thì roll lại chính văn không tự phân tích nữa, cần phân tích thì bấm tay, tiêm trạng thái vẫn như thường. Hai công tắc bấm là có hiệu lực ngay. “Bật theo dõi trạng thái sinh lý bất đồng bộ” trước đây thật ra chỉ quản tự động theo dõi, thiết lập cũ đang tắt thì cập nhật xong đổi thành công tắc tổng bật, tự động theo dõi tắt, hành vi không đổi.
 
-實機重現與修正後的結果見 [v116 驗證紀錄](docs/v116-verification.md)。
+Tái hiện trên máy thật và kết quả sau khi sửa xem [ghi chép kiểm chứng v116](docs/v116-verification.md).
 
 ## v1.1.5
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 百科編輯物種短敘述時，欄位下方會說明註冊名錄只截取開頭一兩個分句當辨識提示，並即時預覽截取結果，方便把最能辨認形象的描述寫在最前面。
-- 角色描述改為結構化：每個描述欄位存成有序清單，各自記錄最後更新時間。追蹤模型改用以欄位名為鍵的物件 `{"欄位名":"內容"}` 讀寫，不再自己拼「欄名|內容;;」，內容出現分隔符號也不會切錯；一次只傳有變的欄位，寫錯的欄位名只略過那一欄，其餘照常更新，不再整次作廢。超過一天（遊戲時間）沒更新的欄位，追蹤提示會逐人點名請模型確認，確認沒變照抄原文即可。追蹤頁滑鼠停在描述欄位上，會顯示該欄多久前（遊戲時間）更新。原本「每次帶回全部欄位」的規則因此取消。舊存檔載入時自動轉換（存檔版本 8），切不出欄位名的段落收進「未分類」，不丟資料；樓層快照一併轉換。
-- 新增物種體型：每個物種有體型（1–7 級，人類為 4）、族內標準差與變化態體型三個欄位，可在百科覆寫。能變形的物種記人態，另記變化態，例如西方龍人態 5、真身 7（變形種族多數人態為 4，西方龍、海德拉、空鯨為 5，麒麟、獨角獸為 3），妖精平時 1、以魔法變成人類大小時 4。史萊姆、偽人等標為「可變」，與任何對象都恰好契合；怪獸類、怪鳥類、怪魚類、植物族、真菌族、獨居蟲族、心魘同族差異過大，標為「依個體」。混血依血統加權，標準差另計各族的體型落差。物種生理說明與混血參考帶上體型，只供敘述，不限制交合與受孕。另新增「體態」欄位（人形、半人形、非人形、任意），告訴模型種族怎麼出場、孕肚長在哪，也預留給日後的三圍與孕肚變化；生理說明帶一行體態，註冊名錄在每族提示後附「級數·體態」。奇美拉比照其他胎轉卵生改為可化人形（人態 4、真身 5）；拜亞基改為平時是蝙蝠娘（4）、真身是能載人穿越星際的使魔（6）；眼魔改為人形少女的形象，不再沿用 D&D 的眼球暴君。半人形涵蓋人類上身接非人下半身的種族，獸身的半人馬、阿拉克涅、百足氏、蠍羅氏之外，尾身的人魚、蛇人、梅杜莎、海妖、海馬族、海蛞蝓族也歸此類；它們都可借魔法化出人腿，變化態縮成人身大小（多數 5→4，蠍羅氏 4→3，海蛞蝓族 3→2，人魚與海馬族維持 4）。海馬族改為男孕人魚的形象（體型 3→4，含海龍科），水母族的傘蓋與觸手寫成裙擺；寶箱怪改為寄居在寶箱裡、以寶箱為殼的人形少女，體型 3。
-- 新增個體體型與體型契合：註冊時依角色卡的身高或身材填體型，卡上沒寫就按種族分布抽一次，追蹤頁顯示在角色概覽；舊角色以種族平均計算。`bsAddSperm` 插入時按雙方體型結算契合（恰好契合、略有落差、明顯不合、極不相稱、體型懸殊），依哪一方較大寫成難以容納或難以充實，差距明顯或有變身時才提示主線。可傳 `maleBodySize` 填精方體型（依個體種族如一人高的大蟑螂必須靠它，追蹤提示會依百科當前設定列出這些種族），`femaleAltForm`／`maleAltForm` 改用變化態，`sizeBridge` 以魔法、變形消弭體型差。精方體型記在精液紀錄上，受孕時存進胎兒的父方快照、出生後留在孩子身上；孩子註冊時，依個體種族的父母以實際體型參與加權。受精時的胎重係數改看父方與承載者的體型差，每差一級乘 2^0.25，限在 0.5–2，所以巨人的孩子懷在小體型母體內會更重、更難生；任一方體型可變或未記錄時沿用承載耐受的強弱，範圍同樣改為 0.5–2（原本 0.625–1.6）。
-- 族譜詳情顯示體型。未註冊的路人父親只要子女記錄帶有父方種族或體型，就能點開查看種族、血統、體型與子代，不再一律停用；配偶等與中心同一世代的人，世代改標「同輩」，不再誤標「本人」。
+- Khi Bách khoa sửa đoạn tả ngắn của chủng tộc, dưới trường có giải thích rằng danh mục đăng ký chỉ cắt lấy một hai vế đầu làm gợi ý nhận ra, và xem trước ngay kết quả cắt, tiện viết mô tả dễ nhận ra hình tượng nhất lên đầu.
+- Mô tả nhân vật đổi thành có cấu trúc: mỗi trường mô tả lưu thành danh sách có thứ tự, mỗi mục ghi thời điểm cập nhật cuối. Mô hình theo dõi đổi sang đọc ghi bằng đối tượng lấy tên trường làm khóa `{"tên trường":"nội dung"}`, không còn tự ghép “tên cột|nội dung;;”, nội dung có ký hiệu phân cách cũng không cắt sai; mỗi lần chỉ truyền trường có thay đổi, tên trường viết sai chỉ bỏ qua cột đó, còn lại vẫn cập nhật, không còn hủy cả lần. Trường quá một ngày (thời gian trong truyện) chưa cập nhật thì lời nhắc theo dõi điểm tên từng người để mô hình xác nhận, xác nhận không đổi thì chép nguyên văn là được. Dừng chuột trên trường mô tả ở trang theo dõi thì hiện trường đó cập nhật cách đây bao lâu (thời gian trong truyện). Quy tắc “lần nào cũng mang về mọi trường” vì vậy bị bỏ. Bản lưu cũ khi nạp thì tự chuyển đổi (phiên bản bản lưu 8), đoạn không tách được tên trường thì gom vào “chưa phân loại”, không mất dữ liệu; bản chụp tầng cũng chuyển theo.
+- Thêm thể hình chủng tộc: mỗi chủng tộc có ba trường thể hình (cấp 1–7, Nhân tộc là 4), độ lệch chuẩn trong tộc và thể hình trạng thái biến hóa, ghi đè được ở Bách khoa. Chủng tộc biến hình được thì ghi dạng người, ghi riêng trạng thái biến hóa, ví dụ Tây Phương Long dạng người 5, chân thân 7 (tộc biến hình đa số dạng người là 4, Tây Phương Long, Hydra, Không Kình là 5, Kỳ Lân, Độc Giác Thú là 3), Yêu Tinh bình thường 1, dùng phép biến thành cỡ Nhân tộc thì 4. Slime, Ngụy Nhân… ghi là “biến đổi được”, vừa khớp với mọi đối tượng; Quái Thú loại, Quái Điểu loại, Quái Ngư loại, Thực Vật tộc, Chân Khuẩn tộc, Độc Cư Trùng tộc, Tâm Yểm thì khác biệt cùng tộc quá lớn, ghi là “tùy cá thể”. Con lai tính trọng số theo huyết thống, độ lệch chuẩn tính thêm chênh thể hình giữa các tộc. Giải thích sinh lý chủng tộc và tham khảo con lai mang theo thể hình, chỉ để kể chuyện, không hạn chế giao hợp và thụ thai. Ngoài ra thêm trường “thể thái” (nhân hình, bán nhân hình, phi nhân hình, tùy ý), cho mô hình biết chủng tộc lên cảnh thế nào, bụng bầu mọc ở đâu, cũng để dành cho số đo ba vòng và thay đổi bụng bầu sau này; giải thích sinh lý mang một dòng thể thái, danh mục đăng ký kèm “cấp · thể thái” sau gợi ý từng tộc. Chimera theo các thai chuyển noãn sinh khác đổi thành hóa được hình người (dạng người 4, chân thân 5); Byakhee đổi thành bình thường là nữ dơi (4), chân thân là sứ ma chở người xuyên qua các vì sao (6); Nhãn Ma đổi thành hình tượng thiếu nữ hình người, không dùng bạo quân nhãn cầu của D&D nữa. Bán nhân hình gồm các tộc nửa trên Nhân tộc nối với nửa dưới không phải người, ngoài loại thân thú Nhân Mã, Arachne, Bách Túc thị, Hạt La thị, loại thân đuôi Nhân Ngư, Xà Nhân, Medusa, Hải Yêu, Hải Mã tộc, Hải Quát Du tộc cũng thuộc loại này; chúng đều mượn phép hóa ra chân người được, trạng thái biến hóa thu về cỡ thân người (đa số 5→4, Hạt La thị 4→3, Hải Quát Du tộc 3→2, Nhân Ngư và Hải Mã tộc giữ 4). Hải Mã tộc đổi thành hình tượng Nhân Ngư nam mang thai (thể hình 3→4, gồm họ cá chìa vôi), tán và xúc tu của Thủy Mẫu tộc viết thành tà váy; Bảo Tương Quái đổi thành thiếu nữ hình người trú trong rương báu, lấy rương làm vỏ, thể hình 3.
+- Thêm thể hình cá thể và độ khớp thể hình: khi đăng ký thì điền thể hình theo chiều cao hoặc vóc dáng trên thẻ nhân vật, thẻ không viết thì rút một lần theo phân bố của chủng tộc, trang theo dõi hiện ở tổng quan nhân vật; nhân vật cũ tính theo trung bình chủng tộc. `bsAddSperm` khi đưa vào thì kết toán độ khớp theo thể hình hai bên (vừa khớp, hơi chênh, rõ ràng không hợp, cực không cân xứng, thể hình cách biệt), bên nào lớn hơn thì viết thành khó dung nạp hoặc khó lấp đầy, chênh rõ hoặc có biến thân mới nhắc tuyến chính. Truyền được `maleBodySize` để điền thể hình Tinh phương (chủng tộc tùy cá thể như gián to bằng người phải nhờ nó, lời nhắc theo dõi liệt kê các chủng tộc này theo thiết lập hiện tại của Bách khoa), `femaleAltForm`／`maleAltForm` để dùng trạng thái biến hóa, `sizeBridge` để xóa chênh thể hình bằng phép thuật, biến hình. Thể hình Tinh phương ghi trên ghi chép tinh dịch, khi thụ thai thì lưu vào bản chụp bên cha của thai, sinh ra thì ở lại trên người con; khi con đăng ký, cha mẹ thuộc chủng tộc tùy cá thể tham gia tính trọng số bằng thể hình thật. Hệ số cân nặng thai lúc thụ tinh đổi sang xét chênh thể hình giữa bên cha và người mang, mỗi cấp chênh nhân 2^0.25, giới hạn trong 0.5–2, nên con của Cự Nhân mang trong cơ thể mẹ nhỏ sẽ nặng hơn, khó sinh hơn; một bên có thể hình biến đổi được hoặc chưa ghi thì vẫn dùng mạnh yếu của sức chịu tải, phạm vi cũng đổi thành 0.5–2 (trước đây 0.625–1.6).
+- Chi tiết gia phả hiện thể hình. Người cha qua đường chưa đăng ký, chỉ cần hồ sơ con cái có chủng tộc hoặc thể hình bên cha thì bấm mở xem được chủng tộc, huyết thống, thể hình và con cái, không còn bị vô hiệu hết; người cùng thế hệ với trung tâm như bạn đời thì thế hệ ghi là “cùng vai”, không còn ghi nhầm “bản thân”.
 
-### 修正
+### Sửa lỗi
 
-- 註冊、追蹤寫回等存檔後很快重新整理，或同時開著另一個分頁時，資料可能消失，三個宿主都重現過。SillyTavern 的設定存檔原本要等約 1 秒、再壓縮整份設定才送出，這之前刷新就沒寫進去；現在插件只合併 0.05 秒內的連續存檔就立即寫入，TauriTavern／Luker 的聊天旁檔案也一樣，仍有存檔沒寫完時離開頁面會跳確認框。另一個分頁手上是舊資料時，它存一次就會把新資料蓋掉；現在每個聊天記一個存檔版本，別的分頁存過更新的版本後，舊分頁會先讀回最新資料，不再拿舊的覆蓋，存檔後也會通知其他分頁同步。只涵蓋同一個瀏覽器的分頁，手機與電腦同時開著仍可能互相覆蓋。
-- 開局註冊時，多顆受精卵各自分裂的同卵多胎（例如男四胞胎＋女三胞胎）原本會被併成同一組，共用一個胎囊。現在註冊模型可用 `identicalGroup` 區分不同受精卵，沒給組別時也會按父方、種族與性別自動分組；一組超過 4 胎會自動拆開，組內性別、父方、種族統一以第一胎為準。註冊頁的「同卵雙胞胎」改名「同卵多胎」，幾組、每組幾胎寫在角色補充設定；調試注入的強制同卵也可逐顆指定分幾胎（例如 `4,3`）。
+- Đăng ký, ghi lại theo dõi và các lần lưu khác mà nhanh chóng tải lại trang, hoặc cùng lúc mở thẻ trình duyệt khác, thì dữ liệu có thể mất, cả ba vật chủ đều tái hiện được. Lưu thiết lập của SillyTavern vốn phải đợi khoảng 1 giây, rồi nén cả bộ thiết lập mới gửi, tải lại trước đó thì chưa ghi; nay tiện ích chỉ gộp các lần lưu liên tiếp trong 0.05 giây rồi ghi ngay, tệp cạnh cuộc trò chuyện của TauriTavern／Luker cũng vậy, còn lần lưu chưa ghi xong mà rời trang thì hiện hộp xác nhận. Thẻ trình duyệt kia đang cầm dữ liệu cũ thì lưu một lần là đè mất dữ liệu mới; nay mỗi cuộc trò chuyện ghi một phiên bản lưu, thẻ khác đã lưu bản mới hơn thì thẻ cũ đọc lại dữ liệu mới nhất trước, không lấy bản cũ đè lên, lưu xong cũng báo cho các thẻ khác đồng bộ. Chỉ bao gồm các thẻ của cùng một trình duyệt, điện thoại và máy tính cùng mở thì vẫn có thể đè nhau.
+- Khi đăng ký mở màn, đa thai cùng trứng do nhiều trứng thụ tinh mỗi trứng tự phân tách (ví dụ tứ thai trai＋tam thai gái) trước đây bị gộp thành một nhóm, dùng chung một túi thai. Nay mô hình đăng ký dùng được `identicalGroup` để phân biệt các trứng thụ tinh, không cho nhóm thì cũng tự chia theo bên cha, chủng tộc và giới tính; một nhóm quá 4 thai thì tự tách, giới tính, bên cha, chủng tộc trong nhóm thống nhất theo thai đầu. “Song sinh cùng trứng” ở trang Đăng ký đổi tên thành “đa thai cùng trứng”, mấy nhóm, mỗi nhóm mấy thai thì viết trong thiết lập bổ sung của nhân vật; phần cưỡng chế cùng trứng khi tiêm gỡ lỗi cũng chỉ định được từng trứng tách mấy thai (ví dụ `4,3`).
 
-各層驗證範圍與付費實機結果見 [v115 驗證紀錄](docs/v115-verification.md)。
+Phạm vi kiểm chứng từng tầng và kết quả trên máy thật có trả phí xem [ghi chép kiểm chứng v115](docs/v115-verification.md).
 
 ## v1.1.4
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增 8 個內建種族，皆有族譜圖示，內建物種增為 81 個：
-  - **卓爾**（胎生）：暗精靈，數值同精靈，但較易受精、較難分娩。
-  - **米諾陶族**（胎生）：牛系亞人，牛頭壯漢與牛娘皆歸此類，不再寫作兽耳族-牛；承載耐受為胎生之最，泌乳量隨之最高，作為父方時也較易主導後代。
-  - **魔族**（胎生）：體內生有魔力器官、天生善用魔法的凡世族裔，與魔界的惡魔分開。
-  - **蝎羅氏**（卵胎生）：帶蝎尾、螯鉗與甲殼的亞人，人形占比高於阿拉克涅。
-  - **拜亞基**（卵生）：哈斯塔的眷族，能穿越星際虛空的有翼使魔，與深潛者所屬的克蘇魯一系對立。族中多為雌性、雄核遺傳：女子懷上外族的孩子會生出純種外族，因而淪為主人與信徒差遣的孕母；孕期短，常帶伴生卵。
-  - **海德拉**（胎轉卵生）：多頭龍族，多個頭顱仍是單一個體，不屬於多胎物種；以再生著稱，是胎轉卵生中產後恢復最快的一族，但難受孕、難分娩。
-  - **華根蘊桃**（卵胎生）：修仙系靈植族，胎內由種子發芽結桃；雌性生為仙桃娘，雄性是形似曼德拉草的人參精，伴生卵是嫩參嫩桃，每胎通常伴生 1 顆。雌核遺傳、雌雄趨於平衡，孕期為卵胎生中最長的一掛，不會高潮排卵，但同卵分裂常見。
-  - **核焰族**（不定型）：體內燃著核聚變之火的等離子生命，族中九成為雄性。雌核遺傳：父方只是點燃的契機，孩子的物質與形貌來自母體，與異族所生的後代順應母體種族，只有核焰族母親才能生下純種；孕期漫長，易成異卵雙胎，但從不同卵分裂。
-- 新增第 13 種衍生類型 **咒縛**：先祖與某個存在立約、詛咒隨血脈代代相傳，近似整個家系都簽了約的邪術師；子項可標明契約主，如 `咒缚-深渊`。遺傳速度為系統上限，在衍生類型中最難擺脫；波動值為「咒蝕」，正極為咒印反噬，負極為欠契追討。契約主始終隨侍在側、後代由契約哺育，豁免陪伴與乳意。族譜外框為兩側鎖鏈與底部契約鎖。
-- 人類改為一般物種：百科的「異種」頁改名「物種」，數量含人類共 81 個；人類列在胎生組，可以像其他物種一樣調整參數與短敘述，也可以在提示詞名錄中取消勾選。各參數「以人類為 1」的比較基準固定採用人類預設值（經期 28 天、孕期 280 天、產後 56 天），不受人類覆寫影響；「套用人類值」改名「套用人類預設值」。
-- 人類的生理說明只在名錄勾選人類時才送進提示詞：奇幻設定用它與其他物種比較，取消勾選時由模型常識與世界基準處理人類；其他物種的生理說明不受名錄影響。「現代寫實」清空名錄，連人類也不送。1.1.3 以前保存的名錄沒有人類：有勾選任何項目的自動補上人類，全部清空的維持不送。
-- 族譜圖示更新：兽耳族改為側臉老鼠、鱼人改為六角恐龍、怪鱼类改為七鰓鰻、独居虫族改為螳螂、史萊姆改為盤上果凍。
-- 重新分配雄核與雌核，兩者各 8 個，並依性別比各成一類族群：
-  - 雄核：哥布林、深潛者、海馬族（雄性為主，以異族為孕母）；怪獸類、怪鳥類、怪魚類（父系）；月兔、拜亞基（雌性為主，女子所生皆隨父族，成為各族爭奪的孕母）。
-  - 雌核：媚魔、社會蟲族、星繭族（母系）；心魇、梅杜莎、華根蘊桃（孩子一律隨母族）；夢魔、核焰族（雄性四處播種，孩子仍隨母族）。
-  - 深潛者、月兔由一般改為雄核；深潛者無法混血，改以「偽裝成胎生的卵生」貼近原典：孕期與人類相同，長出似胎盤的組織但養分仍來自卵黃，總以包膜分娩，撕破卵膜即是早產，跳過與產後恢復等長的孵化期（恢復係數由 0.96 改為 2），所以生下的嬰兒與人類無異，成年後受深海呼喚才漸漸顯出原形；狗頭人由雄核改為一般；梅杜莎的雄性比例由 20% 改為 50%。核型在受孕當下判定，已在腹中的胎兒保留原本的種族。
-- 部分種族改名，讓命名規則一致：神話與妖怪的原名不加後綴，描述性的名稱加「族」，人形亞人的通用譯名保留「人」。
-  - 百足姬 → 百足氏（族中也有雄性）、植物亞人 → 植物族、真菌亞人 → 真菌族（不一定是人形）、月兔族 → 月兔、獅鷲族 → 獅鷲（原名即物種名）、蛙人 → 蛙族（避開「潛水蛙人」）、鳥人 → 鳥族（避開口語貶義）、獸人 → 歐克（「獸人」常被理解為獸耳或 furry，「半獸人」也對應到歐克）。
-  - 舊名仍然認得：模型或使用者寫舊名、繁體或簡體，都對應到同一個種族。舊存檔載入時，角色、精液、胎兒、孩子與回溯快照裡的種族名一次改寫成新名，百科覆寫與名錄勾選也一併轉換。
-- 所有內建種族與衍生類型的名稱都能用繁體或簡體書寫，例如「猫又」「咒縛」「機械」分別對應貓又、咒缚、机械。
-- 精靈、兽耳族、惡魔的短敘述改為指向對應的新種族。
-- 杜拉罕的承載耐受由 3 降為 1.2：頭顱離體與孕期負擔、泌乳無關。已註冊角色保留原本的數值，之後註冊的杜拉罕才使用新值。
-- 巨人的承載耐受由 1 升為 2.5：仍難受孕、難分娩，但龐大的身軀承載妊娠游刃有餘，成為胎生組唯一「難受孕、高承載」的種族。已註冊角色同樣保留原值。
-- 原本 16 個種族的產後恢復係數同為 6（約 336 天），現在依種族拉開：空鯨 12；海妖、東方龍、寶石人 10；白澤 9；巨人、麒麟、石像鬼 8；西方龍 7；袋獸族維持 6；夜叉、魚人、星繭族、心魇 5；鳳凰浴火重生改為 3。海馬族以雄性育兒袋孕育，產後很快即可再孕，由 6 降為 0.5（約 28 天）。恢復期在分娩或流產當下才計算，已在恢復期中的角色不受影響，之後的生產改用新值。
-- 自然受精重新校準。原本受精機率在人類身上暴露約 4 小時就達 100%，排卵期同房一次幾乎必定懷孕、九成以上是雙胎；現在機率隨暴露時間趨近但不會達到必中，人類在排卵期同房一次（精液量 20）整個週期約 30% 受孕，排卵期每天同房約 55–60%。每顆卵在每次推進時各自判定，多胎由卵數決定。
-- 排卵改為：每週期自然只排 1 顆卵（所有物種）。額外排卵傾向只在高潮時作用，傾向中的每一顆以「當前活力 ÷ 活力上限」的機率排出，累垮時高潮也排不太出卵。高潮排卵每週期兩次機會：黃體期以前一次（排卵期內不再能反覆觸發），進入黃體期時再刷新一次，可在排卵期受精後再多懷幾胎；黃體期排出、當週期沒受精的卵若撐到著床，會留到孕早期供異期受孕。多產物種平時以單胎為主，高潮後同房才成窩。
-- 同卵分裂率下調，多胎改以高潮排卵帶來的異卵為主：人類由 5% 降為 1%；獸耳族、哥布林、媚魔、夢魔、半身人、月兔、蛙族、海蛞蝓族降為 10%；夜叉由 50% 降為 3%，雙胎與人類同樣罕見，短敘述補上「族中視之為不祥」與半鬼傳說；海德拉由 60% 降為 5%。獸人維持 50%；以分裂為特色的史萊姆、寶箱怪、水母族、修格斯、燭靈、華根蘊桃、偽人、影魔維持原值。異期受孕的機率係數隨新的受精機率重新校準，維持人類同房後約每天 8%。
-- 異種多胎同懷時，孕期改取最慢那一胎（原本是各胎平均，人類胎與怪鳥類胎同懷會在約 147 天時一起出生）。分娩難度仍取平均，用於第一、三產程；第二產程逐胎改用正在娩出那一胎自己的分娩難度，同族多胎不受影響。
-- 百科「基準」頁新增「寫實世界」開關，取代原本的「現代寫實」按鈕：開啟後只有人類，不送物種與衍生類型名錄、種族生理、伴生卵、胚型說明，追蹤與註冊提示也拿掉衍生類型、血統、伴生卵相關的欄位說明與非人示例，全人類故事的追蹤系統提示約少 19%。只減少提示詞，不改任何計算；可存全域或綁在角色卡上。
-- 寫實世界的族譜不再全是人類手掌：肖像改用一組植物生長的人生階段圖示，副標改寫階段名，不顯示種族與血脈。未註冊的父方是精方（雄蕊）、未註冊的卵源母方是卵方（花）；有年齡的人分為嬰兒 0–2、孩童 3–11、少年 12–17（初潮起）、成人 18–44、中年 45–59（更年期起）、長者 60 以上，依序是嫩芽、幼苗、含苞、夏樹、秋樹、冬枝。判斷不出階段時退回姓名首字。
-- 代孕／注卵、胎歸、延產三個特殊妊娠工具各有開關，預設全開。關掉的工具不提供給追蹤模型，相關的狀態說明也不送；開關與寫實世界互相獨立，寫實世界也能只保留其中一項。
-- 衍生類型的需求豁免由三項改為兩項，只豁免體質上用不到的需求，13 種的組合兩兩不重複；Flux 自成一項，不再頂替普通需求：
-  - 修煉 飢餓、陪伴；魔導 睡眠、體味；妖怪 飢餓、體味；神祇 排泄、睡眠；不死 睡眠、乳意；血族 飢餓、排泄；星際 睡眠、陪伴；機械 飢餓、乳意；器靈 飢餓、睡眠；變異 乳意、體味；序列 體味、陪伴；獸化 排泄、體味；咒縛 乳意、陪伴。
-  - 獸化改為追蹤乳意，獸性的說明不再包含乳意；序列的信息素涵蓋體味。
-  - 既有衍生角色新開始追蹤的需求從 0 起算。
-  - 追蹤面板中，衍生角色的 Flux 居中占上下兩排，四項需求分列左右。
+- Thêm 8 chủng tộc dựng sẵn, đều có biểu tượng gia phả, chủng tộc dựng sẵn tăng thành 81:
+  - **Drow** (thai sinh): ám tinh linh, trị số như Tinh Linh, nhưng dễ thụ tinh hơn, khó sinh hơn.
+  - **Minotaur** (thai sinh): á nhân hệ bò, tráng hán đầu bò và nữ ngưu nhân đều thuộc loại này, không viết là Thú Nhĩ tộc-bò nữa; sức chịu tải cao nhất trong thai sinh, lượng sữa theo đó cũng cao nhất, làm bên cha cũng dễ chi phối đời sau hơn.
+  - **Ma tộc** (thai sinh): tộc duệ phàm thế trong cơ thể sinh sẵn cơ quan ma lực, trời sinh giỏi phép thuật, tách với Ác Ma của ma giới.
+  - **Hạt La thị** (noãn thai sinh): á nhân mang đuôi bọ cạp, càng và giáp xác, phần hình người nhiều hơn Arachne.
+  - **Byakhee** (noãn sinh): quyến tộc của Hastur, sứ ma có cánh xuyên được hư không giữa các vì sao, đối lập với hệ Cthulhu của Thâm Tiềm Giả. Trong tộc đa phần là giống cái, di truyền Hùng hạch: nữ giới mang thai con ngoại tộc thì sinh ra ngoại tộc thuần chủng, vì vậy thành mẹ mang thai cho chủ nhân và tín đồ sai khiến; thai kỳ ngắn, thường kèm noãn kèm.
+  - **Hydra** (thai chuyển noãn sinh): long tộc nhiều đầu, nhiều đầu vẫn là một cá thể, không thuộc loài đa thai; nổi tiếng về tái sinh, là tộc hồi phục hậu sản nhanh nhất trong thai chuyển noãn sinh, nhưng khó thụ thai, khó sinh.
+  - **Hoa Căn Uẩn Đào** (noãn thai sinh): linh thực tộc hệ tu tiên, trong thai do hạt giống nảy mầm kết đào; giống cái sinh ra là tiên đào nương, giống đực là nhân sâm tinh trông như Mandrake, noãn kèm là sâm non đào non, mỗi thai thường kèm 1 quả. Di truyền Thư hạch, đực cái nghiêng về cân bằng, thai kỳ thuộc loại dài nhất trong noãn thai sinh, không rụng trứng do cực khoái, nhưng phân tách cùng trứng thì thường gặp.
+  - **Hạch Diễm tộc** (bất định hình): sinh mệnh plasma mang ngọn lửa nhiệt hạch trong cơ thể, chín phần mười trong tộc là giống đực. Di truyền Thư hạch: bên cha chỉ là cơ duyên châm lửa, vật chất và hình mạo của con tới từ mẹ, đời sau sinh với tộc khác thuận theo chủng tộc mẹ, chỉ mẹ Hạch Diễm tộc mới sinh được thuần chủng; thai kỳ dài, dễ thành song thai khác trứng, nhưng không bao giờ phân tách cùng trứng.
+- Thêm loại phái sinh thứ 13 **Chú Phược**: tiên tổ lập ước với một tồn tại nào đó, lời nguyền truyền đời theo huyết mạch, gần như cả gia hệ đều là tà thuật sư đã ký khế ước; mục con ghi được chủ khế ước, như `咒缚-深渊`. Tốc độ di truyền là mức trần của hệ thống, khó thoát nhất trong các loại phái sinh; trị số dao động là “chú thực”, cực dương là chú ấn phản phệ, cực âm là khế nợ truy đòi. Chủ khế ước luôn theo bên cạnh, đời sau do khế ước nuôi bằng sữa, nên miễn bầu bạn và căng sữa. Khung gia phả là xiềng xích hai bên và khóa khế ước ở đáy.
+- Nhân tộc đổi thành chủng tộc bình thường: trang “dị chủng” của Bách khoa đổi tên thành “chủng tộc”, số lượng gồm Nhân tộc là 81; Nhân tộc xếp ở nhóm thai sinh, chỉnh được tham số và đoạn tả ngắn như chủng tộc khác, cũng bỏ đánh dấu được trong danh mục lời nhắc. Chuẩn so sánh “lấy Nhân tộc làm 1” của các tham số cố định dùng trị số mặc định của Nhân tộc (kinh kỳ 28 ngày, thai kỳ 280 ngày, hậu sản 56 ngày), không bị ghi đè Nhân tộc ảnh hưởng; “áp dụng trị số Nhân tộc” đổi tên thành “áp dụng trị số mặc định Nhân tộc”.
+- Giải thích sinh lý của Nhân tộc chỉ gửi vào lời nhắc khi danh mục có đánh dấu Nhân tộc: thiết lập kỳ ảo dùng nó để so với chủng tộc khác, bỏ đánh dấu thì để thường thức của mô hình và chuẩn mực thế giới xử lý Nhân tộc; giải thích sinh lý của chủng tộc khác không bị danh mục ảnh hưởng. “Tả thực hiện đại” dọn trống danh mục, Nhân tộc cũng không gửi. Danh mục lưu từ trước 1.1.3 không có Nhân tộc: có đánh dấu mục nào thì tự bù Nhân tộc, đã dọn trống hết thì vẫn không gửi.
+- Cập nhật biểu tượng gia phả: Thú Nhĩ tộc đổi thành chuột nhìn nghiêng, Ngư Nhân đổi thành kỳ giông sáu sừng, Quái Ngư loại đổi thành cá mút đá, Độc Cư Trùng tộc đổi thành bọ ngựa, Slime đổi thành thạch trên đĩa.
+- Phân bổ lại Hùng hạch và Thư hạch, mỗi loại 8 tộc, và chia theo tỷ lệ giới tính thành từng loại quần tộc:
+  - Hùng hạch: Goblin, Thâm Tiềm Giả, Hải Mã tộc (giống đực là chính, lấy tộc khác làm mẹ mang thai); Quái Thú loại, Quái Điểu loại, Quái Ngư loại (phụ hệ); Nguyệt Thố, Byakhee (giống cái là chính, con do nữ giới sinh đều theo tộc cha, thành mẹ mang thai mà các tộc tranh giành).
+  - Thư hạch: Mị Ma, Xã Hội Trùng tộc, Tinh Kiển tộc (mẫu hệ); Tâm Yểm, Medusa, Hoa Căn Uẩn Đào (con luôn theo tộc mẹ); Mộng Ma, Hạch Diễm tộc (giống đực gieo giống khắp nơi, con vẫn theo tộc mẹ).
+  - Thâm Tiềm Giả, Nguyệt Thố từ thường đổi thành Hùng hạch; Thâm Tiềm Giả không lai được, đổi thành “noãn sinh giả dạng thai sinh” cho sát nguyên tác: thai kỳ bằng Nhân tộc, mọc mô giống nhau thai nhưng dưỡng chất vẫn từ noãn hoàng, luôn sinh kèm màng bọc, xé rách màng trứng tức là sinh non, bỏ qua thời gian ấp dài bằng hồi phục hậu sản (hệ số hồi phục từ 0.96 đổi thành 2), nên đứa trẻ sinh ra không khác gì Nhân tộc, trưởng thành rồi nghe tiếng gọi biển sâu mới dần hiện nguyên hình; Cẩu Đầu Nhân từ Hùng hạch đổi thành thường; tỷ lệ giống đực của Medusa từ 20% đổi thành 50%. Nhân hình được phán ngay lúc thụ thai, thai đã ở trong bụng giữ chủng tộc cũ.
+- Một số chủng tộc đổi tên cho quy tắc đặt tên nhất quán: tên gốc thần thoại và yêu quái không thêm hậu tố, tên mang tính mô tả thì thêm “tộc”, tên dịch thông dụng của á nhân hình người thì giữ “nhân”.
+  - Bách Túc Cơ → Bách Túc thị (trong tộc cũng có giống đực), Thực Vật Á Nhân → Thực Vật tộc, Chân Khuẩn Á Nhân → Chân Khuẩn tộc (không nhất thiết hình người), Nguyệt Thố tộc → Nguyệt Thố, Sư Thứu tộc → Sư Thứu (tên gốc chính là tên loài), Oa Nhân → Oa tộc (tránh nhầm “người nhái lặn”), Điểu Nhân → Điểu tộc (tránh nghĩa xấu trong khẩu ngữ), Thú Nhân → Orc (“thú nhân” hay bị hiểu là tai thú hoặc furry, “bán thú nhân” cũng khớp với Orc).
+  - Tên cũ vẫn nhận ra: mô hình hoặc người dùng viết tên cũ, phồn thể hay giản thể, đều khớp cùng một chủng tộc. Bản lưu cũ khi nạp thì tên chủng tộc trong nhân vật, tinh dịch, thai nhi, con và bản chụp quay lui được viết lại một lần thành tên mới, phần ghi đè Bách khoa và đánh dấu danh mục cũng chuyển theo.
+- Tên của mọi chủng tộc dựng sẵn và loại phái sinh đều viết được bằng phồn thể hoặc giản thể, ví dụ tên phồn thể của Miêu Hựu, Chú Phược, Cơ giới đều khớp với tên giản thể tương ứng.
+- Đoạn tả ngắn của Tinh Linh, Thú Nhĩ tộc, Ác Ma đổi thành chỉ tới chủng tộc mới tương ứng.
+- Sức chịu tải của Dullahan từ 3 giảm còn 1.2: đầu rời thân không liên quan tới gánh nặng thai kỳ, tiết sữa. Nhân vật đã đăng ký giữ trị số cũ, Dullahan đăng ký về sau mới dùng trị số mới.
+- Sức chịu tải của Cự Nhân từ 1 tăng lên 2.5: vẫn khó thụ thai, khó sinh, nhưng thân hình khổng lồ gánh thai kỳ dư sức, thành chủng tộc duy nhất “khó thụ thai, chịu tải cao” của nhóm thai sinh. Nhân vật đã đăng ký cũng giữ trị số cũ.
+- Trước đây hệ số hồi phục hậu sản của 16 chủng tộc cùng là 6 (khoảng 336 ngày), nay giãn ra theo chủng tộc: Không Kình 12; Hải Yêu, Đông Phương Long, Bảo Thạch Nhân 10; Bạch Trạch 9; Cự Nhân, Kỳ Lân, Thạch Tượng Quỷ 8; Tây Phương Long 7; Đại Thú tộc giữ 6; Dạ Xoa, Ngư Nhân, Tinh Kiển tộc, Tâm Yểm 5; Phượng Hoàng tắm lửa tái sinh đổi thành 3. Hải Mã tộc thai nghén bằng túi ấp của giống đực, sau sinh rất nhanh mang thai lại được, từ 6 giảm còn 0.5 (khoảng 28 ngày). Thời gian hồi phục chỉ tính ngay lúc sinh hoặc sẩy, nhân vật đang hồi phục không bị ảnh hưởng, lần sinh sau mới dùng trị số mới.
+- Hiệu chỉnh lại thụ tinh tự nhiên. Trước đây xác suất thụ tinh trên người Nhân tộc phơi nhiễm khoảng 4 giờ là tới 100%, quan hệ một lần ở kỳ rụng trứng gần như chắc chắn mang thai, hơn 90% là song thai; nay xác suất tiến gần theo thời gian phơi nhiễm nhưng không bao giờ thành chắc chắn, Nhân tộc quan hệ một lần ở kỳ rụng trứng (lượng tinh dịch 20) thì cả chu kỳ khoảng 30% thụ thai, quan hệ mỗi ngày trong kỳ rụng trứng thì khoảng 55–60%. Mỗi trứng tự phán ở mỗi lần đẩy, đa thai do số trứng quyết định.
+- Rụng trứng đổi thành: mỗi chu kỳ tự nhiên chỉ rụng 1 trứng (mọi chủng tộc). Khuynh hướng rụng trứng thêm chỉ tác dụng khi cực khoái, mỗi trứng trong khuynh hướng rụng với xác suất “sinh lực hiện tại ÷ giới hạn sinh lực”, mệt rũ thì cực khoái cũng khó rụng trứng. Rụng trứng do cực khoái mỗi chu kỳ có hai cơ hội: trước giai đoạn hoàng thể một lần (trong kỳ rụng trứng không kích hoạt lặp lại nữa), vào giai đoạn hoàng thể thì làm mới thêm một lần, có thể thụ tinh ở kỳ rụng trứng rồi mang thêm vài thai; trứng rụng ở giai đoạn hoàng thể mà chu kỳ đó không thụ tinh, nếu giữ được tới lúc làm tổ thì ở lại tới thai kỳ đầu để thụ thai dị kỳ. Chủng tộc mắn bình thường lấy đơn thai làm chính, cực khoái rồi quan hệ mới thành lứa.
+- Giảm tỷ lệ phân tách cùng trứng, đa thai đổi sang lấy khác trứng do cực khoái làm chính: Nhân tộc từ 5% giảm còn 1%; Thú Nhĩ tộc, Goblin, Mị Ma, Mộng Ma, Bán Thân Nhân, Nguyệt Thố, Oa tộc, Hải Quát Du tộc giảm còn 10%; Dạ Xoa từ 50% giảm còn 3%, song thai hiếm như Nhân tộc, đoạn tả ngắn bổ sung “trong tộc coi là điềm chẳng lành” và truyền thuyết bán quỷ; Hydra từ 60% giảm còn 5%. Orc giữ 50%; Slime, Bảo Tương Quái, Thủy Mẫu tộc, Shoggoth, Chúc Linh, Hoa Căn Uẩn Đào, Ngụy Nhân, Ảnh Ma vốn đặc trưng ở phân tách thì giữ trị số cũ. Hệ số xác suất thụ thai dị kỳ hiệu chỉnh lại theo xác suất thụ tinh mới, giữ mức khoảng 8% mỗi ngày sau khi Nhân tộc quan hệ.
+- Khi mang đa thai khác chủng, thai kỳ đổi thành lấy thai chậm nhất (trước đây là trung bình các thai, thai Nhân tộc và thai Quái Điểu loại cùng mang sẽ cùng ra đời vào khoảng ngày 147). Độ khó sinh nở vẫn lấy trung bình, dùng cho giai đoạn chuyển dạ 1, 3; Giai đoạn chuyển dạ 2 thì từng thai dùng độ khó của chính thai đang sinh, đa thai cùng tộc không bị ảnh hưởng.
+- Trang “chuẩn mực” của Bách khoa thêm công tắc “thế giới tả thực”, thay cho nút “Tả thực hiện đại” trước đây: bật lên thì chỉ có Nhân tộc, không gửi danh mục chủng tộc và loại phái sinh, sinh lý chủng tộc, noãn kèm, giải thích phôi hình, lời nhắc theo dõi và đăng ký cũng bỏ phần giải thích trường và ví dụ phi nhân về loại phái sinh, huyết thống, noãn kèm, lời nhắc hệ thống theo dõi của truyện toàn Nhân tộc ít đi khoảng 19%. Chỉ giảm lời nhắc, không đổi phép tính nào; lưu toàn cục hoặc gắn vào thẻ nhân vật được.
+- Gia phả của thế giới tả thực không còn toàn bàn tay Nhân tộc: chân dung đổi sang một bộ biểu tượng giai đoạn đời người theo sự lớn lên của cây, phụ đề đổi thành tên giai đoạn, không hiện chủng tộc và huyết mạch. Bên cha chưa đăng ký là Tinh phương (nhị đực), mẹ nguồn trứng chưa đăng ký là Noãn phương (hoa); người có tuổi chia thành trẻ sơ sinh 0–2, trẻ em 3–11, thiếu niên 12–17 (từ lần hành kinh đầu), người lớn 18–44, trung niên 45–59 (từ mãn kinh), cao niên từ 60, lần lượt là mầm non, cây con, nụ, cây mùa hạ, cây mùa thu, cành mùa đông. Không xét ra giai đoạn thì lùi về chữ đầu của tên.
+- Ba công cụ thai kỳ đặc biệt là mang thai hộ／tiêm trứng, hồi quy vào thai, diên sản mỗi thứ có công tắc riêng, mặc định bật hết. Công cụ đã tắt thì không cung cấp cho mô hình theo dõi, giải thích trạng thái liên quan cũng không gửi; công tắc và thế giới tả thực độc lập với nhau, thế giới tả thực cũng giữ riêng một mục được.
+- Miễn nhu cầu của loại phái sinh từ ba mục đổi thành hai mục, chỉ miễn nhu cầu mà thể chất không dùng tới, tổ hợp của 13 loại không trùng nhau; Flux thành một mục riêng, không thế chỗ nhu cầu thường nữa:
+  - Tu Luyện: đói, bầu bạn; Ma Đạo: ngủ, mùi cơ thể; Yêu Quái: đói, mùi cơ thể; Thần Kỳ: bài tiết, ngủ; Bất Tử: ngủ, căng sữa; Huyết Tộc: đói, bài tiết; Tinh Tế: ngủ, bầu bạn; Cơ giới: đói, căng sữa; Khí Linh: đói, ngủ; Biến Dị: căng sữa, mùi cơ thể; Tự Liệt: mùi cơ thể, bầu bạn; Thú Hóa: bài tiết, mùi cơ thể; Chú Phược: căng sữa, bầu bạn.
+  - Thú Hóa đổi thành có theo dõi căng sữa, giải thích thú tính không còn gồm căng sữa; tin tức tố của Tự Liệt bao gồm mùi cơ thể.
+  - Nhu cầu mới bắt đầu theo dõi của nhân vật phái sinh sẵn có thì tính từ 0.
+  - Trong bảng theo dõi, Flux của nhân vật phái sinh nằm giữa chiếm hai hàng trên dưới, bốn nhu cầu chia hai bên.
 
-### 修正
+### Sửa lỗi
 
-- 黃體期與排卵期殘留的卵，在以整日推進時間時會先被扣掉才判定受精，一顆都輪不到；現在先受精再扣除。
-- 黃體期太晚受精的胚胎會在月經期間繼續等待著床，形成「來月經卻懷孕」的狀態；現在月經來潮時，還沒著床的受精卵會隨之排出。
-- 追蹤模型不知道如何表示高潮：劇情寫角色高潮時，模型只會調低性欲，高潮排卵從未觸發，異卵雙胎幾乎不會出現。`bsUpdateCharacterStatus` 新增 `orgasm`，傳入即推滿性欲並結算高潮排卵，之後性欲歸零；本週期排過卵或不排卵的物種同樣歸零，不會停在上限。
-- 角色卡沒寫明年齡時，註冊模型常省略年齡，角色落回預設的 15 歲（例如只寫「外表二十多歲」的血族）。註冊提示改為年齡必填：依角色卡、世界書與對話推斷，長生種按設定推估實際歲數。
-- 切換角色卡的瞬間，宿主還沒給出聊天 ID，插件會以「角色索引:solo」這類臨時鍵建立一份空的聊天狀態並存進設定，每切一次卡就可能多一筆無主空殼。臨時鍵現在只給不落盤的空狀態；載入設定時也會清掉舊版留下、完全沒有資料的臨時鍵空殼，有內容的不動。
-- 受精成功的提示與著床前的胎兒資料原本會送給主模型，主模型因此讓角色在受精十來天就出現孕兆、去驗孕。著床前主模型看不到這些，著床進入孕早期後才看得到；追蹤模型不受影響。
-- 孕早期的胚胎會隨胎動浮動，著床幾天就出現「第1胎下降到子宮低位」之類的提示。孕早期不再浮動、翻身或發位置提示，孕中期起才活動。
-- 開著一個聊天時刪掉另一個聊天，目前聊天的追蹤資料會被整個清空：SillyTavern 的刪除事件傳的是聊天檔名字串，插件認不出就退回清掉目前的聊天。現在按檔名只清被刪的那一個，認不出就不清。
-- 劇情寫出規律宮縮、要生了，產程卻不會發動：追蹤提示沒說宮壓該怎麼配合。現在臨產期或逾期出現發動跡象時，提示要求把宮壓推到接近上限，系統當下進入產兆前驅（不再先示警一輪）；劇情走得更快時用 `descend` 縮短前驅。孕早、中期不這樣做。
-- 產兆前驅的時長原本是 48 小時乘分娩難度，龍族要等 8 天、鳳凰 10 天才進產程。前驅改為固定 48 小時；難產的時間留給產程本身（龍族約三天三夜）。
-- 主模型常在第二產程前一口氣寫完分娩，追蹤模型只能用 `bsChildbirth` 補記，結果記成手術產。臨產期到第一產程期間，主模型會收到「禁止描寫胎兒娩出」的禁令；`bsChildbirth` 新增 `mode=natural`，劇情確實是自然產時用它同步，記為自然產。
-- 1.1.3 說胎轉卵生的胎位難度已改與卵生相同，實際上被舊規則擋住、從未生效：胎轉卵生一直是任何正位都 1.5、偏離越多越難。現在胎轉卵生保留自己的規則但補上 1.0：頭位、臀位 1.0，橫位 1.5，偏離最近的正位超過 5° 每度加 0.075，最高 2.25；比卵生（不是橫放就固定 1.33）更要求對準。
-- 橫位在 270° 那一側的判定範圍偏了 10°（寫成 265–285°，90° 那側是 75–105°），所以同樣歪斜時兩側難度不同，卵胎生的正橫位與略偏也對調。現在兩側都以 90°、270° 為中心各 ±15°；胎生、卵胎生的橫位硬阻塞與各胚型的胎位難度一併對齊。
-- 世界書模式為「主流模式」時，追蹤請求會整份複製主線的系統訊息，沒有大小上限；主線上下文設得比追蹤 API 大時（例如主線 200 萬、追蹤端 104.8 萬），會出現 API 400「input token count exceeds」。系統頁新增「主線複製字數上限」（預設 40 萬字，0 為不限，存進 API 配置組）：超過時先略去較舊的複製訊息，再截斷系統訊息，並跳出提示。
-- 系統頁移除「觸發時機」，自動追蹤一律在 AI 回覆後進行。`after_user`（使用者一送出就追蹤）時主線已經組好提示、正在生成，追蹤結果趕不上這一輪；AI 這輪寫的受孕、分娩、換衣等也要等使用者下次送出才被記錄，還會與主線複製、MVU 解析搶時序。舊設定選了 `after_user` 的，載入時自動改回 AI 回覆後。
-- 系統頁移除「bsSetDescription 完整更新模式」，改為固定規則：更新描述時一律帶回該欄位全部既有子字段。原本完整模式要求「有一個字段沒把握就整欄不更新」，模型因此常整欄放棄；現在沒把握的字段照抄原文，其他字段照常更新。
-- 百科編輯內建物種時，短敘述欄現在預填目前生效的內容（編輯角色卡時為全域覆寫，否則為內建），可直接在原句上修改；未修改就保存不會產生覆寫。清空欄位等同沿用全域或內建，無法把內建短敘述設為空白。
+- Trứng còn lại ở giai đoạn hoàng thể và kỳ rụng trứng, khi đẩy nguyên ngày thì bị trừ trước rồi mới phán thụ tinh, không trứng nào tới lượt; nay thụ tinh trước rồi mới trừ.
+- Phôi thụ tinh quá muộn ở giai đoạn hoàng thể sẽ tiếp tục chờ làm tổ trong kỳ kinh nguyệt, thành trạng thái “hành kinh mà lại mang thai”; nay kinh nguyệt tới thì trứng thụ tinh chưa làm tổ bị thải ra theo.
+- Mô hình theo dõi không biết biểu thị cực khoái thế nào: truyện viết nhân vật cực khoái thì mô hình chỉ hạ ham muốn, rụng trứng do cực khoái chưa bao giờ kích hoạt, song thai khác trứng gần như không xuất hiện. `bsUpdateCharacterStatus` thêm `orgasm`, truyền vào thì đẩy đầy ham muốn và kết toán rụng trứng do cực khoái, sau đó ham muốn về 0; chu kỳ này đã rụng trứng hoặc chủng tộc không rụng trứng thì cũng về 0, không dừng ở giới hạn.
+- Khi thẻ nhân vật không viết rõ tuổi, mô hình đăng ký hay bỏ trống tuổi, nhân vật rơi về mặc định 15 tuổi (ví dụ Huyết Tộc chỉ viết “ngoại hình hơn hai mươi tuổi”). Lời nhắc đăng ký đổi thành bắt buộc điền tuổi: suy từ thẻ nhân vật, sách thế giới và hội thoại, giống trường sinh thì ước số tuổi thật theo thiết lập.
+- Đúng lúc chuyển thẻ nhân vật, vật chủ chưa cho ID cuộc trò chuyện, tiện ích lập một trạng thái trống dưới khóa tạm kiểu “chỉ mục nhân vật:solo” rồi lưu vào thiết lập, mỗi lần đổi thẻ có thể thêm một vỏ rỗng vô chủ. Khóa tạm nay chỉ cho trạng thái trống không ghi xuống đĩa; khi nạp thiết lập cũng dọn các vỏ rỗng khóa tạm do bản cũ để lại, hoàn toàn không có dữ liệu, cái có nội dung thì không động.
+- Lời nhắc thụ tinh thành công và dữ liệu thai trước khi làm tổ trước đây được gửi cho mô hình chính, nên mô hình chính cho nhân vật có dấu hiệu mang thai, đi thử thai chỉ hơn mười ngày sau thụ tinh. Trước khi làm tổ thì mô hình chính không thấy những thứ này, làm tổ vào thai kỳ đầu rồi mới thấy; mô hình theo dõi không bị ảnh hưởng.
+- Phôi ở thai kỳ đầu nổi theo thai máy, mới làm tổ mấy ngày đã hiện lời nhắc kiểu “thai thứ 1 xuống vị trí thấp của tử cung”. Thai kỳ đầu không còn nổi, trở mình hay phát lời nhắc vị trí, từ thai kỳ giữa mới hoạt động.
+- Đang mở một cuộc trò chuyện mà xóa cuộc trò chuyện khác thì dữ liệu theo dõi của cuộc hiện tại bị dọn sạch: sự kiện xóa của SillyTavern truyền chuỗi tên tệp trò chuyện, tiện ích không nhận ra thì lùi về dọn cuộc hiện tại. Nay chỉ dọn đúng cuộc bị xóa theo tên tệp, không nhận ra thì không dọn.
+- Truyện viết cơn gò đều, sắp sinh, mà chuyển dạ không khởi phát: lời nhắc theo dõi không nói áp lực tử cung phải phối hợp thế nào. Nay lâm bồn kỳ hoặc quá hạn mà có dấu hiệu khởi phát thì lời nhắc yêu cầu đẩy áp lực tử cung gần tới giới hạn, hệ thống vào Tiền triệu chuyển dạ ngay (không cảnh báo trước một lượt nữa); truyện đi nhanh hơn thì dùng `descend` để rút ngắn tiền triệu. Đầu và giữa thai kỳ thì không làm vậy.
+- Thời lượng Tiền triệu chuyển dạ trước đây là 48 giờ nhân độ khó sinh nở, long tộc phải đợi 8 ngày, Phượng Hoàng 10 ngày mới vào chuyển dạ. Tiền triệu đổi thành cố định 48 giờ; thời gian đẻ khó để dành cho chính chuyển dạ (long tộc khoảng ba ngày ba đêm).
+- Mô hình chính hay viết xong cả cuộc sinh một hơi trước Giai đoạn chuyển dạ 2, mô hình theo dõi chỉ có thể ghi bù bằng `bsChildbirth`, kết quả ghi thành sinh phẫu thuật. Từ lâm bồn kỳ tới Giai đoạn chuyển dạ 1, mô hình chính nhận lệnh “cấm miêu tả thai ra đời”; `bsChildbirth` thêm `mode=natural`, truyện đúng là sinh tự nhiên thì dùng nó để đồng bộ, ghi thành sinh tự nhiên.
+- 1.1.3 nói độ khó ngôi thai của thai chuyển noãn sinh đã đổi thành giống noãn sinh, thật ra bị quy tắc cũ chặn nên chưa từng có hiệu lực: thai chuyển noãn sinh luôn là ngôi thuận nào cũng 1.5, lệch càng nhiều càng khó. Nay thai chuyển noãn sinh giữ quy tắc riêng nhưng bổ sung 1.0: ngôi đầu, ngôi mông 1.0, ngôi ngang 1.5, lệch khỏi ngôi thuận gần nhất quá 5° thì mỗi độ cộng 0.075, cao nhất 2.25; đòi căn thẳng hơn noãn sinh (không nằm ngang thì cố định 1.33).
+- Phạm vi phán ngôi ngang ở phía 270° bị lệch 10° (viết thành 265–285°, phía 90° là 75–105°), nên cùng độ nghiêng mà hai phía khó khác nhau, ngôi ngang thẳng và lệch nhẹ của noãn thai sinh cũng bị đảo. Nay hai phía đều lấy 90°, 270° làm tâm, mỗi bên ±15°; tắc cứng do ngôi ngang của thai sinh, noãn thai sinh và độ khó ngôi thai của các phôi hình cũng căn theo.
+- Khi chế độ sách thế giới là “tuyến chính”, yêu cầu theo dõi sao chép nguyên tin nhắn hệ thống của tuyến chính, không giới hạn kích cỡ; ngữ cảnh tuyến chính đặt lớn hơn API theo dõi (ví dụ tuyến chính 2 triệu, phía theo dõi 1.048 triệu) thì báo API 400 “input token count exceeds”. Trang Hệ thống thêm “giới hạn số chữ sao chép tuyến chính” (mặc định 40 vạn chữ, 0 là không giới hạn, lưu vào nhóm cấu hình API): vượt thì lược tin nhắn sao chép cũ trước, rồi cắt tin nhắn hệ thống, và hiện thông báo.
+- Trang Hệ thống bỏ “thời điểm kích hoạt”, theo dõi tự động luôn chạy sau khi AI trả lời. Với `after_user` (người dùng vừa gửi là theo dõi) thì tuyến chính đã soạn xong lời nhắc và đang sinh, kết quả theo dõi không kịp lượt này; thụ thai, sinh nở, thay đồ mà AI viết ở lượt này cũng phải đợi người dùng gửi lần sau mới được ghi, còn tranh thứ tự với sao chép tuyến chính, giải tích MVU. Thiết lập cũ chọn `after_user` thì khi nạp tự đổi về sau khi AI trả lời.
+- Trang Hệ thống bỏ “chế độ cập nhật đầy đủ bsSetDescription”, đổi thành quy tắc cố định: cập nhật mô tả thì luôn mang về mọi trường con đã có của trường đó. Trước đây chế độ đầy đủ yêu cầu “có một trường không chắc thì cả cột không cập nhật”, mô hình vì vậy hay bỏ cả cột; nay trường không chắc thì chép nguyên văn, trường khác vẫn cập nhật.
+- Khi Bách khoa sửa chủng tộc dựng sẵn, cột đoạn tả ngắn nay điền sẵn nội dung đang có hiệu lực (khi sửa thẻ nhân vật là phần ghi đè toàn cục, không có thì là dựng sẵn), sửa thẳng trên câu gốc được; chưa sửa mà lưu thì không sinh ghi đè. Xóa trống trường tức là dùng tiếp toàn cục hoặc dựng sẵn, không đặt đoạn tả dựng sẵn thành trống được.
 
-各層驗證範圍與付費實機結果見 [v114 驗證紀錄](docs/v114-verification.md)。
+Phạm vi kiểm chứng từng tầng và kết quả trên máy thật có trả phí xem [ghi chép kiểm chứng v114](docs/v114-verification.md).
 
 ## v1.1.3
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 世界設定可綁在角色卡 `data.extensions.bs_biotracker`，隨卡片匯出／匯入。物種、衍生類型與生殖基準採卡片 > 全域 > 內建逐欄位合併；提示詞名錄與世界基準由卡片整份取代。百科可選擇編輯全域或目前角色卡，顯示欄位來源，清除卡片覆寫後回落全域；群聊只用全域。不支援寫卡的宿主保留讀取功能。
-- 技能圖鑑與基準可存為卡片技能種子，不包含聊天 ID、角色等級、經驗或天賦。空圖鑑、空基準的新聊天自動帶入一次；技能頁也可手動合併、存卡或清除卡片種子，既有聊天技能保留。清空聊天圖鑑後不自動重帶；技能系統關閉時不帶入。
-- 卡片設定只接受已知欄位並清理型別與數值；寫卡保持其他擴充欄位，序列化同卡操作。SillyTavern 與 TauriTavern 的深合併刪除使用明確標記，並在宿主提供讀取介面時核對保存結果。
+- Thiết lập thế giới gắn được vào thẻ nhân vật ở `data.extensions.bs_biotracker`, xuất／nhập theo thẻ. Chủng tộc, loại phái sinh và chuẩn mực sinh sản gộp từng trường theo thứ tự thẻ > toàn cục > dựng sẵn; danh mục lời nhắc và chuẩn mực thế giới thì thẻ thay nguyên bộ. Bách khoa chọn được sửa toàn cục hay thẻ nhân vật hiện tại, hiện nguồn của trường, dọn phần ghi đè của thẻ thì lùi về toàn cục; trò chuyện nhóm chỉ dùng toàn cục. Vật chủ không hỗ trợ ghi thẻ thì giữ chức năng đọc.
+- Đồ giám kỹ năng và chuẩn mực lưu được thành hạt giống kỹ năng của thẻ, không gồm ID cuộc trò chuyện, cấp nhân vật, kinh nghiệm hay thiên phú. Cuộc trò chuyện mới có đồ giám trống, chuẩn mực trống thì tự mang vào một lần; trang kỹ năng cũng gộp tay, lưu vào thẻ hoặc dọn hạt giống của thẻ được, kỹ năng sẵn có của cuộc trò chuyện thì giữ. Dọn trống đồ giám của cuộc trò chuyện rồi thì không tự mang lại; hệ thống kỹ năng tắt thì không mang vào.
+- Thiết lập của thẻ chỉ nhận trường đã biết và lọc sạch kiểu dữ liệu, trị số; ghi thẻ giữ nguyên trường mở rộng khác, các thao tác trên cùng thẻ xếp tuần tự. Phép xóa khi gộp sâu của SillyTavern và TauriTavern dùng dấu rõ ràng, và khi vật chủ có giao diện đọc thì đối chiếu kết quả lưu.
 
-- 混血胎兒的胚型改由血脈占比最高的成分決定；占比相同時取孕期較長者，再相同時取母系（卵源）占比較高者。原本一律取孕期最長的成分，例如深潛者占 75% 的胎兒也會因為帶有人類血脈而成為胎生，現在是卵生；各半時仍取孕期較長的人類，為胎生。已在腹中的胎兒保留原本的胚型。
-- 卵生與胎轉卵生出生時是蛋，不再套用胎兒的身體方位：沒有胎背描寫、不受枕後位拖慢、不會雙胎互鎖，也不能指定胎背。
+- Phôi hình của thai lai đổi thành do thành phần huyết mạch cao nhất quyết định; bằng nhau thì lấy bên có thai kỳ dài hơn, vẫn bằng thì lấy bên có tỷ lệ phía mẹ (nguồn trứng) cao hơn. Trước đây luôn lấy thành phần có thai kỳ dài nhất, ví dụ thai có 75% Thâm Tiềm Giả cũng vì mang huyết mạch Nhân tộc mà thành thai sinh, nay là noãn sinh; mỗi bên một nửa thì vẫn lấy Nhân tộc có thai kỳ dài hơn, là thai sinh. Thai đã ở trong bụng giữ phôi hình cũ.
+- Noãn sinh và thai chuyển noãn sinh khi ra đời là trứng, không còn áp phương vị cơ thể của thai: không miêu tả lưng thai, không bị chẩm sau làm chậm, không khóa nhau song thai, cũng không chỉ định lưng thai được.
 
-### 修正
+### Sửa lỗi
 
-- Luker 2.8 重新載入或切回聊天後讀不到這個聊天的追蹤資料，畫面變成空的，之後一存檔就把原本的資料覆蓋掉。Luker 2.8 的聊天資料讀寫改成回傳 `{ok, state}` 外殼、失敗時不丟錯誤，插件仍照舊格式讀取。現在 2.7 的舊格式與 2.8 的新格式都能讀；讀取失敗時不當成「沒有存檔」，寫入失敗時也不再當作已保存。
-- 雙胎互鎖解不開：難產警示叫追蹤模型轉動其中一胎，卻沒說已入盆的胎兒最多只能轉 30°，模型轉 90° 被整個拒絕，劇情生下孩子後狀態仍卡在互鎖。警示與 `rotate` 說明現在寫明上限並給出範例；解開互鎖（或其他阻塞）後，「難產警示」「產程持續受阻」也不再留給下一輪敘事。
-- 一次推進時間跨進新階段時，同一段時間內發生的異期胎揭曉、難產警示會被「進入了某階段」蓋掉，主模型收不到；現在兩者並列。
-- 登記時「八分之一龍血，其餘不詳」會被當成龍、人各半。提示詞改為示範兩種寫法：其餘已知就寫全，其餘不詳只寫已知那一份（如 `1/8西方龙`），剩下的記為未知。
-- 追蹤每次會帶最近幾則訊息作為前情，但沒標出哪些已經結算過，模型可能把上一輪的事再算一次（實測練劍經驗在下一輪被重複加上、多升一級）。現在已分析過的訊息會標為已結算，提示詞要求只為新訊息結算。
-- 同一批工具呼叫裡，先推進時間（胎兒可能換位）或先減掉一胎，後面工具的 `fetusIndex` 會指到別的胎兒；實測祭司取走「最瘦小的女胎」，結果移除的是男胎。現在序號一律以這批開始時的可見順序解讀，那一胎已不在就拒絕。
-- TauriTavern 2.3 在還沒開啟任何聊天時取聊天句柄會丟錯，插件存設定跟著失敗（例如還沒選角色就改系統頁設定）；現在視為沒有聊天，照常保存設定。
-- TauriTavern／Luker 打開過、但從未有追蹤資料的聊天，會被寫入一份空的追蹤狀態檔；現在確認沒有存檔的聊天不寫空狀態，寫過資料後的清除照常保存。
-- 切換角色卡的瞬間，宿主尚未給出聊天 ID 時，新聊天的分支繼承會把上一個聊天的狀態複製到臨時鍵，在設定裡留下無主副本；現在只在拿到真正的聊天 ID 後才繼承。
+- Luker 2.8 nạp lại hoặc chuyển về cuộc trò chuyện thì không đọc được dữ liệu theo dõi của cuộc đó, giao diện thành trống, sau đó hễ lưu là đè mất dữ liệu cũ. Đọc ghi dữ liệu cuộc trò chuyện của Luker 2.8 đổi thành trả vỏ `{ok, state}`, thất bại thì không ném lỗi, còn tiện ích vẫn đọc theo định dạng cũ. Nay định dạng cũ của 2.7 và định dạng mới của 2.8 đều đọc được; đọc thất bại thì không coi là “không có bản lưu”, ghi thất bại cũng không còn coi là đã lưu.
+- Song thai khóa nhau không gỡ được: cảnh báo đẻ khó bảo mô hình theo dõi xoay một thai, mà không nói thai đã vào khung chậu nhiều nhất chỉ xoay được 30°, mô hình xoay 90° bị từ chối hẳn, truyện đã sinh con mà trạng thái vẫn kẹt ở khóa nhau. Cảnh báo và giải thích `rotate` nay ghi rõ giới hạn và cho ví dụ; gỡ khóa nhau (hoặc tắc khác) rồi thì “cảnh báo đẻ khó”, “chuyển dạ liên tục bị cản” cũng không để lại cho phần kể ở lượt sau.
+- Khi một lần đẩy thời gian vượt sang giai đoạn mới, hé lộ thai dị kỳ, cảnh báo đẻ khó xảy ra trong cùng khoảng đó bị “đã vào giai đoạn nào đó” đè mất, mô hình chính không nhận được; nay cả hai đặt song song.
+- Khi ghi danh, “một phần tám máu rồng, còn lại không rõ” bị coi thành rồng, người mỗi bên một nửa. Lời nhắc đổi thành minh họa hai cách viết: phần còn lại đã biết thì viết đủ, không rõ thì chỉ viết phần đã biết (như `1/8 Tây Phương Long`), còn lại ghi là không rõ.
+- Mỗi lần theo dõi mang vài tin nhắn gần nhất làm tình tiết trước, nhưng không đánh dấu tin nào đã kết toán, mô hình có thể tính việc của lượt trước thêm lần nữa (đo thật thì kinh nghiệm luyện kiếm bị cộng lặp ở lượt sau, lên thừa một cấp). Nay tin đã phân tích được đánh dấu đã kết toán, lời nhắc yêu cầu chỉ kết toán cho tin mới.
+- Trong cùng một loạt gọi công cụ, đẩy thời gian trước (thai có thể đổi chỗ) hoặc bớt một thai trước thì `fetusIndex` của công cụ sau trỏ sang thai khác; đo thật thì tế ti lấy đi “thai gái gầy nhỏ nhất”, kết quả gỡ mất thai trai. Nay số thứ tự luôn đọc theo thứ tự nhìn thấy lúc bắt đầu loạt đó, thai đó không còn thì từ chối.
+- TauriTavern 2.3 khi chưa mở cuộc trò chuyện nào mà lấy bộ điều khiển trò chuyện thì ném lỗi, tiện ích lưu thiết lập cũng thất bại theo (ví dụ chưa chọn nhân vật đã sửa cài đặt ở trang Hệ thống); nay coi là không có cuộc trò chuyện, vẫn lưu thiết lập như thường.
+- Cuộc trò chuyện từng mở trên TauriTavern／Luker nhưng chưa bao giờ có dữ liệu theo dõi thì bị ghi vào một tệp trạng thái theo dõi trống; nay cuộc đã xác nhận không có bản lưu thì không ghi trạng thái trống, đã từng ghi dữ liệu rồi dọn thì vẫn lưu như thường.
+- Đúng lúc chuyển thẻ nhân vật, khi vật chủ chưa cho ID cuộc trò chuyện, phép kế thừa nhánh của cuộc trò chuyện mới sao chép trạng thái cuộc trước vào khóa tạm, để lại bản sao vô chủ trong thiết lập; nay chỉ kế thừa sau khi lấy được ID thật.
 
-### 相容性
+### Tương thích
 
-- 聊天存檔結構升為版本 6，舊聊天與樓層快照標為已處理技能種子，避免升級後突然新增技能。TauriTavern／Luker 先確認每聊天保存資料，再帶入種子；無法讀取時不以空狀態覆寫。
-- 升級前備份聊天與擴充設定；SillyTavern 為 `data/<使用者>/settings.json`，TauriTavern／Luker 另需備份其每聊天保存資料。回退到舊版不保證保留種子處理標記。
+- Cấu trúc bản lưu của cuộc trò chuyện lên phiên bản 6, cuộc trò chuyện cũ và bản chụp tầng được đánh dấu đã xử lý hạt giống kỹ năng, tránh nâng cấp xong tự dưng thêm kỹ năng. TauriTavern／Luker xác nhận dữ liệu lưu của từng cuộc trước, rồi mới mang hạt giống vào; không đọc được thì không ghi đè bằng trạng thái trống.
+- Trước khi nâng cấp hãy sao lưu cuộc trò chuyện và thiết lập tiện ích; SillyTavern là `data/<tên người dùng>/settings.json`, TauriTavern／Luker thì phải sao lưu thêm dữ liệu lưu theo từng cuộc trò chuyện. Lùi về bản cũ thì không bảo đảm giữ dấu đã xử lý hạt giống.
 
-實作與各層驗證範圍見 [v113 驗證紀錄](docs/v113-verification.md)。
+Cách làm và phạm vi kiểm chứng từng tầng xem [ghi chép kiểm chứng v113](docs/v113-verification.md).
 
 ## v1.1.2
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增血統百分比，混血後代按實際卵源與父源各半繼承，同族份額相加：半精靈 × 人類得到精靈 25%、人類 75%，再與人類回交則為精靈 12.5%。比例保留至出生、子女註冊與族譜，角色概覽、胎兒資料及後代計算器也會顯示；註冊種族可填 `1/4精灵x3/4人类` 或 `精灵25%x人类75%`。
-- 生理參數改按血統比例加權；孕期先換算為天數再加權，伴生卵沿用整群尺度的加權幾何平均。雙性成分合計占 25% 以上時後代才固定為雙性，祖先只剩少量雙性血統時改按其餘成分的性別比。既有特殊核型與胚型規則保留，衍生類型不占種族份額；代孕不混入承載者血統，孕中孕以宿主胎兒為遺傳母親，同卵分裂複製比例，嵌合依來源胚胎數加權。詳見[血統比例說明](docs/bloodline-percentages.md)。
-- 族譜卡片的肖像改為七巧板風的種族圖示：73 個內建種族各有一個象徵物，12 種衍生類型各有專屬外框；混血角色的圖示取血統占比最高的種族，平手時取母方（卵源）占比較高的，並以按血統占比斜切的拼色底標示混血。自訂或未知種族仍顯示姓名首字。
-- 種族調色盤可用滑杆或數字設定各種族的血統百分比，調整一項時，其餘按原比例補足至 100%，並提供平均分配。重新開啟註冊與計算器調色盤會載入欄位現有比例與衍生子項；確認後直接寫回比例文字，無須手動拼寫。
+- Thêm phần trăm huyết thống, đời sau lai kế thừa mỗi bên một nửa theo nguồn trứng và nguồn cha thật, phần cùng tộc cộng lại: nửa Tinh Linh × Nhân tộc được Tinh Linh 25%, Nhân tộc 75%, lai lại với Nhân tộc thì Tinh Linh 12.5%. Tỷ lệ được giữ tới khi sinh, đăng ký con cái và gia phả, tổng quan nhân vật, dữ liệu thai và máy tính đời sau cũng hiện; chủng tộc đăng ký điền được `1/4 Tinh Linh x3/4 Nhân tộc` hoặc `Tinh Linh 25%x Nhân tộc 75%`.
+- Tham số sinh lý đổi thành tính trọng số theo tỷ lệ huyết thống; thai kỳ đổi ra ngày trước rồi mới tính, noãn kèm vẫn dùng trung bình nhân có trọng số theo thang cả đàn. Thành phần lưỡng tính cộng lại từ 25% trở lên thì đời sau mới cố định lưỡng tính, tổ tiên chỉ còn chút huyết thống lưỡng tính thì đổi theo tỷ lệ giới tính của các thành phần còn lại. Quy tắc nhân hình đặc biệt và phôi hình sẵn có được giữ, loại phái sinh không chiếm phần chủng tộc; mang thai hộ không trộn huyết thống người mang, thai trong thai lấy thai vật chủ làm mẹ di truyền, phân tách cùng trứng sao chép tỷ lệ, thể khảm tính trọng số theo số phôi nguồn. Chi tiết xem [giải thích tỷ lệ huyết thống](docs/bloodline-percentages.md).
+- Chân dung của thẻ gia phả đổi thành biểu tượng chủng tộc kiểu bảy mảnh: 73 chủng tộc dựng sẵn mỗi tộc một vật tượng trưng, 12 loại phái sinh mỗi loại một khung riêng; biểu tượng của nhân vật lai lấy chủng tộc có tỷ lệ huyết thống cao nhất, bằng nhau thì lấy bên có tỷ lệ phía mẹ (nguồn trứng) cao hơn, và dùng nền ghép màu cắt chéo theo tỷ lệ huyết thống để ghi là con lai. Chủng tộc tự định hoặc không rõ thì vẫn hiện chữ đầu của tên.
+- Bảng pha chủng tộc đặt được phần trăm huyết thống từng tộc bằng thanh trượt hoặc con số, chỉnh một mục thì các mục khác bù theo tỷ lệ cũ cho đủ 100%, và có chia đều. Mở lại bảng pha của trang Đăng ký và máy tính thì nạp tỷ lệ và mục con phái sinh hiện có của trường; xác nhận xong thì ghi thẳng chữ tỷ lệ, không cần tự ghép tay.
 
-### 修正
+### Sửa lỗi
 
-- 族譜中沒有親代的本人卡片，頂端的「本人」徽章不再被裁掉。
+- Trong gia phả, huy hiệu “bản thân” trên đỉnh thẻ của người không có đời cha mẹ không còn bị cắt mất.
 
-### 相容性
+### Tương thích
 
-- 聊天存檔結構升為版本 5，舊角色、精液、胎兒、子女與樓層快照在讀取時補上血統比例。純種為 100%；舊混血字串依基種族均分，標示「比例推定」，不宣稱還原過往真實血統。已有明確比例、既有自訂生理值與進行中的妊娠快照保留。
-- 遷移是單向的：聊天在 1.1.2 開啟過一次後，退回 1.1.1 或更舊的版本便無法正確讀取。升級前請先備份 SillyTavern 的 `data/<使用者>/settings.json`。
+- Cấu trúc bản lưu của cuộc trò chuyện lên phiên bản 5, nhân vật, tinh dịch, thai nhi, con cái cũ và bản chụp tầng khi đọc thì được bù tỷ lệ huyết thống. Thuần chủng là 100%; chuỗi con lai cũ chia đều theo chủng tộc gốc, ghi “tỷ lệ suy đoán”, không tự nhận là khôi phục huyết thống thật trước đây. Tỷ lệ đã có rõ ràng, trị số sinh lý tự định sẵn có và bản chụp thai kỳ đang diễn ra thì giữ lại.
+- Chuyển đổi là một chiều: cuộc trò chuyện đã mở một lần ở 1.1.2 thì lùi về 1.1.1 hoặc cũ hơn sẽ không đọc đúng được. Trước khi nâng cấp hãy sao lưu `data/<tên người dùng>/settings.json` của SillyTavern.
 
 ## v1.1.1
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 多胎時，一胎單次轉動超過 30° 會碰到左右相鄰的胎兒：子宮越擠、鄰胎越重越容易被擋住，被擋住時這次不轉；沒被擋住時鄰胎可能被帶著同向轉一點，同一胎囊帶得更多。自然胎動與 `bsAssistFetalPosition rotate` 都適用，助產被擋住時拒絕並說明被哪一胎卡住；已入盆、未揭曉或包在宿主體內的胎兒只占空間、不被帶動。
-- `bsMaternalFetalInteraction` 新增 `direction=sibling`，記錄腹中兩胎的互動：踢會讓對方小幅偏轉，推擠可能讓兩胎左右換位，依偎不改位置。對象是隨機一對相鄰且角色已知的胎兒，不影響母胎親和，與母胎互動共用每小時一次的限制。
+- Khi đa thai, một thai xoay một lần quá 30° sẽ chạm thai kề trái phải: tử cung càng chật, thai kề càng nặng thì càng dễ bị chặn, bị chặn thì lần này không xoay; không bị chặn thì thai kề có thể bị kéo xoay theo cùng chiều một chút, cùng túi thai thì kéo nhiều hơn. Thai máy tự nhiên và `bsAssistFetalPosition rotate` đều áp dụng, trợ sinh bị chặn thì từ chối và nói rõ kẹt bởi thai nào; thai đã vào khung chậu, chưa hé lộ hoặc bọc trong vật chủ thì chỉ chiếm chỗ, không bị kéo theo.
+- `bsMaternalFetalInteraction` thêm `direction=sibling`, ghi tương tác của hai thai trong bụng: đạp làm bên kia lệch xoay nhẹ, xô đẩy có thể làm hai thai đổi trái phải, nép vào nhau không đổi vị trí. Đối tượng là một cặp thai kề nhau ngẫu nhiên mà nhân vật đã biết, không ảnh hưởng độ thân thiết mẹ con, dùng chung giới hạn mỗi giờ một lần với tương tác mẹ con.
 
-兩項都不新增存檔欄位，舊存檔不需遷移。
+Cả hai mục đều không thêm trường bản lưu, bản lưu cũ không cần chuyển đổi.
 
 ## v1.1.0
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增 `bsRecordExperience`，`female`、`action`、`time` 必填，統一認知紀錄、交往／分手、結婚／離婚與子女命名／選定父親；取代 `bsUpdateExperience`、`bsNameChild`。認知紀錄可有猜錯與改口，不會改真實胎父、胎數或孕程；孩子的選定身份與遺傳父方分開保存。情感與婚姻對象改為多人名單，每次增刪一人，交往和婚姻不連帶增刪。
-- 註冊頁可預植初始認知（故事日期、認知方式與內容），普通與一次註冊都適用。「角色追蹤 → 心情」以直向時間軸顯示認知紀錄，獨立於日記與心理開關：每筆預設折疊，手動展開後刷新、切頁仍保留閱讀狀態，新紀錄保持折疊，各聊天與角色分開記憶；區塊內可用滑鼠滾輪、觸控與鍵盤捲動。
-- 認知只在角色在場時注入提示；實際進入月經時清空當期認知，關係與子女保留。恢復期與假孕結束後先進月經，恢復期不能新增妊娠。
-- 妊娠心理改為母職信心 `confidence`、接納與聯結 `bonding`、社會展現 `stance`；撤除四個心理旗標。啟用後只推演當前側，轉側時重推；恢復期暫停，未知保持 null，失敗可重試，切聊天／分支後丟棄過期結果。
-- `bsAddSperm.hasCondom` 在 deposit 時依容量與可靠度結算，成功全擋、失敗全進；未帶此參數視為未戴套。`bsAbortion.purpose=emergency` 依逐次接觸時間處理著床前事後避孕，保留可見殘留、不保護之後的接觸，與確定的墮胎／自然流產分開；同一來源重試不重抽。結果只在下一次敘事提示一次，可據此描寫合理可見的後果、不要求當輪處理，也不替角色寫知情。
-- 子宮圖的插入與射精特寫區分是否戴套：戴套時柱身包膜，精液積在前端的套尖。套子失效分兩種特寫：依可靠度抽中的破裂是膜在側面裂開、精液從裂縫噴出；超過容量則是套尖被撐成球再爆開。兩者之後都演精液衝進宮腔，結算結果另記失效原因 `condomFailReason`（`tear`／`overflow`）。
-- 認知方式、戴套與事後避孕都不限現代醫療：介面顯示「檢測」「診察」，工具說明要求追蹤模型只用世界觀已有的手段（藥草、占卜、魔法、產婆等），不主動帶入世界觀沒有的器具。生殖世界基準的數值仍是全域設定，換到不同世界觀的聊天時需自行調整。
-- 流產與墮胎分開計數，經歷頁分列兩項；調試面板淨空胎兒計為一次流產。
-- 自然妊娠線索以每次妊娠固定的獨立抽樣決定，不自動確認懷孕；預設落在受孕後等效孕齡 28–280 天、基準 42 天（280 天即標準人類產科 42 週、逾期起點）。察覺與自然發動各用獨立的既往經驗修正，歷史權重預設為 0；完整公式、參數與門檻記於[生殖認知與避孕](docs/mechanics/reproductive-tracking.md)。
-- 百科「基準」提供套子容量（預設 50，約標準單次精液量的 2.5 倍）、套子可靠度與即時事後避孕成功率；事後避孕窗口沿用物種著床規則，其餘計算參數採內部預設。
+- Thêm `bsRecordExperience`, `female`, `action`, `time` là bắt buộc, thống nhất ghi chép nhận thức, hẹn hò／chia tay, kết hôn／ly hôn và đặt tên con cái／chọn người cha; thay cho `bsUpdateExperience`, `bsNameChild`. Ghi chép nhận thức có thể đoán sai và đổi lời, không đổi cha thật của thai, số thai hay thai trình; thân phận được chọn của con và người cha di truyền lưu riêng. Đối tượng tình cảm và hôn nhân đổi thành danh sách nhiều người, mỗi lần thêm bớt một người, hẹn hò và hôn nhân không kéo theo nhau.
+- Trang Đăng ký cấy sẵn được nhận thức ban đầu (ngày truyện, cách nhận thức và nội dung), đăng ký thường và đăng ký một lần đều áp dụng. “Theo dõi nhân vật → Tâm trạng” hiện ghi chép nhận thức bằng trục thời gian dọc, độc lập với nhật ký và công tắc tâm lý: mỗi mục mặc định gập, tự mở thì tải lại, đổi trang vẫn giữ trạng thái đang đọc, mục mới vẫn gập, mỗi cuộc trò chuyện và nhân vật nhớ riêng; trong khối cuộn được bằng con lăn chuột, chạm và bàn phím.
+- Nhận thức chỉ tiêm vào lời nhắc khi nhân vật có mặt; thật sự vào kỳ kinh nguyệt thì dọn trống nhận thức của kỳ đó, quan hệ và con cái giữ lại. Hồi phục và giả thai kết thúc thì vào kỳ kinh nguyệt trước, trong hồi phục không thêm thai kỳ được.
+- Tâm lý thai kỳ đổi thành lòng tin làm mẹ `confidence`, tiếp nhận và kết nối `bonding`, thể hiện với xã hội `stance`; bỏ bốn cờ tâm lý. Bật lên thì chỉ suy diễn phía hiện tại, chuyển phía thì suy lại; hồi phục thì tạm dừng, không rõ thì giữ null, thất bại thì thử lại được, đổi cuộc trò chuyện／tách nhánh rồi thì bỏ kết quả quá hạn.
+- `bsAddSperm.hasCondom` kết toán theo dung lượng và độ tin cậy lúc deposit, thành công thì chặn hết, thất bại thì vào hết; không mang tham số này thì coi là không đeo bao. `bsAbortion.purpose=emergency` xử lý tránh thai khẩn cấp trước khi làm tổ theo thời điểm từng lần tiếp xúc, giữ phần sót nhìn thấy, không bảo vệ các lần tiếp xúc sau, tách với phá thai／sẩy tự nhiên đã xác định; cùng một nguồn thử lại thì không rút lại. Kết quả chỉ nhắc một lần ở lời nhắc kể chuyện kế tiếp, có thể theo đó miêu tả hậu quả hợp lý nhìn thấy được, không đòi xử lý ngay trong lượt, cũng không viết thay nhân vật là đã biết.
+- Đặc tả đưa vào và xuất tinh của hình tử cung phân biệt có đeo bao không: đeo bao thì thân trụ bọc màng, tinh dịch đọng ở đầu bao phía trước. Bao hỏng chia hai loại đặc tả: rách do rút trúng theo độ tin cậy là màng nứt bên hông, tinh dịch phun qua khe; vượt dung lượng thì đầu bao căng thành quả cầu rồi nổ. Cả hai sau đó đều diễn tinh dịch xộc vào buồng tử cung, kết quả kết toán ghi thêm nguyên nhân hỏng `condomFailReason` (`tear`／`overflow`).
+- Cách nhận thức, đeo bao và tránh thai khẩn cấp đều không giới hạn ở y tế hiện đại: giao diện hiện “xét nghiệm”, “khám”, giải thích công cụ yêu cầu mô hình theo dõi chỉ dùng cách mà thế giới quan đã có (thảo dược, bói toán, phép thuật, bà đỡ…), không tự đưa vào dụng cụ mà thế giới quan không có. Trị số của chuẩn mực sinh sản thế giới vẫn là thiết lập toàn cục, đổi sang cuộc trò chuyện thế giới quan khác thì phải tự chỉnh.
+- Sẩy thai và phá thai đếm riêng, trang Trải nghiệm liệt kê hai mục; dọn trống thai ở bảng gỡ lỗi thì tính một lần sẩy thai.
+- Manh mối mang thai tự nhiên do phép lấy mẫu độc lập cố định theo từng thai kỳ quyết định, không tự xác nhận mang thai; mặc định rơi trong tuổi thai tương đương 28–280 ngày sau thụ thai, chuẩn 42 ngày (280 ngày tức tuần sản khoa 42 của Nhân tộc chuẩn, điểm bắt đầu quá hạn). Nhận ra và khởi phát tự nhiên mỗi thứ dùng hiệu chỉnh kinh nghiệm trước đó riêng, trọng số lịch sử mặc định là 0; công thức đầy đủ, tham số và ngưỡng ghi ở [nhận thức sinh sản và tránh thai](docs/mechanics/reproductive-tracking.md).
+- “Chuẩn mực” của Bách khoa có dung lượng bao (mặc định 50, khoảng 2.5 lần lượng tinh dịch chuẩn mỗi lần), độ tin cậy của bao và tỷ lệ thành công của tránh thai khẩn cấp tức thời; cửa sổ tránh thai khẩn cấp dùng quy tắc làm tổ của chủng tộc, tham số tính còn lại dùng mặc định nội bộ.
 
-### 修正
+### Sửa lỗi
 
-- 概覽頁各階段進度改為讀已保存的生理時鐘並共用生理引擎門檻：月經分母含體質／情壓修正，假孕讀實際孕日，回歸讀剩餘時數；產程保留半小時等小數，統一標示天／小時並以全寬呈現比例。逾期只顯示累計時長，無計時的階段不再顯示 1/1。詳見[階段進度核對](docs/v110-ui-stage-progress.md)。
-- 寫劇情的主模型不再收到任何指示呼叫工具的句子與供養力獎懲：需求偏高時只看到中性的身體狀態，何時處理由劇情決定；破水、托高、延產與難產警示只保留狀態與禁令（例如「尚未破水：禁止描写破水」「横位，无法入盆」）。追蹤模型收到的提醒不變。
-- 破水、娩出、延產、引產等工具改變階段或胎膜後，提醒在同一輪重建，主模型不會同時看到「破水了」與「尚未破水」；跨日的日記提示保留。
-- 胎位文字改為「头位(头朝下)」「臀位(臀部朝下)」，主模型不再把臀位寫成頭先出。
-- 轉胎、托高、破水、助產、手術產等操作發生在一段時間的中途時，追蹤模型把時間拆成操作前後推進，不會因時間先走、胎兒已入盆而讓劇情裡成功的轉胎被拒。
-- 繁育推演接受模型常見的其他寫法：`stageProfiles` 少了側別那一層、放在 `mens`／`preg` 裡，或階段鍵寫成 `1-25`、`100+`。仍缺三軸六階段的解釋時，自動帶著缺項重問一次，兩次都缺才報「繁育推演缺少当前侧 3x6 stageProfiles」，錯誤訊息附上模型回傳內容的開頭，方便回報時判斷模型寫成了什麼形狀。
-- 使用者或正文寫出孩子已經生下、系統卻還在第二產程下降或娩出中時，追蹤模型直接用 `extract` 同步，仍記為自然產；分娩通知不再標「经助产拉出」。
-- 真實產程模式下，延產期滿或引產進入產兆前驅時宮壓補到自然發動門檻（上限的 66%），不再因延產歸零的宮壓永遠停在第一產程；離場在 50% 發動與調試直接進入前驅同樣補齊。
-- 產後恢復進度改讀已保存的恢復天數，不再落入通用的 1 天上限；零天顯示「无需恢复」，產後不顯示受精預覽。
+- Tiến độ các giai đoạn ở trang Tổng quan đổi thành đọc đồng hồ sinh lý đã lưu và dùng chung ngưỡng của động cơ sinh lý: mẫu số kinh nguyệt gồm hiệu chỉnh thể chất／áp lực tinh thần, giả thai đọc ngày thai thật, hồi quy đọc số giờ còn lại; chuyển dạ giữ số lẻ như nửa giờ, thống nhất ghi ngày／giờ và hiện tỷ lệ bằng toàn bề rộng. Quá hạn chỉ hiện thời lượng cộng dồn, giai đoạn không tính giờ thì không còn hiện 1/1. Chi tiết xem [đối chiếu tiến độ giai đoạn](docs/v110-ui-stage-progress.md).
+- Mô hình chính viết truyện không còn nhận câu nào bảo gọi công cụ hay thưởng phạt sức cung dưỡng: nhu cầu cao thì chỉ thấy trạng thái cơ thể trung tính, xử lý lúc nào do truyện quyết định; vỡ ối, nâng thai, diên sản và cảnh báo đẻ khó chỉ giữ trạng thái và lệnh cấm (ví dụ “chưa vỡ ối: cấm miêu tả vỡ ối”, “ngôi ngang, không vào được khung chậu”). Lời nhắc mô hình theo dõi nhận thì không đổi.
+- Sau khi công cụ vỡ ối, sinh ra, diên sản, giục sinh… đổi giai đoạn hoặc màng thai, lời nhắc được dựng lại trong cùng lượt, mô hình chính không còn thấy cùng lúc “đã vỡ ối” và “chưa vỡ ối”; lời nhắc nhật ký khi sang ngày thì giữ.
+- Chữ ngôi thai đổi thành “ngôi đầu (đầu chúc xuống)”, “ngôi mông (mông chúc xuống)”, mô hình chính không còn viết ngôi mông thành đầu ra trước.
+- Khi thao tác xoay thai, nâng thai, phá ối, trợ sinh, sinh phẫu thuật xảy ra giữa một khoảng thời gian, mô hình theo dõi tách thời gian thành phần trước và sau thao tác để đẩy, không vì thời gian đi trước, thai đã vào khung chậu mà lần xoay thai thành công trong truyện bị từ chối.
+- Suy diễn sinh sản nhận các cách viết thường gặp khác của mô hình: `stageProfiles` thiếu tầng chia phía, đặt trong `mens`／`preg`, hoặc khóa giai đoạn viết thành `1-25`, `100+`. Vẫn thiếu giải thích ba trục sáu giai đoạn thì tự hỏi lại một lần kèm phần thiếu, cả hai lần đều thiếu mới báo “suy diễn sinh sản thiếu 3x6 stageProfiles của phía hiện tại”, thông báo lỗi kèm phần mở đầu nội dung mô hình trả về, tiện xét mô hình đã viết thành dạng nào khi báo lỗi.
+- Khi người dùng hoặc chính văn viết con đã sinh ra mà hệ thống còn đang ở đoạn thai xuống hoặc sinh ra của Giai đoạn chuyển dạ 2, mô hình theo dõi dùng thẳng `extract` để đồng bộ, vẫn ghi là sinh tự nhiên; thông báo sinh không còn ghi “được trợ sinh kéo ra”.
+- Ở chế độ chuyển dạ chân thực, khi diên sản hết hạn hoặc giục sinh vào Tiền triệu chuyển dạ thì áp lực tử cung được bù tới ngưỡng khởi phát tự nhiên (66% giới hạn), không còn vì áp lực bị diên sản đưa về 0 mà dừng mãi ở Giai đoạn chuyển dạ 1; rời cảnh khởi phát ở 50% và gỡ lỗi vào thẳng tiền triệu cũng được bù.
+- Tiến độ hồi phục hậu sản đổi thành đọc số ngày hồi phục đã lưu, không còn rơi vào giới hạn chung 1 ngày; 0 ngày thì hiện “không cần hồi phục”, hậu sản không hiện xem trước thụ tinh.
 
-### 相容性
+### Tương thích
 
-- 聊天存檔結構升為版本 4，舊存檔讀取時自動遷移一次（含樓層快照）：舊的單一情感／婚姻對象轉為名單，舊的合併妊娠損失全部算作流產；適用妊娠側的舊三軸心理改為 50。原資料保留備查，不換算、也不補造認知。
-- 遷移是單向的：聊天在 1.1.0 開啟過一次後，退回 1.0.x 便無法正確讀取。本插件所有聊天的追蹤狀態都存在 SillyTavern 的 `data/<使用者>/settings.json`，升級前請先備份這個檔案。
+- Cấu trúc bản lưu của cuộc trò chuyện lên phiên bản 4, bản lưu cũ khi đọc thì tự chuyển đổi một lần (gồm bản chụp tầng): đối tượng tình cảm／hôn nhân đơn lẻ cũ chuyển thành danh sách, tổn thất thai kỳ gộp cũ đều tính là sẩy thai; tâm lý ba trục cũ thuộc phía thai kỳ đổi thành 50. Dữ liệu gốc giữ để tra, không quy đổi, cũng không bịa thêm nhận thức.
+- Chuyển đổi là một chiều: cuộc trò chuyện đã mở một lần ở 1.1.0 thì lùi về 1.0.x sẽ không đọc đúng được. Trạng thái theo dõi của mọi cuộc trò chuyện của tiện ích đều nằm trong `data/<tên người dùng>/settings.json` của SillyTavern, trước khi nâng cấp hãy sao lưu tệp này.
 
-實作、離線驗證與本機 SillyTavern 驗收範圍見 [v110 驗證紀錄](docs/v110-verification.md)。
+Cách làm, kiểm chứng ngoại tuyến và phạm vi nghiệm thu trên SillyTavern máy mình xem [ghi chép kiểm chứng v110](docs/v110-verification.md).
 
 ## v1.0.8
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 介面上的長說明改為旁邊一個「?」，點開對應的機制說明章節；介面只留辨識用的短標籤與當下狀態，規則解釋交給文件。涵蓋系統頁的連接配置組、溫度、思考強度、格式化輸出、注意力預算與各功能開關，技能頁的技能基準、預設技能與技能描述，註冊頁的妊娠變速與特殊胎兒來歷，衣櫃的備裝，百科的參數覆寫、世界基準、提示詞名錄與計算器，以及調試面板的延產。
-- 「?」在插件內的閱讀器打開隨插件安裝的說明文件並跳到對應章節，不必連到 GitHub 網頁，也就不會碰上 GitHub 限流時的錯誤頁（獨角獸）；說明之間的連結可在閱讀器裡切換、返回，指向程式碼的連結與右上角的 ↗ 才開 GitHub。使用說明頁的機制說明連結也改由閱讀器開啟。
-- 「?」只取代解釋性文字：按鈕為什麼不能按、操作的前提條件（例如計算器的受精判定條件）、即時數值與輸入框範例照舊留在原處。
-- 機制說明新增「系統設定、百科與計算器」一篇，並補上技能基準、預設技能匯入與特殊胎兒來歷「直接寫入／交給模型」的說明。
+- Phần giải thích dài trên giao diện đổi thành một dấu “?” bên cạnh, bấm vào thì mở chương hướng dẫn cơ chế tương ứng; giao diện chỉ giữ nhãn ngắn để nhận ra và trạng thái hiện tại, giải thích quy tắc giao cho tài liệu. Bao gồm nhóm cấu hình kết nối, nhiệt độ, cường độ suy nghĩ, đầu ra định dạng, ngân sách chú ý và các công tắc chức năng ở trang Hệ thống, chuẩn mực kỹ năng, kỹ năng mặc định và mô tả kỹ năng ở trang kỹ năng, biến tốc thai kỳ và lai lịch thai đặc biệt ở trang Đăng ký, chuẩn bị trang phục ở tủ đồ, ghi đè tham số, chuẩn mực thế giới, danh mục lời nhắc và máy tính ở Bách khoa, cùng diên sản ở bảng gỡ lỗi.
+- “?” mở tài liệu cài kèm tiện ích ngay trong trình đọc của tiện ích và nhảy tới chương tương ứng, không phải mở trang GitHub, nên cũng không gặp trang lỗi khi GitHub giới hạn lưu lượng (con Độc Giác Thú); liên kết giữa các bài chuyển và quay lại được trong trình đọc, liên kết trỏ tới mã nguồn và dấu ↗ ở góc trên phải mới mở GitHub. Liên kết hướng dẫn cơ chế ở trang hướng dẫn sử dụng cũng đổi sang mở bằng trình đọc.
+- “?” chỉ thay chữ mang tính giải thích: vì sao nút không bấm được, điều kiện tiên quyết của thao tác (ví dụ điều kiện phán thụ tinh của máy tính), trị số tức thời và ví dụ trong ô nhập vẫn để nguyên chỗ cũ.
+- Hướng dẫn cơ chế thêm bài “cài đặt hệ thống, Bách khoa và máy tính”, và bổ sung giải thích về chuẩn mực kỹ năng, nhập kỹ năng mặc định và lai lịch thai đặc biệt “ghi thẳng / giao cho mô hình”.
 
 ## v1.0.7
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增妊娠階段「延產期」與工具 `bsExtendPregnancy`：劇情以特殊手段（神奇醫療、法術、契約等）讓逾期的妊娠拖著不生。第一次在逾期（滿 42 週），或由逾期發動的產兆前驅使用，延到 52 週；延產期滿會進入產兆前驅，在那次產兆前驅再用就回到延產期、再延 28 天，可一直重複；產兆前驅期間不再延產，就照常進入產程。已破水或已進入產程時不能延產。
-- 延產期間宮壓不自行累積，也不會引發流產、產程或宮壓警告，離場滿 44 週的強制發動也不適用；劇情仍可用工具調整宮壓。每次延產時宮壓歸零、羊膜回滿，之後羊膜每天回復 5，且不會被磨到破水。胎位比照逾期不再自然漂移，母胎互動的親和波動加倍（±1／±2）。胎兒照常長大，延產越久肚子越大。
-- 延產期唯一的出口是引產（`bsExtendPregnancy` 的 `action=induce`），立即進入產兆前驅；延產期間不能剖腹或終止妊娠。
-- 第二次延產起，每延一次「子宮乏力」加 1 級，直到產後恢復結束才清除：每級讓孕期的宮壓與性慾上限縮 10%（最低回到非孕期的上限）、第一與第二產程推進慢 10%（最低一半）、產後恢復天數多 10%。
-- 子宮圖：延產期在宮頸畫一道膜色封口，引產或延產期滿就消失；子宮乏力在宮壁畫斜向細紋，級數越高越密。兩者都不改宮壁顏色，宮壁顏色仍只表示宮壓。
-- 追蹤頁妊娠分頁的子宮圖標題列顯示「延產第 N 次」。概覽的延產期進度條以這次延產的到期日為上限；調試面板新增延產與引產按鈕。
-- 註冊可以直接把角色設成延產中：填寫已延產次數，子宮乏力未指定時按次數減 1 推定。延產必定已逾期，資料寫的孕週不足 42 週時當作剛滿 42 週。
+- Thêm giai đoạn thai kỳ “diên sản” và công cụ `bsExtendPregnancy`: truyện dùng thủ đoạn đặc biệt (y thuật thần kỳ, phép thuật, khế ước…) để thai kỳ quá hạn kéo mãi không sinh. Lần đầu dùng lúc quá hạn (đủ 42 tuần), hoặc trong Tiền triệu chuyển dạ do quá hạn khởi phát, kéo tới tuần 52; hết diên sản thì vào Tiền triệu chuyển dạ, trong lần tiền triệu đó dùng nữa thì trở lại diên sản, kéo thêm 28 ngày, lặp mãi được; trong tiền triệu mà không diên sản nữa thì vào chuyển dạ như thường. Đã vỡ ối hoặc đã vào chuyển dạ thì không diên sản được.
+- Trong diên sản áp lực tử cung không tự tích, cũng không gây sẩy thai, chuyển dạ hay cảnh báo áp lực, khởi phát bắt buộc khi rời cảnh đủ 44 tuần cũng không áp dụng; truyện vẫn chỉnh được áp lực bằng công cụ. Mỗi lần diên sản thì áp lực về 0, màng ối đầy trở lại, sau đó màng ối mỗi ngày hồi 5, và không bị mài tới vỡ ối. Ngôi thai như lúc quá hạn, không tự trôi nữa, dao động thân thiết của tương tác mẹ con gấp đôi (±1／±2). Thai vẫn lớn như thường, diên sản càng lâu bụng càng to.
+- Lối ra duy nhất của diên sản là giục sinh (`action=induce` của `bsExtendPregnancy`), vào ngay Tiền triệu chuyển dạ; trong diên sản không mổ lấy thai hay chấm dứt thai kỳ được.
+- Từ lần diên sản thứ hai, mỗi lần kéo thì “đờ tử cung” tăng 1 cấp, tới khi hồi phục hậu sản kết thúc mới xóa: mỗi cấp làm giới hạn áp lực tử cung và ham muốn của thai kỳ co 10% (thấp nhất về giới hạn ngoài thai kỳ), giai đoạn chuyển dạ 1 và 2 đi chậm 10% (thấp nhất còn một nửa), số ngày hồi phục hậu sản nhiều thêm 10%.
+- Hình tử cung: diên sản vẽ một lớp niêm phong màu màng ở cổ tử cung, giục sinh hoặc hết diên sản thì mất; đờ tử cung vẽ vân mảnh xiên trên thành tử cung, cấp càng cao càng dày. Cả hai không đổi màu thành tử cung, màu thành vẫn chỉ biểu thị áp lực.
+- Thanh tiêu đề hình tử cung ở thẻ thai kỳ của trang theo dõi hiện “diên sản lần thứ N”. Thanh tiến độ diên sản ở Tổng quan lấy ngày hết hạn của lần diên sản này làm giới hạn; bảng gỡ lỗi thêm nút diên sản và giục sinh.
+- Đăng ký đặt thẳng được nhân vật đang diên sản: điền số lần đã diên sản, đờ tử cung không chỉ định thì suy bằng số lần trừ 1. Đã diên sản thì chắc chắn đã quá hạn, tư liệu viết tuần thai chưa đủ 42 thì coi là vừa đủ 42 tuần.
 
-### 修正
+### Sửa lỗi
 
-- 修正註冊時已懷孕、又有孕期變速效果的角色，階段與子宮圖對不上的問題（例如卡上寫足月，註冊後卻變成孕早期 28 天、子宮圖標示 281 天）。註冊改由模型填寫「發育到哪裡」（換算成人類孕週的天數），直接作為有效孕日；變速倍率只影響之後的推進，倍率 0 的凍結也不會再把卡上的孕週換算掉。資料只寫了經過時間時（例如精靈懷孕 500 天、懷胎三年），仍乘上種族妊娠速度與變速倍率換算。註冊提示也寫明兩者的分別：整個孕期本來就長用變速倍率，正常足月後被拖著不生用延產。
-- 妊娠速度（種族速度 × 變速倍率）的範圍改為 0.03–30：最慢約 25 年、最快約 9 天懷滿（例如地母神的祝福十天懷滿十個月，約 28 倍）；倍率 0 仍是凍結。所有計算統一使用同一組上下界，先前每週供養、異期受精窗口等處把 0.1 以下當成 0.1，極慢的妊娠胎重會被放大，現已一致。
-- 變速倍率改用對數刻度拉桿設定，即時顯示換算後整個孕期多長（含種族速度）；調試面板與註冊頁都使用。凍結（倍率 0）只在調試面板提供。
-- 註冊頁「註冊」分頁新增「此角色使用妊娠變速」勾選框（預設不勾）。整個孕期本來就變快或變慢（例如懷胎三年才足月）才勾，勾了用拉桿設定倍率，註冊以拉桿為準，模型只寫效果名稱與說明；不勾時不讓模型寫入變速，模型寫了也不採用，「過了預產期仍不生」會當作逾期或延產。不勾時重新註冊也會把上一次留下的變速倍率重設回 1，先前被誤設成極慢倍率的角色重新註冊即可恢復正常推進。
-- 子宮圖標題的「孕齡」改為顯示有效孕日，與階段一致；實際經過天數不同時另外並列。
-- 子宮圖的羊膜泡改為依胎兒圖實際畫出的每一點來包覆：先前只按外框放大，胎兒手腳或頭往斜角伸出時會戳出羊膜外。羊膜泡因此略大，多胎時彼此重疊得多一些。
+- Sửa lỗi nhân vật đã mang thai lúc đăng ký lại có hiệu ứng biến tốc thai kỳ thì giai đoạn và hình tử cung không khớp (ví dụ thẻ viết đủ tháng, đăng ký xong lại thành thai kỳ đầu 28 ngày, hình tử cung ghi 281 ngày). Đăng ký đổi thành để mô hình điền “đã phát triển tới đâu” (số ngày quy đổi ra tuần thai Nhân tộc), dùng thẳng làm ngày thai hữu hiệu; bội số biến tốc chỉ ảnh hưởng phần đẩy về sau, đóng băng với bội số 0 cũng không còn quy đổi mất tuần thai trên thẻ. Tư liệu chỉ viết thời gian đã qua (ví dụ Tinh Linh mang thai 500 ngày, hoài thai ba năm) thì vẫn nhân tốc độ thai của chủng tộc và bội số biến tốc để quy đổi. Lời nhắc đăng ký cũng ghi rõ phân biệt hai thứ: cả thai kỳ vốn đã dài thì dùng bội số biến tốc, đủ tháng bình thường rồi bị kéo không sinh thì dùng diên sản.
+- Phạm vi tốc độ thai kỳ (tốc độ chủng tộc × bội số biến tốc) đổi thành 0.03–30: chậm nhất khoảng 25 năm, nhanh nhất khoảng 9 ngày là đủ tháng (ví dụ phúc lành của nữ thần Đất mười ngày mang đủ mười tháng, khoảng 28 lần); bội số 0 vẫn là đóng băng. Mọi phép tính thống nhất dùng cùng một bộ giới hạn trên dưới, trước đây cung dưỡng hằng tuần, cửa sổ thụ tinh dị kỳ… coi dưới 0.1 là 0.1, cân nặng thai của thai kỳ cực chậm bị phóng đại, nay đã nhất quán.
+- Bội số biến tốc đổi sang đặt bằng thanh kéo thang logarit, hiện ngay cả thai kỳ dài bao lâu sau quy đổi (gồm tốc độ chủng tộc); bảng gỡ lỗi và trang Đăng ký đều dùng. Đóng băng (bội số 0) chỉ có ở bảng gỡ lỗi.
+- Thẻ “Đăng ký” của trang Đăng ký thêm ô “nhân vật này dùng biến tốc thai kỳ” (mặc định không đánh dấu). Cả thai kỳ vốn đã nhanh hoặc chậm (ví dụ hoài thai ba năm mới đủ tháng) mới đánh dấu, đánh dấu rồi thì đặt bội số bằng thanh kéo, đăng ký lấy theo thanh kéo, mô hình chỉ viết tên và giải thích hiệu ứng; không đánh dấu thì không cho mô hình ghi biến tốc, mô hình viết cũng không dùng, “qua ngày dự sinh vẫn chưa sinh” thì coi là quá hạn hoặc diên sản. Không đánh dấu mà đăng ký lại thì bội số biến tốc của lần trước cũng được đặt về 1, nhân vật trước đây bị đặt nhầm bội số cực chậm chỉ cần đăng ký lại là đẩy bình thường.
+- “Tuổi thai” ở tiêu đề hình tử cung đổi thành hiện ngày thai hữu hiệu, nhất quán với giai đoạn; số ngày thật đã qua khác thì ghi thêm bên cạnh.
+- Bọng ối trong hình tử cung đổi thành bọc theo từng điểm thật sự vẽ của hình thai: trước đây chỉ phóng theo khung ngoài, tay chân hoặc đầu thai duỗi về góc chéo thì đâm ra ngoài màng ối. Bọng ối vì vậy to hơn chút, đa thai thì chồng lên nhau nhiều hơn chút.
 
-### 相容性
+### Tương thích
 
-- 聊天存檔結構升為版本 3：補上延產次數、延產到期日與子宮乏力級數。舊存檔讀取時自動遷移（含樓層快照），一律從「沒延產過、沒有乏力」開始。
+- Cấu trúc bản lưu của cuộc trò chuyện lên phiên bản 3: bổ sung số lần diên sản, ngày hết hạn diên sản và số cấp đờ tử cung. Bản lưu cũ khi đọc thì tự chuyển đổi (gồm bản chụp tầng), đều bắt đầu từ “chưa từng diên sản, không đờ tử cung”.
 
 ## v1.0.6
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 產後恢復天數與承載耐受解綁，改為在分娩或流產當下計算：`56 × 恢復係數 × 活力 × 經產 × 胎數`。恢復係數只看母體物種（人類為 1，混血取平均，衍生類型不影響）；活力 1～7 級依序乘 1.5／1.3／1.15／1／0.9／0.85／0.75；這次之前生過 1～3 胎乘 0.9、4 胎以上乘 1.1；每多一胎加 15%，最多 2 倍，伴生卵不計；流產再按孕程縮短，最少為 1/4。妊娠速度、分娩難度、承載耐受與胚型不再影響恢復期，孕期中恢復天數也不再跟著變動。
-- 百科的物種參數新增「胚型」與「產後恢復係數」兩欄，可以把物種改成其他胚型（例如把西方龍改成胎生）。改胚型只影響之後的受孕，已在腹中的胎兒維持原胚型；調色盤、百科與提示詞名錄的分組會跟著移動。
-- 內置物種的承載耐受校正回「這具身體多能扛妊娠」的原意：卵生、不定型、胎轉卵生中過去為了壓短恢復期而灌高的數值調低（例如西方龍 10 → 2、史萊姆 8 → 2），胎生與卵胎生不變。承載耐受仍影響胎兒負擔、泌乳與胎重。內置恢復係數以舊版的恢復天數換算，過長或過短的截在人類的 0.25～6 倍之間。
+- Số ngày hồi phục hậu sản tách khỏi sức chịu tải, đổi thành tính ngay lúc sinh hoặc sẩy: `56 × hệ số hồi phục × sinh lực × con rạ × số thai`. Hệ số hồi phục chỉ xét chủng tộc mẹ (Nhân tộc là 1, con lai lấy trung bình, loại phái sinh không ảnh hưởng); sinh lực cấp 1～7 lần lượt nhân 1.5／1.3／1.15／1／0.9／0.85／0.75; trước lần này đã sinh 1～3 thai thì nhân 0.9, từ 4 thai nhân 1.1; mỗi thai thêm cộng 15%, nhiều nhất 2 lần, noãn kèm không tính; sẩy thai thì rút ngắn thêm theo thai trình, ít nhất còn 1/4. Tốc độ thai, độ khó sinh nở, sức chịu tải và phôi hình không còn ảnh hưởng thời gian hồi phục, trong thai kỳ số ngày hồi phục cũng không đổi theo.
+- Tham số chủng tộc ở Bách khoa thêm hai cột “phôi hình” và “hệ số hồi phục hậu sản”, đổi được chủng tộc sang phôi hình khác (ví dụ đổi Tây Phương Long thành thai sinh). Đổi phôi hình chỉ ảnh hưởng thụ thai về sau, thai đã ở trong bụng giữ phôi hình cũ; nhóm trong bảng pha, Bách khoa và danh mục lời nhắc dời theo.
+- Sức chịu tải của chủng tộc dựng sẵn hiệu chỉnh về đúng nghĩa ban đầu “cơ thể này gánh thai kỳ được tới đâu”: noãn sinh, bất định hình, thai chuyển noãn sinh trước đây bị đẩy cao để rút ngắn thời gian hồi phục thì hạ xuống (ví dụ Tây Phương Long 10 → 2, Slime 8 → 2), thai sinh và noãn thai sinh không đổi. Sức chịu tải vẫn ảnh hưởng gánh nặng thai, tiết sữa và cân nặng thai. Hệ số hồi phục dựng sẵn quy đổi từ số ngày hồi phục của bản cũ, quá dài hoặc quá ngắn thì cắt trong khoảng 0.25～6 lần Nhân tộc.
 
-### 修正
+### Sửa lỗi
 
-- 多胎分娩的產後恢復期現在確實按胎數延長。舊版孕期中算好的恢復天數會在生產時被還原成註冊時的值，胎數與胎兒胚型實際上都沒有作用；註冊時已懷孕的角色，恢復天數也會被另一條公式放大。
-- 修正孕期中回溯樓層後，生產完承載耐受沒有還原成孕前原值的問題：樓層快照原本不保存孕前原值，回溯後系統會把已按胎數調整過的孕期值當成原值，例如耐受 2 的角色懷三胎時回溯一次，生完就永久變成 1.84。現在快照會一併保存孕前原值。已經偏掉的舊角色無法分辨原值，不會自動修回。
-- 百科「已保存的參數覆寫」清單中，種族名稱不再被清除按鈕擠成一字一行。
+- Hồi phục hậu sản sau khi sinh đa thai nay thật sự kéo dài theo số thai. Ở bản cũ, số ngày hồi phục tính sẵn trong thai kỳ bị trả về trị số lúc đăng ký khi sinh, số thai và phôi hình thật ra đều không có tác dụng; nhân vật đã mang thai lúc đăng ký thì số ngày hồi phục lại bị một công thức khác phóng đại.
+- Sửa lỗi quay lui tầng trong thai kỳ rồi sinh xong thì sức chịu tải không trở về trị số trước thai: bản chụp tầng vốn không lưu trị số trước thai, quay lui xong hệ thống coi trị số thai kỳ đã chỉnh theo số thai là trị số gốc, ví dụ nhân vật sức chịu 2 mang tam thai mà quay lui một lần, sinh xong thì vĩnh viễn thành 1.84. Nay bản chụp lưu cả trị số trước thai. Nhân vật cũ đã lệch thì không phân biệt được trị số gốc, không tự sửa lại.
+- Trong danh sách “tham số ghi đè đã lưu” của Bách khoa, tên chủng tộc không còn bị nút xóa ép thành mỗi chữ một dòng.
 
-### 相容性
+### Tương thích
 
-- 聊天存檔新增結構版本號，讀取舊存檔時自動遷移（含樓層快照）：承載耐受仍是舊內置值的角色換成新內置值，懷孕中的連胎數修正一起重算；自訂過的數值不動。正在產後恢復的角色保留原本的天數，其餘角色按新公式重算。
-- 過去為了壓短恢復期而在百科調高的承載耐受覆寫會原樣保留，需要時請自行調回。
+- Bản lưu của cuộc trò chuyện thêm số phiên bản cấu trúc, đọc bản lưu cũ thì tự chuyển đổi (gồm bản chụp tầng): nhân vật có sức chịu tải còn là trị số dựng sẵn cũ thì đổi sang trị số mới, đang mang thai thì tính lại cả hiệu chỉnh số thai; trị số đã tự định thì không động. Nhân vật đang hồi phục hậu sản giữ số ngày cũ, còn lại tính theo công thức mới.
+- Phần ghi đè sức chịu tải đã chỉnh cao trong Bách khoa để rút ngắn thời gian hồi phục thì giữ nguyên, cần thì xin tự chỉnh lại.
 
 ## v1.0.5
 
-### 修正
+### Sửa lỗi
 
-- 修正 TauriTavern 上追蹤角色頁的技能全部顯示為「未知技能 #N」、狀態列的遊戲內經過時間停在 0，以及世界書選「主流模式」時追蹤讀不到主線請求的上下文快照、一律退回按常駐／關鍵字觸發。存檔資料沒有遺失，更新後即恢復正常；原版 SillyTavern 與 Luker 不受影響。
+- Sửa lỗi trên TauriTavern: kỹ năng ở trang theo dõi nhân vật đều hiện “kỹ năng không rõ #N”, thời gian đã qua trong truyện ở thanh trạng thái đứng ở 0, và khi sách thế giới chọn “chế độ tuyến chính” thì theo dõi không đọc được bản chụp ngữ cảnh của yêu cầu tuyến chính, luôn lùi về kích hoạt theo thường trực／từ khóa. Dữ liệu bản lưu không mất, cập nhật xong là bình thường lại; SillyTavern gốc và Luker không bị ảnh hưởng.
 
 ## v1.0.4
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 子宮圖的精液滿溢：液面改按「目前量 ÷ 當下容量」畫，到容量時剛好到宮腔頂。未孕到容量是「灌滿」：子宮微脹、整片液面到頂，並從宮口沿產道緩慢滴出（一輪約 4.2 秒、最多 3 滴，比經血與破水都慢）；懷孕到容量是「浸滿」：精液填在羊膜囊之間、膜線沾上精液色，子宮不再脹，宮頸有黏液栓所以滴得更慢更細（一輪約 6 秒、最多 2 滴）。只是畫面，精液量不會因此減少。容量以未孕、內膜一般時的 100 為準（受孕加成在總量 80 封頂，滿了之後只剩畫面）：未孕隨內膜厚度約 75～125；假孕內膜偏厚 85 → 75；產後恢復子宮雖大但滿是惡露 120 → 100；懷孕是子宮容積乘上胎兒與羊膜囊之外的空隙，子宮隨孕程、胎重與胎數撐大，空隙隨孕週縮小，所以孕中期最寬（28 週單胎約 170），足月單胎剛好 100、雙胎約 100、三胎約 86；宮壓越高容量越小，最多七折。產後恢復的子宮改為剛生完約孕 20 週大，隨恢復縮回原大。
+- Tinh dịch tràn đầy trong hình tử cung: mặt dịch đổi thành vẽ theo “lượng hiện tại ÷ dung lượng lúc đó”, tới dung lượng thì vừa chạm đỉnh buồng tử cung. Chưa mang thai mà tới dung lượng là “rót đầy”: tử cung hơi phồng, cả mặt dịch chạm đỉnh, và nhỏ giọt chậm từ cổ tử cung theo đường sinh ra ngoài (một lượt khoảng 4.2 giây, nhiều nhất 3 giọt, chậm hơn cả kinh huyết và vỡ ối); mang thai mà tới dung lượng là “ngấm đầy”: tinh dịch lấp giữa các túi ối, đường màng nhuốm màu tinh dịch, tử cung không phồng nữa, cổ tử cung có nút nhầy nên nhỏ chậm và mảnh hơn (một lượt khoảng 6 giây, nhiều nhất 2 giọt). Chỉ là hình vẽ, lượng tinh dịch không vì vậy mà giảm. Dung lượng lấy 100 lúc chưa mang thai, nội mạc bình thường làm chuẩn (phần cộng thụ thai chặn trần ở tổng lượng 80, đầy rồi thì chỉ còn hình vẽ): chưa mang thai thì theo độ dày nội mạc, khoảng 75～125; giả thai nội mạc hơi dày 85 → 75; hồi phục hậu sản tử cung tuy lớn nhưng đầy sản dịch 120 → 100; mang thai là dung tích tử cung nhân phần trống ngoài thai và túi ối, tử cung căng lớn theo thai trình, cân nặng thai và số thai, phần trống co lại theo tuần thai, nên thai kỳ giữa rộng nhất (đơn thai tuần 28 khoảng 170), đơn thai đủ tháng vừa đúng 100, song thai khoảng 100, tam thai khoảng 86; áp lực tử cung càng cao thì dung lượng càng nhỏ, nhiều nhất còn 70%. Tử cung lúc hồi phục hậu sản đổi thành vừa sinh xong to cỡ mang thai tuần 20, co về cỡ cũ theo hồi phục.
 
-### 修正
+### Sửa lỗi
 
-- 孕中孕的宿主改依胚型限制：只有胎生、胎轉卵生（受精視窗在孕早期，殼還沒合攏）與不定型的胎兒能當宿主，性別不設限；卵生在殼裡、卵胎生在卵膜裡，精液進不去，受精時只會成為普通的異期胎。自然受精、註冊與調試注入都套用同樣限制，調試面板的宿主清單只列得進去的胎兒。宿主是胎轉卵生時，殼合攏後內胎被一起封住，胎膜無法單獨破開，只會隨宿主一起娩出。註冊時異期胎與孕中孕的揭曉門檻也對齊新的孕期曆（14 週與 28 週）。子宮圖不直接畫出宿主體內的內胎。
-- 子宮圖的孕中孕不再直接畫出內胎：28 週揭曉後，胎生宿主腹部鼓起，側臉單眼改成吃力的擠眼；胎轉卵生結殼後只見蛋殼，但中央晶格局部錯位；不定型宿主變成胖胖的史萊姆，雙眼相向擠成 `><`。孕中期尚未揭曉時，宿主外觀如常。內胎資料與發育不變。
+- Vật chủ của thai trong thai đổi thành giới hạn theo phôi hình: chỉ thai thai sinh, thai chuyển noãn sinh (cửa sổ thụ tinh nằm ở thai kỳ đầu, vỏ chưa khép) và bất định hình mới làm vật chủ được, giới tính không giới hạn; noãn sinh nằm trong vỏ, noãn thai sinh nằm trong màng trứng, tinh dịch không vào được, thụ tinh chỉ thành thai dị kỳ thường. Thụ tinh tự nhiên, đăng ký và tiêm gỡ lỗi đều áp cùng giới hạn, danh sách vật chủ ở bảng gỡ lỗi chỉ liệt kê thai vào được. Vật chủ là thai chuyển noãn sinh thì vỏ khép rồi thai trong bị phong cùng, màng thai không vỡ riêng được, chỉ sinh ra cùng vật chủ. Khi đăng ký, ngưỡng hé lộ thai dị kỳ và thai trong thai cũng căn theo lịch thai kỳ mới (tuần 14 và tuần 28). Hình tử cung không vẽ thẳng thai trong nằm trong vật chủ.
+- Thai trong thai ở hình tử cung không còn vẽ thẳng thai trong: hé lộ ở tuần 28 rồi thì vật chủ thai sinh phồng bụng, mắt đơn nhìn nghiêng đổi thành mắt nhắm nghiền gắng sức; thai chuyển noãn sinh kết vỏ rồi thì chỉ thấy vỏ trứng, nhưng ô tinh thể ở giữa lệch cục bộ; vật chủ bất định hình thành Slime béo tròn, hai mắt ép vào nhau thành `><`. Thai kỳ giữa chưa hé lộ thì bề ngoài vật chủ như thường. Dữ liệu và phát triển của thai trong không đổi.
 
 ## v1.0.3
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 孕期曆改照產科孕週（《婦產科學》第 9 版）：孕早期未滿 14 週、孕中期 14～27 週 6 天、孕晚期 28 週起到 37 週足月，臨產期延長為 37～42 週（40 週預產期落在其中），滿 42 週才算逾期（原本孕早期到 12 週、36～40 週為臨產期、40 週起就逾期）。異期復孕綁在孕早期上，受精窗口與揭曉時間跟著延到 14 週；孕中孕仍在 28 週揭曉。子宮圖的胎兒外形（胚胎、中期、後期）、羊膜囊出現與孕晚期胎兒頂出子宮壁，也改在 14 週與 28 週切換。受孕本身已從末次月經起算約 2 週，著床時約孕 20 日，這點不變。存檔結構不變，已經在 40～42 週「逾期」的角色下次推進時間會回到臨產期。
-- 足月自然發動：原本整個孕期只有逾期階段宮壓會自己上升，劇情不推時單胎要拖到約 47 週才發動。現在進入臨產期後宮壓就按肚子實際的量自行累積，越接近、越超過預產期累積越快，滿 42 週再加倍；每次妊娠抽一個「發動體質」決定早晚。劇情完全不碰宮壓時，人類單胎中位約 39 週 6 天、九成落在 38 週 5 天～42 週 1 天、約 6% 拖到 42 週，雙胎約 38 週 5 天、三胎約 38 週 2 天，發動體質再低也約 43 週多發動；劇情推高宮壓只會更早。累積不受母體承載耐受影響，高耐受的龍娘也在相近的孕週發動。長期體質也會讓發動偏早：活力等級「一推就倒」「身懷病弱」、情壓等級「強烈波動焦躁」「極端情緒」的母體會提早幾天到一週，其餘等級不影響。發動體質只參與後台計算，不在介面顯示、也不送給模型。離場的角色不再永遠不生：足月宮壓照樣累積，過上限一半就直接進入產兆前驅，並且離場滿 44 週一定發動；離場時產程的硬阻塞（橫位、雙胎互鎖、肩難產）一律不成立、會自己生完，回場後才恢復判定。
+- Lịch thai kỳ đổi theo tuần thai sản khoa (“Phụ sản khoa học”, bản thứ 9): thai kỳ đầu chưa đủ 14 tuần, thai kỳ giữa 14～27 tuần 6 ngày, thai kỳ cuối từ tuần 28 tới đủ tháng ở tuần 37, lâm bồn kỳ kéo dài thành tuần 37～42 (ngày dự sinh tuần 40 nằm trong đó), đủ 42 tuần mới tính quá hạn (trước đây thai kỳ đầu tới tuần 12, tuần 36～40 là lâm bồn kỳ, từ tuần 40 là quá hạn). Dị kỳ phục thai gắn vào thai kỳ đầu, cửa sổ thụ tinh và thời gian hé lộ kéo theo tới tuần 14; thai trong thai vẫn hé lộ ở tuần 28. Dáng ngoài của thai ở hình tử cung (phôi, giữa kỳ, cuối kỳ), lúc túi ối xuất hiện và lúc thai kỳ cuối đội thành tử cung ra cũng đổi sang chuyển ở tuần 14 và 28. Bản thân thụ thai vốn đã tính khoảng 2 tuần từ kỳ kinh cuối, lúc làm tổ khoảng ngày thai 20, điểm này không đổi. Cấu trúc bản lưu không đổi, nhân vật đang “quá hạn” ở tuần 40～42 thì lần đẩy thời gian sau trở lại lâm bồn kỳ.
+- Khởi phát tự nhiên khi đủ tháng: trước đây cả thai kỳ chỉ giai đoạn quá hạn là áp lực tử cung tự tăng, truyện không đẩy thì đơn thai phải kéo tới khoảng tuần 47 mới khởi phát. Nay vào lâm bồn kỳ thì áp lực tự tích theo lượng thật trong bụng, càng gần, càng vượt ngày dự sinh thì tích càng nhanh, đủ 42 tuần thì gấp đôi nữa; mỗi thai kỳ rút một “thể chất khởi phát” quyết định sớm muộn. Truyện hoàn toàn không động tới áp lực thì đơn thai Nhân tộc trung vị khoảng tuần 39 ngày 6, chín phần mười rơi trong tuần 38 ngày 5～tuần 42 ngày 1, khoảng 6% kéo tới tuần 42, song thai khoảng tuần 38 ngày 5, tam thai khoảng tuần 38 ngày 2, thể chất khởi phát thấp mấy thì khoảng hơn tuần 43 cũng khởi phát; truyện đẩy áp lực lên thì chỉ sớm hơn. Phần tích không bị sức chịu tải của mẹ ảnh hưởng, long nương chịu tải cao cũng khởi phát ở tuần thai gần như vậy. Thể chất lâu dài cũng làm khởi phát sớm: người mẹ có cấp sinh lực “đẩy là ngã”, “mang thân bệnh yếu”, cấp áp lực tinh thần “dao động bồn chồn mạnh”, “cảm xúc cực đoan” thì sớm vài ngày tới một tuần, các cấp khác không ảnh hưởng. Thể chất khởi phát chỉ tham gia tính ở hậu trường, không hiện trên giao diện, cũng không gửi cho mô hình. Nhân vật rời cảnh không còn mãi không sinh: đủ tháng thì áp lực vẫn tích, quá một nửa giới hạn là vào thẳng Tiền triệu chuyển dạ, và rời cảnh đủ 44 tuần thì chắc chắn khởi phát; lúc rời cảnh thì các tắc cứng của chuyển dạ (ngôi ngang, song thai khóa nhau, kẹt vai) đều không tính, tự sinh xong, trở lại cảnh thì mới phán lại.
 
-### 修正
+### Sửa lỗi
 
-- 匯入預設調教技能（部位開發、行為與傾向）時，若這個聊天的技能基準還空著，會一併設為「只追蹤調教類技能」，並在狀態列提示，可再修改或清空；已有基準的不動。只匯入技能不會限定方向，角色卡寫了職業專長（例如燈光、美術、劍術）時，註冊會照規則另建那些技能，基準才是限定方向的開關。
+- Khi nhập kỹ năng điều giáo mặc định (khai phát bộ phận, hành vi và khuynh hướng), nếu chuẩn mực kỹ năng của cuộc trò chuyện này còn trống thì đặt luôn thành “chỉ theo dõi kỹ năng loại điều giáo”, và nhắc trên thanh trạng thái, có thể sửa hoặc xóa trống; đã có chuẩn mực thì không động. Chỉ nhập kỹ năng thì không giới hạn hướng, thẻ nhân vật viết chuyên môn nghề nghiệp (ví dụ ánh sáng, mỹ thuật, kiếm thuật) thì đăng ký vẫn lập thêm các kỹ năng đó theo quy tắc, chuẩn mực mới là công tắc giới hạn hướng.
 
 ## v1.0.2
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 系統頁新增「連接配置組」：把分隔線以上的整段連接設定（API 地址、格式、Key、模型名稱、溫度、思考強度、格式化輸出）以自訂名稱保存成一組（最多 30 組，同名覆蓋前會確認），從下拉選單選一組即套用並保存設定；切換後舊的模型列表會清空，需要時再重新連接拉取。下拉只顯示名稱，不顯示 Key；刪除配置組不影響當前連接設定。
+- Trang Hệ thống thêm “nhóm cấu hình kết nối”: lưu cả đoạn cài đặt kết nối phía trên đường phân cách (địa chỉ API, định dạng, Key, tên mô hình, nhiệt độ, cường độ suy nghĩ, đầu ra định dạng) thành một nhóm với tên tự đặt (nhiều nhất 30 nhóm, trùng tên thì xác nhận trước khi đè), chọn một nhóm từ danh sách thả xuống là áp dụng và lưu; chuyển xong thì danh sách mô hình cũ bị xóa trống, cần thì kết nối lại để lấy. Danh sách thả xuống chỉ hiện tên, không hiện Key; xóa nhóm cấu hình không ảnh hưởng cài đặt kết nối hiện tại.
 
-### 修正
+### Sửa lỗi
 
-- 孕期衣著壓力改為只看肚子實際裝的量：每胎按自身孕齡與胎重加總，伴生卵每顆以 0.15 個標準胎計入並隨所屬那胎一起長大；不再除以母體的承載耐受（耐受仍照舊影響代謝、流產與恢復），同樣的胎在任何種族母體上壓力相同，不會再出現高耐受的龍娘足月像七個月、低耐受的一胎就撐爆。孕程項改為只補身形變化，不再與胎量重複計算。足月標準單胎 7、雙胎 8.5、三胎才碰到上限 10（原本單胎 7.85、雙胎 9.35、重一點的雙胎就頂滿）；兩胎各 1.3 到 42 週約 9.9，一胎帶九顆伴生卵約在 44 週頂滿。已保存的壓力會在下次推進時間或換裝時按新公式重算。
-- 狀態列電池滿格時右側不再多空一截：填充寬度改為與外框內緣左右等距，滿格就是填滿。
-- 使用說明的「首次設置」預設改為摺疊，與其他段落一致。
-- 衣櫃的衣物詳情氣泡改掛在小手機內：套用目前主題的配色與字體（不再固定顯示預設綠色螢幕），位置限制在螢幕範圍內不會凸出機身，四項檔位改排成兩行。
-- 模型建立衣物時，`fitProfile` 檔位改為依名稱與描述逐項判斷：起始著衣的 JSON 範例改寫成可選項，不再給出會被照抄的具體檔位；著衣、備裝與追蹤器的衣櫃說明都加上一致性規則（寬鬆、孕婦裝的容身用 stretch 或 loose，孕前舊衣用 fitted 或 tight，有托腹設計的承托用 strong）。先前被存成「合身」的孕婦裝不會自動改正；衣櫃頁的編輯只改名稱與描述，要改檔位請用分類標題的「+」重新新增後刪掉舊的，或重新生成起始著衣。
-- 修正部分瀏覽器（不支援 `overflow-wrap: anywhere` 的較舊手機瀏覽器）上，系統頁的輸入框右緣超出小手機螢幕被切掉：面板改為固定單欄，長網址等不可斷的內容不再把整欄撐寬；端點預覽的網址改為可在任意字元處換行。
+- Áp lực trang phục thai kỳ đổi thành chỉ xét lượng thật trong bụng: mỗi thai cộng theo tuổi thai và cân nặng của chính nó, mỗi quả noãn kèm tính 0.15 thai chuẩn và lớn cùng thai của nó; không còn chia cho sức chịu tải của mẹ (sức chịu vẫn ảnh hưởng chuyển hóa, sẩy thai và hồi phục như cũ), cùng một thai ở mẹ thuộc chủng tộc nào áp lực cũng như nhau, không còn cảnh long nương chịu tải cao đủ tháng mà như bảy tháng, người chịu tải thấp mới một thai đã căng nổ. Phần thai trình đổi thành chỉ bù thay đổi dáng người, không tính trùng với lượng thai. Đủ tháng chuẩn: đơn thai 7, song thai 8.5, tam thai mới chạm giới hạn 10 (trước đây đơn thai 7.85, song thai 9.35, song thai nặng hơn chút là đầy); hai thai mỗi thai 1.3 tới tuần 42 khoảng 9.9, một thai mang chín quả noãn kèm khoảng tuần 44 thì đầy. Áp lực đã lưu sẽ tính lại theo công thức mới ở lần đẩy thời gian hoặc thay đồ sau.
+- Pin ở thanh trạng thái khi đầy không còn thừa một đoạn trống bên phải: bề rộng phần tô đổi thành cách đều mép trong hai bên, đầy ô là lấp đầy.
+- “Thiết lập lần đầu” ở hướng dẫn sử dụng mặc định đổi thành gập, nhất quán với các đoạn khác.
+- Bong bóng chi tiết quần áo của tủ đồ đổi sang gắn trong điện thoại nhỏ: dùng phối màu và phông của chủ đề hiện tại (không còn luôn hiện màn hình xanh lá mặc định), vị trí giới hạn trong màn hình, không lòi ra ngoài thân máy, bốn cấp thuộc tính xếp thành hai hàng.
+- Khi mô hình tạo quần áo, cấp của `fitProfile` đổi thành xét từng mục theo tên và mô tả: ví dụ JSON của trang phục ban đầu viết lại thành các lựa chọn, không cho cấp cụ thể dễ bị chép y nguyên; giải thích tủ đồ của trang phục, trang phục chuẩn bị và trình theo dõi đều thêm quy tắc nhất quán (đồ rộng, đồ bầu thì độ rộng dùng stretch hoặc loose, đồ cũ trước thai dùng fitted hoặc tight, có thiết kế đỡ bụng thì nâng đỡ dùng strong). Đồ bầu trước đây bị lưu thành “vừa người” không tự sửa lại; phần chỉnh sửa ở trang tủ đồ chỉ đổi tên và mô tả, muốn đổi cấp thì dùng “+” ở tiêu đề phân loại để thêm lại rồi xóa món cũ, hoặc tạo lại trang phục ban đầu.
+- Sửa lỗi trên một số trình duyệt (trình duyệt điện thoại cũ không hỗ trợ `overflow-wrap: anywhere`), mép phải ô nhập ở trang Hệ thống vượt khỏi màn hình điện thoại nhỏ và bị cắt: bảng đổi thành cố định một cột, nội dung không ngắt được như địa chỉ dài không còn đẩy rộng cả cột; địa chỉ ở phần xem trước endpoint xuống dòng được ở bất kỳ ký tự nào.
 
 ## v1.0.1
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 註冊頁的「生成技能／天賦」會一併為腹中的胎兒配置先天天賦：只看角色看得到的已著床胎兒（未揭曉的異期胎不算），依父母雙方種族與血統、雙方的技能與天賦、胎兒的親和與劇情判斷，通常只給 −2～2 的淺天賦，不是每一胎都有。結果與角色的技能、天賦一起在預覽 JSON 的 `fetusTalents` 裡確認，寫入時只取代有列出的胎兒的天賦，其餘胎兒不動；技能名稱對不上圖鑑或胎兒編號不存在的條目會跳過並提示。
-- 系統頁新增「著衣系統」與「技能系統」兩個總開關（預設開啟，全域生效）。關閉著衣系統時，衣櫃入口與註冊頁「著衣」分頁隱藏，一次註冊不附帶起始著衣，追蹤角色頁不顯示衣著；衣櫃工具、衣櫃變量說明與狀態中的 wardrobe／outfit 一律不送，追蹤每輪約省 2.2k token。關閉技能系統時，技能入口與註冊頁「技能」分頁隱藏，追蹤角色頁不顯示技能；技能工具、技能圖鑑、技能基準、技能變量說明，以及角色、胎兒、孩子的技能／天賦一律不送。模型即使仍呼叫已關閉系統的工具也不會執行。關閉只停用功能，已存在的衣櫃與技能資料原樣保留，重新開啟即恢復；著衣系統開啟時，衣著未記錄的角色也照送，可直接換裝。
-- 註冊頁的「備裝」分頁改為「著衣」，專門決定角色的起始服裝：寫下「起始著衣細則」（例如孕晚期仍硬穿孕前的修身衣服、外加一雙絲襪）後生成，預覽 JSON 可微調再寫入。寫入時衣物以名稱收進衣櫃（同名即更新，重寫不會重複堆積），並整套換上、配件以這份清單為準；衣物的原始版型如實填寫，合不合身由系統依孕期換算；配件只列有特色、會被描寫或影響穿著四維的，通常 0～3 件，不會每個分類都湊一件。「註冊當前角色」不再順帶辨識衣著，註冊後為「衣著未記錄」，起始服裝改由著衣頁或一次註冊設定。
-- 衣櫃頁改為先選角色：首頁只列角色卡，點進角色後有「衣櫃」「備裝」兩個分頁。新增衣物改成每個分類標題（主衣裝、內衣、外搭…）後面的加號，點開彈出視窗，類型與分類已按該欄帶好，只需填名稱、描述與檔位；新增與備裝都歸屬正在看的角色，不必再另外選人。
-- 原本在註冊頁的衣櫃補充移到衣櫃頁，改名「備裝」：模型代入角色的身分、處境與身體狀態整理長期衣櫃，補充衣物（要求寫明要哪幾件時就只補那幾件，未指定時一般 2～4 件），要求整理或汰換時也會依衣物檔位與角色現況挑出穿不下、不再適合的衣物，附上理由列在預覽 JSON 的 `remove`，不想丟的刪掉再套用即可。套用時先丟後加，正在穿的衣物一律不丟，找不到的項目跳過並回報；不改變當前穿著。換看別的角色時會清掉上一位的備裝草稿。
-- 臨時衣物（`scope=temporary` 的病服、借裝等）在衣櫃頁的當前穿著區列出，並有「收進衣櫃」按鈕；主衣裝選單與配件勾選也列出正在穿的臨時衣物並標「（臨時）」，改穿著狀態後按「套用當前穿著」不會再把它們當成脫掉。追蹤模型以 id 或名稱對正在穿的臨時衣物呼叫 `bsAddWardrobeItem` 時，會直接轉為長期衣物，id 與穿著不變。
-- 百科「基準」分頁新增提示詞名錄的勾選清單：異種依胎生、卵生、卵胎生、胎轉卵生、不定型分組，衍生類型另成一組，每組顯示已選數並可整組全選或清空，勾選即保存。原本異種、衍生分頁逐一切換的「加入提示詞名錄」勾選已移除，名錄統一在這裡選。
-- 追蹤器的衣櫃說明與 `bsRemoveWardrobeItem` 工具說明寫明何時刪衣物：劇情中衣物被撕毀報廢、丟棄、送人、賣掉、遺失、被沒收，或角色明確把穿不下的衣服收起、丟掉時才刪；只是脫下、換下、弄髒送洗不刪。正在穿的衣物被毀時先換下再刪，免得主衣裝變成衣著未記錄。
-- 註冊頁新增「一次註冊（含著衣、日記、技能）」：在同一個註冊請求裡附上著衣頁的「起始著衣細則」、日記頁的「日記寫作規則」與日期、技能頁的「額外技能／天賦提示」與技能圖鑑，註冊完成時一併換上起始服裝、寫入第一篇日記與初始技能／天賦（含胎兒天賦），比分開送出省下重複的角色卡、世界書與聊天。胎兒天賦依這次輸出的胎兒順序掛上，其餘規則與各子頁相同；結果會填進著衣頁、日記頁與技能頁的預覽，仍可在那裡微調後重新寫入。按鈕與附帶內容隨系統頁開關變化，例如技能系統關閉時為「一次註冊（含著衣、日記）」。原本的「註冊當前角色」維持只註冊。
-- 在註冊頁的日記頁手動寫入時，同一個故事日已經有日記就直接取代那一篇，方便重寫；追蹤模型自動寫日記仍是一個故事日一篇。
+- “Tạo kỹ năng／thiên phú” ở trang Đăng ký nay cũng sắp thiên phú tiên thiên cho thai trong bụng: chỉ xét thai đã làm tổ mà nhân vật thấy được (thai dị kỳ chưa hé lộ không tính), xét theo chủng tộc và huyết thống cha mẹ, kỹ năng và thiên phú hai bên, độ thân thiết của thai và tình tiết, thường chỉ cho thiên phú nhẹ −2～2, không phải thai nào cũng có. Kết quả nằm trong `fetusTalents` của JSON xem trước cùng kỹ năng, thiên phú của nhân vật để xác nhận, khi ghi chỉ thay thiên phú của thai có liệt kê, thai khác không động; mục có tên kỹ năng không khớp đồ giám hoặc số thai không tồn tại thì bỏ qua và nhắc.
+- Trang Hệ thống thêm hai công tắc tổng “hệ thống trang phục” và “hệ thống kỹ năng” (mặc định bật, có hiệu lực toàn cục). Tắt hệ thống trang phục thì ẩn lối vào tủ đồ và thẻ “Trang phục” của trang Đăng ký, đăng ký một lượt không kèm trang phục ban đầu, trang theo dõi không hiện trang phục; công cụ tủ đồ, giải thích biến tủ đồ và wardrobe／outfit trong trạng thái đều không gửi, mỗi lượt theo dõi bớt khoảng 2.2k token. Tắt hệ thống kỹ năng thì ẩn lối vào kỹ năng và thẻ “Kỹ năng” của trang Đăng ký, trang theo dõi không hiện kỹ năng; công cụ kỹ năng, đồ giám kỹ năng, chuẩn mực kỹ năng, giải thích biến kỹ năng, và kỹ năng／thiên phú của nhân vật, thai, con đều không gửi. Mô hình vẫn gọi công cụ của hệ thống đã tắt thì cũng không thực thi. Tắt chỉ là ngưng chức năng, dữ liệu tủ đồ và kỹ năng sẵn có giữ nguyên, bật lại là khôi phục; khi hệ thống trang phục bật thì nhân vật chưa ghi nhận trang phục cũng được gửi, thay đồ thẳng được.
+- Thẻ “Trang phục chuẩn bị” của trang Đăng ký đổi thành “Trang phục”, chuyên quyết định trang phục ban đầu của nhân vật: viết “chi tiết trang phục ban đầu” (ví dụ thai kỳ cuối vẫn cố mặc đồ ôm trước thai, thêm một đôi tất lụa) rồi tạo, JSON xem trước chỉnh nhẹ được rồi mới ghi. Khi ghi, quần áo được cất vào tủ đồ theo tên (trùng tên thì cập nhật, ghi lại không chồng thêm), và thay cả bộ, phụ kiện lấy danh sách này làm chuẩn; kiểu dáng gốc của quần áo điền đúng thực tế, vừa hay không do hệ thống quy đổi theo thai kỳ; phụ kiện chỉ liệt kê món có đặc sắc, sẽ được miêu tả hoặc ảnh hưởng bốn chiều, thường 0～3 món, không phải phân loại nào cũng góp một món. “Đăng ký nhân vật hiện tại” không còn tiện thể nhận diện trang phục, đăng ký xong là “trang phục chưa ghi nhận”, trang phục ban đầu đổi sang đặt ở trang Trang phục hoặc đăng ký một lượt.
+- Trang tủ đồ đổi thành chọn nhân vật trước: trang đầu chỉ liệt kê thẻ nhân vật, bấm vào nhân vật thì có hai thẻ “Tủ đồ”, “Trang phục chuẩn bị”. Thêm quần áo đổi thành dấu cộng sau tiêu đề từng phân loại (trang phục chính, nội y, áo khoác ngoài…), bấm thì hiện cửa sổ, loại và phân loại đã điền theo cột đó, chỉ cần điền tên, mô tả và cấp; thêm và chuẩn bị đều thuộc về nhân vật đang xem, không phải chọn người lần nữa.
+- Phần bổ sung tủ đồ vốn ở trang Đăng ký dời sang trang tủ đồ, đổi tên thành “trang phục chuẩn bị”: mô hình nhập vào thân phận, hoàn cảnh và trạng thái cơ thể của nhân vật để sắp xếp tủ đồ lâu dài, bổ sung quần áo (yêu cầu ghi rõ mấy món nào thì chỉ bổ sung mấy món đó, không chỉ định thì thường 2～4 món), yêu cầu dọn dẹp hoặc loại bỏ thì cũng theo cấp quần áo và hiện trạng nhân vật mà chọn món không mặc vừa, không còn hợp, kèm lý do liệt kê trong `remove` của JSON xem trước, không muốn bỏ thì xóa đi rồi áp dụng. Khi áp dụng thì bỏ trước, thêm sau, món đang mặc thì không bỏ, mục không tìm thấy thì bỏ qua và báo lại; không đổi trang phục đang mặc. Đổi sang xem nhân vật khác thì xóa bản nháp của nhân vật trước.
+- Quần áo tạm thời (đồ bệnh nhân, đồ mượn… có `scope=temporary`) được liệt kê ở khu trang phục đang mặc của trang tủ đồ, có nút “cất vào tủ đồ”; danh sách chọn trang phục chính và ô đánh dấu phụ kiện cũng liệt kê quần áo tạm thời đang mặc và ghi “(tạm thời)”, đổi trạng thái mặc rồi bấm “áp dụng trang phục đang mặc” không còn coi chúng là đã cởi. Mô hình theo dõi gọi `bsAddWardrobeItem` bằng id hoặc tên với quần áo tạm thời đang mặc thì chuyển thẳng thành quần áo lâu dài, id và cách mặc không đổi.
+- Thẻ “chuẩn mực” của Bách khoa thêm danh sách đánh dấu cho danh mục lời nhắc: dị chủng chia nhóm theo thai sinh, noãn sinh, noãn thai sinh, thai chuyển noãn sinh, bất định hình, loại phái sinh thành một nhóm riêng, mỗi nhóm hiện số đã chọn và chọn hết hoặc xóa hết cả nhóm được, đánh dấu là lưu. Ô “thêm vào danh mục lời nhắc” trước đây phải chuyển từng mục ở thẻ dị chủng, phái sinh thì đã bỏ, danh mục thống nhất chọn ở đây.
+- Giải thích tủ đồ của trình theo dõi và giải thích công cụ `bsRemoveWardrobeItem` ghi rõ khi nào xóa quần áo: trong truyện quần áo bị xé hỏng, vứt bỏ, cho người khác, bán đi, thất lạc, bị tịch thu, hoặc nhân vật nói rõ cất đi, vứt đi đồ không mặc vừa thì mới xóa; chỉ cởi ra, thay ra, bẩn đem giặt thì không xóa. Quần áo đang mặc bị hủy thì thay ra trước rồi xóa, tránh trang phục chính thành chưa ghi nhận.
+- Trang Đăng ký thêm “Đăng ký một lượt (gồm Trang phục, Nhật ký, Kỹ năng)”: trong cùng một yêu cầu đăng ký kèm “chi tiết trang phục ban đầu” của trang Trang phục, “quy tắc viết nhật ký” và ngày của trang Nhật ký, “gợi ý thêm về kỹ năng／thiên phú” cùng đồ giám kỹ năng của trang Kỹ năng, đăng ký xong thì thay luôn trang phục ban đầu, ghi nhật ký đầu tiên và kỹ năng／thiên phú ban đầu (gồm thiên phú của thai), so với gửi riêng thì bớt được thẻ nhân vật, sách thế giới và hội thoại lặp lại. Thiên phú của thai gắn theo thứ tự thai trong đầu ra lần này, quy tắc còn lại giống các trang con; kết quả điền vào phần xem trước của trang Trang phục, Nhật ký và Kỹ năng, vẫn chỉnh nhẹ ở đó rồi ghi lại được. Nút và nội dung kèm theo thay đổi theo công tắc ở trang Hệ thống, ví dụ tắt hệ thống kỹ năng thì là “Đăng ký một lượt (gồm Trang phục, Nhật ký)”. “Đăng ký nhân vật hiện tại” trước đây vẫn chỉ đăng ký.
+- Khi tự ghi ở trang Nhật ký của trang Đăng ký, cùng một ngày truyện đã có nhật ký thì thay luôn bài đó, tiện viết lại; mô hình theo dõi tự viết nhật ký thì vẫn một ngày truyện một bài.
 
 ## v1.0.0
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增胎背方位：每胎的胎背朝母體左前、右前、左後或右後（產科的四種枕位），與胎位角度互相獨立。受孕時隨機決定，同卵分裂出的那一胎是鏡像（左右相反、前後相同）；孕期沒有位移的日子偶爾翻身，越後期越少；入盆後左右固定，胎背朝後的在產程中有機會自己轉成朝前。真實分娩模式下，先露胎胎背朝後時第一、第二產程進度打八折、疼痛略高。prompt 附上「胎背朝左前」這類描寫（橫位時寫成朝上或朝下）；`bsAssistFetalPosition` 的 `rotate` 可用 `backSide` 轉胎背，已入盆的只能前後對調。角色註冊可以指定，完整變量頁的胎位調試也能直接設定。
-- 雙胎互鎖改為真實的構型：只有臀位的先露胎已在入口，頭位、胎重相近且宮壓足夠的第二胎往下擠時才可能發生（每次嘗試 20%），不再看親和，兩個下巴互相勾住；先露頭位或第二胎不是頭位時，第二胎只會在子宮低位等候。原本兩胎一起擠在入口的「入口擁擠」取消，橫位、雙胎互鎖與肩難產都不會隨時間自行解開。完整變量頁的胎位調試要造出病理狀態，也須符合互鎖的構型。
-- `bsAssistFetalPosition` 的 `lift` 在產程中不能再托回已入盆的胎兒；雙胎互鎖只能以 `rotate` 轉開其中一胎，互鎖一解開第二胎就退回子宮低位。
-- 母體安撫胎兒失敗時，胎兒只是沒有回應，胎位不再跟著微幅轉動。
-- `bsAssistFetalPosition` 新增 `actor=fetus`，讓任何一胎有意識地自己動：自己轉身或換胎背、往上縮、往下鑽、踢破胎膜。不消耗母體活力，但母體一樣承受劇痛或心理壓力；胎兒不能把自己拉出來，也解不開自己卡住的肩膀，其餘限制與外力操作相同，例如入盆後只能小幅轉動、產程中不能自己退回，但互鎖的一胎可以自己轉開。普通胎動不應呼叫。
-- 產兆前驅與產程中的插入（`bsAddSperm` insert）會頂到最前面的胎兒，每次插入算一次，換人插入也算：產兆前驅把領頭胎兒往上頂，前驅延後初始時長的 1/4（真實分娩模式同樣受延後上限限制）；第二產程把產道裡的先露胎往回頂，扣掉這段產程門檻 30% 的進度、著冠時扣 50%（非真實分娩模式打六折，最多退回這段的起點），同時磨損胎膜 25／50，胎膜磨穿就直接破水；第一產程只入盆時隔著子宮頸，只會痛。產兆前驅中射精則會催熟子宮頸，前驅縮短初始時長的 1/8，可能因此正式發動。每次推頂都帶來一陣劇痛（與胎位操作共用 +5 上限），被頂的胎兒親和重挫（前驅 −2、入盆 −3、產道 −5、著冠 −8，親和範圍 −50～50）；先露部已出或肩難產時沒有東西可推，不作用。結果寫在通知與工具回傳裡。
-- 追蹤頁妊娠分頁頂端新增像素子宮剖面圖，配色依主題的創作背景各自設計：修仙是碧玉宮壁、羊脂白玉胎兒與金鑲玉的膜，經血用硃砂；奇幻是皮革棕紅墨的宮壁、羊皮紙胎兒與金箔膜；埃及是 2077 的黃藍霓虹（金黃宮壁、青色胎兒與膜，警示改桃紅）；樱花是粉白軟綿綿的淺底低對比；全息是青色投影帶洋紅虹彩的膜；哥特是黑底血紅天鵝絨宮壁、蒼白胎兒與紅眼睛；蒸汽是紅銅宮壁、黃銅胎兒與銅綠膜；克系是章魚紫宮壁、深淵青黑宮腔、病態骨白胎兒與生物螢光青的膜；水墨是宣紙底、淡墨宮腔、濃墨宮壁，警示用朱砂，畫完再加一道筆觸處理（筆畫邊緣飛白、墨旁暈染）；建構是米色海報底、黑宮腔、紅宮壁的大塊平塗。仿真與廢土本來就是單色螢幕，整張依亮度換成主題代表色的單色調；iPhone 維持肉色的寫實配色。胎兒的眼睛與卵的斑紋改用各主題的線色。淺色與深色模式各自取色。子宮隨孕程從小長到大；未孕時是小子宮，月經期、卵泡期、排卵期、黃體期、產後恢復與假孕期的內膜各有不同，月經期有經血流出。胎兒依左右順序、下降位置、胎位角度、胎背方位、胎重、胚型與孕期繪製，每個胎囊畫成一顆包住胎兒的水泡：囊內一層比宮腔略亮的羊水色、邊緣一條冷色的連續膜線，大小貼合實際畫出的胎兒，同卵共囊的合成一顆；由後往前逐胎畫，前面的水泡會蓋住後面胎兒的一角。膜線隨羊膜耐久變化：完整時整圈實線、變薄時斷續、低於 30 時底部開口且羊水變淡，破了就不畫，破水特寫也改用同一種膜線裂開。最多畫 5 胎，其餘以「+N」標示；未揭曉的異期胎與待著床胚胎不畫。宮壓越高子宮壁越緊繃、極高時側壁顫動；卵巢隨性慾變紅發光；精液積在宮腔底部，懷孕時子宮變大、攤得很薄，幾乎看不到。真實分娩模式下卡住的胎兒會以閃爍警示框與標記標出，子宮圖正下方以跟隨主題配色的單行警示寫出是哪一胎、卡在哪裡，例如「1胎肩部卡住」「1胎2胎互鎖卡在入口」「1胎橫位無法入盆」，編號與胎兒詳細一致。懷孕期間宮壓達上限一半時，同一處改寫宮壓危機：孕早期、孕中期為「宮壓過高，有流產風險」，孕晚期為「有早產風險」，臨產期與逾期為「產程將發動」；已經警告過、下次時間推進仍未緩解就會發生時（臨產期與逾期宮壓達上限 66% 時即是如此）改為閃爍的「宮壓未緩解，即將流產／早產」或「宮壓已達臨界，即將發動」。受流產免疫保護時不顯示，但臨產期與逾期達 66% 的自然發動不受免疫阻擋，照樣顯示。
-- 子宮圖的胎兒改為扁平雙色造型：淺色大圓頭壓在一塊傾斜的橢圓身體上，手腳各一截往前伸的短肢，沒有外框，只靠色調分部件；胎生有一段臍帶從腹部彎出。眼睛一律畫出以看出臉朝哪：胎背朝前是側臉一隻閉眼，朝後臉朝外、兩隻眼加嘴，胎背朝右則左右翻轉。孕早期是大頭拖一截彎尾巴的胚胎。卵胎生孕中是卵裡包著小胚胎、孕晚破殼留幾片碎殼且沒有臍帶；胎轉卵生孕早外面零散幾塊殼、孕中殼圍成完整一圈。胎兒依實際大小、8 個胎位方向、鏡像與擠壓直接畫成原生像素，斜位不再因旋轉而出現鋸齒；每個胎兒外圍留一圈宮腔色的空隙，多胎重疊時分得開。胎兒詳細的縮圖同步換新。
-- 子宮圖的卵與不定型改用同一套畫法。卵是尖端朝上的奶油色蛋，右下一階暗面、左上一點高光；卵生與胎轉卵生的胚胎產後才孵，卵在子宮裡看不到胎兒——孕早軟殼透出蛋黃，孕中殼變厚、蛋黃只剩影子，孕晚硬殼長成、帶幾點斑紋；卵胎生孕早看得到蛋黃與一點小胚胎。胎轉卵生孕晚是同樣的蛋形，殼上永遠有一層菱形結晶格，硬化的羊膜緊貼在蛋上（蒙一層偏冷的膜色、外緣一圈膜線），外面不再有羊水囊：膜完整時整顆蒙著、變薄時一塊塊缺、低於 30 時靠宮口那端撕開露出殼、破了就只剩帶結晶格的蛋殼；孕早孕中外圍那圈成形中的殼也用膜色。不定型畫成史萊姆：圓頂平底一團，左上一道光澤、中間半透明亮核、兩隻眼，孕中分出一小滴，孕晚更大、垂兩條黏液並長出一對兔耳。
-- 插入、射精、排卵、受精、代孕、嵌合、胎內回歸、著床成功或失敗與破水，會在打開追蹤頁時播放一次特寫（右上角小窗，破水與插入、射精直接在子宮圖上演），只播最近一個事件，看過就不自動重播，可按子宮圖右下角的重播鈕再看一次；與未揭曉胎兒有關的事件一律不播。
-- 胎兒卡改為「胎兒詳細」，收進子宮圖左上角的按鈕，點開後以精簡面板浮在圖上，沒懷孕時不顯示；編號與圖上由左到右的順序一致。每胎是一個可折疊的段落：標題列常駐顯示縮圖與其下方的胎重倍率、「胎兒 N、性別圖示、胎位」，先露胎的縮圖加上金色外框，展開後才看「父方、父方種族」、胎背方位、遺傳母方與來歷標籤，胎教在裡面再折一層；胎位只顯示頭位、臀位、橫位或斜位。胚型、下降位置、胎位角度、伴生卵與嵌合來源數改看子宮圖或標籤，不再另寫文字。
-- 親和只在胎兒詳細裡看得到：點某胎的縮圖，縮圖裡的胎兒頭上會冒出像素特效，依戀是三顆愛心往上飄、親近是愛心加閃光、平淡是「…」、疏離是汗滴、排斥是閃動的怒筋並讓胎兒抖動；點縮圖不會連帶展開或收起該胎。子宮圖本身不顯示親和。
-- 系統設定新增「子宮圖待機動畫」開關。關閉或系統設定為減少動態效果時只畫靜態圖；畫面捲出或分頁隱藏時動畫也會停止。事件特寫在關閉待機動畫時仍會播放一次，減少動態效果時則不播。
-- 著衣系統改為擴充：只要有任何一名角色真的有衣物資料（衣櫃裡有全裸以外的衣物，或穿著已記錄、有配件或臨時衣物）才開啟。全員「衣著未記錄」時，衣櫃工具、衣櫃變量說明與狀態中的 wardrobe／outfit 一律不送，追蹤每輪約省 2.2k token；註冊辨識出衣著、衣櫃補充或手動加入衣物後自動開啟，開啟後未記錄的角色也照送，可直接換裝。
-- 主線注入的狀態新增一段精簡的「狀態字段速讀」，只解釋本輪真的出現的部分（基礎數值與插入狀態、需求、有妊娠才講胎兒與產程、有衣櫃才講穿著、有心理才講心理），約 150～330 token，讓主線模型不再只看得到欄位名。
-- 追蹤器的 `[pregnant]` 變量說明去重：胎位操作、胎兒自主活動、母胎互動、插入推頂與 `bsImplantEmbryo.count` 的規則只留在各自的工具說明裡，妊娠症狀的格式併入 `[metabolism]`，胎位角度與位置說明精簡，約省 0.8k token。
-- 狀態精簡（追蹤與主線共用）：值為 null、空字串、空列表或空物件的欄位一律省略，省略即代表「無」，只有表示衣著未記錄的 `outfit.mainItemId=null` 保留；`pregnantDescription` 只在妊娠相關階段（有胎兒、孕期、產兆前驅、產程、產後恢復、假孕期）發送。以真實角色量測，在場未孕每人約從 695 降到 487 token、懷孕約 922 → 875、幕外約 189 → 172；多人時兩邊按人數一起省。
+- Thêm phương vị lưng thai: lưng của mỗi thai hướng về trái trước, phải trước, trái sau hoặc phải sau của mẹ (bốn thế chẩm trong sản khoa), độc lập với góc ngôi thai. Quyết định ngẫu nhiên lúc thụ thai, thai do phân tách cùng trứng là ảnh gương (trái phải ngược nhau, trước sau giống nhau); những ngày thai kỳ không dịch chuyển thì thỉnh thoảng trở mình, càng về sau càng ít; vào khung chậu rồi thì trái phải cố định, lưng hướng sau thì trong chuyển dạ có dịp tự xoay ra trước. Ở chế độ sinh thật, lưng thai ngôi trước hướng sau thì tiến độ giai đoạn chuyển dạ 1, 2 còn 80%, đau hơi cao hơn. Prompt kèm miêu tả kiểu “lưng thai hướng trái trước” (ngôi ngang thì viết hướng lên hoặc hướng xuống); `rotate` của `bsAssistFetalPosition` dùng `backSide` để xoay lưng thai được, đã vào khung chậu thì chỉ đổi được trước sau. Đăng ký nhân vật chỉ định được, phần gỡ lỗi ngôi thai ở trang Biến số đầy đủ cũng đặt thẳng được.
+- Song thai khóa nhau đổi thành cấu hình thật: chỉ khi thai ngôi trước là ngôi mông đã ở cửa vào, thai thứ hai ngôi đầu, cân nặng gần bằng, áp lực đủ mà ép xuống thì mới có thể xảy ra (mỗi lần thử 20%), không xét độ thân thiết nữa, hai cằm móc vào nhau; ngôi trước là ngôi đầu hoặc thai thứ hai không phải ngôi đầu thì thai thứ hai chỉ chờ ở vị trí thấp của tử cung. Bỏ “chen cửa vào” trước đây (hai thai cùng chen ở cửa vào), ngôi ngang, song thai khóa nhau và kẹt vai đều không tự gỡ theo thời gian. Muốn tạo trạng thái bệnh lý bằng phần gỡ lỗi ngôi thai ở trang Biến số đầy đủ thì cũng phải hợp cấu hình khóa nhau.
+- `lift` của `bsAssistFetalPosition` trong chuyển dạ không nâng ngược thai đã vào khung chậu được nữa; song thai khóa nhau chỉ gỡ được bằng `rotate` xoay một trong hai thai, vừa gỡ thì thai thứ hai lui về vị trí thấp của tử cung.
+- Mẹ vỗ về thai mà thất bại thì thai chỉ là không đáp lại, ngôi thai không còn xoay nhẹ theo.
+- `bsAssistFetalPosition` thêm `actor=fetus`, để bất kỳ thai nào tự động có ý thức: tự xoay mình hoặc đổi hướng lưng, rút lên, chui xuống, đạp rách màng thai. Không tốn sinh lực của mẹ, nhưng mẹ vẫn chịu cơn đau dữ hoặc áp lực tinh thần; thai không tự kéo mình ra được, cũng không gỡ được vai đang kẹt của mình, giới hạn còn lại giống thao tác từ ngoài, ví dụ vào khung chậu rồi chỉ xoay nhẹ được, trong chuyển dạ không tự lui được, nhưng một thai trong cặp khóa nhau tự xoay ra được. Thai máy thường thì không nên gọi.
+- Đưa vào (`bsAddSperm` insert) trong Tiền triệu chuyển dạ và chuyển dạ sẽ húc tới thai ở trước nhất, mỗi lần đưa vào tính một lần, đổi người đưa vào cũng tính: tiền triệu thì đẩy thai dẫn đầu lên, kéo dài tiền triệu thêm 1/4 thời lượng ban đầu (chế độ sinh thật cũng chịu giới hạn kéo dài); Giai đoạn chuyển dạ 2 thì húc thai ngôi trước trong đường sinh lùi lại, trừ tiến độ bằng 30% ngưỡng của đoạn này, lúc lọt đỉnh thì trừ 50% (không phải chế độ sinh thật thì còn 60%, nhiều nhất lùi về điểm bắt đầu của đoạn), đồng thời mài màng thai 25／50, mài thủng thì vỡ ối luôn; Giai đoạn chuyển dạ 1 mới chỉ vào khung chậu thì cách cổ tử cung, chỉ đau thôi. Xuất tinh trong tiền triệu thì làm chín cổ tử cung, tiền triệu ngắn đi 1/8 thời lượng ban đầu, có thể vì vậy mà chính thức khởi phát. Mỗi lần húc đều gây một cơn đau dữ (dùng chung giới hạn +5 với thao tác ngôi thai), độ thân thiết của thai bị húc giảm mạnh (tiền triệu −2, vào khung chậu −3, đường sinh −5, lọt đỉnh −8, phạm vi thân thiết −50～50); ngôi trước đã ra hoặc kẹt vai thì không có gì để đẩy, không tác dụng. Kết quả ghi trong thông báo và câu trả về của công cụ.
+- Đầu thẻ Thai kỳ của trang theo dõi thêm hình cắt dọc tử cung bằng điểm ảnh, phối màu thiết kế riêng theo bối cảnh sáng tác của từng chủ đề: Tu tiên là thành tử cung bích ngọc, thai bạch ngọc mỡ dê và màng vàng khảm ngọc, kinh huyết dùng chu sa; Kỳ ảo là thành mực nâu đỏ màu da thuộc, thai giấy da cừu và màng vàng lá; Ai Cập là neon vàng lam của năm 2077 (thành vàng kim, thai và màng màu xanh lơ, cảnh báo đổi thành hồng đào); Anh Đào là nền nhạt trắng hồng mềm mại, tương phản thấp; Toàn ảnh là hình chiếu xanh lơ với màng ánh cầu vồng đỏ tươi; Gothic là nền đen, thành nhung đỏ máu, thai nhợt nhạt và mắt đỏ; Hơi nước là thành đồng đỏ, thai đồng thau và màng xanh gỉ đồng; Cthulhu là thành tím bạch tuộc, buồng tử cung xanh đen vực sâu, thai trắng xương bệnh hoạn và màng xanh huỳnh quang sinh học; Thủy mặc là nền giấy tuyên, buồng mực nhạt, thành mực đậm, cảnh báo dùng chu sa, vẽ xong thêm một lớp xử lý nét bút (mép nét phi bạch, bên mực loang); Kiến tạo là nền áp phích màu kem, buồng đen, thành đỏ tô phẳng mảng lớn. Mô phỏng và Phế thổ vốn là màn hình đơn sắc, cả hình đổi theo độ sáng thành đơn sắc màu đại diện của chủ đề; iPhone giữ phối màu tả thực màu da thịt. Mắt thai và đốm trên trứng đổi sang dùng màu nét của từng chủ đề. Chế độ sáng và tối lấy màu riêng. Tử cung lớn dần theo thai trình; chưa mang thai là tử cung nhỏ, nội mạc của kỳ kinh nguyệt, nang noãn, rụng trứng, hoàng thể, hồi phục hậu sản và giả thai mỗi thứ một khác, kỳ kinh nguyệt có kinh huyết chảy ra. Thai được vẽ theo thứ tự trái phải, vị trí xuống, góc ngôi thai, phương vị lưng, cân nặng, phôi hình và thai kỳ, mỗi túi thai vẽ thành một bọng nước bọc thai: bên trong là lớp màu nước ối sáng hơn buồng tử cung một chút, mép là một đường màng liền màu lạnh, cỡ khít với thai thật sự vẽ ra, cùng trứng chung túi thì gộp thành một bọng; vẽ từng thai từ sau ra trước, bọng phía trước che một góc thai phía sau. Đường màng đổi theo độ bền màng ối: nguyên vẹn thì nét liền cả vòng, mỏng đi thì đứt quãng, dưới 30 thì đáy hở và nước ối nhạt đi, vỡ rồi thì không vẽ, đặc tả vỡ ối cũng đổi sang dùng cùng đường màng ấy nứt ra. Nhiều nhất vẽ 5 thai, còn lại ghi “+N”; thai dị kỳ chưa hé lộ và phôi chờ làm tổ thì không vẽ. Áp lực càng cao thành tử cung càng căng, cực cao thì vách bên run; buồng trứng đỏ và phát sáng theo ham muốn; tinh dịch đọng ở đáy buồng tử cung, mang thai thì tử cung to ra, trải rất mỏng, gần như không thấy. Ở chế độ sinh thật, thai bị kẹt được đánh dấu bằng khung cảnh báo nhấp nháy và ký hiệu, ngay dưới hình tử cung có một dòng cảnh báo theo màu chủ đề viết thai nào, kẹt ở đâu, ví dụ “thai 1 kẹt vai”, “thai 1 và thai 2 khóa nhau, kẹt ở cửa vào”, “thai 1 ngôi ngang, không vào được khung chậu”, số thứ tự nhất quán với chi tiết thai nhi. Trong lúc mang thai mà áp lực tới một nửa giới hạn thì chỗ đó đổi sang viết nguy cơ áp lực: đầu và giữa thai kỳ là “áp lực tử cung quá cao, có nguy cơ sẩy thai”, thai kỳ cuối là “có nguy cơ sinh non”, lâm bồn kỳ và quá hạn là “chuyển dạ sắp khởi phát”; đã cảnh báo rồi mà lần đẩy sau vẫn chưa dịu thì sẽ xảy ra (lâm bồn kỳ và quá hạn mà áp lực đạt 66% giới hạn là như vậy) thì đổi thành nhấp nháy “áp lực tử cung chưa dịu, sắp sẩy thai／sinh non” hoặc “áp lực tử cung đã tới ngưỡng, sắp khởi phát”. Được miễn sẩy thai bảo vệ thì không hiện, nhưng khởi phát tự nhiên ở 66% của lâm bồn kỳ và quá hạn không bị miễn nhiễm chặn, vẫn hiện.
+- Thai trong hình tử cung đổi thành dáng phẳng hai màu: đầu tròn lớn màu nhạt đè lên một thân bầu dục nghiêng, tay chân mỗi thứ một mẩu chi ngắn duỗi ra trước, không có khung ngoài, chỉ nhờ sắc độ để phân bộ phận; thai sinh có một đoạn dây rốn cong ra từ bụng. Mắt luôn được vẽ để thấy mặt quay về đâu: lưng thai hướng trước là mặt nghiêng một mắt nhắm, hướng sau thì mặt quay ra ngoài, hai mắt thêm miệng, lưng hướng phải thì lật trái phải. Thai kỳ đầu là phôi đầu to kéo một đoạn đuôi cong. Noãn thai sinh ở thai kỳ giữa là phôi nhỏ bọc trong trứng, thai kỳ cuối phá vỏ còn vài mảnh vỡ và không có dây rốn; thai chuyển noãn sinh ở thai kỳ đầu bên ngoài có mấy mảnh vỏ rời, thai kỳ giữa vỏ khép thành một vòng đầy đủ. Thai được vẽ thẳng bằng điểm ảnh gốc theo cỡ thật, 8 hướng ngôi thai, lật gương và ép, thế chéo không còn răng cưa do xoay; quanh mỗi thai chừa một vòng khe màu buồng tử cung, đa thai chồng nhau vẫn phân biệt được. Hình thu nhỏ ở chi tiết thai nhi cũng đổi mới theo.
+- Trứng và bất định hình trong hình tử cung đổi sang cùng cách vẽ. Trứng màu kem đầu nhọn hướng lên, dưới phải một bậc tối, trên trái một điểm sáng; phôi của noãn sinh và thai chuyển noãn sinh sau khi sinh mới ấp, nên trứng trong tử cung không thấy thai: thai kỳ đầu vỏ mềm hắt ra lòng đỏ, thai kỳ giữa vỏ dày lên, lòng đỏ chỉ còn bóng, thai kỳ cuối vỏ cứng hình thành, có vài đốm; noãn thai sinh ở thai kỳ đầu thấy được lòng đỏ và một chút phôi nhỏ. Thai chuyển noãn sinh ở thai kỳ cuối cũng dáng trứng ấy, trên vỏ luôn có một lớp ô tinh thể hình thoi, màng ối hóa cứng áp sát lên trứng (phủ một lớp màu màng hơi lạnh, mép ngoài một vòng đường màng), bên ngoài không còn túi nước ối: màng nguyên thì phủ cả quả, mỏng đi thì khuyết từng mảng, dưới 30 thì rách ở đầu gần cổ tử cung lộ vỏ, vỡ rồi thì chỉ còn vỏ trứng có ô tinh thể; vòng vỏ đang hình thành ở thai kỳ đầu và giữa cũng dùng màu màng. Bất định hình vẽ thành Slime: một khối đỉnh tròn đáy bằng, trên trái một vệt bóng, giữa là nhân sáng nửa trong, hai mắt, thai kỳ giữa tách ra một giọt nhỏ, thai kỳ cuối to hơn, rủ hai sợi nhầy và mọc một đôi tai thỏ.
+- Đưa vào, xuất tinh, rụng trứng, thụ tinh, mang thai hộ, thể khảm, hồi quy vào thai, làm tổ thành công hay thất bại và vỡ ối thì khi mở trang theo dõi phát một lần đặc tả (cửa sổ nhỏ góc trên phải, vỡ ối cùng đưa vào, xuất tinh thì diễn thẳng trên hình tử cung), chỉ phát sự kiện gần nhất, xem rồi thì không tự phát lại, bấm nút phát lại ở góc dưới phải hình tử cung để xem lần nữa; sự kiện liên quan tới thai chưa hé lộ thì không phát.
+- Thẻ thai nhi đổi thành “chi tiết thai nhi”, thu vào nút ở góc trên trái hình tử cung, bấm mở thì nổi trên hình bằng bảng tinh gọn, không mang thai thì không hiện; số thứ tự nhất quán với thứ tự trái sang phải trên hình. Mỗi thai là một đoạn gập được: hàng tiêu đề luôn hiện hình thu nhỏ và bội số cân nặng phía dưới, “thai N, biểu tượng giới tính, ngôi thai”, hình thu nhỏ của thai ngôi trước thêm khung vàng, mở ra mới thấy “bên cha, chủng tộc bên cha”, phương vị lưng, mẹ di truyền và nhãn lai lịch, thai giáo gập thêm một lớp bên trong; ngôi thai chỉ hiện ngôi đầu, ngôi mông, ngôi ngang hoặc ngôi chéo. Phôi hình, vị trí xuống, góc ngôi thai, noãn kèm và số nguồn khảm đổi sang xem trên hình tử cung hoặc nhãn, không viết chữ thêm nữa.
+- Độ thân thiết chỉ xem được trong chi tiết thai nhi: bấm hình thu nhỏ của thai nào thì trên đầu thai trong hình hiện hiệu ứng điểm ảnh, quyến luyến là ba trái tim bay lên, gần gũi là trái tim thêm lấp lánh, bình đạm là “…”, xa cách là giọt mồ hôi, bài xích là gân giận chớp động và làm thai rung; bấm hình thu nhỏ không kéo theo mở hay gập thai đó. Bản thân hình tử cung không hiện độ thân thiết.
+- Cài đặt hệ thống thêm công tắc “hoạt ảnh chờ của hình tử cung”. Tắt hoặc hệ thống đặt giảm hiệu ứng chuyển động thì chỉ vẽ hình tĩnh; hình cuộn ra ngoài hoặc thẻ bị ẩn thì hoạt ảnh cũng dừng. Tắt hoạt ảnh chờ thì đặc tả sự kiện vẫn phát một lần, giảm hiệu ứng chuyển động thì không phát.
+- Hệ thống trang phục đổi thành phần mở rộng: chỉ cần có một nhân vật thật sự có dữ liệu quần áo (tủ đồ có món ngoài trần truồng, hoặc trang phục đã ghi nhận, có phụ kiện hoặc quần áo tạm thời) thì mới bật. Tất cả đều “trang phục chưa ghi nhận” thì công cụ tủ đồ, giải thích biến tủ đồ và wardrobe／outfit trong trạng thái đều không gửi, mỗi lượt theo dõi bớt khoảng 2.2k token; đăng ký nhận ra trang phục, bổ sung tủ đồ hoặc tự thêm quần áo thì tự bật, bật rồi thì nhân vật chưa ghi nhận cũng được gửi, thay đồ thẳng được.
+- Trạng thái tiêm vào tuyến chính thêm một đoạn “đọc nhanh trường trạng thái” tinh gọn, chỉ giải thích phần thật sự xuất hiện trong lượt này (trị số cơ bản và trạng thái đưa vào, nhu cầu, có thai kỳ mới nói thai và chuyển dạ, có tủ đồ mới nói trang phục, có tâm lý mới nói tâm lý), khoảng 150～330 token, để mô hình tuyến chính không còn chỉ thấy tên trường.
+- Giải thích biến `[pregnant]` của trình theo dõi bỏ phần lặp: quy tắc của thao tác ngôi thai, hoạt động tự chủ của thai, tương tác mẹ con, húc khi đưa vào và `bsImplantEmbryo.count` chỉ còn trong giải thích của từng công cụ, định dạng triệu chứng thai kỳ nhập vào `[metabolism]`, giải thích góc và vị trí ngôi thai được rút gọn, bớt khoảng 0.8k token.
+- Rút gọn trạng thái (theo dõi và tuyến chính dùng chung): trường có giá trị null, chuỗi rỗng, danh sách rỗng hoặc đối tượng rỗng đều lược bỏ, lược bỏ tức là “không có”, chỉ giữ `outfit.mainItemId=null` biểu thị trang phục chưa ghi nhận; `pregnantDescription` chỉ gửi trong các giai đoạn liên quan thai kỳ (có thai, thai kỳ, Tiền triệu chuyển dạ, chuyển dạ, hồi phục hậu sản, giả thai). Đo bằng nhân vật thật, có mặt chưa mang thai mỗi người từ khoảng 695 xuống 487 token, mang thai khoảng 922 → 875, ngoài cảnh khoảng 189 → 172; nhiều người thì hai phía cùng bớt theo số người.
 
-### 相容性
+### Tương thích
 
-- 1.0.0 起存檔結構視為正式基準。這一版移除所有 0.x 舊存檔的讀取轉換，舊存檔請開新聊天：代謝的 `urine`／`stool`、妊娠症狀的舊鍵名、胎兒與孩子的 `inheritedTalents`、衣著的 `covering`、沒有 id 的孩子紀錄、已廢除的冷卻旗標、早期格式的樓層快照（逐樓簽名、未標記模式、非差異格式的角色資料）、自動重試的舊失敗簽名；設定中的舊種族名錄開關 `raceCatalogInPrompt`、已廢除的特寫描述規範，以及沒有溫度模式時自動歸為手動的遷移。衍生類型 `修行` 不再自動對應到 `修炼`（v0.9.5 已拆為修炼與魔导），繁體寫法照常可用。
+- Từ 1.0.0, cấu trúc bản lưu được coi là chuẩn chính thức. Bản này bỏ mọi phép đọc chuyển đổi bản lưu cũ 0.x, bản lưu cũ xin mở cuộc trò chuyện mới: `urine`／`stool` của chuyển hóa, tên khóa cũ của triệu chứng thai kỳ, `inheritedTalents` của thai và con, `covering` của trang phục, hồ sơ con không có id, cờ hồi chiêu đã bỏ, bản chụp tầng định dạng đời đầu (chữ ký từng tầng, chưa đánh dấu chế độ, dữ liệu nhân vật không phải định dạng khác biệt), chữ ký thất bại cũ của tự thử lại; trong thiết lập thì bỏ công tắc danh mục chủng tộc cũ `raceCatalogInPrompt`, chuẩn miêu tả đặc tả đã bỏ, và phép chuyển đổi tự xếp thành thủ công khi không có chế độ nhiệt độ. Loại phái sinh `修行` không còn tự khớp với `Tu Luyện` (v0.9.5 đã tách thành Tu Luyện và Ma Đạo), cách viết phồn thể vẫn dùng được.
 
 ## v0.10.0
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 胎兒供養力改由需求照料決定。任一需求在「高」時以 `bsExcreteMetabolism` 徹底處理到「無」可補充約 1 點，只處理一半不算；拖到「爆」扣約 1 點，停在「爆」每滿 24 小時再扣一次；「滿」不增不減。點數會按種族折算：衍生類型抵免掉的需求越多、每次計分越重，加分另除以 `1 + fetalEnergyDrain`，讓承載力低的母體不會因需求漲得快而養出巨胎。`immune.metabolism` 的角色供養力完全凍結，prompt 也不再發送她的需求、供養力、妊娠阻塞／快積／擴容與本人的衍生需求說明。
-- 供養力改為每胎各記一份：每次計分當下按各胎自身孕齡與位置分配，越靠宮頂分得越多、虧損越少；三胎以上時中間的胎兒最差、兩端最好。每週每胎各自換算成胎重後歸零，單週變化有上限，虧空再深也只會逐步變小。prompt 只顯示合計。人類足月胎重約在好照料 ×1.24、拖到「爆」才處理 ×0.79、完全不處理 ×0.57 之間，孕期長短與承載力不同的種族落在相近區間。
-- 母胎互動不再影響供養力，也不再兼任產兆前驅的分娩抵抗，只處理親密與安撫。
-- 新增胎兒下降位置：頂到宮頂、宮內自由、子宮低位、入盆、進入產道、著冠、先露部已出。孕期最低只到子宮低位，產兆前驅起才能入盆，第二產程才進入產道；入口同時只容一胎。
-- 胎兒會自然活動：孕期每天、產兆前驅與產程中每小時各判定一次，可能上下移動或與相鄰胎兒左右換位；沒有位移時照原有規則轉動胎位。陣列順序現在代表子宮內由左至右的位置，不再代表出生順序，也不再每天整個洗牌；同卵共用胎囊的胎兒在順序中恆相鄰，與旁邊的胎兒換位時整個胎囊一起移動。抵達宮頂、子宮低位或入盆時會發出通知，未揭曉的胎兒不會出現在通知中。
-- 產兆前驅選定最深的胎兒為領頭，其位置隨剩餘時間推進：前半段在子宮低位，後半段入盆並成為先露胎。其他胎兒在前驅期不會搶入口。
-- 先露胎以固定身分鎖定，換位或插入新胎都不會改變出生對象；第二產程依「進入產道 → 著冠 → 先露部已出」逐步下降，多胎間歇期由下一胎重新入盆後再下降。`laborFetusIndex` 由 `laborBirthNumber`（正在生第幾胎）取代，prompt 中正在下降或娩出的那一胎帶 `presenting: true`。
-- 一次時間推進跨過多個產程階段時，剩餘時間會逐段帶進下一階段，產兆前驅走完後多出的時間也會帶進第一產程；各段通知依序接續，出生通知不會被後面的進度覆蓋。長時間跳躍可能一次走完多個階段、甚至生完多胎。
-- 每胎有各自的羊膜，同卵雙胎共用一個胎囊。孕期高宮壓隨機磨損一個胎囊；第一產程與產兆前驅的磨損由每個胎囊共同承受全部胎兒的負擔，胎數越多破得越快；第二產程只磨損先露胎的胎囊。宮壓達上限的快速產程只破先露胎的胎囊，不再全體破膜。prompt 在各胎囊一致時只給一個耐性數值，不一致時改在胎兒上標示膜薄／膜危／已破。
-- 孕中孕的內胎有自己的胎囊：破了代表被宿主在宮內生出來，成為獨立的一胎並保留當下位置，族譜仍記為宿主的孩子；一直沒破則隨宿主一起娩出。
-- 真實分娩模式新增結構化難產：胎生與卵胎生的橫位胎停在子宮低位、無法入盆；胎重相近、明顯排斥母體且宮壓足夠時，第二胎可能病理性擠入入口，兩胎一起卡住，角度相對時升級為雙胎互鎖；胎生頭位胎著冠時宮壓達上限而活力歸零會發生肩難產。入口擁擠在前驅與第一產程有機會自行退開，互鎖與肩難產則不會隨時間消失。難產警示會依類型提示可用的助產動作，並保留手術產選項。
-- 非真實分娩模式不會形成上述硬阻塞，也不再出現「宮縮微弱、產程停滯」的零進度回合。
-- 第二產程加入大胎的活力修正：胎重 1.5 以上時活力不足會放慢胎體下降與娩出，胎重 2.0 以上達到完整修正，最低仍保留 0.25 倍進度；活力 200 可完全支撐。兩種分娩模式都適用。
-- 新增 `bsAssistFetalPosition`，只在劇情明確出現人工、器械或魔法操作時使用：`rotate` 轉位（已入盆只能小幅校正，肩難產時可直接轉動肩部）、`lift` 托高一格（產兆前驅托高領頭胎兒會延後分娩；產程中只能托回與另一胎一起卡在入口的那一胎）、`descend` 推送一格（產兆前驅會縮短前驅，產程中不可用）、`rupture` 破水、`extract` 第二產程中助產拉出正在產道裡的那一胎。通過檢查即必定成功；托高需要足夠活力、推送與轉位消耗一半，不足時拒絕且不改動任何狀態。每次操作帶來一陣劇痛（反映在 `laborPain`，連續操作疊加上限 +5、每小時減半），孕期則改為提高心理壓力。
-- 卵群改為每胎的伴生卵 `companionEggCount`：只計不會發育的背景卵，不含有效後代本身。種族參數「典型卵群數量」改為「典型伴生卵數量」。由於一次妊娠常有兩三名有效後代、每名各帶一份伴生卵，高產種族的預設值下調，讓一次典型妊娠的總卵數回到原本一窩的規模：怪魚類 32、蛙人 35、甲殼族 20、社會蟲族 16、水母族 14、阿拉克涅 12、海馬族 12、百足姬 10、海妖 10、海蛞蝓族 9、龜族 7、真菌亞人 6、獨居蟲族 6、植物亞人 4、蜥蜴人 4、觸手怪 3；寶箱怪 7、活體鎧甲 5、怪鳥類 3、史萊姆 3、狗頭人 1 維持不變。精液量影響與混血計算不變，均值 0 的種族永遠不會出現伴生卵。同卵分裂會把伴生卵平分給整組，嵌合則取兩邊總和。每胎出生時隨之排出自己的伴生卵並寫入通知，為 0 時省略。孩子紀錄的出生背景改為 `birthCompanionEggCount`。
-- 追蹤頁胎兒卡片新增「位置」與「伴生卵」；prompt 中每胎附上位置文字（卡住時寫明原因），精確數值與內部標記不外送。完整變量頁新增「胎位與下降調試」，可直接設定角度、下降位置、指定先露胎，並可在真實模式下造出兩胎卡入口的病理狀態；設定後仍受階段上限與入口容量約束，此工具不對 Tracker 開放。
-- 按鈕、分頁、角色清單與主題選項按下時會略為縮小變暗，手機上點擊也有即時回饋；系統設定為減少動態效果時只變暗。分析、註冊、推演、生成、連接模型與刷新預設等需要等待的按鈕，處理中會停用並顯示緩慢移動的斜紋。
-- 模型請求可隨時終止：追蹤的「追蹤更新中…」與註冊、繁育推演、備裝、日記、技能推演進行中的常駐提示，點一下即中止該流程正在進行的請求並停止後續重試，顯示為警告而非錯誤。終止後與失敗相同，對話沒有變化前不會自動重試，手動分析仍可使用。
-- 完整變量頁新增「歷史」分頁，可唯讀查看最近 24 份樓層快照當時的角色狀態，並可只列出與目前狀態的差異欄位（快照 → 目前）；查看不會改動目前狀態。
+- Sức nuôi dưỡng thai đổi thành do chăm sóc nhu cầu quyết định. Bất kỳ nhu cầu nào ở “cao” mà dùng `bsExcreteMetabolism` xử lý triệt để về “không” thì bù khoảng 1 điểm, chỉ xử lý một nửa thì không tính; để tới “bùng” thì trừ khoảng 1 điểm, dừng ở “bùng” thì mỗi đủ 24 giờ trừ thêm một lần; “đầy” thì không cộng không trừ. Điểm quy đổi theo chủng tộc: nhu cầu được loại phái sinh miễn càng nhiều thì mỗi lần chấm điểm càng nặng, phần cộng chia thêm `1 + fetalEnergyDrain`, để người mẹ chịu tải thấp không vì nhu cầu tăng nhanh mà nuôi ra thai khổng lồ. Sức nuôi dưỡng của nhân vật có `immune.metabolism` thì đóng băng hoàn toàn, prompt cũng không gửi nhu cầu, sức nuôi dưỡng, tắc nghẽn／tích nhanh／nới dung lượng do thai kỳ và giải thích nhu cầu phái sinh của nhân vật đó.
+- Sức nuôi dưỡng đổi thành mỗi thai ghi một phần: mỗi lần chấm điểm thì phân ngay theo tuổi thai và vị trí của từng thai, càng gần đáy tử cung thì được càng nhiều, hụt càng ít; từ ba thai trở lên thì thai giữa kém nhất, hai đầu tốt nhất. Mỗi tuần từng thai tự quy đổi thành cân nặng rồi về 0, thay đổi mỗi tuần có giới hạn, thiếu hụt sâu mấy cũng chỉ nhỏ dần từng bước. Prompt chỉ hiện tổng. Cân nặng đủ tháng của Nhân tộc khoảng từ chăm tốt ×1.24, để tới “bùng” mới xử lý ×0.79, tới hoàn toàn không xử lý ×0.57, chủng tộc có thai kỳ dài ngắn và sức chịu khác nhau rơi vào khoảng gần như vậy.
+- Tương tác mẹ con không còn ảnh hưởng sức nuôi dưỡng, cũng không kiêm việc kháng sinh nở của Tiền triệu chuyển dạ, chỉ xử lý thân mật và vỗ về.
+- Thêm vị trí xuống của thai: chạm đáy tử cung, tự do trong tử cung, thấp trong tử cung, vào khung chậu, vào đường sinh, lọt đỉnh, ngôi trước đã ra. Trong thai kỳ thấp nhất chỉ tới vị trí thấp trong tử cung, từ Tiền triệu chuyển dạ mới vào khung chậu được, Giai đoạn chuyển dạ 2 mới vào đường sinh; cửa vào mỗi lúc chỉ chứa một thai.
+- Thai tự hoạt động: trong thai kỳ mỗi ngày, trong tiền triệu và chuyển dạ mỗi giờ phán một lần, có thể lên xuống hoặc đổi trái phải với thai kề; không dịch chuyển thì xoay ngôi thai theo quy tắc cũ. Thứ tự mảng nay biểu thị vị trí từ trái sang phải trong tử cung, không còn biểu thị thứ tự sinh, cũng không còn xáo cả bộ mỗi ngày; thai cùng trứng chung túi luôn kề nhau trong thứ tự, đổi chỗ với thai bên cạnh thì cả túi cùng dời. Tới đáy tử cung, vị trí thấp hoặc vào khung chậu thì phát thông báo, thai chưa hé lộ không xuất hiện trong thông báo.
+- Tiền triệu chuyển dạ chọn thai sâu nhất làm dẫn đầu, vị trí của nó tiến theo thời gian còn lại: nửa đầu ở vị trí thấp trong tử cung, nửa sau vào khung chậu và thành thai ngôi trước. Thai khác không tranh cửa vào trong tiền triệu.
+- Thai ngôi trước được khóa bằng danh tính cố định, đổi chỗ hay chèn thai mới đều không đổi thai sẽ sinh; Giai đoạn chuyển dạ 2 xuống dần theo “vào đường sinh → lọt đỉnh → ngôi trước đã ra”, khoảng nghỉ của đa thai thì thai kế vào khung chậu lại rồi mới xuống. `laborFetusIndex` được thay bằng `laborBirthNumber` (đang sinh thai thứ mấy), trong prompt thai đang xuống hoặc đang sinh ra mang `presenting: true`.
+- Khi một lần đẩy vượt qua nhiều giai đoạn chuyển dạ, thời gian còn lại được mang lần lượt sang giai đoạn kế, thời gian thừa sau khi tiền triệu đi hết cũng mang vào Giai đoạn chuyển dạ 1; thông báo từng đoạn nối theo thứ tự, thông báo sinh ra không bị tiến độ phía sau đè. Nhảy thời gian dài có thể một lần đi hết nhiều giai đoạn, thậm chí sinh xong nhiều thai.
+- Mỗi thai có màng ối riêng, song thai cùng trứng dùng chung một túi. Áp lực cao trong thai kỳ mài ngẫu nhiên một túi; phần mài ở Giai đoạn chuyển dạ 1 và tiền triệu thì mỗi túi cùng gánh tải của mọi thai, càng nhiều thai càng mau vỡ; Giai đoạn chuyển dạ 2 chỉ mài túi của thai ngôi trước. Chuyển dạ nhanh khi áp lực đạt giới hạn chỉ làm vỡ túi của thai ngôi trước, không còn vỡ toàn bộ. Prompt khi các túi giống nhau thì chỉ cho một trị số bền, không giống nhau thì ghi trên thai là màng mỏng／màng nguy／đã vỡ.
+- Thai trong của thai trong thai có túi riêng: vỡ thì nghĩa là được vật chủ sinh ra ngay trong tử cung, thành một thai độc lập và giữ vị trí lúc đó, gia phả vẫn ghi là con của vật chủ; mãi không vỡ thì sinh ra cùng vật chủ.
+- Chế độ sinh thật thêm đẻ khó có cấu trúc: thai ngôi ngang của thai sinh và noãn thai sinh dừng ở vị trí thấp trong tử cung, không vào khung chậu được; cân nặng gần nhau, rõ ràng bài xích mẹ và áp lực đủ thì thai thứ hai có thể chen vào cửa một cách bệnh lý, hai thai cùng kẹt, góc đối nhau thì nâng lên thành song thai khóa nhau; thai sinh ngôi đầu lọt đỉnh mà áp lực đạt giới hạn, sinh lực về 0 thì xảy ra kẹt vai. Chen cửa vào ở tiền triệu và Giai đoạn chuyển dạ 1 có dịp tự lui, khóa nhau và kẹt vai thì không mất theo thời gian. Cảnh báo đẻ khó nhắc theo loại các động tác trợ sinh dùng được, và giữ lựa chọn sinh phẫu thuật.
+- Không phải chế độ sinh thật thì không hình thành các tắc cứng trên, cũng không còn lượt không tiến kiểu “cơn gò yếu, chuyển dạ đình trệ”.
+- Giai đoạn chuyển dạ 2 thêm hiệu chỉnh sinh lực cho thai to: cân nặng thai từ 1.5 trở lên mà sinh lực không đủ thì thai xuống và sinh ra chậm lại, từ 2.0 trở lên thì hiệu chỉnh đầy đủ, thấp nhất vẫn giữ 0.25 lần tiến độ; sinh lực 200 thì chống đỡ hoàn toàn. Cả hai chế độ sinh đều áp dụng.
+- Thêm `bsAssistFetalPosition`, chỉ dùng khi truyện viết rõ có thao tác bằng tay, dụng cụ hoặc phép thuật: `rotate` xoay ngôi (đã vào khung chậu thì chỉ chỉnh nhẹ, kẹt vai thì xoay thẳng vai được), `lift` nâng lên một bậc (tiền triệu nâng thai dẫn đầu thì hoãn sinh; trong chuyển dạ chỉ nâng về được thai đang cùng thai khác kẹt ở cửa vào), `descend` đẩy xuống một bậc (tiền triệu thì rút ngắn tiền triệu, trong chuyển dạ không dùng được), `rupture` phá ối, `extract` trợ sinh kéo thai đang trong đường sinh ra ở Giai đoạn chuyển dạ 2. Qua kiểm tra là chắc chắn thành công; nâng lên cần đủ sinh lực, đẩy xuống và xoay tốn một nửa, không đủ thì từ chối và không đổi trạng thái nào. Mỗi lần thao tác gây một cơn đau dữ (thể hiện ở `laborPain`, thao tác liên tiếp chồng tới giới hạn +5, mỗi giờ giảm nửa), trong thai kỳ thì đổi thành tăng áp lực tinh thần.
+- Bầy trứng đổi thành noãn kèm của từng thai `companionEggCount`: chỉ tính trứng nền không phát triển, không gồm chính đời con hữu hiệu. Tham số chủng tộc “số trứng điển hình một bầy” đổi thành “số noãn kèm điển hình”. Vì một thai kỳ thường có hai ba đời con hữu hiệu, mỗi con mang một phần noãn kèm, trị số mặc định của chủng tộc mắn được hạ, để tổng số trứng của một thai kỳ điển hình trở lại cỡ một ổ cũ: Quái Ngư loại 32, Oa Nhân 35, Giáp Xác tộc 20, Xã Hội Trùng tộc 16, Thủy Mẫu tộc 14, Arachne 12, Hải Mã tộc 12, Bách Túc Cơ 10, Hải Yêu 10, Hải Quát Du tộc 9, Quy tộc 7, Chân Khuẩn Á Nhân 6, Độc Cư Trùng tộc 6, Thực Vật Á Nhân 4, Tích Dịch Nhân 4, Xúc Tu Quái 3; Bảo Tương Quái 7, Hoạt Thể Khải Giáp 5, Quái Điểu loại 3, Slime 3, Cẩu Đầu Nhân 1 giữ nguyên. Ảnh hưởng của lượng tinh dịch và phép tính con lai không đổi, chủng tộc có trung bình 0 thì không bao giờ có noãn kèm. Phân tách cùng trứng chia đều noãn kèm cho cả nhóm, thể khảm thì lấy tổng hai bên. Mỗi thai sinh ra thì thải noãn kèm của mình theo và viết vào thông báo, bằng 0 thì lược. Bối cảnh ra đời trong hồ sơ con đổi thành `birthCompanionEggCount`.
+- Thẻ thai nhi ở trang theo dõi thêm “vị trí” và “noãn kèm”; trong prompt mỗi thai kèm chữ vị trí (bị kẹt thì ghi rõ nguyên nhân), trị số chính xác và dấu nội bộ thì không gửi ra. Trang Biến số đầy đủ thêm “gỡ lỗi ngôi thai và vị trí xuống”, đặt thẳng được góc, vị trí xuống, chỉ định thai ngôi trước, và ở chế độ sinh thật tạo được trạng thái bệnh lý hai thai kẹt cửa vào; đặt xong vẫn chịu giới hạn của giai đoạn và sức chứa của cửa vào, công cụ này không mở cho trình theo dõi.
+- Nút, thẻ, danh sách nhân vật và lựa chọn chủ đề khi bấm thì hơi thu nhỏ và tối đi, chạm trên điện thoại cũng có phản hồi ngay; hệ thống đặt giảm hiệu ứng chuyển động thì chỉ tối đi. Các nút phải chờ như phân tích, đăng ký, suy diễn, tạo, kết nối mô hình và làm mới preset thì trong lúc xử lý bị khóa và hiện sọc chéo chạy chậm.
+- Yêu cầu tới mô hình dừng được bất cứ lúc nào: thông báo thường trực “đang cập nhật theo dõi…” của theo dõi, và của đăng ký, suy diễn sinh sản, trang phục chuẩn bị, nhật ký, suy diễn kỹ năng đang chạy, bấm một cái là dừng yêu cầu đang chạy của quy trình đó và ngưng thử lại về sau, hiện thành cảnh báo chứ không phải lỗi. Dừng xong thì giống thất bại, hội thoại chưa thay đổi thì không tự thử lại, phân tích tay vẫn dùng được.
+- Trang Biến số đầy đủ thêm thẻ “lịch sử”, xem chỉ đọc trạng thái nhân vật lúc đó của 24 bản chụp tầng gần nhất, và có thể chỉ liệt kê trường khác với trạng thái hiện tại (bản chụp → hiện tại); xem thì không đổi trạng thái hiện tại.
 
-### 修正
+### Sửa lỗi
 
-- 修正世界書排除／白名單／主流模式實際上沒有生效的問題：過濾後的世界書會連同 SillyTavern 保存的 `originalData`（完整原始條目）一起送進請求，被排除的條目仍會傳給模型。現在只送出書名與通過篩選的條目，無法辨識的世界書格式一律不送。
-- 胎兒編號在同一母體內永不重用，減胎、流產或跨胎次後新胎不會接手舊號碼，先露胎與孕中孕宿主的引用不會指錯對象。
-- `bsAbortion` 的 `fetusIndex` 改按 prompt 可見的胎兒列表解析；先前未揭曉的異期胎排在前面時可能減錯胎。
-- 同卵分裂不再把整群卵原封不動複製給每個複製體。
+- Sửa lỗi chế độ loại trừ／danh sách trắng／tuyến chính của sách thế giới thật ra không có hiệu lực: sách thế giới đã lọc vẫn gửi kèm `originalData` (mục gốc đầy đủ) mà SillyTavern lưu vào yêu cầu, mục bị loại trừ vẫn tới mô hình. Nay chỉ gửi tên sách và mục đã qua lọc, định dạng sách thế giới không nhận ra thì không gửi.
+- Số thai trong cùng một người mẹ không bao giờ dùng lại, giảm thai, sẩy thai hoặc sang lần mang thai khác thì thai mới không nhận số cũ, tham chiếu tới thai ngôi trước và vật chủ của thai trong thai không trỏ nhầm đối tượng.
+- `fetusIndex` của `bsAbortion` đổi thành phân tích theo danh sách thai mà prompt thấy được; trước đây thai dị kỳ chưa hé lộ xếp ở trước thì có thể giảm nhầm thai.
+- Phân tách cùng trứng không còn sao chép nguyên cả bầy trứng cho từng bản sao.
 
-### 相容性
+### Tương thích
 
-- `bsRuptureMembranes` 已移除，破水改用 `bsAssistFetalPosition`（`action=rupture`，可用 `fetusIndex` 指定胎兒）；角色卡或預設中寫死舊工具名者需要更新。
-- 產兆前驅延後分娩改用 `bsAssistFetalPosition`（`action=lift`），原本機率性的抵抗判定已移除，母胎互動不再有此作用。
-- 不相容舊存檔：妊娠、分娩相關欄位已改為每胎各自記錄，舊存檔不做轉換，請開新聊天。
-- 種族百科中舊的「典型卵群數量」覆寫不再生效，需以「典型伴生卵數量」重新設定（指每名有效後代各自伴隨的卵數）。
+- `bsRuptureMembranes` đã bỏ, vỡ ối đổi sang dùng `bsAssistFetalPosition` (`action=rupture`, chỉ định thai được bằng `fetusIndex`); thẻ nhân vật hoặc preset viết cứng tên công cụ cũ thì phải cập nhật.
+- Hoãn sinh trong Tiền triệu chuyển dạ đổi sang dùng `bsAssistFetalPosition` (`action=lift`), phép phán kháng cự theo xác suất trước đây đã bỏ, tương tác mẹ con không còn tác dụng này.
+- Không tương thích bản lưu cũ: các trường liên quan thai kỳ, sinh nở đã đổi thành ghi riêng từng thai, bản lưu cũ không được chuyển đổi, xin mở cuộc trò chuyện mới.
+- Phần ghi đè “số trứng điển hình một bầy” cũ trong Bách khoa không còn hiệu lực, phải đặt lại bằng “số noãn kèm điển hình” (là số trứng đi kèm mỗi đời con hữu hiệu).
 
 ## v0.9.9
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 種族百科採用「異種／衍生類型／世界基準」三分頁；世界基準提示詞與「現代寫實／全部收錄」快捷操作集中在世界基準頁。種族與衍生參數編輯器開啟時會自動定位至可視區域。
-- 技能目錄提供按聊天保存的「技能基準 Prompt」，可限定當前故事應辨識、建立與成長的技能類型，並同時套用於初始技能推演及 Tracker；變更基準不會刪除既有技能資料。另有兩組可選預設：部位開發 6 項（口腔、胸部、性器、子宮、後庭、尿道）與行為／傾向 9 項（前戲、侍奉、自慰、露出、拘束、M／S 傾向、情趣玩具、多人行為）。兩組可分別匯入，重複匯入會依名稱去重；技能詳情頁可編輯名稱與送入 Tracker 的描述 Prompt，角色引用以穩定技能 ID 維持關聯，經驗透過 `bsTrainSkill` 累積。M／S 傾向只在角色明確表現享受、期待或主動追求時成長，單純遭受或施加相關行為不計入。
-- 角色註冊後即可使用衣櫃。註冊會辨識當前可靠的衣著，資料不足時標記為「衣著未記錄」；「衣櫃補充」可按需加入少量衣物，且不會強制角色換裝。衣物名稱與送入 Tracker 的穩定描述 Prompt 可在角色衣櫃中隨時修改，衣物 ID 與當前穿著關聯保持不變。
-- 衣物採用語義檔位：main 表示一套完整基礎服裝，具有隱藏 4 檔、容身 4 檔、方便 3 檔與支撐 3 檔；accessory 分為內衣、外搭、鞋襪、頭飾、飾品、支撐用品與其他，最多套用兩項固定補正。系統會由這些檔位計算 `pregFit`。
-- `outfit.mainItemId=null` 表示衣著未記錄，`0` 表示明確全裸；全裸狀態可搭配配件，表示角色只穿著列出的配件。刪除當前主衣裝會將衣著狀態設為未記錄。
-- `bsChangeOutfit` 可在同一次原子呼叫中建立並穿上新的 main／accessories；`scope=owned` 收入長期衣櫃，`scope=temporary` 用於病服、借裝等當前臨時衣物。`bsAddWardrobeItem` 也可對未建衣櫃的已註冊角色直接增加衣物。
-- Tracker payload 會為場上與幕外角色提供精簡衣櫃名錄，當前穿著包含穩定外觀詳情；孕期窗口中的當前衣物另附四維派生數值。
-- 精液來源以圓餅占比圖呈現，適用於單一或多重來源；圖表中央顯示總殘留，圖例列出來源姓名、種族、占比與殘留量。
-- `bsAddSperm` 使用 `insert`、`deposit`、`withdraw` 三種 action 驅動插入狀態。角色基礎變量包含 `penetrationState`（`idle`／`inserted`／`spent`）與 `penetrationSource`：插入本身不增加精液，沉積後須重新插入才可再次沉積，拔出則回到 `idle`。不同來源可用一次 `insert` 完成原子交棒，狀態只記錄當前來源。
-- 單樓層 UI 變量 `profile.conceptionCue` 會標記自然受精、代孕植入、胎內回歸、嵌合或孕中孕形成，並在下一次 Tracker 結果套用前清除；該變量不送入提示詞。雄核／雌核形成的胚胎會分別帶有永久的 `androgenesis`／`gynogenesis` 胎兒 tag。
-- 「卵群規模」將一次妊娠／產卵的卵或幼體數量與胎兒卡、族譜人數分開記錄。每張胎兒卡的 `clutchSize` 表示該名有效後代所屬的完整卵群；分娩敘事與通知可呈現整群數量，族譜則為每張胎兒卡建立一名有效後代，並以 `birthClutchSize` 保存出生卵群背景。
-- 種族百科新增可編輯參數「典型卵群數量」。預設所有種族皆為 1，僅明確設定的物種提高：怪鳥類 4、植物亞人 12、真菌亞人 20、社會蟲族 50、獨居蟲族 20、蜥蜴人 12、海蛞蝓族 30、龜族 20、甲殼族 50、寶箱怪 8、阿拉克涅 30、百足姬 25、觸手怪 10、狗頭人 2、怪魚類 100、海妖 16、蛙人 100、水母族 50、海馬族 30、史萊姆 4、活體鎧甲 6；蛇人、人魚與深潛者明確維持 1。卵生、卵胎生或不定型本身只表示允許多卵，不會讓未指定的物種自動變成高產。
-- 自然受精的卵群以勝出精源的有效精液量調整：20 為標準，10／20／30／40 分別約對應 0.75／1／1.25／1.5 倍卵群，另套用 ±10% 生理波動並在受精時固化。受精不會扣除可見精液殘留；典型值 1、胎生、胎轉卵生與胎內回歸固定為單一個體。
-- 當下所有有效精液的總量會調整該次 `impregnationDifficulty`：20 為標準量，低量提高受孕難度，超額精子最多提供 2 倍受孕加成，種族參數本身不受影響。混血先以孕期最長的成分決定胚胎類型；非胎生與非胎轉卵生胚胎會對所有成分的典型卵群值取幾何平均。
-- 追蹤頁胎兒卡會顯示卵群規模，孩子註冊來源摘要會顯示出生卵群。角色開場註冊可提供 `clutchSize`，省略時由系統依胎兒種族生成。`bsImplantEmbryo.count` 表示胎兒卡／有效後代候選數，卵或幼體的整群數量由各卡的 `clutchSize` 記錄。
-- 衍生遺傳以人類 280 天孕期校準：親合度 0、遺傳速度 1 時，從中立進度走到遺傳判定線需 140 天，且必須越過判定線才會在出生時繼承。進度會依胎兒種族孕期與妊娠變速同步縮放，長孕期物種需要更久，妊娠凍結時停止傳承；單親衍生會依母方／父方自中立點朝正確方向累積。12 類速度皆不相同：神祇 0.25、機械 0.5、器靈 0.65、修煉 0.8、魔導 1.0、序列 1.1、妖怪 1.25、獸化 1.4、變異 1.55、星際 1.7、血族 1.9、不死 2.5。
-- 异种百科新增只读计算机，提供自然受精、后代预测、衍生遗传三组推演；结果使用当前百科参数覆盖，显示无顺序偏差的多精源归属概率、受精后的着床判定日、核型后代规则、胚型来源、同卵分裂率、初始胎重、卵群范围及严格越过遗传阈值所需时间，不写入角色变量。
-- 自然受精按精液每日線性流失計算有效暴露時間與暴露期平均有效量；異種難度採用雙方參數的幾何合成，胚型差異倍率調整為 1.25。
-- 追蹤頁在精卵並存時於精液圓餅圖下方顯示所有精源合計的 24 小時受孕率；生殖期狀態固定在區塊右上角，普通受精、異期受孕或孕中孕存在待著床胚胎時套用脈動特效。精液來源圖例不再重複列出占比百分比。
-- 種族百科新增「已保存的參數覆寫」清單，列出設定檔裡所有仍在生效的種族與衍生覆寫（包含名錄中已看不到的條目，例如早期版本覆寫過的人類），可逐項或整批清除。覆寫鍵位同時收斂為基名，「恢復內置」不再漏刪舊版以子項或別名寫入的覆寫，無須再手動編輯 SillyTavern 設定檔。
+- Bách khoa chủng tộc dùng ba thẻ “dị chủng／loại phái sinh／chuẩn mực thế giới”; lời nhắc chuẩn mực thế giới và thao tác nhanh “tả thực hiện đại／thu nhận tất cả” tập trung ở trang chuẩn mực thế giới. Mở trình sửa tham số chủng tộc và phái sinh thì tự đưa vào vùng nhìn thấy.
+- Danh mục kỹ năng có “Prompt chuẩn mực kỹ năng” lưu theo cuộc trò chuyện, giới hạn được loại kỹ năng mà câu chuyện hiện tại nên nhận diện, lập và phát triển, áp dụng cùng lúc cho suy diễn kỹ năng ban đầu và trình theo dõi; đổi chuẩn mực không xóa dữ liệu kỹ năng sẵn có. Ngoài ra có hai bộ mặc định tùy chọn: khai phát bộ phận 6 mục (khoang miệng, ngực, tính khí, tử cung, hậu môn, niệu đạo) và hành vi／khuynh hướng 9 mục (dạo đầu, hầu hạ, thủ dâm, lộ thể, trói buộc, khuynh hướng M／S, đồ chơi tình thú, hành vi nhiều người). Hai bộ nhập riêng được, nhập lại thì loại trùng theo tên; trang chi tiết kỹ năng sửa được tên và Prompt mô tả gửi vào trình theo dõi, nhân vật tham chiếu bằng ID kỹ năng ổn định để giữ liên kết, kinh nghiệm tích qua `bsTrainSkill`. Khuynh hướng M／S chỉ lớn lên khi nhân vật thể hiện rõ là hưởng thụ, mong đợi hoặc chủ động tìm kiếm, chỉ chịu hoặc gây hành vi liên quan thì không tính.
+- Đăng ký nhân vật xong là dùng được tủ đồ. Đăng ký nhận diện trang phục hiện tại đáng tin, tư liệu không đủ thì ghi “trang phục chưa ghi nhận”; “bổ sung tủ đồ” thêm được ít quần áo khi cần, và không ép nhân vật thay đồ. Tên quần áo và Prompt mô tả ổn định gửi vào trình theo dõi sửa được bất cứ lúc nào trong tủ đồ của nhân vật, ID quần áo và liên kết với trang phục đang mặc không đổi.
+- Quần áo dùng cấp theo nghĩa: main là một bộ đồ nền hoàn chỉnh, có che giấu 4 cấp, độ rộng 4 cấp, tiện lợi 3 cấp và nâng đỡ 3 cấp; accessory chia thành nội y, áo khoác ngoài, giày tất, mũ / trâm cài, trang sức, đồ nâng đỡ và khác, nhiều nhất áp hai mục bù cố định. Hệ thống tính `pregFit` từ các cấp này.
+- `outfit.mainItemId=null` nghĩa là trang phục chưa ghi nhận, `0` nghĩa là rõ ràng trần truồng; trạng thái trần truồng kèm được phụ kiện, nghĩa là nhân vật chỉ mặc các phụ kiện đã liệt kê. Xóa trang phục chính đang mặc thì trạng thái trang phục thành chưa ghi nhận.
+- `bsChangeOutfit` tạo và mặc main／accessories mới được trong cùng một lần gọi nguyên khối; `scope=owned` thì cất vào tủ đồ lâu dài, `scope=temporary` dùng cho quần áo tạm thời lúc này như đồ bệnh nhân, đồ mượn. `bsAddWardrobeItem` cũng thêm thẳng quần áo được cho nhân vật đã đăng ký chưa lập tủ đồ.
+- Tracker payload cung cấp danh mục tủ đồ tinh gọn cho nhân vật trong cảnh và ngoài cảnh, trang phục đang mặc gồm chi tiết ngoại quan ổn định; quần áo hiện tại trong cửa sổ thai kỳ kèm thêm trị số suy ra của bốn chiều.
+- Nguồn tinh dịch hiện bằng biểu đồ tròn theo tỷ lệ, dùng cho một hoặc nhiều nguồn; giữa biểu đồ hiện tổng lượng còn sót, chú giải liệt kê tên nguồn, chủng tộc, tỷ lệ và lượng còn sót.
+- `bsAddSperm` dùng ba action `insert`, `deposit`, `withdraw` để điều khiển trạng thái đưa vào. Biến cơ bản của nhân vật gồm `penetrationState` (`idle`／`inserted`／`spent`) và `penetrationSource`: bản thân đưa vào không tăng tinh dịch, xuất rồi thì phải đưa vào lại mới xuất lại được, rút ra thì về `idle`. Nguồn khác nhau dùng một lần `insert` là hoàn tất chuyển giao nguyên khối, trạng thái chỉ ghi nguồn hiện tại.
+- Biến UI một tầng `profile.conceptionCue` đánh dấu thụ tinh tự nhiên, cấy mang thai hộ, hồi quy vào thai, thể khảm hoặc hình thành thai trong thai, và được xóa trước khi áp kết quả theo dõi kế tiếp; biến này không gửi vào lời nhắc. Phôi hình thành từ Hùng hạch／Thư hạch mang vĩnh viễn tag thai `androgenesis`／`gynogenesis`.
+- “Quy mô bầy trứng” tách số trứng hoặc ấu thể của một thai kỳ／một lần đẻ khỏi thẻ thai nhi, số người trong gia phả. `clutchSize` của mỗi thẻ thai nhi biểu thị cả bầy trứng mà đời con hữu hiệu đó thuộc về; phần kể và thông báo sinh nở nêu được số lượng cả bầy, gia phả thì lập một đời con hữu hiệu cho mỗi thẻ thai nhi, và lưu bối cảnh bầy trứng lúc ra đời bằng `birthClutchSize`.
+- Bách khoa chủng tộc thêm tham số sửa được “số trứng điển hình một bầy”. Mặc định mọi chủng tộc đều là 1, chỉ loài được đặt rõ mới tăng: Quái Điểu loại 4, Thực Vật Á Nhân 12, Chân Khuẩn Á Nhân 20, Xã Hội Trùng tộc 50, Độc Cư Trùng tộc 20, Tích Dịch Nhân 12, Hải Quát Du tộc 30, Quy tộc 20, Giáp Xác tộc 50, Bảo Tương Quái 8, Arachne 30, Bách Túc Cơ 25, Xúc Tu Quái 10, Cẩu Đầu Nhân 2, Quái Ngư loại 100, Hải Yêu 16, Oa Nhân 100, Thủy Mẫu tộc 50, Hải Mã tộc 30, Slime 4, Hoạt Thể Khải Giáp 6; Xà Nhân, Nhân Ngư và Thâm Tiềm Giả giữ rõ là 1. Bản thân noãn sinh, noãn thai sinh hoặc bất định hình chỉ nghĩa là cho phép nhiều trứng, không làm loài chưa chỉ định tự thành mắn.
+- Bầy trứng của thụ tinh tự nhiên chỉnh theo lượng tinh dịch hữu hiệu của nguồn thắng: 20 là chuẩn, 10／20／30／40 lần lượt ứng với khoảng 0.75／1／1.25／1.5 lần bầy trứng, áp thêm dao động sinh lý ±10% và cố định lúc thụ tinh. Thụ tinh không trừ phần tinh dịch sót nhìn thấy; trị số điển hình 1, thai sinh, thai chuyển noãn sinh và hồi quy vào thai thì cố định một cá thể.
+- Tổng lượng tinh dịch hữu hiệu lúc đó chỉnh `impregnationDifficulty` của lần này: 20 là lượng chuẩn, ít thì tăng độ khó thụ thai, dư thì cho phần cộng nhiều nhất 2 lần, bản thân tham số chủng tộc không bị ảnh hưởng. Con lai lấy thành phần có thai kỳ dài nhất quyết định loại phôi trước; phôi không phải thai sinh và không phải thai chuyển noãn sinh thì lấy trung bình nhân số trứng điển hình của mọi thành phần.
+- Thẻ thai nhi ở trang theo dõi hiện quy mô bầy trứng, tóm tắt nguồn đăng ký của con hiện bầy trứng lúc ra đời. Đăng ký mở màn cung cấp được `clutchSize`, bỏ trống thì hệ thống tạo theo chủng tộc thai. `bsImplantEmbryo.count` là số thẻ thai nhi／ứng viên đời con hữu hiệu, số lượng cả bầy trứng hoặc ấu thể thì ghi bằng `clutchSize` của từng thẻ.
+- Di truyền phái sinh hiệu chỉnh theo thai kỳ 280 ngày của Nhân tộc: độ thân thiết 0, tốc độ di truyền 1 thì từ tiến độ trung lập tới vạch phán di truyền cần 140 ngày, và phải vượt vạch mới kế thừa lúc ra đời. Tiến độ phóng thu đồng bộ theo thai kỳ của chủng tộc thai và biến tốc thai kỳ, loài có thai kỳ dài cần lâu hơn, thai kỳ đóng băng thì ngừng truyền; phái sinh chỉ một bên thì từ điểm trung lập tích về đúng phía mẹ／cha. 12 loại có tốc độ khác nhau hết: Thần Kỳ 0.25, Cơ giới 0.5, Khí Linh 0.65, Tu Luyện 0.8, Ma Đạo 1.0, Tự Liệt 1.1, Yêu Quái 1.25, Thú Hóa 1.4, Biến Dị 1.55, Tinh Tế 1.7, Huyết Tộc 1.9, Bất Tử 2.5.
+- Bách khoa dị chủng thêm máy tính chỉ đọc, có ba nhóm suy diễn là thụ tinh tự nhiên, dự đoán đời sau, di truyền phái sinh; kết quả dùng phần ghi đè tham số hiện tại của Bách khoa, hiện xác suất thuộc về từng nguồn khi nhiều nguồn tinh mà không lệch theo thứ tự, ngày phán làm tổ sau thụ tinh, quy tắc đời sau theo nhân hình, nguồn phôi hình, tỷ lệ phân tách cùng trứng, cân nặng ban đầu, phạm vi bầy trứng và thời gian cần để vượt hẳn ngưỡng di truyền, không ghi vào biến nhân vật.
+- Thụ tinh tự nhiên tính thời gian phơi nhiễm hữu hiệu và lượng hữu hiệu trung bình trong thời gian phơi nhiễm theo mức mất tuyến tính mỗi ngày của tinh dịch; độ khó dị chủng dùng tổng hợp nhân tham số hai bên, bội số khác phôi hình chỉnh thành 1.25.
+- Khi tinh dịch và trứng cùng có, trang theo dõi hiện tỷ lệ thụ thai 24 giờ gộp mọi nguồn dưới biểu đồ tròn tinh dịch; trạng thái kỳ sinh sản cố định ở góc trên phải của khối, thụ tinh thường, thụ thai dị kỳ hoặc thai trong thai mà có phôi chờ làm tổ thì áp hiệu ứng nhịp đập. Chú giải nguồn tinh dịch không còn lặp lại phần trăm.
+- Bách khoa chủng tộc thêm danh sách “tham số ghi đè đã lưu”, liệt kê mọi phần ghi đè chủng tộc và phái sinh còn hiệu lực trong tệp thiết lập (gồm mục không còn thấy trong danh mục, ví dụ Nhân tộc từng ghi đè ở bản đầu), xóa từng mục hoặc cả loạt được. Khóa ghi đè đồng thời gom về tên gốc, “khôi phục dựng sẵn” không còn sót phần ghi đè mà bản cũ ghi bằng mục con hoặc tên khác, không phải tự sửa tệp thiết lập của SillyTavern nữa.
 
 ## v0.9.8
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 衍生類型增至 12 種：新增「獸化」，涵蓋只有獸耳、尾巴與發情本能的輕度獸徵，以及半獸化、完整獸形；Flux 為「獸性」、遺傳速度 1.25，抵免乳意、臭意與伴意。乳意不另設數值，哺乳型個體受妊娠、育幼、發情或乳房刺激即可敘事性泌乳，非哺乳型則無此需求。「序列」同步由 ABO 專類擴充為 ABO、哨兵／嚮導、Dom／Sub Universe 的總類，Flux 改為「序列活性」。
-- 種族名錄改由「種族百科」逐項勾選：72 個異種與 12 個衍生類型都能決定是否送入提示詞，並顯示目前啟用數量。人類改為始終可用的系統基準，不列入百科名錄與數量；另設「世界基準提示詞」描述全劇本共通的人類生理、性別角色與社會常識，會送入主線、追蹤、註冊及繁育推演。「現代寫實」會清空世界基準並停用全部 72+12 名錄，「全部收錄」則快速還原名錄。
-- 系統設定的模型名稱下方新增「思考強度」，可選 Auto、Low、Medium、High、XHigh 與 Max，設定由本插件獨立保存。Auto 維持舊行為，不傳 `reasoning_effort`、交由服務端決定；原生格式只有能忠實對應檔位時才傳送，避免把檔位錯當成思考 token 數。
-- OpenCode Go 請求新增穩定的 `x-opencode-session`：按流程、角色卡與聊天分開會話，追蹤、註冊、繁育推演、備裝、日記及技能推演不再互相沖掉 prompt cache；同一次 JSON 糾錯重試沿用原會話。只有 `opencode.ai` 端點會帶此標頭，其他 API 不受影響。
-- 完整變量頁的妊娠調試工具擴充為五種注入模式：一般受孕、代孕／托卵、胎內回歸、異期受孕與孕中孕。可逐胎填寫父方、種族、性別與基礎胚胎數；代孕可指定卵源與卵源種族，胎內回歸可指定回歸者，孕中孕必須選擇已著床的宿主胎。
-  - 孕早期且仍在異期複孕窗口時，正式 `bsImplantEmbryo` 與完整變量頁的「代孕／托卵」都可在保留原胎的情況下追加外源胚胎。新胎同時標記「代孕、異期複孕」，按當前孕齡計算發育落差並等待著床；同一等待窗口內再次植入不會重置計時。
-  - 異期受孕與孕中孕只在孕早期開放，新增胚胎會保留既有妊娠與各自孕齡；孕中孕不能選待著床胎作宿主。胎內回歸調試直接從孕早期第 1 天開始，不計算回歸期。
-  - 一般受孕、代孕、異期受孕與孕中孕可強制同卵雙胎；胎內回歸的正式機制沒有同卵分裂，因此介面停用此選項，工具也會忽略舊介面殘留的強制值。
-  - 一般受孕與代孕可強制嵌合：至少兩顆基礎胚胎，先融合前兩顆再進行強制同卵分裂，完整保留父方、母源、種族與融合前性別。代孕模式可另填第二卵源及其種族，配合兩名父方建立兩母源＋兩父源的四源嵌合胎。
-  - 嵌合與代孕標籤按實際資料推導：一母源＋兩父源且由遺傳母本人承載時只有「嵌合體」；外部母源由第三人承載，以及承載者自身胚胎與委託胚胎融合的二母源情況，會同時標示「嵌合體、代孕」。
+- Loại phái sinh tăng lên 12 loại: thêm “Thú Hóa”, gồm đặc điểm thú nhẹ chỉ có tai thú, đuôi và bản năng phát tình, cùng bán thú hóa, hình thú hoàn chỉnh; Flux là “thú tính”, tốc độ di truyền 1.25, miễn căng sữa, mùi cơ thể và bầu bạn. Căng sữa không đặt trị số riêng, cá thể kiểu cho bú gặp kích thích của thai kỳ, nuôi con, phát tình hoặc bầu ngực thì tiết sữa được theo truyện, kiểu không cho bú thì không có nhu cầu này. “Tự Liệt” đồng thời mở từ loại riêng của ABO thành tổng loại của ABO, lính gác／dẫn đường, Dom／Sub Universe, Flux đổi thành “hoạt tính tự liệt”.
+- Danh mục chủng tộc đổi thành đánh dấu từng mục ở “Bách khoa chủng tộc”: 72 dị chủng và 12 loại phái sinh đều quyết định được có gửi vào lời nhắc không, và hiện số đang bật. Nhân tộc đổi thành chuẩn hệ thống luôn dùng được, không tính vào danh mục và số lượng của Bách khoa; đặt riêng “lời nhắc chuẩn mực thế giới” mô tả sinh lý Nhân tộc, vai trò giới và thường thức xã hội chung của cả kịch bản, được gửi vào tuyến chính, theo dõi, đăng ký và suy diễn sinh sản. “Tả thực hiện đại” xóa trống chuẩn mực thế giới và tắt toàn bộ danh mục 72+12, “thu nhận tất cả” thì khôi phục nhanh danh mục.
+- Dưới tên mô hình ở cài đặt hệ thống thêm “cường độ suy nghĩ”, chọn được Auto, Low, Medium, High, XHigh và Max, thiết lập do tiện ích này lưu riêng. Auto giữ hành vi cũ, không truyền `reasoning_effort`, để phía dịch vụ quyết định; định dạng gốc chỉ truyền khi khớp trung thực được với cấp đó, tránh lấy nhầm cấp thành số token suy nghĩ.
+- Yêu cầu OpenCode Go thêm `x-opencode-session` ổn định: tách phiên theo quy trình, thẻ nhân vật và cuộc trò chuyện, theo dõi, đăng ký, suy diễn sinh sản, trang phục chuẩn bị, nhật ký và suy diễn kỹ năng không còn đẩy mất prompt cache của nhau; thử lại để sửa JSON của cùng một lần thì dùng tiếp phiên cũ. Chỉ endpoint `opencode.ai` mang tiêu đề này, API khác không bị ảnh hưởng.
+- Công cụ gỡ lỗi thai kỳ ở trang Biến số đầy đủ mở rộng thành năm chế độ tiêm: thụ thai thường, mang thai hộ／gửi trứng, hồi quy vào thai, thụ thai dị kỳ và thai trong thai. Điền được bên cha, chủng tộc, giới tính của từng thai và số phôi gốc; mang thai hộ chỉ định được nguồn trứng và chủng tộc nguồn trứng, hồi quy vào thai chỉ định được người hồi quy, thai trong thai thì bắt buộc chọn thai vật chủ đã làm tổ.
+  - Ở thai kỳ đầu mà còn trong cửa sổ dị kỳ phục thai, `bsImplantEmbryo` chính thức và “mang thai hộ／gửi trứng” của trang Biến số đầy đủ đều thêm được phôi ngoài mà vẫn giữ thai cũ. Thai mới được ghi cùng lúc “mang thai hộ, dị kỳ phục thai”, tính chênh phát triển theo tuổi thai hiện tại và chờ làm tổ; cấy lần nữa trong cùng cửa sổ chờ thì không đặt lại đồng hồ.
+  - Thụ thai dị kỳ và thai trong thai chỉ mở ở thai kỳ đầu, phôi thêm vào giữ thai kỳ sẵn có và tuổi thai riêng; thai trong thai không chọn thai chờ làm tổ làm vật chủ được. Gỡ lỗi hồi quy vào thai bắt đầu thẳng từ ngày 1 của thai kỳ đầu, không tính kỳ hồi quy.
+  - Thụ thai thường, mang thai hộ, thụ thai dị kỳ và thai trong thai cưỡng chế được song thai cùng trứng; cơ chế chính thức của hồi quy vào thai không có phân tách cùng trứng, nên giao diện khóa lựa chọn này, công cụ cũng bỏ qua giá trị cưỡng chế còn sót từ giao diện cũ.
+  - Thụ thai thường và mang thai hộ cưỡng chế được thể khảm: ít nhất hai phôi gốc, dung hợp hai phôi đầu trước rồi mới cưỡng chế phân tách cùng trứng, giữ đủ bên cha, nguồn mẹ, chủng tộc và giới tính trước khi dung hợp. Chế độ mang thai hộ điền thêm được nguồn trứng thứ hai và chủng tộc của nó, phối với hai bên cha thì lập được thai khảm bốn nguồn: hai nguồn mẹ＋hai nguồn cha.
+  - Nhãn thể khảm và mang thai hộ suy từ dữ liệu thật: một nguồn mẹ＋hai nguồn cha mà do chính mẹ di truyền mang thì chỉ có “thể khảm”; nguồn mẹ bên ngoài do người thứ ba mang, và trường hợp hai nguồn mẹ do phôi của chính người mang dung hợp với phôi ủy thác, thì ghi cùng lúc “thể khảm, mang thai hộ”.
 
-### 修正
+### Sửa lỗi
 
-- 重整 MVU 額外模型解析相容流程：相容處理改為固定啟用，不再提供容易造成漏判的開關；每次主生成只追蹤一次，MVU 在同樓層靜默替換正文時會承接既有追蹤結果並更新錨點，不會再次誤觸發插件。真正的手動編輯、重抽或刪樓仍會使過期結果作廢；重新載入後也會恢復訊息編輯計數，避免把舊編輯誤認成靜默替換。
-- 修正角色註銷或清除聊天狀態後，重新進入頁面會恢復已刪資料的問題。TauriTavern／Luker 的同聊天寫入改為依序落盤，刪除與清除會等待實際寫入完成；原版 SillyTavern 則改用立即保存，避免約一秒的防抖等待期間切頁或重載而漏存。保存失敗時會恢復原資料並顯示錯誤，不再出現畫面已刪、存檔未刪的假成功。
-- 修正手機上族譜視窗被裝置面板或瀏覽器合成層蓋住、只能看到部分內容的問題。族譜改掛在主面板的同一層級，限制為實際動態視窗高度並隔離內外捲動；開啟時只橫向置中目前角色，不再用 `scrollIntoView` 把整個 SillyTavern 頁面推離視窗。
+- Sắp xếp lại quy trình tương thích với giải tích bằng mô hình phụ của MVU: phần tương thích đổi thành luôn bật, không còn công tắc dễ gây xét sót; mỗi lần sinh chính chỉ theo dõi một lần, MVU lặng lẽ thay chính văn trong cùng tầng thì nối tiếp kết quả theo dõi sẵn có và cập nhật điểm neo, không kích hoạt nhầm tiện ích lần nữa. Sửa tay thật, roll lại hoặc xóa tầng thì vẫn làm kết quả quá hạn mất hiệu lực; nạp lại rồi cũng khôi phục số lần sửa tin nhắn, tránh nhận nhầm lần sửa cũ là thay lặng lẽ.
+- Sửa lỗi sau khi hủy đăng ký nhân vật hoặc dọn trạng thái cuộc trò chuyện, vào lại trang thì dữ liệu đã xóa hiện lại. Ghi trong cùng cuộc trò chuyện của TauriTavern／Luker đổi thành ghi xuống đĩa theo thứ tự, xóa và dọn chờ ghi thật xong; SillyTavern gốc thì đổi sang lưu ngay, tránh đổi trang hoặc nạp lại trong khoảng chờ gộp chừng một giây mà sót lưu. Lưu thất bại thì khôi phục dữ liệu cũ và hiện lỗi, không còn thành công giả kiểu trên màn hình đã xóa mà bản lưu chưa xóa.
+- Sửa lỗi trên điện thoại cửa sổ gia phả bị bảng thiết bị hoặc lớp ghép của trình duyệt che, chỉ thấy một phần nội dung. Gia phả đổi sang gắn cùng cấp với bảng chính, giới hạn theo chiều cao động thật của cửa sổ và tách cuộn trong ngoài; khi mở thì chỉ căn ngang nhân vật hiện tại vào giữa, không còn dùng `scrollIntoView` đẩy cả trang SillyTavern ra khỏi khung nhìn.
 
 ## v0.9.7
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 「櫻花」主題改造成貼水鑽的貝殼機，英文副標從 Modern 改為 Clamshell。鉸鏈接縫壓在螢幕與按鍵列的現成分界上、上下殼兩種明度、兩側加鉸鏈圓柱；水鑽貼在螢幕邊框而非機身周邊（四角的 50px 圓角會切斷直排的鑽），大鑽排一圈、小鑽錯開半格。造型只做暗示不真的切成上下半——切了內容區會從 351px 剩約 160px。
-  - 此主題的螢幕改為 `border-box`，順帶修掉螢幕比容器高 24px 而壓住按鍵列的既有錯位，代價是內容區 351px→333px。其餘十二套維持原狀。
-- 新增第 13 套主題「果機 (iPhone)」：iOS 風格的淺／深色介面、系統字體、藍色強調色，機身走鈦金屬＋玻璃背板（五層材質全部用 `color-mix` 從機身色推導），螢幕為黑色細邊框＋大圓角並關掉共用的 CRT 掃描線，頂端品牌字改畫成靈動島。
-- 「果機」附帶調色盤與字體自訂（選中該主題時才出現）：淺／深底色、六個強調色＋自訂、六種機身色＋自訂（機身不隨日夜改變），以及系統／圓體／襯線／等寬／手寫五組字體堆疊。只作用於果機，切回其他主題時自訂值會被清掉；字體只提供整組堆疊而不讓使用者直填 `font-family`——中文字型缺 fallback 會整片缺字。
-- 註冊懷孕角色時，AI 可以直接設定特殊來歷的胎兒（同卵／異期複孕／孕中孕／胎內回歸；代孕走既有的 `provider`）。此前這些欄位會被註冊白名單靜默丟棄，開場設不了。
-  - 模型直接寫 `tags` 與支撐欄位，矛盾的組合會在註冊後逐項撤銷：落單的同卵、指不到宿主或指向自己的孕中孕，受精點則夾進這次妊娠的範圍。**寧可少一個標籤，也不要留一個指向虛空的關係。**
-  - `identical` 都標上就自動歸組；`nested` 用陣列下標指宿主，註冊後換成 `embryoId`；`revealed` 省略時按孕齡自動判定，想讓角色暫時不知情就給 `false`。
-- 特殊來歷的胎兒出現時，寫故事的主模型也會收到來歷說明——此前只有追蹤器那條支流拿得到解釋，主線只收到一串原始 `tags`。與種族短敘述同規則，只解釋本輪出現過的標籤。標籤說明一律改寫成「怎麼造成的」，並修正 `nested` 講反了方向（原本描述的是宿主，但標籤打在長在別人體內的那一顆上）。
-- 新增孕中孕（胎中胎）：異期受精的那一顆落進另一顆胎兒體內。三個硬條件同時成立才觸發，不另加機率係數——視窗 8–12 週（有效孕日 56–84）、宿主胎重 ≥ 1.5、子宮內精液總量 > 100。
-  - 宿主取最重的一胎、同重時優先女胎，待著床的胚胎不能當宿主。母方是宿主胎兒、父方是精源；血緣圖上它的母親是同胎的另一個孩子，承載者另列為「承載」。
-  - 要到孕晚期（有效孕日 189）才對模型與追蹤頁顯示，比一般異期胎晚一整個孕中期，期間照常發育與消耗供養力。宿主被減胎時一起消失。
-- 新增異期複孕：已在妊娠中的角色可以再次受精，兩胎孕齡不同步，最後一起生下來。
-  - 走既有的高潮排卵，只在孕早期打開受精閘門，機率為正常的 10% 並隨進度線性衰減至零。視窗上限是 84 減去著床所需時間換算的有效日（人類約 0–78），否則末尾受精的胚胎會來不及著床就撞上孕中期的強制清除。
-  - 每胎孕齡改用偏移記錄（`conceivedAtDays`），階段仍由最早那胎驅動。起始胎重按落後進度打折 `(1 − 落後有效日 / 280)²`，乘在既有的種族混血偏移之上。
-  - 進入孕中期之前，提示詞投影與追蹤頁都看不到它、`fetusesCount` 也不計入，但它照常發育與消耗供養力——揭曉前模型會看到「負擔比胎數應有的更重」。完整變量頁不受影響，分娩時強制揭曉。
-  - 著床失敗只掉自己，先來那胎不受影響；沒能在孕中期前著床則一律清除，不會活到分娩變成孩子。同卵分裂與嵌合融合只作用於本批新胚胎。假孕期與回歸期不會被插隊。
-- 新增 `bsWombReturn`（胎內回歸）：讓一個人回到另一名角色子宮內成為胎兒，過渡後轉入正常妊娠，出生時是全新個體（新的 child id）。
-  - 回歸者不必是已註冊角色——常態是 user 被吞、或吞一個路人。未註冊時用 `returnerRace` 指定種族，未註冊者沒有凍結也沒有天賦可繼承。
-  - 只能在承載者處於月經階段或無經期時呼叫，子宮內既有的胎兒、殘留精液與卵子會被淨空。新增過渡階段「回歸期」：衣著壓力頂到上限 10、該胎胎重為上限 3.0，隨剩餘時間線性回落，時間到自動轉入孕早期第一天；`hours` 傳 0 為瞬間完成，超出的時間會帶進妊娠。
-  - 該胎母方為承載者、父方為回歸者，帶 `rebirth` 標籤，回歸者的天賦傳給這一胎（技能不傳）。已註冊的回歸者整個凍結：離場且停止一切階段推進，用 `bsSetCharacterPresence` 設回在場即可解凍。
-  - 回歸期不受子宮壓力影響，不會自然流產；此期間呼叫 `bsAbortion` 代表回歸者被消化吸收、並入承載者體內而不是被排出。轉入孕早期後即為正常胎兒。
-  - 不能回歸自己的子宮，回歸期中不能重複回歸或植入外源胚胎，`bsSetMenstrualPhases` 不能覆蓋回歸期。族譜把回歸者標為「前身」而非「父」——那個位置上站的往往是女角色——但仍算遺傳親代。
+- Chủ đề “Anh Đào” cải tạo thành máy vỏ sò đính đá, phụ đề tiếng Anh từ Modern đổi thành Clamshell. Khe bản lề đặt trên ranh giới sẵn có giữa màn hình và hàng phím, vỏ trên dưới hai độ sáng, hai bên thêm trụ bản lề; đá đính trên viền màn hình chứ không quanh thân máy (góc bo 50px ở bốn góc cắt đứt hàng đá thẳng), đá to xếp một vòng, đá nhỏ so le nửa ô. Tạo hình chỉ gợi ý, không thật sự cắt thành nửa trên nửa dưới: cắt thì khu nội dung từ 351px chỉ còn khoảng 160px.
+  - Màn hình của chủ đề này đổi thành `border-box`, tiện thể sửa lệch sẵn có là màn hình cao hơn khung chứa 24px nên đè lên hàng phím, cái giá là khu nội dung 351px→333px. Mười hai bộ còn lại giữ nguyên.
+- Thêm bộ chủ đề thứ 13 “iPhone”: giao diện sáng／tối kiểu iOS, phông hệ thống, màu nhấn xanh lam, thân máy theo kim loại titan＋mặt lưng kính (năm lớp chất liệu đều suy từ màu thân máy bằng `color-mix`), màn hình viền đen mảnh＋góc bo lớn và tắt đường quét CRT dùng chung, chữ thương hiệu ở đỉnh đổi thành vẽ đảo động.
+- “iPhone” kèm bảng màu và phông tự chỉnh (chọn chủ đề này mới hiện): nền sáng／tối, sáu màu nhấn＋tự định, sáu màu thân máy＋tự định (thân máy không đổi theo ngày đêm), cùng năm nhóm phông hệ thống／tròn／có chân／đều nét／viết tay. Chỉ tác dụng với iPhone, chuyển sang chủ đề khác thì giá trị tự định bị xóa; phông chỉ cho cả nhóm chứ không để người dùng tự điền `font-family`: phông Trung thiếu fallback thì mất chữ cả mảng.
+- Khi đăng ký nhân vật mang thai, AI đặt thẳng được thai có lai lịch đặc biệt (cùng trứng／dị kỳ phục thai／thai trong thai／hồi quy vào thai; mang thai hộ đi theo `provider` sẵn có). Trước đây các trường này bị danh sách trắng của đăng ký lặng lẽ bỏ, mở màn không đặt được.
+  - Mô hình viết thẳng `tags` và trường chống đỡ, tổ hợp mâu thuẫn thì sau đăng ký bị gỡ từng mục: cùng trứng lẻ loi, thai trong thai không trỏ được vật chủ hoặc trỏ vào chính mình, còn điểm thụ tinh thì kẹp vào phạm vi của lần mang thai này. **Thà thiếu một nhãn, cũng đừng để lại một quan hệ trỏ vào hư không.**
+  - Đánh `identical` hết thì tự chia nhóm; `nested` dùng chỉ số mảng để trỏ vật chủ, đăng ký xong đổi thành `embryoId`; `revealed` bỏ trống thì tự phán theo tuổi thai, muốn nhân vật tạm chưa biết thì cho `false`.
+- Khi có thai lai lịch đặc biệt, mô hình chính viết truyện cũng nhận giải thích lai lịch: trước đây chỉ nhánh của trình theo dõi lấy được giải thích, tuyến chính chỉ nhận một chuỗi `tags` thô. Cùng quy tắc với đoạn tả ngắn chủng tộc, chỉ giải thích nhãn đã xuất hiện trong lượt này. Giải thích nhãn đều viết lại thành “do đâu mà có”, và sửa chỗ `nested` nói ngược chiều (trước đây mô tả vật chủ, mà nhãn thì đánh trên thai lớn trong cơ thể thai khác).
+- Thêm thai trong thai: phôi thụ tinh dị kỳ rơi vào trong cơ thể một thai khác. Đủ cùng lúc ba điều kiện cứng mới kích hoạt, không thêm hệ số xác suất: cửa sổ tuần 8–12 (ngày thai hữu hiệu 56–84), cân nặng thai vật chủ ≥ 1.5, tổng lượng tinh dịch trong tử cung > 100.
+  - Vật chủ lấy thai nặng nhất, bằng nhau thì ưu tiên thai nữ, phôi chờ làm tổ không làm vật chủ được. Bên mẹ là thai vật chủ, bên cha là nguồn tinh; trên sơ đồ huyết thống mẹ của nó là một đứa con khác cùng lứa, người mang ghi riêng là “người mang thai”.
+  - Phải tới thai kỳ cuối (ngày thai hữu hiệu 189) mới hiện với mô hình và trang theo dõi, muộn hơn thai dị kỳ thường cả một thai kỳ giữa, trong lúc đó vẫn phát triển và tốn sức nuôi dưỡng. Vật chủ bị giảm thai thì mất theo.
+- Thêm dị kỳ phục thai: nhân vật đang mang thai thụ tinh thêm được, hai thai tuổi không đồng bộ, cuối cùng cùng sinh ra.
+  - Đi theo rụng trứng do cực khoái sẵn có, chỉ mở cổng thụ tinh ở thai kỳ đầu, xác suất là 10% của bình thường và giảm tuyến tính tới 0 theo tiến độ. Giới hạn cửa sổ là 84 trừ số ngày hữu hiệu quy từ thời gian cần để làm tổ (Nhân tộc khoảng 0–78), nếu không thì phôi thụ tinh ở cuối cửa sổ không kịp làm tổ đã gặp đợt dọn bắt buộc của thai kỳ giữa.
+  - Tuổi của mỗi thai đổi thành ghi độ lệch (`conceivedAtDays`), giai đoạn vẫn do thai sớm nhất dẫn. Cân nặng ban đầu giảm theo tiến độ chậm hơn `(1 − số ngày hữu hiệu chậm hơn / 280)²`, nhân lên trên độ lệch con lai sẵn có của chủng tộc.
+  - Trước khi vào thai kỳ giữa, phần chiếu của lời nhắc và trang theo dõi đều không thấy nó, `fetusesCount` cũng không tính, nhưng nó vẫn phát triển và tốn sức nuôi dưỡng: trước khi hé lộ mô hình sẽ thấy “gánh nặng lớn hơn số thai đáng có”. Trang Biến số đầy đủ không bị ảnh hưởng, lúc sinh thì buộc hé lộ.
+  - Làm tổ thất bại thì chỉ mất chính nó, thai tới trước không bị ảnh hưởng; không làm tổ kịp trước thai kỳ giữa thì đều bị dọn, không sống tới lúc sinh thành con. Phân tách cùng trứng và dung hợp khảm chỉ tác dụng với lô phôi mới này. Giả thai và kỳ hồi quy không bị chen vào.
+- Thêm `bsWombReturn` (hồi quy vào thai): để một người trở về tử cung của nhân vật khác thành thai, chuyển tiếp xong thì vào thai kỳ bình thường, lúc ra đời là cá thể hoàn toàn mới (child id mới).
+  - Người hồi quy không cần là nhân vật đã đăng ký: thường là user bị nuốt, hoặc nuốt một người qua đường. Chưa đăng ký thì dùng `returnerRace` chỉ định chủng tộc, người chưa đăng ký thì không có đóng băng cũng không có thiên phú để kế thừa.
+  - Chỉ gọi được khi người mang ở giai đoạn kinh nguyệt hoặc không có kinh kỳ, thai, tinh dịch sót và trứng sẵn có trong tử cung bị dọn trống. Thêm giai đoạn chuyển tiếp “kỳ hồi quy”: áp lực trang phục lên tới giới hạn 10, cân nặng thai đó là giới hạn 3.0, lui tuyến tính theo thời gian còn lại, hết giờ thì tự vào ngày đầu của thai kỳ đầu; `hours` truyền 0 là hoàn tất tức thì, thời gian dư được mang vào thai kỳ.
+  - Bên mẹ của thai này là người mang, bên cha là người hồi quy, mang nhãn `rebirth`, thiên phú của người hồi quy truyền cho thai này (kỹ năng không truyền). Người hồi quy đã đăng ký thì đóng băng cả người: rời cảnh và ngừng mọi tiến triển giai đoạn, dùng `bsSetCharacterPresence` đặt lại có mặt là gỡ băng.
+  - Kỳ hồi quy không bị áp lực tử cung ảnh hưởng, không sẩy tự nhiên; gọi `bsAbortion` trong lúc này nghĩa là người hồi quy bị tiêu hóa hấp thu, nhập vào cơ thể người mang chứ không phải bị thải ra. Vào thai kỳ đầu rồi thì là thai bình thường.
+  - Không hồi quy vào tử cung của chính mình được, trong kỳ hồi quy không hồi quy lặp lại hay cấy phôi ngoài được, `bsSetMenstrualPhases` không đè được kỳ hồi quy. Gia phả ghi người hồi quy là “tiền thân” chứ không phải “cha”: đứng ở vị trí đó thường là nhân vật nữ, nhưng vẫn tính là cha mẹ di truyền.
 
-### 修正
+### Sửa lỗi
 
-- **修正多胎妊娠會互相覆蓋身分的嚴重缺陷。** 孕晚期的斜位重新定位用收集當下的索引去 `splice`，每搬動一胎陣列就位移一次，實際發生的是刪掉別人再把自己插回去——一胎被消滅、另一胎複製兩份，父方／種族／性別／標籤／胎教天賦互相覆蓋，族譜也跟著錯。改為按物件身分移除。修正前 2 胎跑 150 次有 **127 次**父方重複、3 胎 **137 次**，修正後 2/3/4 胎皆為 0。此缺陷自孕晚期胎位機制存在以來一直都在，與異期複孕無關。
-- 修正 `bsSetCharacterPresence.isPresent` 在 schema 上是選填、實作卻要求必填，模型照 schema 省略就會撞到拒絕。schema 改為必填。
-- 補齊工具說明裡缺的規則：`bsNameChild.childIndex` 與 `bsAbortion.fetusIndex` **從 0 起算**（系統通知寫的「第 2 胎」是 1 起算，照抄會差一位）；`bsSetMenstrualPhases` 列出實際接受的六個階段並說明妊娠階段與回歸期一律拒絕；`bsChildbirth` 補上階段條件；`bsUpdateCharacterStatus` 的四個數值是變化量而非目標值；`bsPassedTime` 各單位可相加、只能往前推、推進的是所有角色。另新增說明與實作的一致性測試，避免日後改了行為忘了改說明。
-- 工具參數裡的人名支援 ST 的 user 巨集（`user`／`{user}`／`{{user}}`／`<user>`），涵蓋 `female`、`male`、`provider`、`fathers`、`returner`。這些名字最後會成為血緣圖的節點 id，不解析的話族譜會冒出一個叫「{{user}}」的人。限制：只認完整別名而不跑 `substituteParams`；嵌合體的雙父源只按全形 `×` 拆（拉丁 `x` 會切壞 `Max` 這種名字）；拿不到宿主 context 時原樣保留。
-- 胎內回歸的邏輯審計，補上六個漏洞：同一名回歸者被同時塞進兩個人體內、已是別人體內胎兒的角色又當承載者（唯一會真的卡死的組合）、承載者被註銷後回歸者永久凍結（現在會自動解凍）、回歸期中植入外源胚胎、`hours` 傳負數被靜默當成瞬間完成、凍結只擋時間推進而其他生理類工具照樣能改胎兒狀態。
-- 回歸期的心理更新改走 `preg` 組。原本落在 `mens`，而它會在真妊娠滿 7 天時被清空，等於回歸期寫進去的心理資料註定被抹掉。
-- 時間推進的階段機新增未知階段警告。未知階段本身不會卡死角色（會被 `syncCharacterStageFromProfile` 重設回月經階段），真正會卡住的是「階段已加進保留清單、卻忘了在推進機加分支」，警告是為了照出這一種。
-- 族譜的卡片與詳情欄補上年齡，與追蹤頁概覽同一套算法——同一個角色在兩個畫面顯示不同歲數會被當成 bug。未註冊的路人沒有年齡資料，該行留空但保留高度。
-- 修正孕期衣著壓力的告警配色在多數主題下幾乎看不見（量測 12 套主題，最差的 retro 只有 1.93——紅配綠是色相很跳但亮度幾乎相同的組合）：負值數字改用該主題本文色並加粗，缺口條加上本文色斜紋，靠紋路而非色相辨識。告警語義不變。
+- **Sửa lỗi nghiêm trọng: đa thai đè danh tính lẫn nhau.** Phần định vị lại ngôi chéo ở thai kỳ cuối dùng chỉ số thu lúc đầu để `splice`, mỗi lần dời một thai là mảng lệch một lần, chuyện thật sự xảy ra là xóa thai khác rồi chèn mình trở lại: một thai bị xóa sổ, thai kia nhân thành hai bản, bên cha／chủng tộc／giới tính／nhãn／thiên phú thai giáo đè nhau, gia phả cũng sai theo. Đổi thành gỡ theo danh tính đối tượng. Trước khi sửa, 2 thai chạy 150 lần thì **127 lần** trùng bên cha, 3 thai **137 lần**, sửa xong 2/3/4 thai đều là 0. Lỗi này có từ khi có cơ chế ngôi thai ở thai kỳ cuối, không liên quan dị kỳ phục thai.
+- Sửa lỗi `bsSetCharacterPresence.isPresent` trong schema là tùy chọn mà phần thực thi lại đòi bắt buộc, mô hình theo schema bỏ trống thì gặp từ chối. Schema đổi thành bắt buộc.
+- Bổ sung quy tắc còn thiếu trong giải thích công cụ: `bsNameChild.childIndex` và `bsAbortion.fetusIndex` **tính từ 0** (“thai thứ 2” trong thông báo hệ thống là tính từ 1, chép theo thì lệch một); `bsSetMenstrualPhases` liệt kê sáu giai đoạn thật sự nhận và giải thích giai đoạn thai kỳ cùng kỳ hồi quy đều từ chối; `bsChildbirth` bổ sung điều kiện giai đoạn; bốn trị số của `bsUpdateCharacterStatus` là lượng thay đổi chứ không phải giá trị đích; các đơn vị của `bsPassedTime` cộng được với nhau, chỉ đẩy tới, và đẩy cho mọi nhân vật. Ngoài ra thêm kiểm thử tính nhất quán giữa giải thích và thực thi, tránh sau này đổi hành vi mà quên đổi giải thích.
+- Tên người trong tham số công cụ hỗ trợ macro user của ST (`user`／`{user}`／`{{user}}`／`<user>`), gồm `female`, `male`, `provider`, `fathers`, `returner`. Các tên này cuối cùng thành id nút của sơ đồ huyết thống, không phân giải thì gia phả hiện ra một người tên “{{user}}”. Giới hạn: chỉ nhận bí danh đầy đủ chứ không chạy `substituteParams`; hai nguồn cha của thể khảm chỉ tách theo `×` toàn hình (chữ `x` Latin sẽ cắt hỏng tên như `Max`); không lấy được context vật chủ thì giữ nguyên.
+- Rà soát logic hồi quy vào thai, vá sáu lỗ hổng: cùng một người hồi quy bị nhét cùng lúc vào hai cơ thể, nhân vật đang là thai trong cơ thể người khác lại làm người mang (tổ hợp duy nhất thật sự kẹt cứng), người mang bị hủy đăng ký rồi người hồi quy đóng băng vĩnh viễn (nay tự gỡ băng), cấy phôi ngoài trong kỳ hồi quy, `hours` truyền số âm bị lặng lẽ coi là hoàn tất tức thì, đóng băng chỉ chặn đẩy thời gian mà công cụ sinh lý khác vẫn đổi được trạng thái thai.
+- Cập nhật tâm lý trong kỳ hồi quy đổi sang nhóm `preg`. Trước đây rơi vào `mens`, mà nhóm đó bị dọn trống khi thai kỳ thật đủ 7 ngày, nên dữ liệu tâm lý ghi trong kỳ hồi quy chắc chắn bị xóa.
+- Bộ máy giai đoạn của phép đẩy thời gian thêm cảnh báo giai đoạn không rõ. Bản thân giai đoạn không rõ không làm nhân vật kẹt cứng (được `syncCharacterStageFromProfile` đặt lại về giai đoạn kinh nguyệt), cái thật sự kẹt là “giai đoạn đã thêm vào danh sách giữ lại, mà quên thêm nhánh trong bộ máy đẩy”, cảnh báo là để soi ra loại này.
+- Thẻ và cột chi tiết của gia phả bổ sung tuổi, cùng cách tính với Tổng quan ở trang theo dõi: cùng một nhân vật mà hai màn hình hiện hai số tuổi thì sẽ bị coi là lỗi. Người qua đường chưa đăng ký không có dữ liệu tuổi, hàng đó để trống nhưng giữ chiều cao.
+- Sửa lỗi màu cảnh báo của áp lực trang phục thai kỳ gần như không thấy ở đa số chủ đề (đo 12 bộ chủ đề, tệ nhất là retro chỉ 1.93: đỏ phối xanh lá là cặp sắc độ rất chói mà độ sáng gần như bằng nhau): con số âm đổi sang dùng màu chữ chính của chủ đề và in đậm, thanh phần thiếu thêm sọc chéo màu chữ chính, nhận ra nhờ vân chứ không nhờ sắc. Ý nghĩa cảnh báo không đổi.
 
-### 維護
+### Bảo trì
 
-- 全庫掃過死碼，移除 11 個無人呼叫的函式（108 行）：`index.js` 的 `getCharacterStateForDisplay`、`renderCardList`、`getWardrobeItemKind`、`getPromptDisplayMeta`，以及 `api.js`、`race_config.js`、`state.js`、`tools.js` 共 7 個。全部在全庫僅出現一次（就是自己的定義），行為無變化；`registry.js` 掃描結果為零。
-- 移除 `scripts/state.js` 裡一整組從未被呼叫的 profile 清洗函式（`sanitizeProfilePatch` 及其專屬的七個輔助函式），共 342 行。這組是給「模型直接寫整包 profile」用的守門員，但工具面從來沒開過這種門——`git log -S` 顯示初始 commit 起就沒有任何呼叫者。真正在跑的是 `registry.js` 的 `sanitizeRegistryProfile`／`sanitizePregnant`，註冊流程才是唯一會吃模型自由生成 profile 的路徑。
+- Quét mã chết toàn kho, gỡ 11 hàm không ai gọi (108 dòng): `getCharacterStateForDisplay`, `renderCardList`, `getWardrobeItemKind`, `getPromptDisplayMeta` của `index.js`, cùng 7 hàm ở `api.js`, `race_config.js`, `state.js`, `tools.js`. Tất cả chỉ xuất hiện một lần trong toàn kho (chính là chỗ định nghĩa), hành vi không đổi; kết quả quét `registry.js` là không có.
+- Gỡ cả một nhóm hàm lọc sạch profile chưa từng được gọi trong `scripts/state.js` (`sanitizeProfilePatch` và bảy hàm phụ riêng của nó), tổng cộng 342 dòng. Nhóm này là người gác cổng cho việc “mô hình ghi thẳng cả gói profile”, nhưng phía công cụ chưa từng mở cửa đó: `git log -S` cho thấy từ commit đầu đã không có ai gọi. Thứ thật sự chạy là `sanitizeRegistryProfile`／`sanitizePregnant` của `registry.js`, quy trình đăng ký mới là đường duy nhất nhận profile do mô hình tự do sinh ra.
 
 ## v0.9.6
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增 API 格式切換（系統設定頁）：除既有的 OpenAI 相容外，新增 OpenAI Responses、Claude Messages 與 Gemini Interactions 三種上游格式，端點與請求體由擴展按格式翻譯，設定頁會即時預覽實際請求的 URL。預設仍是 OpenAI 相容，既有設定完全不受影響。
-  - 傳輸選擇：相容格式走宿主代理；非相容格式在 TauriTavern 交由後端按 `custom_api_format` 翻譯，在原版 SillyTavern 改走 `/proxy/` 透傳（需 config.yaml 開啟 `enableCorsProxy`），皆不可用時回退瀏覽器直連。
-  - 各格式的鑑權頭分開處理：Gemini 用 `x-goog-api-key`，Claude 併送 `x-api-key` 與 `anthropic-version`。
-  - 感謝 @shuiyue-cmyk 貢獻（PR #4）。
-- 經宿主後端代理發出的上游請求改為帶擴展自己的 User-Agent。原版 SillyTavern 後端用 node-fetch，預設 UA 是泛用的 `node-fetch`，部分供應商拿 UA 做反欺詐信號會直接攔截。TauriTavern 自帶產品 UA 且順序在後，故略過不注入。感謝 @shuiyue-cmyk 貢獻（PR #6）。
-- 新增胎兒標籤 `fetuses[*].tags`：標注這顆胎兒是怎麼來的（嵌合體／代孕／自交／同卵），介面上以小標籤顯示在胎兒卡頂端，沒有標籤時整列不出現。標籤在分娩時跟著孩子記錄一起留下。
-  - 分兩類來源：能從既有欄位推導的（嵌合體、代孕、自交）不落盤，存量存檔不必遷移就能顯示，也不會出現「資料改了但標籤還留著舊的」；推導不出來的才寫進 `tags`。同卵分裂屬於後者——複製體與原胚在欄位上完全一樣，事後無從分辨，只能在分裂當下把整組打上標籤與共用的 `identicalGroup`。
-  - 目錄預留 `rebirth`／`superfetation`／`nested`／`androgenesis`／`gynogenesis`（胎內回歸／異期複孕／孕中孕／雄核發生／雌核發生），供後續玩法直接寫入 id，不必再改資料結構。
-  - 提示詞只解釋本輪真的出現過的標籤，與種族短敘述同規則，沒用到就不佔 token。
-- 胎兒卡的 `provider` 一行改標「遺傳母方」（原本直接把欄位名印在介面上），並新增「嵌合來源」一行——嵌合資料此前完全沒有在介面上呈現過。
-- 衣柜頁的「孕期衣著壓力」重畫：原本只是標題旁一個空心藥丸裸數字，看不出量表範圍，四維餘裕（gap）也完全沒顯示。改成四個維度（遮蔽／承托／餘裕／便利）各一條小量表，2x2 排列、共用同一條壓力刻線：長條是該維度的衣物總值，條子沒頂到刻線就把差額用紅色補在缺口上。四條刻線在同一個 x 位置，掃一眼就知道哪幾維壓不住，不必逐個讀數字自己減。紅色沿用既有的產程危急色，不另外引入新色。
-- 追蹤頁的「精液來源」新增占比環：畫出各來源殘留量占總量的比例，兩個以上來源才顯示（只有一個來源時整圈都是他，看不出資訊）。環心標總殘留量，圖例列出對象、百分比與原始數值。
-  - 占比正是引擎受精判定裡的 share 項——每個來源的命中率會乘上自己的占比。但占比不等於最終受孕機率：同族／異族、胎生卵生不同還會各自乘上難度係數，所以只標占比，不標機率。
-  - 不引入新色盤：12 套主題配色差異太大，改用同一個 currentColor 的階梯透明度加分隔缺口區分扇區。
-- 追蹤頁的「經歷」分頁不再平鋪孩子卡，改為一句「共 N 名子女」摘要加一個族譜按鈕；孩子的完整資料移進新的血緣視窗。
-- 新增血緣視窗：獨立全屏覆蓋層，以當前角色為中心分代橫排（祖輩／父母輩／本人／子女）。同一對親代的手足聚成一叢，叢上方掛親代標注並以連接線接到每張卡；點選任一人即高亮其親代與子代，詳情欄展開資料。
-  - 跨代的連線不預先畫出——分代橫排下每條邊都畫會糊成一團，改為選取時才標示關係。
-  - 手機單欄（詳情在下方）、平板以上左右並排、桌機加寬節點。每一代各自橫向捲動，開窗時先把中心角色捲到視野中央。
-  - 代孕的承載者不算遺傳親代，不進親代標注，改在詳情欄另列「孕育者／代孕承載」兩行；嵌合體只連首位父母，其餘來源在詳情欄註明；自交的「母·父」會合併成一筆，不重複列出同一人。近親繁殖會讓同一人同時落在兩個世代距離上，此處取最近的一條。
-  - 未註冊的路人只作為親代節點出現，不可展開詳情。
-  - 裁切深度預設上下各兩代。被深度截斷或未登記的上一代不會憑空補出來，該人的詳情欄改標「在本故事中出生（上代未顯示）」。
-- 分娩時保留父系種族：孩子記錄新增 `fatherRace` 與 `fatherDerivedType`。胎兒本來就帶這兩個欄位，但分娩時只留了混血後的 `race`，父方的血統就此失傳——未註冊的父親在血緣圖上因此無從標示種族。
-- 孩子記錄補上穩定標識 `id`：此前只能用「母親名 + children 陣列索引」引用，改名或搬移孩子都會讓引用失聯。出生時即產生，存量存檔在讀取時自動回填，一旦產生就不再變動。
-- 補上精液殘留的時間語義：提示詞現在會告知模型殘留每天自動衰減 10、歸零即消失，不需要每輪重複描寫流出；`bsAddSperm` 的 amount 補上建議區間 10-30（即 1-3 天內自然清空），此前完全沒有標度說明，模型隨手給大數字就會讓正文連續多日描寫殘留。`bsDrainSperm` 補上後果說明：受精是在每次時間推進時用當下仍存在的精液判定，清空後這次性交不再有受孕機會，單純洗澡沐浴不該呼叫本工具。行為未變，只是把既有規則講清楚。
+- Thêm chuyển định dạng API (trang cài đặt hệ thống): ngoài tương thích OpenAI sẵn có, thêm ba định dạng phía trên là OpenAI Responses, Claude Messages và Gemini Interactions, endpoint và thân yêu cầu do tiện ích dịch theo định dạng, trang cài đặt xem trước ngay URL thật của yêu cầu. Mặc định vẫn là tương thích OpenAI, thiết lập sẵn có hoàn toàn không bị ảnh hưởng.
+  - Chọn đường truyền: định dạng tương thích đi qua proxy của vật chủ; định dạng không tương thích thì trên TauriTavern giao phía sau dịch theo `custom_api_format`, trên SillyTavern gốc đổi sang truyền thẳng qua `/proxy/` (phải bật `enableCorsProxy` trong config.yaml), đều không dùng được thì lùi về trình duyệt nối thẳng.
+  - Tiêu đề xác thực của từng định dạng xử lý riêng: Gemini dùng `x-goog-api-key`, Claude gửi cùng `x-api-key` và `anthropic-version`.
+  - Cảm ơn @shuiyue-cmyk đóng góp (PR #4).
+- Yêu cầu tới phía trên đi qua proxy phía sau của vật chủ đổi thành mang User-Agent riêng của tiện ích. Phía sau của SillyTavern gốc dùng node-fetch, UA mặc định là `node-fetch` chung chung, một số nhà cung cấp lấy UA làm tín hiệu chống gian lận nên chặn thẳng. TauriTavern tự mang UA sản phẩm và thứ tự nằm sau, nên bỏ qua không tiêm. Cảm ơn @shuiyue-cmyk đóng góp (PR #6).
+- Thêm nhãn thai nhi `fetuses[*].tags`: ghi thai này từ đâu mà có (thể khảm／mang thai hộ／tự giao／cùng trứng), trên giao diện hiện bằng nhãn nhỏ ở đầu thẻ thai nhi, không có nhãn thì cả hàng không xuất hiện. Nhãn ở lại cùng hồ sơ con lúc sinh.
+  - Chia hai loại nguồn: cái suy được từ trường sẵn có (thể khảm, mang thai hộ, tự giao) thì không ghi xuống đĩa, bản lưu sẵn có không cần chuyển đổi vẫn hiện được, cũng không có cảnh “dữ liệu đã đổi mà nhãn vẫn cũ”; cái không suy được mới ghi vào `tags`. Phân tách cùng trứng thuộc loại sau: bản sao và phôi gốc giống hệt nhau trên mọi trường, về sau không phân biệt được, chỉ có thể đánh nhãn và `identicalGroup` chung cho cả nhóm ngay lúc phân tách.
+  - Danh mục chừa sẵn `rebirth`／`superfetation`／`nested`／`androgenesis`／`gynogenesis` (hồi quy vào thai／dị kỳ phục thai／thai trong thai／Hùng hạch phát sinh／Thư hạch phát sinh), để lối chơi về sau ghi thẳng id, không phải đổi cấu trúc dữ liệu nữa.
+  - Lời nhắc chỉ giải thích nhãn thật sự xuất hiện trong lượt này, cùng quy tắc với đoạn tả ngắn chủng tộc, không dùng tới thì không chiếm token.
+- Hàng `provider` của thẻ thai nhi đổi nhãn thành “mẹ di truyền” (trước đây in thẳng tên trường lên giao diện), và thêm hàng “nguồn khảm”: dữ liệu thể khảm trước đây chưa từng hiện trên giao diện.
+- Vẽ lại “áp lực trang phục thai kỳ” ở trang tủ đồ: trước đây chỉ là một con số trơ trong viên thuốc rỗng cạnh tiêu đề, không thấy phạm vi thước, phần dư của bốn chiều (gap) cũng hoàn toàn không hiện. Đổi thành bốn chiều (che chắn／nâng đỡ／độ rộng／tiện lợi) mỗi chiều một thước nhỏ, xếp 2x2, dùng chung một vạch áp lực: thanh dài là tổng trị số quần áo của chiều đó, thanh không chạm vạch thì phần chênh được bù bằng màu đỏ. Bốn vạch nằm cùng một vị trí x, liếc một cái là biết chiều nào không đè nổi, không phải đọc từng số rồi tự trừ. Màu đỏ dùng lại màu nguy cấp của chuyển dạ, không thêm màu mới.
+- “Nguồn tinh dịch” ở trang theo dõi thêm vòng tỷ lệ: vẽ phần lượng còn sót của từng nguồn trên tổng, từ hai nguồn trở lên mới hiện (chỉ một nguồn thì cả vòng là người đó, không cho thông tin gì). Giữa vòng ghi tổng lượng còn sót, chú giải liệt kê đối tượng, phần trăm và trị số gốc.
+  - Tỷ lệ này chính là phần share trong phép phán thụ tinh của động cơ: xác suất trúng của mỗi nguồn được nhân với tỷ lệ của nó. Nhưng tỷ lệ không bằng xác suất thụ thai cuối cùng: cùng tộc／khác tộc, thai sinh noãn sinh khác nhau còn nhân hệ số độ khó riêng, nên chỉ ghi tỷ lệ, không ghi xác suất.
+  - Không thêm bảng màu mới: 12 bộ chủ đề phối màu khác nhau quá nhiều, đổi sang dùng độ trong suốt theo bậc của cùng một currentColor cộng khe ngăn để phân các quạt.
+- Thẻ “Trải nghiệm” ở trang theo dõi không còn trải thẻ con ra, đổi thành một câu tóm tắt “tổng cộng N người con” thêm nút gia phả; dữ liệu đầy đủ của con dời vào cửa sổ huyết thống mới.
+- Thêm cửa sổ huyết thống: lớp phủ toàn màn hình độc lập, lấy nhân vật hiện tại làm trung tâm, xếp ngang theo thế hệ (đời ông bà／đời cha mẹ／bản thân／con cái). Anh chị em cùng cha mẹ tụ thành một cụm, phía trên cụm treo ghi chú cha mẹ và nối đường tới từng thẻ; bấm người nào thì làm nổi cha mẹ và con cái của người đó, cột chi tiết mở dữ liệu.
+  - Đường nối xuyên thế hệ không vẽ sẵn: xếp ngang theo thế hệ mà vẽ mọi cạnh thì nhòe thành một khối, đổi thành chọn rồi mới đánh dấu quan hệ.
+  - Điện thoại một cột (chi tiết ở dưới), từ máy tính bảng trở lên thì đặt trái phải cạnh nhau, máy bàn thì nới rộng nút. Mỗi thế hệ cuộn ngang riêng, mở cửa sổ thì cuộn nhân vật trung tâm vào giữa tầm nhìn trước.
+  - Người mang thai hộ không tính là cha mẹ di truyền, không vào ghi chú cha mẹ, đổi thành liệt kê riêng ở cột chi tiết hai hàng “người thai nghén／mang thai hộ”; thể khảm chỉ nối cha mẹ đầu tiên, nguồn còn lại ghi chú ở cột chi tiết; “mẹ·cha” của tự giao gộp thành một mục, không liệt kê lặp cùng một người. Sinh sản cận huyết làm cùng một người rơi vào hai khoảng cách thế hệ, ở đây lấy khoảng gần nhất.
+  - Người qua đường chưa đăng ký chỉ xuất hiện như nút cha mẹ, không mở chi tiết được.
+  - Độ sâu cắt mặc định trên dưới mỗi phía hai đời. Đời trên bị độ sâu cắt mất hoặc chưa ghi danh thì không tự dưng bù ra, cột chi tiết của người đó đổi thành ghi “sinh ra trong câu chuyện này (đời trên không hiện)”.
+- Khi sinh thì giữ lại chủng tộc phía cha: hồ sơ con thêm `fatherRace` và `fatherDerivedType`. Thai vốn mang hai trường này, nhưng lúc sinh chỉ giữ `race` sau khi lai, huyết thống bên cha thất truyền từ đó: người cha chưa đăng ký vì vậy không thể ghi chủng tộc trên sơ đồ huyết thống.
+- Hồ sơ con bổ sung định danh ổn định `id`: trước đây chỉ tham chiếu được bằng “tên mẹ + chỉ số mảng children”, đổi tên hay dời con đều làm mất liên kết. Lúc sinh là tạo ngay, bản lưu sẵn có khi đọc thì tự điền bù, đã tạo thì không đổi nữa.
+- Bổ sung nghĩa thời gian của tinh dịch sót: lời nhắc nay cho mô hình biết phần sót mỗi ngày tự giảm 10, về 0 là mất, không cần lượt nào cũng tả lại chuyện chảy ra; amount của `bsAddSperm` bổ sung khoảng gợi ý 10-30 (tức tự hết trong 1-3 ngày), trước đây hoàn toàn không giải thích thang đo, mô hình tiện tay cho số lớn thì chính văn tả phần sót nhiều ngày liền. `bsDrainSperm` bổ sung giải thích hậu quả: thụ tinh được phán ở mỗi lần đẩy thời gian bằng tinh dịch còn tồn tại lúc đó, dọn trống rồi thì lần giao hợp này không còn cơ hội thụ thai, chỉ tắm rửa thông thường thì không nên gọi công cụ này. Hành vi không đổi, chỉ nói rõ quy tắc sẵn có.
 
 ## v0.9.5
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增「MVU 額外模型解析相容」設定（系統設定頁，預設開啟）：MVU 變量框架以「額外模型解析」更新變量時，自動輪詢的追蹤請求會等該輪變量更新結束後才發送，避免與 MVU 的更新請求重複消耗額度，也避免追蹤請求因 MVU 事後改寫消息而作廢重發。
-  - 未偵測到 MVU 信號的角色卡零延遲；MVU 未開啟自動請求、`after_user` 觸發時機、使用者手動分析皆不受影響。
-  - 等待有上限：未等到信號出現時最多寬限 4 秒，單輪等待上限 2 分鐘，逾時照常送出追蹤。每個聊天第一次進入等待時提示一次。
-  - 主流程（mainflow）世界書模式下，快照捕獲會跳過 MVU 的額外解析請求，避免追蹤上下文被 MVU 的更新提示詞取代。
-- 追蹤進行中會顯示常駐提示，結束時換成結果提示（有無狀態變化分開顯示）。原本只有浮球在追蹤**結束且有變化**時閃一下，沒有變化或還在跑時完全沒有可見反饋，手機上尤其難判斷。手動分析與自動追蹤都會顯示。
-- 為 59 個內建種族與 10 個衍生類型補上「物種／衍生短敘述」，各附英文原名（如 兽人／Orc、妖精／Fairy），在該項目登場時併入提示詞，供模型判斷形象歸類（例如鯨魚娘該歸入空鯨或魚人、狐娘該寫兽耳族-狐還是妖狐）。衍生類型此前完全沒有內建短敘述。
-  - 短敘述沿用「使用者覆寫優先」的既有規則：在種族百科改寫後，生理設定區塊與種族名錄會同步跟著改（例如把精靈改寫成「本世界的精靈全為扶她」）。
-- 新增「提示詞附帶種族名錄」設定（預設開啟）：把系統內建種族按繁殖類型分組後附進提示詞，讓模型在寫 `base.race` 與 `bsAddSperm.race` 時有詞彙表可依。此前模型完全看不到有哪些種族，只能自創名稱，而自創種族在系統內查不到生理參數、會靜默套用預設值。追蹤請求只附名稱（約 350 token），註冊請求另附極短辨識提示（約 1000 token）。純現代寫實劇本可關閉。
-- 哥布林的男胎比例由 99 調整為 95，保留雌性哥布林的敘述空間。
-- 新增七個內建種族：月兔族與杜拉罕（胎生）、狗頭人（卵生）、梅杜莎（卵胎生）、修格斯（胎轉卵生）、活體鎧甲與偽人（不定型），共 67 族。
-  - 狗頭人與哥布林同生態位但產卵，分娩負擔遠低於哥布林；梅杜莎是蛇人的妖化分支，比蛇人難受孕、孕期更長；活體鎧甲走宿主孵化路線（受精容易、排卵多），與人類造物組相反；偽人的同卵分裂傾向極高，其餘生理刻意貼近人類。杜拉罕的軀體不依賴頭顱運作，是胎生組唯一「難受孕但承載力強」的種族——該組其餘成員都是越難懷越扛不住；奇幻向的不死詮釋寫作 `[不死]杜拉罕` 即可，不需要另開種族。
-- 衍生類型「修行」拆為東方的「修煉」與新增的西方「魔導」（魔力／不限性別／遺傳速度 1.0）。舊存檔寫著 `[修行]XXX` 的角色會自動解析到修煉，繁體寫法一併映射，不會失去 flux 與代謝抵免。
-- 天使與惡魔的經期改為約一年（全表最長）。搭配上述排卵修正，長週期不再造成卵數虛增。
-- 提示詞不再把追蹤對象限定為女性：`female` 欄位的語義明確為「孕育者」——被追蹤的承載方，不限定性別。扶她、孕夫、雄性孕育系（如海龍人）皆使用同一欄位。此前註冊、追蹤、備裝三處的系統提示詞都寫死「女性角色」，模型會抗拒或改寫這類設定。欄位名維持 `female` 不變。
+- Thêm thiết lập “tương thích giải tích bằng mô hình phụ của MVU” (trang cài đặt hệ thống, mặc định bật): khi khung biến MVU cập nhật biến bằng “giải tích bằng mô hình phụ”, yêu cầu theo dõi tự thăm dò sẽ đợi lượt cập nhật biến đó xong mới gửi, tránh cùng tốn hạn mức với yêu cầu cập nhật của MVU, cũng tránh yêu cầu theo dõi mất hiệu lực phải gửi lại vì MVU viết lại tin nhắn sau đó.
+  - Thẻ nhân vật không phát hiện tín hiệu MVU thì không trễ chút nào; MVU không bật tự gửi yêu cầu, thời điểm kích hoạt `after_user`, người dùng phân tích tay đều không bị ảnh hưởng.
+  - Chờ có giới hạn: chưa đợi được tín hiệu thì nhiều nhất nới 4 giây, giới hạn chờ mỗi lượt 2 phút, quá thì vẫn gửi theo dõi. Mỗi cuộc trò chuyện lần đầu vào chờ thì nhắc một lần.
+  - Ở chế độ sách thế giới theo tuyến chính (mainflow), phép bắt bản chụp bỏ qua yêu cầu giải tích thêm của MVU, tránh ngữ cảnh theo dõi bị lời nhắc cập nhật của MVU thay mất.
+- Đang theo dõi thì hiện thông báo thường trực, xong thì đổi thành thông báo kết quả (có và không có thay đổi trạng thái hiện riêng). Trước đây chỉ có quả cầu nổi chớp một cái khi theo dõi **xong và có thay đổi**, không thay đổi hoặc còn đang chạy thì hoàn toàn không có phản hồi nhìn thấy được, trên điện thoại càng khó xét. Phân tích tay và theo dõi tự động đều hiện.
+- Bổ sung “đoạn tả ngắn chủng tộc／phái sinh” cho 59 chủng tộc dựng sẵn và 10 loại phái sinh, mỗi mục kèm tên gốc tiếng Anh (như Orc／Orc, Yêu Tinh／Fairy), khi mục đó lên cảnh thì nhập vào lời nhắc, để mô hình xét hình tượng thuộc loại nào (ví dụ nữ kình nương nên vào Không Kình hay Ngư Nhân, hồ nương nên viết Thú Nhĩ tộc-cáo hay Yêu Hồ). Loại phái sinh trước đây hoàn toàn không có đoạn tả ngắn dựng sẵn.
+  - Đoạn tả ngắn theo quy tắc sẵn có “phần người dùng ghi đè được ưu tiên”: viết lại ở Bách khoa chủng tộc thì khối thiết lập sinh lý và danh mục chủng tộc đổi theo cùng lúc (ví dụ viết lại Tinh Linh thành “Tinh Linh của thế giới này đều là futa”).
+- Thêm thiết lập “lời nhắc kèm danh mục chủng tộc” (mặc định bật): chia nhóm các chủng tộc dựng sẵn theo loại sinh sản rồi kèm vào lời nhắc, để mô hình có bảng từ mà dựa khi viết `base.race` và `bsAddSperm.race`. Trước đây mô hình hoàn toàn không thấy có những chủng tộc nào, chỉ có thể tự đặt tên, mà chủng tộc tự đặt thì hệ thống không tra được tham số sinh lý, lặng lẽ áp mặc định. Yêu cầu theo dõi chỉ kèm tên (khoảng 350 token), yêu cầu đăng ký kèm thêm gợi ý nhận diện rất ngắn (khoảng 1000 token). Kịch bản thuần tả thực hiện đại thì tắt được.
+- Tỷ lệ thai nam của Goblin từ 99 chỉnh thành 95, giữ chỗ kể chuyện cho Goblin giống cái.
+- Thêm bảy chủng tộc dựng sẵn: Nguyệt Thố tộc và Dullahan (thai sinh), Cẩu Đầu Nhân (noãn sinh), Medusa (noãn thai sinh), Shoggoth (thai chuyển noãn sinh), Hoạt Thể Khải Giáp và Ngụy Nhân (bất định hình), tổng cộng 67 tộc.
+  - Cẩu Đầu Nhân cùng ngách sinh thái với Goblin nhưng đẻ trứng, gánh nặng sinh nở thấp hơn Goblin nhiều; Medusa là nhánh yêu hóa của Xà Nhân, khó thụ thai hơn, thai kỳ dài hơn Xà Nhân; Hoạt Thể Khải Giáp đi đường ấp trong vật chủ (dễ thụ tinh, rụng nhiều trứng), ngược với nhóm vật do Nhân tộc tạo ra; khuynh hướng phân tách cùng trứng của Ngụy Nhân cực cao, sinh lý còn lại cố ý sát Nhân tộc. Thân thể Dullahan không dựa vào đầu để hoạt động, là chủng tộc duy nhất “khó thụ thai nhưng chịu tải mạnh” của nhóm thai sinh: các tộc còn lại của nhóm đều càng khó mang thai càng không gánh nổi; lối hiểu bất tử theo hướng kỳ ảo thì viết `[Bất Tử]Dullahan` là được, không cần mở chủng tộc riêng.
+- Loại phái sinh “修行” tách thành “Tu Luyện” của phương Đông và “Ma Đạo” mới của phương Tây (ma lực／không giới hạn giới tính／tốc độ di truyền 1.0). Nhân vật trong bản lưu cũ viết `[修行]XXX` tự phân giải thành Tu Luyện, cách viết phồn thể cũng được ánh xạ, không mất flux và phần miễn chuyển hóa.
+- Kinh kỳ của Thiên Sứ và Ác Ma đổi thành khoảng một năm (dài nhất cả bảng). Đi cùng phần sửa rụng trứng ở trên, chu kỳ dài không còn làm số trứng tăng ảo.
+- Lời nhắc không còn giới hạn đối tượng theo dõi là nữ: nghĩa của trường `female` được ghi rõ là “người thai nghén”, tức phía mang thai được theo dõi, không giới hạn giới tính. Futa, nam mang thai, hệ giống đực thai nghén (như người cá chìa vôi) đều dùng cùng một trường. Trước đây lời nhắc hệ thống ở ba chỗ đăng ký, theo dõi, trang phục chuẩn bị đều viết cứng “nhân vật nữ”, mô hình sẽ cưỡng lại hoặc viết lại loại thiết lập này. Tên trường vẫn giữ `female`.
 
-### 修正
+### Sửa lỗi
 
-- 種族生理區塊新增「承載耐受」一行，並改用敘事化描述（如西方龍「妊娠幾乎不削弱她，照常行動、勞作乃至戰鬥都在能力範圍內」、精靈「孕期負擔沉重，行動力明顯下降」）。此前這個數值雖然驅動胎兒能耗、妊娠阻滯、代謝加速、宮壓累積與產程判定，卻從未出現在任何提示詞裡，模型只能照「孕婦即虛弱」的常識描寫。混血平均與妊娠偏移區塊一併顯示。
-- 修正承載耐受的妊娠偏移方向：偏移只取母體自身耐受 × 胎數修正，不再乘上胎兒種族的耐受。此前人類懷龍胎會得到十倍耐受、比懷人類胎還輕鬆——`breedTolerance` 描述的是「這具身體多能扛妊娠」，屬於承載者，胎兒種族的承載力不該變成母體的加成；跨種族的額外負擔本來就已由受精時的胎重換算表達，這裡等於反向重複計算。連帶影響：人類產下龍胎的恢復期會明顯拉長，產下袋獸胎則大幅縮短。
-- 宿主代理回 401／403（多半是 CSRF token 失效）時，本次工作階段改為直接走直連，不再每次請求都先撞一次代理。此前每一輪追蹤都會先向 ST 後端發一次注定失敗的代理請求、再靜默回退直連成功，使用者端看不出異常，但 ST 的 console 會被 `ForbiddenError: Invalid CSRF token` 持續灌爆。熄火時會在瀏覽器 console 留一則說明，硬重整頁面即可恢復代理。
-- 修正 `after_ai` 搭配串流輸出時，一輪會發出兩次追蹤請求的問題。宿主在串流開始時會先補一個空的助手樓層，內容要過一陣子才寫進去；串流守衛只比對內容有沒有變化，空字串「穩定」地撐過判定時間就被誤認為串流已完成，於是對著空白樓層先發一次請求，內容真的寫入後再發一次。空白助手樓層現在一律視為尚未就緒。
-- 修正 `after_ai` 觸發時機下，使用者自己送出訊息也會彈出「追蹤更新中／追蹤完成」的問題。那一輪只是記一筆 skip 快照、不會發出任何請求，屬於純記帳流程；提示改為只在確定要送出追蹤請求時才顯示，整輪都是記帳時全程靜默。此前浮球在這種情況本來就不閃，是新加的提示沒跟上這個約定。
-- 修正自然排卵的總量算法：單個排卵期排出的卵數改為「1 顆基礎 + 額外排卵傾向」，不再隨經期長度變動。舊算法是「每天至少 1 顆 × 排卵天數」，而排卵天數隨經期倍率線性拉長，於是長週期種族按窗口長度虛增——精靈的額外排卵傾向是 0，實際上每週期卻排 6 顆；西方龍排 8 顆。人類、社會蟲族等短週期種族的卵數不變。
-- `bsAddSperm` 不再接受負數（扣除請用 `bsDrainSperm`）；`bsChildbirth` 限定已進入妊娠階段才可執行；假孕期無胎兒時 `bsAbortion` 不再誤記為流產；`bsSetCharacterPresence` 的 `isPresent` 改為必填，模型漏填不再默認為在場。
-- 修正模型吐出 `constructor`、`toString` 等保留名當角色名時整輪追蹤拋錯的問題。這類名稱原本會取到繼承來的內建屬性、被當成角色物件處理，拋出的異常會使該輪追蹤失敗並擋住自動重試；現在一律視為未知角色跳過。
-- 修正性慾下降時誤觸發泌乳（原本取了絕對值，把下降也當成上升）。
-- 修正註冊胎兒種族被二次混血：模型未顯式提供父系時，胎兒種族原樣保留，不再與承載者的種族再混一次。代孕與移植胚胎不會再被硬塞進承載者的血統。多母源與嵌合體的來源欄位在註冊時一併保留，手動轉交不再失去歸屬依據。
-- 極端時間推進不再凍結介面：妊娠代謝的症狀抽樣與逐日步進各自加上迴圈上限。時間推進與階段推進維持原語義，只有荒謬的時間跳躍會被截斷。
-- API Base 校驗：公網 http 位址拒絕（避免 API Key 明文傳輸），本機與內網位址照常放行；非 http(s) 協定一律拒絕。錯誤訊息中的 key/token 會脫敏後才顯示。
-- 宿主代理失敗時的回退條件新增 5xx；429 不回退，避免對已限流的端點翻倍施壓。
-- TauriTavern 下翻頁期間切換聊天不再把兩個聊天的樓層混進同一份快取，並限制重試次數。
-- 偵測到 DeepSeek 系模型時，格式化輸出會額外注入輸出結構指令（僅追蹤流程）。使用者關閉「格式化輸出」開關時一律不啟用，不會被模型判定覆蓋。
-- 混血性別比：雙性（`genderRatio` 為空）不再被數值平均抹掉，只要成分中有雙性種族，後代即為雙性；無性（-1）維持讓位給數值平均，避免混血後代全數絕育。
-- 同基種族帶不同裝飾子項（如「獸耳族-兔x獸耳族-貓」）在混血運算時歸併為單一成分，不再雙重加權。
-- 混血包含未收錄種族時，提示詞會標明平均數值不完整，不再靜默丟棄該成分。
-- 妊娠生理偏移的提示詞數值改為與工具側一致：妊娠長度取胎兒種族的天數平均、分娩難度不按胎重加權，且兩者均由胎兒種族決定，不再疊乘母體基準值。先前非人類母體（如精靈）顯示的妊娠長度可能與實際推進差一倍。
-- 種族名、衍生類型、註冊推演的使用者輸入在拼入提示詞前會剝離換行與閉合標籤，避免內容截斷規則段落。
-- TauriTavern 下設定讀取失敗不再讓主題切換整個失效（「點了沒反應」）。
-- 設定項下方的小字說明改用主題輔助文字色，修正淺色主題下幾乎不可讀的問題。
-- 主流程快照改為綁定所屬聊天：切換聊天後不再沿用上一個聊天的快照內容，未綁定的舊格式快照一律視為失效。
-- 注入主線的已註冊角色狀態改為轉義後序列化：角色卡或註冊內容含 `</bs_biotracker>` 等字樣時，不再提前閉合包裹標籤而把後續文字當成指令送進主模型。
+- Khối sinh lý chủng tộc thêm hàng “sức chịu tải”, và đổi sang mô tả kiểu kể chuyện (như Tây Phương Long “thai kỳ gần như không làm yếu đi, đi lại, lao động thậm chí chiến đấu như thường đều trong khả năng”, Tinh Linh “gánh nặng thai kỳ lớn, sức hành động giảm rõ”). Trước đây trị số này tuy chi phối hao năng lượng của thai, tắc nghẽn thai kỳ, chuyển hóa tăng tốc, tích áp lực tử cung và phán định chuyển dạ, nhưng chưa từng xuất hiện trong lời nhắc nào, mô hình chỉ có thể tả theo thường thức “bà bầu tức là yếu”. Khối trung bình con lai và độ lệch thai kỳ cũng hiện cùng.
+- Sửa chiều độ lệch thai kỳ của sức chịu tải: độ lệch chỉ lấy sức chịu của chính người mẹ × hiệu chỉnh số thai, không còn nhân sức chịu của chủng tộc thai. Trước đây Nhân tộc mang thai rồng thì được gấp mười sức chịu, còn nhẹ nhàng hơn mang thai Nhân tộc: `breedTolerance` mô tả “cơ thể này gánh thai kỳ được tới đâu”, thuộc về người mang, sức chịu của chủng tộc thai không nên thành phần cộng cho mẹ; gánh nặng thêm của khác chủng vốn đã thể hiện qua phép đổi cân nặng thai lúc thụ tinh, ở đây thành ra tính ngược lần hai. Ảnh hưởng kèm theo: thời gian hồi phục của Nhân tộc sinh thai rồng dài ra rõ, sinh thai Đại Thú tộc thì ngắn đi nhiều.
+- Khi proxy của vật chủ trả 401／403 (đa phần do CSRF token hết hiệu lực), phiên làm việc này đổi sang nối thẳng luôn, không còn mỗi yêu cầu đều đụng proxy một lần trước. Trước đây mỗi lượt theo dõi đều gửi tới phía sau của ST một yêu cầu proxy chắc chắn thất bại, rồi lặng lẽ lùi về nối thẳng thành công, phía người dùng không thấy gì lạ, nhưng console của ST bị `ForbiddenError: Invalid CSRF token` đổ đầy liên tục. Khi ngắt thì để lại một dòng giải thích trong console trình duyệt, tải lại cứng trang là khôi phục proxy.
+- Sửa lỗi `after_ai` đi cùng xuất dạng luồng thì một lượt gửi hai yêu cầu theo dõi. Vật chủ khi bắt đầu luồng thì chèn trước một tầng trợ lý trống, một lúc sau mới ghi nội dung; phần canh luồng chỉ so nội dung có đổi không, chuỗi rỗng “ổn định” qua hết thời gian phán thì bị nhận nhầm là luồng đã xong, nên gửi một yêu cầu cho tầng trống trước, nội dung thật sự ghi vào rồi lại gửi lần nữa. Tầng trợ lý trống nay luôn coi là chưa sẵn sàng.
+- Sửa lỗi ở thời điểm kích hoạt `after_ai`, người dùng tự gửi tin cũng hiện “đang cập nhật theo dõi／theo dõi xong”. Lượt đó chỉ ghi một bản chụp skip, không gửi yêu cầu nào, là quy trình ghi sổ thuần; thông báo đổi thành chỉ hiện khi chắc chắn sắp gửi yêu cầu theo dõi, cả lượt đều là ghi sổ thì im lặng suốt. Trước đây quả cầu nổi trong trường hợp này vốn không chớp, là thông báo mới thêm chưa theo kịp quy ước đó.
+- Sửa cách tính tổng lượng rụng trứng tự nhiên: số trứng rụng trong một kỳ rụng trứng đổi thành “1 trứng cơ bản + khuynh hướng rụng trứng thêm”, không còn thay đổi theo độ dài kinh kỳ. Cách cũ là “mỗi ngày ít nhất 1 trứng × số ngày rụng trứng”, mà số ngày rụng trứng kéo dài tuyến tính theo bội số kinh kỳ, nên chủng tộc chu kỳ dài tăng ảo theo độ dài cửa sổ: khuynh hướng rụng trứng thêm của Tinh Linh là 0, thật ra mỗi chu kỳ lại rụng 6 trứng; Tây Phương Long rụng 8 trứng. Số trứng của chủng tộc chu kỳ ngắn như Nhân tộc, Xã Hội Trùng tộc thì không đổi.
+- `bsAddSperm` không còn nhận số âm (trừ đi thì dùng `bsDrainSperm`); `bsChildbirth` giới hạn đã vào giai đoạn thai kỳ mới thực thi được; giả thai không có thai thì `bsAbortion` không còn ghi nhầm là sẩy thai; `isPresent` của `bsSetCharacterPresence` đổi thành bắt buộc, mô hình điền sót không còn mặc định là có mặt.
+- Sửa lỗi mô hình đưa ra tên dành riêng như `constructor`, `toString` làm tên nhân vật thì cả lượt theo dõi ném lỗi. Loại tên này trước đây lấy phải thuộc tính dựng sẵn được kế thừa, bị xử lý như đối tượng nhân vật, ngoại lệ ném ra làm lượt theo dõi đó thất bại và chặn tự thử lại; nay luôn coi là nhân vật không rõ mà bỏ qua.
+- Sửa lỗi ham muốn giảm mà kích hoạt nhầm tiết sữa (trước đây lấy giá trị tuyệt đối, coi cả giảm là tăng).
+- Sửa lỗi chủng tộc thai lúc đăng ký bị lai lần hai: mô hình không cung cấp rõ phía cha thì chủng tộc thai giữ nguyên, không lai thêm lần nữa với chủng tộc người mang. Mang thai hộ và phôi cấy không còn bị nhét cứng vào huyết thống của người mang. Trường nguồn của nhiều nguồn mẹ và thể khảm khi đăng ký được giữ cùng, chuyển giao bằng tay không còn mất căn cứ thuộc về ai.
+- Đẩy thời gian cực đoan không còn làm đơ giao diện: phép lấy mẫu triệu chứng và bước theo ngày của chuyển hóa thai kỳ mỗi thứ thêm giới hạn vòng lặp. Đẩy thời gian và đẩy giai đoạn giữ nghĩa cũ, chỉ cú nhảy thời gian vô lý mới bị cắt.
+- Kiểm tra API Base: địa chỉ http ở mạng công cộng bị từ chối (tránh truyền API Key dạng thô), địa chỉ máy mình và mạng nội bộ vẫn cho qua; giao thức không phải http(s) thì từ chối hết. key/token trong thông báo lỗi được che rồi mới hiện.
+- Điều kiện lùi khi proxy của vật chủ thất bại thêm 5xx; 429 thì không lùi, tránh dồn gấp đôi áp lực lên endpoint đã giới hạn lưu lượng.
+- Trên TauriTavern, đổi cuộc trò chuyện trong lúc lật trang không còn trộn tầng của hai cuộc vào cùng một bộ nhớ đệm, và giới hạn số lần thử lại.
+- Khi phát hiện mô hình họ DeepSeek, đầu ra định dạng được tiêm thêm chỉ thị cấu trúc đầu ra (chỉ quy trình theo dõi). Người dùng tắt công tắc “đầu ra định dạng” thì luôn không bật, không bị phép xét mô hình đè.
+- Tỷ lệ giới tính của con lai: lưỡng tính (`genderRatio` trống) không còn bị trung bình số xóa mất, chỉ cần thành phần có chủng tộc lưỡng tính thì đời sau là lưỡng tính; vô tính (-1) vẫn nhường cho trung bình số, tránh đời sau lai đều tuyệt sản.
+- Chủng tộc cùng gốc mang mục con trang trí khác nhau (như “Thú Nhĩ tộc-thỏ x Thú Nhĩ tộc-mèo”) khi tính con lai thì gộp thành một thành phần, không còn tính trọng số hai lần.
+- Con lai có chủng tộc ngoài danh mục thì lời nhắc ghi rõ trị số trung bình không đầy đủ, không còn lặng lẽ bỏ thành phần đó.
+- Trị số lời nhắc của độ lệch sinh lý thai kỳ đổi cho nhất quán với phía công cụ: độ dài thai kỳ lấy trung bình số ngày của chủng tộc thai, độ khó sinh nở không tính trọng số theo cân nặng thai, và cả hai đều do chủng tộc thai quyết định, không nhân chồng trị số chuẩn của mẹ nữa. Trước đây độ dài thai kỳ hiện ra của mẹ không phải Nhân tộc (như Tinh Linh) có thể chênh gấp đôi so với thực tế đẩy.
+- Tên chủng tộc, loại phái sinh, nội dung người dùng nhập ở đăng ký và suy diễn được bỏ dấu xuống dòng và thẻ đóng trước khi ghép vào lời nhắc, tránh nội dung cắt đứt đoạn quy tắc.
+- Trên TauriTavern, đọc thiết lập thất bại không còn làm cả phép đổi chủ đề mất tác dụng (“bấm không phản ứng”).
+- Chữ nhỏ giải thích dưới mục cài đặt đổi sang dùng màu chữ phụ của chủ đề, sửa lỗi gần như không đọc được ở chủ đề sáng.
+- Bản chụp quy trình chính đổi thành gắn với cuộc trò chuyện của nó: đổi cuộc trò chuyện rồi thì không dùng tiếp nội dung bản chụp của cuộc trước, bản chụp định dạng cũ chưa gắn thì luôn coi là hết hiệu lực.
+- Trạng thái nhân vật đã đăng ký tiêm vào tuyến chính đổi thành thoát ký tự rồi mới tuần tự hóa: thẻ nhân vật hoặc nội dung đăng ký có chữ như `</bs_biotracker>` thì không còn đóng sớm thẻ bao mà gửi chữ phía sau vào mô hình chính như chỉ thị.
 
 ## v0.9.4
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增受精卵早期融合（嵌合體）機制。角色體內有多顆尚未著床的受精卵時，`fertilizationDays > 1` 後每一對只判定一次；機率同時參考兩顆胚胎種族的 `identicalProbability`、`impregnationDifficulty`、胚胎系統及父系 `derivedType`。不同種族可以融合；不同胚胎系機率降為 0.25 倍；只有一方有衍生類型為 0.5 倍；同衍生為 1.5 倍；不同衍生不能融合；最終機率上限 75%。
-  - 融合後保留並合併完整的裝飾種族、父源與母源，胚胎類型重新依混合種族中最低 `gestationSpeciesSpeed` 的既有規則決定。嵌合體不可再次融合，但仍可同卵分裂。
-  - 同性來源沿用原性別；異性來源先記為「待定」，著床時每一胎獨立按男 40%／女 40%／雙 20% 決定，因此同卵分裂後也可能不同性別。
-  - 雙父以 `×` 合併顯示。多母源孩子預設登記在實際孕母名下，並可在完整變量頁手動轉移給任一已注册母源；單一 provider 的既有自動轉交不變。
-- `bsImplantEmbryo` 改為加入「尚未著床的外源受精卵」，不再直接進入孕早期。第一顆自然或外源受精卵會啟動共用 `fertilizationDays`，同一窗口可繼續加入其他來源的胚胎且不重置時鐘；實際著床時才增加懷孕經驗。
+- Thêm cơ chế dung hợp sớm của trứng thụ tinh (thể khảm). Trong cơ thể nhân vật có nhiều trứng thụ tinh chưa làm tổ thì sau khi `fertilizationDays > 1` mỗi cặp chỉ phán một lần; xác suất tham khảo cùng lúc `identicalProbability`, `impregnationDifficulty`, hệ phôi của chủng tộc hai phôi và `derivedType` phía cha. Khác chủng tộc vẫn dung hợp được; khác hệ phôi thì xác suất còn 0.25 lần; chỉ một bên có loại phái sinh thì 0.5 lần; cùng phái sinh thì 1.5 lần; khác phái sinh thì không dung hợp được; giới hạn xác suất cuối cùng 75%.
+  - Dung hợp xong thì giữ và gộp đủ chủng tộc có trang trí, nguồn cha và nguồn mẹ, loại phôi quyết định lại theo quy tắc sẵn có là `gestationSpeciesSpeed` thấp nhất trong các chủng tộc lai. Thể khảm không dung hợp lần nữa được, nhưng vẫn phân tách cùng trứng được.
+  - Nguồn cùng giới thì giữ giới tính cũ; nguồn khác giới thì ghi “chờ định” trước, lúc làm tổ mỗi thai quyết định độc lập theo nam 40%／nữ 40%／lưỡng tính 20%, nên phân tách cùng trứng xong cũng có thể khác giới tính.
+  - Hai cha hiện gộp bằng `×`. Con có nhiều nguồn mẹ mặc định ghi dưới tên người mẹ thật sự mang thai, và chuyển tay được ở trang Biến số đầy đủ cho bất kỳ nguồn mẹ nào đã đăng ký; tự động chuyển giao sẵn có khi chỉ một provider thì không đổi.
+- `bsImplantEmbryo` đổi thành thêm “trứng thụ tinh ngoài chưa làm tổ”, không còn vào thẳng thai kỳ đầu. Trứng thụ tinh đầu tiên, tự nhiên hoặc từ ngoài, khởi động `fertilizationDays` dùng chung, trong cùng cửa sổ thêm tiếp được phôi từ nguồn khác mà không đặt lại đồng hồ; làm tổ thật thì mới tăng kinh nghiệm mang thai.
 
-### 修正
+### Sửa lỗi
 
-- 追蹤器現在可辨識 `operations`、`actions`、`toolCalls` 與 OpenAI function-call 包裝的工具結果，並統一轉為可執行的 `tool_calls`；不再出現面板已顯示新 JSON、但沒有套用的情況。
-- 強化角色回場／離場提示，明確要求 `bsSetCharacterPresence` 使用 `female` 與布林 `isPresent`；離場角色在追蹤清單中不再被禁用，可進入資料頁並手動切回在場。
-- 角色追蹤頁新增「優先追蹤角色名」輸入框，支援逗號或換行分隔。填寫後會優先檢查指定角色，但不排除其他已註冊角色；留空時平等追蹤全部已註冊角色。
-- 單次追蹤回應新增逐角色 `character_checks` 清單，要求每名已註冊角色各有一筆檢查結果；最新結果面板會顯示預期、已檢查與缺漏角色，實際狀態更新仍只接受工具呼叫。
-- 注册与繁育推演目标名支持 ST user 宏：`user`、`{user}`、`{{user}}`、`<user>` 会统一解析为当前聊天的 user 名，再用于提示词、payload、回传 JSON、注册 state key 与套用操作；普通角色名保持原样。
-- 修正繁育推演可能把 `target_character` 写成其他角色名：提示词会明确锁定本次已解析目标，回传 JSON 与手动编辑结果也由程序端强制对齐。推演分页新增“本次推演目标”提示，手机滚到结果区时仍可确认正在操作哪个角色；“套用”按钮改为明示仅限已注册角色，新角色则引导到“注册”分页完成注册。
-- 完整變量頁的代孕／寄生孩子手動轉交，現在只能移交給該筆資料 `provider`／`providerSources` 指定且已注册的歸屬方；執行層也會拒絕任意目標，避免錯誤轉交後清除來源標記。
-- 修正代孕與精液來源的衍生類型解析：`bsAddSperm.race`、`bsImplantEmbryo.race` 與 `fatherRace` 均沿用 `[derivedType-裝飾子項]race-裝飾子項` 描述符及 `X` 混血格式。母系固定取孕母；父系優先取 `fatherRace`，未帶衍生類型時退回卵源 `race`，不再依名稱字串查找角色。
-- 修正帶裝飾子項的混血解析：`獸耳族-兔x精靈-木` 現在會保留兩個完整血統成分供存檔與胎兒顯示，並分別以 `獸耳族`、`精靈` 參與種族生理、同族判定與胚胎類型運算，不再於第一個 `-` 截斷後半混血。
+- Trình theo dõi nay nhận ra được kết quả công cụ bọc bằng `operations`, `actions`, `toolCalls` và function-call của OpenAI, và thống nhất chuyển thành `tool_calls` thực thi được; không còn cảnh bảng đã hiện JSON mới mà không áp dụng.
+- Tăng cường lời nhắc nhân vật trở lại／rời cảnh, yêu cầu rõ `bsSetCharacterPresence` dùng `female` và `isPresent` kiểu boolean; nhân vật rời cảnh không còn bị khóa trong danh sách theo dõi, vào được trang dữ liệu và tự chuyển lại thành có mặt.
+- Trang theo dõi nhân vật thêm ô nhập “tên nhân vật ưu tiên theo dõi”, phân cách bằng dấu phẩy hoặc xuống dòng. Điền rồi thì ưu tiên kiểm nhân vật chỉ định, nhưng không loại nhân vật đã đăng ký khác; để trống thì theo dõi đều mọi nhân vật đã đăng ký.
+- Câu trả lời theo dõi mỗi lần thêm danh sách `character_checks` theo từng nhân vật, yêu cầu mỗi nhân vật đã đăng ký có một kết quả kiểm; bảng kết quả mới nhất hiện nhân vật dự kiến, đã kiểm và còn sót, cập nhật trạng thái thật vẫn chỉ nhận gọi công cụ.
+- Tên đích của đăng ký và suy diễn sinh sản hỗ trợ macro user của ST: `user`, `{user}`, `{{user}}`, `<user>` thống nhất phân giải thành tên user của cuộc trò chuyện hiện tại, rồi mới dùng cho lời nhắc, payload, JSON trả về, khóa state đăng ký và thao tác áp dụng; tên nhân vật thường giữ nguyên.
+- Sửa lỗi suy diễn sinh sản có thể viết `target_character` thành tên nhân vật khác: lời nhắc khóa rõ đích đã phân giải của lần này, JSON trả về và kết quả sửa tay cũng được phía chương trình ép cho khớp. Thẻ suy diễn thêm dòng “đích suy diễn lần này”, trên điện thoại cuộn tới khu kết quả vẫn xác nhận được đang thao tác nhân vật nào; nút “áp dụng” đổi thành ghi rõ chỉ dành cho nhân vật đã đăng ký, nhân vật mới thì dẫn sang thẻ “Đăng ký” để hoàn tất.
+- Chuyển tay đứa con do mang thai hộ／ký sinh ở trang Biến số đầy đủ, nay chỉ giao được cho bên mà `provider`／`providerSources` của dữ liệu đó chỉ định và đã đăng ký; tầng thực thi cũng từ chối đích tùy ý, tránh chuyển sai rồi xóa mất dấu nguồn.
+- Sửa phép phân tích loại phái sinh của mang thai hộ và nguồn tinh dịch: `bsAddSperm.race`, `bsImplantEmbryo.race` và `fatherRace` đều dùng mô tả `[derivedType-mục con]race-mục con` (mục con chỉ để trang trí) và định dạng con lai `X`. Phía mẹ cố định lấy mẹ mang thai; phía cha ưu tiên `fatherRace`, không mang loại phái sinh thì lùi về `race` của nguồn trứng, không còn tra nhân vật theo chuỗi tên.
+- Sửa phép phân tích con lai có mục con trang trí: `Thú Nhĩ tộc-thỏ x Tinh Linh-gỗ` nay giữ đủ hai thành phần huyết thống để lưu và hiện ở thai, và lần lượt lấy `Thú Nhĩ tộc`, `Tinh Linh` tham gia tính sinh lý chủng tộc, xét cùng tộc và loại phôi, không còn cắt mất nửa sau của con lai ở dấu `-` đầu tiên.
 
 
 ## v0.9.3
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 真實產程（realisticLabor）下的產兆前驅只能延後、不能取消：累計延後上限為初始時長的 100%，達上限後必然進入產程，不會回退至妊娠階段。宮壓與性慾仍依既有倍率影響產程速度。
-- 新增 `bsImplantEmbryo`，用於孕育者不是遺傳母親的情節：代孕、胚胎移植、蟲母注卵、寄生產卵。
-  - 胚胎種族依遺傳母方推導而非承載者，蟲母的卵放進人類宿主仍是蟲族血統。`provider` 尚未注册時用 `race` 指明遺傳母方，父方預設同族、跨種族時用 `fatherRace`。
-  - 承載者已懷孕或已受精、或 `provider` 等於承載者本人時會被拒絕。
-- 完整變量頁新增「搬移孩子記錄」：可把代孕或寄生所生、仍留在承載者名下的孩子搬給真正的家長。
-  - 只開放帶 `provider` 的孩子；自然生育的歸屬不可搬移。搬到位後會清除 `provider` 標記。
-  - 搬移會同步修正指向該筆記錄的「注册來源」，已注册孩子的來源不會因索引位移而失聯。
-- 新增 `bsRuptureMembranes`，作為破水的唯一入口。
-  - 僅限產兆前驅且宮壓達上限 66%，或第一／第二產程；臨產期與逾期不能跳過產兆前驅。產兆前驅破水後直接進入第一產程。
-  - 未確認破水前，系統會明確禁止描寫羊水流出。該工具只在可破水的階段提供給模型。
+- Tiền triệu chuyển dạ ở chế độ chuyển dạ chân thực (realisticLabor) chỉ hoãn được, không hủy được: tổng hoãn nhiều nhất 100% thời lượng ban đầu, tới giới hạn thì chắc chắn vào chuyển dạ, không lùi về giai đoạn thai kỳ. Áp lực tử cung và ham muốn vẫn ảnh hưởng tốc độ chuyển dạ theo bội số sẵn có.
+- Thêm `bsImplantEmbryo`, dùng cho tình tiết người thai nghén không phải mẹ di truyền: mang thai hộ, chuyển phôi, trùng mẫu tiêm trứng, đẻ trứng ký sinh.
+  - Chủng tộc phôi suy theo mẹ di truyền chứ không theo người mang, trứng của trùng mẫu đặt vào vật chủ Nhân tộc thì vẫn là huyết thống trùng tộc. `provider` chưa đăng ký thì dùng `race` chỉ rõ mẹ di truyền, bên cha mặc định cùng tộc, khác chủng tộc thì dùng `fatherRace`.
+  - Người mang đã mang thai hoặc đã thụ tinh, hoặc `provider` chính là người mang thì bị từ chối.
+- Trang Biến số đầy đủ thêm “dời hồ sơ con”: đứa con do mang thai hộ hoặc ký sinh sinh ra, còn ở dưới tên người mang, dời được sang cha mẹ thật.
+  - Chỉ mở cho con có `provider`; con sinh tự nhiên thì không dời được. Dời xong thì xóa dấu `provider`.
+  - Khi dời thì sửa đồng bộ “nguồn đăng ký” trỏ tới hồ sơ đó, nguồn của con đã đăng ký không mất liên kết vì chỉ số lệch.
+- Thêm `bsRuptureMembranes`, làm lối vào duy nhất của vỡ ối.
+  - Chỉ trong Tiền triệu chuyển dạ mà áp lực đạt 66% giới hạn, hoặc giai đoạn chuyển dạ 1／2; lâm bồn kỳ và quá hạn không bỏ qua tiền triệu được. Vỡ ối trong tiền triệu thì vào thẳng Giai đoạn chuyển dạ 1.
+  - Trước khi xác nhận vỡ ối, hệ thống cấm rõ việc miêu tả nước ối chảy ra. Công cụ này chỉ được cung cấp cho mô hình ở giai đoạn vỡ ối được.
 
-### 修正
+### Sửa lỗi
 
-- 同族生育不再得到「人类x人类」這種自我混血種族；跨種族混血不受影響。
-- 代孕／寄生所生的孩子不再消失：會轉交給 `provider` 指向的已注册角色；對方尚未注册時留在承載者名下，並以 `children[*].provider` 保留歸屬。
-- 注册角色時一律採用使用者輸入的名字，不再被模型改成角色卡名。
-- 技能／天賦寫入時，圖鑑中找不到的引用會被跳過並列出，其餘照常寫入，不再整組丟失。提示詞補上「天賦需要對應的已定義技能」與輸出前自檢；圖鑑為空時會要求逐一定義。
-- 繁育推演換角色後不再顯示上一個角色的結果：推演開始與失敗都會清空編輯器，改角色名時一併清除。
-- 分析途中刪除或改寫訊息不再造成失控。
-  - 結果對應的訊息若已被刪改，整份作廢，不寫入狀態也不留下快照。
-  - 對話沒有變化時不再重複自動重試同一個失敗請求；一有變動即恢復。
-  - 快照比對加入邊界訊息校驗，長度相同但內容已變時不再誤判為匹配。
-  - 找不到可用快照時只回放最近 `contextSize` 樓，不再從第 0 樓重跑整段對話。
-- TauriTavern／Luker 上重開存檔不再可能清空已註冊角色：確認過該聊天的存檔內容之前，不允許以空狀態回寫 sidecar。使用者主動清除不受影響。
-- TauriTavern 上重開存檔能正確讀回已註冊角色：store 尚未就緒時會等待並自動重試，開啟小手機時也會補一次載入。
-- TauriTavern 首次進入聊天不再彈出紅色「後端錯誤：Failed to get chat store json … Not found」。宿主未提供 store 列舉方法時，行為與先前相同。
+- Sinh sản cùng tộc không còn ra loại chủng tộc tự lai với chính mình kiểu “Nhân tộc x Nhân tộc”; con lai khác chủng tộc không bị ảnh hưởng.
+- Con do mang thai hộ／ký sinh sinh ra không còn biến mất: được giao cho nhân vật đã đăng ký mà `provider` trỏ tới; bên kia chưa đăng ký thì ở lại dưới tên người mang, và giữ căn cứ thuộc về ai bằng `children[*].provider`.
+- Đăng ký nhân vật luôn dùng tên người dùng nhập, không còn bị mô hình đổi thành tên thẻ nhân vật.
+- Khi ghi kỹ năng／thiên phú, tham chiếu không tìm thấy trong đồ giám thì bỏ qua và liệt kê ra, phần còn lại vẫn ghi, không còn mất cả nhóm. Lời nhắc bổ sung “thiên phú cần có kỹ năng đã định nghĩa tương ứng” và phần tự kiểm trước khi xuất; đồ giám trống thì yêu cầu định nghĩa từng mục.
+- Suy diễn sinh sản đổi nhân vật rồi không còn hiện kết quả của nhân vật trước: bắt đầu suy diễn và thất bại đều xóa trống trình soạn, đổi tên nhân vật cũng xóa cùng.
+- Xóa hoặc viết lại tin nhắn giữa lúc phân tích không còn gây mất kiểm soát.
+  - Tin nhắn ứng với kết quả đã bị xóa sửa thì cả phần đó bị hủy, không ghi trạng thái cũng không để lại bản chụp.
+  - Hội thoại không đổi thì không còn tự thử lại lặp đi lặp lại cùng một yêu cầu thất bại; hễ có thay đổi là khôi phục.
+  - So bản chụp thêm phép kiểm tin nhắn biên, độ dài giống nhau mà nội dung đã đổi thì không còn xét nhầm là khớp.
+  - Không tìm thấy bản chụp dùng được thì chỉ phát lại `contextSize` tầng gần nhất, không còn chạy lại cả cuộc hội thoại từ tầng 0.
+- Mở lại bản lưu trên TauriTavern／Luker không còn khả năng dọn trống nhân vật đã đăng ký: trước khi xác nhận nội dung bản lưu của cuộc trò chuyện đó, không cho ghi trạng thái trống về sidecar. Người dùng chủ động dọn thì không bị ảnh hưởng.
+- Mở lại bản lưu trên TauriTavern đọc lại đúng nhân vật đã đăng ký: store chưa sẵn sàng thì chờ và tự thử lại, mở điện thoại nhỏ thì cũng nạp bù một lần.
+- TauriTavern lần đầu vào cuộc trò chuyện không còn hiện thông báo đỏ “lỗi phía sau: Failed to get chat store json … Not found”. Vật chủ không cung cấp cách liệt kê store thì hành vi như trước.
 
 
 ## v0.9.2
 
-### 修正
+### Sửa lỗi
 
-- 修復追蹤卡在「正在分析」永不返回的問題：請求若因宿主代理或渠道掛起而不回應，過去沒有任何超時，`fetch` 會一直懸著，運行鎖不會釋放，之後所有手動／自動分析都被「已有一輪追蹤請求正在執行」擋掉，且重啟容器或插件也無法恢復。
-  - 所有 API 請求（追蹤、注册、模型列表，含宿主代理與直連兩條路徑）改用 `AbortController` 加上超時終止，逾時會拋出可讀錯誤並彈 toast。
-  - 新增「請求超時（秒）」設定，預設 180 秒，可填 0 表示不限制；模型列表探測最多等 60 秒。
-  - 超時歸類為不可重試錯誤，避免自動重試把卡住的時間乘上重試次數。
-  - 運行鎖加上看門狗：超過「超時 + 120 秒」仍未推進即視為死鎖並放行下一輪；鎖改為 token 制，逾期的舊輪次結束時不會誤清新一輪的鎖。多條消息連續處理時每條都會刷新心跳，長隊列不會被誤判。
-- 修復關掉小手機再打開，繁育推演結果與注册狀態全部清空的問題：弹窗只是隱藏而不銷毀，但每次打開都會無條件重置注册頁，推演草稿被清成 null，套用時提示「沒有可套用的繁育推演」，只能重跑一次推演。
-  - 現在只有切換聊天才會回到初始文案；推演草稿改為在該角色注册成功後才清空。
-  - 注册／推演／備裝／日記／技能五個異步操作統一登記為「進行中」，重開小手機會還原按鈕的禁用狀態與「注册中…」提示，不再顯示成空白。
-  - 注册按鈕過去完全沒有節流：關掉再打開後按鈕看起來可以按，實際上前一輪還在跑，連點會重複注册同一個角色。現在進行中的操作會擋下重複點擊並提示。
-- 追蹤「經歷」分頁的技能區塊改為方格墻：每行三格，自動換行並一次顯示全部技能。
-  - 等級以羅馬數字呈現，數字填色顯示經驗進度；字形會依主題字體自動縮放並置中。
-  - 天賦以右上角楔形角標呈現：朝上為擅長、朝下為苦手，楔形數量代表等級；滿級技能會提亮。
-  - 天賦等級上限為 ±Lv5，相關提示、編輯與校驗同步採用此範圍。
-- 技能分頁的左右切換會正確顯示所有技能。
-- 修復切換排卵周期後改不了完整變量的問題：`base.days` 是階段內的 0 基天數（注册與每次階段切換都寫 0，界面再按「第 N+1 天」顯示），但完整變量的校驗要求 `>= 1`，於是剛切換階段的角色一按「應用修改」就報「profile.base.days 必须大于等于 1」。校驗改為只擋負數。
+- Sửa lỗi theo dõi kẹt ở “đang phân tích” mãi không trở về: yêu cầu nếu treo do proxy của vật chủ hoặc kênh mà không trả lời, trước đây không có thời hạn nào, `fetch` treo mãi, khóa chạy không được nhả, sau đó mọi phân tích tay／tự động đều bị “đã có một lượt yêu cầu theo dõi đang chạy” chặn, khởi động lại container hay tiện ích cũng không khôi phục được.
+  - Mọi yêu cầu API (theo dõi, đăng ký, danh sách mô hình, gồm cả hai đường proxy của vật chủ và nối thẳng) đổi sang dùng `AbortController` có thời hạn, quá giờ thì ném lỗi đọc hiểu được và hiện toast.
+  - Thêm thiết lập “thời hạn yêu cầu (giây)”, mặc định 180 giây, điền 0 là không giới hạn; dò danh sách mô hình chờ nhiều nhất 60 giây.
+  - Quá giờ xếp vào lỗi không thử lại, tránh tự thử lại nhân thời gian kẹt với số lần thử.
+  - Khóa chạy thêm chó canh: quá “thời hạn + 120 giây” vẫn không tiến thì coi là khóa chết và cho lượt sau chạy; khóa đổi thành kiểu token, lượt cũ quá hạn kết thúc không dọn nhầm khóa của lượt mới. Xử lý liên tiếp nhiều tin nhắn thì mỗi tin đều làm mới nhịp tim, hàng đợi dài không bị xét nhầm.
+- Sửa lỗi đóng điện thoại nhỏ rồi mở lại thì kết quả suy diễn sinh sản và trạng thái đăng ký bị xóa trống hết: cửa sổ chỉ ẩn chứ không hủy, nhưng mỗi lần mở đều đặt lại trang Đăng ký vô điều kiện, bản nháp suy diễn thành null, lúc áp dụng thì báo “không có suy diễn sinh sản để áp dụng”, chỉ có thể chạy lại suy diễn.
+  - Nay chỉ đổi cuộc trò chuyện mới về lại chữ ban đầu; bản nháp suy diễn đổi thành đăng ký nhân vật đó thành công rồi mới xóa trống.
+  - Năm thao tác bất đồng bộ đăng ký／suy diễn／trang phục chuẩn bị／nhật ký／kỹ năng thống nhất ghi là “đang chạy”, mở lại điện thoại nhỏ thì khôi phục trạng thái khóa nút và dòng “đang đăng ký…”, không còn hiện thành trống.
+  - Nút đăng ký trước đây hoàn toàn không chặn bấm dồn: đóng rồi mở lại thì nút trông bấm được, thật ra lượt trước còn chạy, bấm liền sẽ đăng ký lặp cùng một nhân vật. Nay thao tác đang chạy chặn bấm lặp và nhắc.
+- Khu kỹ năng ở thẻ “Trải nghiệm” của trang theo dõi đổi thành tường ô vuông: mỗi hàng ba ô, tự xuống hàng và hiện hết kỹ năng một lần.
+  - Cấp hiện bằng số La Mã, phần tô trong số hiện tiến độ kinh nghiệm; chữ tự phóng thu theo phông chủ đề và căn giữa.
+  - Thiên phú hiện bằng dấu hình nêm ở góc trên phải: hướng lên là sở trường, hướng xuống là sở đoản, số hình nêm là cấp; kỹ năng đầy cấp thì sáng lên.
+  - Giới hạn cấp thiên phú là ±Lv5, lời nhắc, chỉnh sửa và kiểm tra liên quan cũng dùng phạm vi này.
+- Chuyển trái phải ở thẻ kỹ năng hiện đúng mọi kỹ năng.
+- Sửa lỗi đổi chu kỳ rụng trứng rồi không sửa được biến số đầy đủ: `base.days` là số ngày trong giai đoạn tính từ 0 (đăng ký và mỗi lần đổi giai đoạn đều ghi 0, giao diện mới hiện theo “ngày thứ N+1”), nhưng phép kiểm của biến số đầy đủ yêu cầu `>= 1`, nên nhân vật vừa đổi giai đoạn mà bấm “áp dụng sửa đổi” thì báo “profile.base.days phải lớn hơn hoặc bằng 1”. Phép kiểm đổi thành chỉ chặn số âm.
 
 
 ## v0.9.1
 
-這版修正世界書傳輸漏掉角色附加知识书的問題、修復數据库 skill 化條目的排除匹配，並消除 TauriTavern 上新聊天的「後端錯誤」彈窗。感謝使用者回報與提供改動包參考。
+Bản này sửa lỗi truyền sách thế giới bỏ sót sách tri thức kèm theo nhân vật, sửa phép so khớp loại trừ của mục cơ sở dữ liệu đã skill hóa, và bỏ cửa sổ “lỗi phía sau” khi mở cuộc trò chuyện mới trên TauriTavern. Cảm ơn người dùng đã báo lỗi và cung cấp gói sửa để tham khảo.
 
-### 修正
+### Sửa lỗi
 
-- 世界書收集新增角色附加知识书（charLore／extraBooks）：以頭像檔名或卡名匹配當前角色，讀取來源涵蓋 world-info 模組、酒馆助手 `getCharLorebooks`、`world_info` 執行期全域等多源回退。tracker 與注册 payload 會將附加書經角色側排除名單過濾後與全域書合併傳輸（按書名去重），並附上 `character_additional_worldbook_names`。此前附加知识书在任何宿主上都不會被傳輸。
-- 全域啟用書名同樣改為多源回退：world-info 模組 `selected_world_info` → 執行期全域 → `world_info.globalSelect` → 頁面多選框 → 酒馆助手 `getLorebookSettings`，讓酒馆助手 iframe 注入等 import 失敗的環境也能讀到書單。
-- 數据库 skill 化條目修復：多行 comment（含 `ACU_SKILL_META` 注釋塊）統一清洗成單行標題再顯示與匹配；排除／白名單「書名 :: 條目名」與裸條目名互認；載入世界書時同步以清洗後名稱過濾。過濾頁為 skill 化條目加上 `skill` 標記，手機 WebView 勾選補 `pointerup` 兜底。
-- 過濾頁改版：角色分頁改為「角色世界书(主+附加)」，附加知识书條目以「書名 :: 條目名」顯示並走角色側名單；全域分頁維持全域書。
-- 新增「格式化输出(v4兼容)」開關（預設開）：關閉後請求不再附加 `response_format: json_object`，兼容不支援該參數的渠道。
-- 異步請求新增全局自動重試：失敗後按 1s/2s/3s 間隔最多重試 3 次（401/403/未配置不重試），每輪內保留既有的 JSON 糾錯請求。
-- TauriTavern：per-chat store 讀不到 `chat-state-v1`（新聊天首次探測）時記住該聊天暫無存檔，後續不再重複探測；併發探測合併為單次請求。避免宿主把例行的 Not-found 當後端錯誤反覆彈窗，插件保存狀態後會恢復正常讀取。根治仍需宿主對 store 讀取 miss 回傳 null 或提供存在性檢查。
-- UI harness 預載全域書、附加知识书與 skill 化條目 mock，供過濾頁手動驗收。
-- 追蹤「經歷」分頁精簡技能顯示：技能卡只保留等級與 EXP 進度條；天賦改為對應技能卡右側小標（僅顯示方向與等級，有天賦無技能則不顯示）；移除「先天天赋」與「技能成长记录」區塊，成長記錄改為只在技能頁的角色管理中查看。胎兒天賦同步精簡為「技能名(Lv±N)」，不再顯示經驗。
+- Phần thu thập sách thế giới thêm sách tri thức kèm theo nhân vật (charLore／extraBooks): so khớp nhân vật hiện tại bằng tên tệp ảnh đại diện hoặc tên thẻ, nguồn đọc lùi qua nhiều nơi như mô-đun world-info, `getCharLorebooks` của trợ thủ SillyTavern, biến toàn cục lúc chạy của `world_info`. payload của tracker và đăng ký lọc sách kèm theo bằng danh sách loại trừ phía nhân vật rồi gộp với sách toàn cục để truyền (loại trùng theo tên sách), và kèm `character_additional_worldbook_names`. Trước đây sách tri thức kèm theo không được truyền trên bất kỳ vật chủ nào.
+- Tên sách bật toàn cục cũng đổi thành lùi qua nhiều nguồn: `selected_world_info` của mô-đun world-info → toàn cục lúc chạy → `world_info.globalSelect` → ô chọn nhiều trên trang → `getLorebookSettings` của trợ thủ SillyTavern, để môi trường import thất bại như iframe do trợ thủ SillyTavern tiêm cũng đọc được danh sách sách.
+- Sửa mục cơ sở dữ liệu đã skill hóa: comment nhiều dòng (gồm khối chú thích `ACU_SKILL_META`) thống nhất lọc sạch thành tiêu đề một dòng rồi mới hiện và so khớp; “tên sách :: tên mục” và tên mục trần nhận ra nhau ở loại trừ／danh sách trắng; khi nạp sách thế giới cũng lọc theo tên đã lọc sạch. Trang lọc thêm dấu `skill` cho mục đã skill hóa, việc đánh dấu trên WebView điện thoại bù thêm `pointerup` để phòng hờ.
+- Trang lọc đổi bố cục: thẻ nhân vật đổi thành “sách thế giới của nhân vật (chính + kèm theo)”, mục của sách tri thức kèm theo hiện theo “tên sách :: tên mục” và đi theo danh sách phía nhân vật; thẻ toàn cục vẫn là sách toàn cục.
+- Thêm công tắc “đầu ra định dạng (tương thích v4)” (mặc định bật): tắt thì yêu cầu không kèm `response_format: json_object` nữa, tương thích với kênh không hỗ trợ tham số này.
+- Yêu cầu bất đồng bộ thêm tự thử lại toàn cục: thất bại thì thử lại nhiều nhất 3 lần cách nhau 1s/2s/3s (401/403/chưa cấu hình thì không thử lại), trong mỗi lượt giữ yêu cầu sửa JSON sẵn có.
+- TauriTavern: kho theo từng cuộc trò chuyện không đọc được `chat-state-v1` (cuộc mới dò lần đầu) thì nhớ cuộc đó tạm chưa có bản lưu, về sau không dò lặp nữa; các lần dò đồng thời gộp thành một yêu cầu. Tránh vật chủ coi Not-found thường lệ là lỗi phía sau mà hiện cửa sổ liên tục, tiện ích lưu trạng thái rồi thì đọc lại bình thường. Muốn trị tận gốc thì vật chủ vẫn phải trả null khi store đọc không thấy, hoặc cung cấp phép kiểm tồn tại.
+- UI harness nạp sẵn mock của sách toàn cục, sách tri thức kèm theo và mục đã skill hóa, để nghiệm thu tay trang lọc.
+- Thẻ “Trải nghiệm” của trang theo dõi rút gọn phần kỹ năng: thẻ kỹ năng chỉ giữ cấp và thanh tiến độ EXP; thiên phú đổi thành dấu nhỏ bên phải thẻ kỹ năng tương ứng (chỉ hiện chiều và cấp, có thiên phú mà không có kỹ năng thì không hiện); bỏ khối “thiên phú tiên thiên” và “ghi chép trưởng thành kỹ năng”, ghi chép trưởng thành đổi sang chỉ xem ở phần quản lý nhân vật của trang kỹ năng. Thiên phú của thai cũng rút gọn thành “tên kỹ năng(Lv±N)”, không hiện kinh nghiệm nữa.
 
 
 ## v0.9.0
 
-這版加入 ERA 風格的動態技能與跨世代天賦傳承。
+Bản này thêm kỹ năng động theo phong cách ERA và truyền thừa thiên phú xuyên thế hệ.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增目前聊天專用的全局技能圖鑑，以及首頁燈泡入口；`bsRegisterSkillDefinition` 新增技能時必須同時定義名稱與描述，角色資料只保存穩定的技能 ID。
-- 新增 `bsTrainSkill`：LLM 依故事強度直接給予非負 `skillExp`。技能從 Lv1 覺醒、只進不退；角色天賦對所有 LLM 工具只讀，工具 schema 不提供 `talentExp`，執行器也會硬拒絕舊式參數。角色天賦只能由使用者透過注册、技能或變量等外部介面調整；工具只能依孕期親和度自動改變胎兒天賦。
-- 技能與天賦採用 `requiredExp(level) = 100 * level * level`；技能 Lv1→2 需要 100、Lv2→3 需要 400，天賦 Lv0→擅長／苦手 Lv1 都需要 100。
-- 孕中期、孕晚期、臨產期、逾期、產兆前驅與第一產程的技能鍛鍊，每次只會隨機選擇一胎，依該胎親和度換算天賦經驗；第二、第三產程不再傳遞。換算為 `round(skillExp * abs(affinity) / 50)`，方向由親和度正負決定。
-- 胎兒只保存天賦；分娩轉為孩子時會完整保留天賦，並新增出生胎重倍率 `birthWeightRatio` 與出生親和 `birthAffinity` 快照。
-- 角色注册頁新增「註冊來源」，可選擇任一已注册角色尚未註冊的孩子；選擇後固定種族／衍生種族、把出生資料與具名天賦交給註冊模型參考，並確定性繼承原天賦。完成後以 `registeredAs` 防止同一孩子重複註冊，註銷角色時會釋放連結。
-- 角色注册新增第五子頁，可用全局圖鑑的 ID 或精確名稱設定初始技能／天賦；孩子來源的既有天賦在此頁只供技能生成參考，不會被模型覆蓋。
-- 技能頁新增已注册角色管理：可從全局圖鑑加入或移除個人技能／天賦，並直接調整 Lv 與 EXP；全局技能只有在角色、胎兒與孩子均未引用時才可刪除。
-- LLM 回報技能鍛鍊時必須提供事件說明；若結算後發生覺醒或升等，系統會將該說明自動寫入 `profile.skillHistory`，保存 skillId、前後等級、故事／手動來源與時間。一次跨多級只記一筆，最多保留最近 100 筆；`bsTrainSkill` 同時回傳 notify 供 tracker 提醒使用者，單純增加 EXP 與天賦變化不記錄。
-- 全局技能圖鑑與 `nextSkillId` 納入聊天快照，回溯角色狀態時會同步恢復對應定義；技能 ID 改為單調遞增，刪除後永不回收，避免舊快照與操作紀錄產生同 ID 異義。
-- 衣櫃頁新增外部手動管理：未備裝角色可建立空衣櫃，已備裝角色可新增、編輯或刪除主件／配件，調整四維、層級、組成部件，以及套用目前主件、配件與 `wearState`。所有操作沿用既有衣櫃工具驗證並建立快照。
-- 角色追蹤的經歷、妊娠與孩子卡片支援技能／天賦顯示；存檔正規化、快照、幕外角色上下文與 tracker payload 同步支援新欄位，並遷移早期試作的 `inheritedTalents`。
-- 新增模型、工具、快照與 UI 契約測試，覆蓋技能圖鑑、ID 配置器、升等歷史／notify、經驗曲線、天賦逆轉、親和度四捨五入、完整產程允許矩陣及分娩邊界；UI harness 預載技能、天賦與成長紀錄供手動驗收。
+- Thêm đồ giám kỹ năng toàn cục dành riêng cho cuộc trò chuyện hiện tại, cùng lối vào hình bóng đèn ở trang chủ; `bsRegisterSkillDefinition` thêm kỹ năng thì phải định nghĩa cả tên và mô tả, dữ liệu nhân vật chỉ lưu ID kỹ năng ổn định.
+- Thêm `bsTrainSkill`: LLM cho thẳng `skillExp` không âm theo cường độ truyện. Kỹ năng thức tỉnh từ Lv1, chỉ tiến không lùi; thiên phú của nhân vật là chỉ đọc với mọi công cụ LLM, schema công cụ không cung cấp `talentExp`, bộ thực thi cũng từ chối cứng tham số kiểu cũ. Thiên phú của nhân vật chỉ người dùng chỉnh được qua giao diện ngoài như đăng ký, kỹ năng hoặc biến số; công cụ chỉ tự đổi thiên phú của thai theo độ thân thiết trong thai kỳ.
+- Kỹ năng và thiên phú dùng `requiredExp(level) = 100 * level * level`; kỹ năng Lv1→2 cần 100, Lv2→3 cần 400, thiên phú Lv0→sở trường／sở đoản Lv1 đều cần 100.
+- Rèn kỹ năng ở thai kỳ giữa, thai kỳ cuối, lâm bồn kỳ, quá hạn, Tiền triệu chuyển dạ và Giai đoạn chuyển dạ 1 thì mỗi lần chỉ chọn ngẫu nhiên một thai, quy đổi kinh nghiệm thiên phú theo độ thân thiết của thai đó; giai đoạn chuyển dạ 2, 3 không truyền nữa. Quy đổi là `round(skillExp * abs(affinity) / 50)`, chiều do dấu của độ thân thiết quyết định.
+- Thai chỉ lưu thiên phú; sinh ra thành con thì giữ đủ thiên phú, và thêm bản chụp bội số cân nặng lúc sinh `birthWeightRatio` cùng độ thân thiết lúc sinh `birthAffinity`.
+- Trang Đăng ký nhân vật thêm “nguồn đăng ký”, chọn được đứa con chưa đăng ký của bất kỳ nhân vật nào đã đăng ký; chọn rồi thì cố định chủng tộc／chủng tộc phái sinh, giao dữ liệu lúc sinh và thiên phú có tên cho mô hình đăng ký tham khảo, và kế thừa chắc chắn thiên phú cũ. Xong thì dùng `registeredAs` để cùng một đứa con không bị đăng ký lặp, hủy đăng ký nhân vật thì nhả liên kết.
+- Đăng ký nhân vật thêm trang con thứ năm, đặt kỹ năng／thiên phú ban đầu bằng ID hoặc tên chính xác của đồ giám toàn cục; thiên phú sẵn có của nguồn là con thì ở trang này chỉ để tham khảo khi tạo kỹ năng, không bị mô hình đè.
+- Trang kỹ năng thêm quản lý nhân vật đã đăng ký: thêm hoặc gỡ kỹ năng／thiên phú cá nhân từ đồ giám toàn cục, và chỉnh thẳng Lv cùng EXP; kỹ năng toàn cục chỉ xóa được khi nhân vật, thai và con đều không tham chiếu.
+- LLM báo rèn kỹ năng thì phải cung cấp giải thích sự kiện; kết toán xong mà thức tỉnh hoặc lên cấp thì hệ thống tự ghi giải thích đó vào `profile.skillHistory`, lưu skillId, cấp trước sau, nguồn truyện／tay và thời gian. Một lần vượt nhiều cấp chỉ ghi một mục, giữ nhiều nhất 100 mục gần nhất; `bsTrainSkill` đồng thời trả notify để tracker nhắc người dùng, chỉ tăng EXP và thay đổi thiên phú thì không ghi.
+- Đồ giám kỹ năng toàn cục và `nextSkillId` được đưa vào bản chụp cuộc trò chuyện, quay lui trạng thái nhân vật thì khôi phục đồng bộ định nghĩa tương ứng; ID kỹ năng đổi thành tăng đơn điệu, xóa rồi không bao giờ thu hồi, tránh bản chụp cũ và nhật ký thao tác có cùng ID mà khác nghĩa.
+- Trang tủ đồ thêm quản lý tay từ ngoài: nhân vật chưa chuẩn bị trang phục thì lập được tủ đồ trống, đã chuẩn bị thì thêm, sửa hoặc xóa món chính／phụ kiện, chỉnh bốn chiều, tầng lớp, bộ phận hợp thành, và áp dụng món chính, phụ kiện cùng `wearState` hiện tại. Mọi thao tác dùng phép kiểm của công cụ tủ đồ sẵn có và lập bản chụp.
+- Thẻ Trải nghiệm, Thai kỳ và con ở trang theo dõi hỗ trợ hiện kỹ năng／thiên phú; chuẩn hóa bản lưu, bản chụp, ngữ cảnh nhân vật ngoài cảnh và tracker payload đồng bộ hỗ trợ trường mới, và chuyển đổi `inheritedTalents` của bản thử đầu.
+- Thêm kiểm thử hợp đồng cho mô hình, công cụ, bản chụp và UI, bao gồm đồ giám kỹ năng, bộ cấp ID, lịch sử lên cấp／notify, đường cong kinh nghiệm, đảo chiều thiên phú, làm tròn độ thân thiết, ma trận cho phép của cả chuyển dạ và ranh giới sinh nở; UI harness nạp sẵn kỹ năng, thiên phú và ghi chép trưởng thành để nghiệm thu tay.
 
 
 ## v0.8.5
 
-這版改善換裝追蹤：補上換裝觸發規則與衣著一致性檢查，並讓幕外角色回場當輪即可正確換裝。
+Bản này cải thiện việc theo dõi thay đồ: bổ sung quy tắc kích hoạt thay đồ và phép kiểm nhất quán trang phục, và để nhân vật ngoài cảnh trở lại thì thay đồ đúng ngay trong lượt.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 改善换装追踪：追踪提示词加入换装触发规则与「衣着描述必须与 outfit 一致」的检查约束；payload 中的 outfit 附带系统解析的当前穿着摘要 currentWearText（主件 + 配件名），叙事与机械穿着不一致时模型可直接察觉。
-- 幕外角色现在也会发送精简衣柜（仅 id/name/slot）与当前 outfit 摘要，角色回场当轮即可正确调用 bsChangeOutfit 完成换装，不再慢一拍或猜错衣物 id。
-- 衣柜工具支持按名称引用衣物：bsChangeOutfit / bsRemoveWardrobeItem 的衣物参数可传整数 id 或准确名称字符串（含临时衣物与「全裸」）；bsAddWardrobeItem 可省略 id 由系统自动分配下一个整数 id，名称匹配既有衣物时视为更新，不再因字符串 id 被 hash 成大数字而找不到或产生重复衣物。
-- 四维数值改为孕期窗口专属发送：角色不在真妊娠/产兆前驱/产程/产后恢复时，payload 中的衣物瘦身为 id/name/slot/note（note 承担非孕期敘事所需的稳定外观），四维仍完整保存在持久化状态中，进入孕期窗口后自动恢复全量发送。
-- pregFit 窗口扩展到产后恢复：产后衣着压力从产后初期水平随恢复进度线性递减到 0，覆盖体型未回、乳胀消退阶段的衣着冲突敘事；此前产后恢复期间 pregFit 直接为 null。
-- 新增 outfit.wearState 穿着状态短标签（12 字内，默认 整齐）：建议词表 整齐/凌乱/敞开/半褪/撩起/上衣已褪/下装已褪/湿透，也可按情境自造；bsChangeOutfit 可只传 wearState 更新状态，换主件未显式传入时自动重置。「脱了一半」类持续状态从此有机械表达。
-- 主件可附 parts 数组（组成部件名）；配件可附 layer=inner/outer 区分贴身衣物与外搭，备装默认生成 1-2 件贴身衣物配件。仅着内衣可表达为 mainItemId: 0 加 inner 配件；currentWearText 按层次渲染（含「仅着：」「内着」与穿着状态后缀）。
-- bsChangeOutfit 新增增量配件参数 addAccessoryItemIds/removeAccessoryItemIds：穿上鞋、脱下外套等单配件变化不再要求整表重述 accessoryItemIds（实测模型常因此只改 wearState 而漏掉配件穿脱）；覆盖式 accessoryItemIds 保留用于整套重设，两者同传时以覆盖式为准。
-- 明确外层建模规则：毛衣、开衫、外套等可独立穿脱的外层应为 layer=outer 配件而非 main 的 parts，备装与追踪提示词同步约束，并允许追踪把误并入 main 的外层拆成配件；wearState 在主件有 parts 时建议引用部件名消歧（如「毛衣已脱」）。
-- 上下装混搭改为惰性组合：重新搭配时用 bsAddWardrobeItem 铸造新组合主件（parts 列出部件）再换上，不预先枚举组合。
-- 移除 衣着动态/衣着自评 描述子字段：实测与机械穿着脱节，其职责由 wearState 与 currentWearText 承担。备装不再生成与要求这两个字段，既有存档载入时会一次性剥离对应子字段（含繁简变体），衣柜 UI 改为显示主件/状态/配件/贴身。
-- 修复描述缺失：bsSetDescription 收到空字符串补丁时不再清空整个描述栏位（此前模型把“不改”表达成空串会静默抹掉所有子字段）；改为 no-op。
-- 修复妊娠描述死锁：角色进入妊娠相关阶段而 pregnantDescription 为空时，追踪提示词会注入 [pregnantDescription 初始化] 段（含描述规范与点名角色），并在「不要新增描述子字段」规则中开出对应例外；此前追踪模型从未收到孕态描述规范，且被该规则锁死无法建立首批子字段，只有注册页胚胎流程能写入。
-- 新增 tests/wardrobe.test.mjs 与 tests/tracker_pipeline.test.mjs：覆盖衣柜工具行为、id/名称解析、wearState、产后 pregFit、存档剥离，以及 payload 组装 → 系统提示词 → 模拟模型回应 → 全管线套用的灰度链路；tests/ui-harness.html + tests/ui_server.mjs 提供 mock 宿主的前端可视化验证环境。
-- 内部重构：衣柜/穿着的规范化逻辑（衣物字段、id、配件补正上限、临时衣物）统一收敛到新模块 wardrobe_config.js，state.js 与 tools.js 不再各持一份近似实现；状态载入时的衣柜清单现在也会按 id 去重，与工具层行为一致。
+- Cải thiện theo dõi thay đồ: lời nhắc theo dõi thêm quy tắc kích hoạt thay đồ và ràng buộc “mô tả trang phục phải khớp outfit”; outfit trong payload kèm tóm tắt trang phục đang mặc do hệ thống phân tích currentWearText (món chính + tên phụ kiện), phần kể và trang phục trong hệ thống không khớp thì mô hình nhận ra ngay.
+- Nhân vật ngoài cảnh nay cũng gửi tủ đồ tinh gọn (chỉ id/name/slot) và tóm tắt outfit hiện tại, trở lại cảnh ngay trong lượt là gọi đúng bsChangeOutfit để thay đồ, không còn chậm một nhịp hay đoán sai id quần áo.
+- Công cụ tủ đồ hỗ trợ tham chiếu quần áo bằng tên: tham số quần áo của bsChangeOutfit / bsRemoveWardrobeItem nhận id số nguyên hoặc chuỗi tên chính xác (gồm quần áo tạm thời và “trần truồng”); bsAddWardrobeItem bỏ trống id được, hệ thống tự cấp id số nguyên kế tiếp, tên khớp quần áo sẵn có thì coi là cập nhật, không còn vì id dạng chuỗi bị hash thành số lớn mà tìm không ra hoặc sinh quần áo trùng.
+- Trị số bốn chiều đổi thành chỉ gửi trong cửa sổ thai kỳ: nhân vật không trong thai kỳ thật/Tiền triệu chuyển dạ/chuyển dạ/hồi phục hậu sản thì quần áo trong payload rút còn id/name/slot/note (note gánh phần ngoại quan ổn định cần cho phần kể ngoài thai kỳ), bốn chiều vẫn lưu đầy đủ trong trạng thái bền, vào cửa sổ thai kỳ thì tự gửi đủ trở lại.
+- Cửa sổ pregFit mở rộng tới hồi phục hậu sản: áp lực trang phục hậu sản giảm tuyến tính theo tiến độ hồi phục, từ mức mới sinh về 0, bao gồm xung đột trang phục trong giai đoạn dáng người chưa trở lại, căng sữa chưa tan; trước đây trong hồi phục hậu sản pregFit là null luôn.
+- Thêm nhãn ngắn trạng thái mặc outfit.wearState (trong 12 chữ, mặc định là chỉnh tề): bảng từ gợi ý gồm chỉnh tề/xộc xệch/mở phanh/tuột nửa/vén lên/đã cởi áo/đã cởi đồ dưới/ướt sũng, cũng tự đặt theo tình huống được; bsChangeOutfit chỉ truyền wearState để cập nhật trạng thái được, đổi món chính mà không truyền rõ thì tự đặt lại. Trạng thái kéo dài kiểu “cởi một nửa” từ nay có cách biểu đạt trong hệ thống.
+- Món chính kèm được mảng parts (tên bộ phận hợp thành); phụ kiện kèm được layer=inner/outer để phân đồ sát người và áo khoác ngoài, chuẩn bị trang phục mặc định tạo 1-2 món phụ kiện sát người. Chỉ mặc nội y thì biểu đạt bằng mainItemId: 0 thêm phụ kiện inner; currentWearText hiện theo tầng lớp (gồm “chỉ mặc:”, “bên trong” và hậu tố trạng thái mặc).
+- bsChangeOutfit thêm tham số phụ kiện dạng tăng dần addAccessoryItemIds/removeAccessoryItemIds: đổi một phụ kiện như xỏ giày, cởi áo khoác không còn phải nêu lại cả bảng accessoryItemIds (đo thật thì mô hình hay vì vậy mà chỉ đổi wearState, sót việc mặc cởi phụ kiện); accessoryItemIds kiểu ghi đè giữ lại để đặt lại cả bộ, truyền cả hai thì lấy kiểu ghi đè làm chuẩn.
+- Ghi rõ quy tắc dựng lớp ngoài: áo len, áo cardigan, áo khoác và lớp ngoài mặc cởi riêng được thì phải là phụ kiện layer=outer chứ không phải parts của main, lời nhắc chuẩn bị trang phục và theo dõi ràng buộc đồng bộ, và cho phép theo dõi tách lớp ngoài bị gộp nhầm vào main thành phụ kiện; wearState khi món chính có parts thì nên nhắc tên bộ phận cho rõ (như “đã cởi áo len”).
+- Phối lẫn áo và đồ dưới đổi thành tổ hợp khi cần: phối lại thì dùng bsAddWardrobeItem đúc món chính tổ hợp mới (parts liệt kê bộ phận) rồi thay, không liệt kê sẵn mọi tổ hợp.
+- Bỏ trường con mô tả động thái trang phục/tự đánh giá trang phục: đo thật thì lệch với trang phục trong hệ thống, phần việc đó do wearState và currentWearText gánh. Chuẩn bị trang phục không còn tạo và yêu cầu hai trường này, bản lưu sẵn có khi nạp thì gỡ một lần các trường con tương ứng (gồm biến thể phồn giản), UI tủ đồ đổi thành hiện món chính/trạng thái/phụ kiện/sát người.
+- Sửa lỗi mất mô tả: bsSetDescription nhận bản vá chuỗi rỗng thì không còn xóa trống cả trường mô tả (trước đây mô hình biểu đạt “không đổi” bằng chuỗi rỗng thì lặng lẽ xóa mất mọi trường con); đổi thành no-op.
+- Sửa bế tắc mô tả thai kỳ: nhân vật vào giai đoạn liên quan thai kỳ mà pregnantDescription trống thì lời nhắc theo dõi tiêm đoạn [khởi tạo pregnantDescription] (gồm chuẩn mô tả và điểm tên nhân vật), và mở ngoại lệ tương ứng trong quy tắc “đừng thêm trường con mô tả”; trước đây mô hình theo dõi chưa từng nhận chuẩn mô tả trạng thái mang thai, lại bị quy tắc đó khóa cứng không lập được lô trường con đầu tiên, chỉ quy trình phôi ở trang Đăng ký mới ghi được.
+- Thêm tests/wardrobe.test.mjs và tests/tracker_pipeline.test.mjs: bao gồm hành vi công cụ tủ đồ, phân giải id/tên, wearState, pregFit hậu sản, gỡ trường của bản lưu, và chuỗi thử lắp payload → lời nhắc hệ thống → mô phỏng câu trả lời của mô hình → áp dụng cả đường ống; tests/ui-harness.html + tests/ui_server.mjs cung cấp môi trường kiểm chứng giao diện trực quan với vật chủ mock.
+- Tái cấu trúc nội bộ: logic chuẩn hóa tủ đồ/trang phục (trường quần áo, id, giới hạn bù của phụ kiện, quần áo tạm thời) thống nhất gom về mô-đun mới wardrobe_config.js, state.js và tools.js không còn mỗi nơi giữ một bản gần giống; danh sách tủ đồ lúc nạp trạng thái nay cũng loại trùng theo id, nhất quán với hành vi của tầng công cụ.
 
 ## v0.8.4
 
-這版新增 Luker 宿主相容與多 API／Agent 編排控流，避免中間輸出過早觸發追蹤。
+Bản này thêm tương thích vật chủ Luker và điều khiển luồng cho điều phối nhiều API／Agent, tránh đầu ra giữa chừng kích hoạt theo dõi quá sớm.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增 Luker 宿主兼容：优先使用 Luker context 与 per-chat sidecar 保存状态，并默认开启多智能体安全模式，编排完成后由用户手动分析；TauriTavern Agent 提交会等待对应 run_completed 才触发自动追踪，取消或失败保留手动分析入口。
-- 悬浮球支持长按隐藏；隐藏后可从扩展程序菜单重新打开手机面板。
-- 修正注册时描述栏位为空会使后续 `bsSetDescription` 无法建立首个子字段的问题；胚胎状态更新现在可写入首段孕态描述。
-- 修正 TauriTavern 的扩展入口恢复：只认定实际魔杖菜单中的 BioTracker 项目，避免宿主 API 的隐藏占位误判；持续监听魔杖菜单建立与重建，确保第三方扩展加载后项目仍会插入；没有确认恢复入口时，长按不会隐藏悬浮球。
-- 修正 TauriTavern 可能在第三方扩展载入前已发出 APP_READY，导致插件未执行初始化的问题；现在保留幂等保底启动。
+- Thêm tương thích vật chủ Luker: ưu tiên dùng context và sidecar theo từng cuộc trò chuyện của Luker để lưu trạng thái, và mặc định bật chế độ an toàn đa tác tử, điều phối xong thì người dùng tự phân tích; lần nộp của TauriTavern Agent thì chờ run_completed tương ứng mới kích hoạt theo dõi tự động, hủy hoặc thất bại thì giữ lối vào phân tích tay.
+- Quả cầu nổi hỗ trợ nhấn giữ để ẩn; ẩn rồi thì mở lại bảng điện thoại từ trình đơn tiện ích mở rộng.
+- Sửa lỗi lúc đăng ký trường mô tả trống thì `bsSetDescription` về sau không lập được trường con đầu tiên; cập nhật trạng thái phôi nay ghi được đoạn mô tả mang thai đầu tiên.
+- Sửa phần khôi phục lối vào tiện ích của TauriTavern: chỉ nhận mục BioTracker trong trình đơn đũa phép thật, tránh xét nhầm phần giữ chỗ ẩn của API vật chủ; liên tục lắng nghe việc lập và dựng lại trình đơn đũa phép, bảo đảm tiện ích bên thứ ba nạp xong thì mục vẫn được chèn; chưa xác nhận được lối vào khôi phục thì nhấn giữ không ẩn quả cầu nổi.
+- Sửa lỗi TauriTavern có thể đã phát APP_READY trước khi nạp tiện ích bên thứ ba, làm tiện ích không chạy khởi tạo; nay giữ một lần khởi động phòng hờ, chạy lặp cũng không sao.
 
 ## v0.8.3
 
-這版將備裝與繁育心理改為明確的按需功能，並加入獨立日記流程與追蹤提示詞體積警示，減少不需要的工具與上下文 token。
+Bản này đổi chuẩn bị trang phục và tâm lý sinh sản thành chức năng rõ ràng, cần mới bật, và thêm quy trình nhật ký độc lập cùng cảnh báo dung lượng lời nhắc theo dõi, giảm công cụ và token ngữ cảnh không cần thiết.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 左上角电池改为只计算 BioTracker 注入主流提示词的文本；优先使用宿主 tokenizer，宿主未提供或计算失败时才回退本地估算，并在提示文字标示来源。
-- 备装与衣柜换装提示统一将 main 视为完整基础套装；一般上衣与下着必须合并为同一 main，并按整套评估四维。
-- 注册完成后会停留在注册页面，方便继续为角色备装或写日记，不再自动跳转角色追踪。
-- 衣柜只显示已完成备装的角色；未备装角色不会进入衣柜详情页面。
-- 新增「描述完整更新模式」开关：开启后提示词要求 bsSetDescription 每次回传该描述栏位的全部既有子字段；一般模式也会要求先逐栏检查，避免因求简短漏改受剧情影响的描述。
-- 未完成繁育推演的角色，其「心情」页面会隐藏繁育心理雷达、阶段提示与旗标，只保留日记内容。
-- 注册流程不再生成首篇日记或传输日记写作规则；日记仅能在独立日记标签生成与写入。
-- 繁育推演兼容模型将推演结果包进 psychology 或 profile.psychology 的 JSON 结构，避免已回传阶段表却被误判为缺失。
-- 未推演角色不再向追踪请求发送心理状态或心理说明；衣柜与心理工具也会在执行层确认目标角色已备装／已推演，避免跨角色误用。
-- 追踪请求在没有任何角色完成繁育推演时隐藏 bsUpdatePsychology，避免发送无可用阶段人设的心理更新工具。
-- 直接注册不再生成或套用繁育心理与 6×6 阶段人设；只有先完成并套用繁育推演时，注册请求才会携带该区块。
-- 左上角电池改为最近一次追踪提示词的本地 token 估算；默认 4096 token 注意力预算可在系统设置调整，超出仅显示耗尽，不阻止请求。
-- 注册页面新增独立“日记”标签，可按写作规则与可选故事日期调用 AI 生成日记预览，修改后再通过既有日记规则写入角色状态。
-- 百科拆分为一般类型与衍生类型子页；衍生百科现可覆盖短敘述、Flux 描述及遗传速度，代谢抵免维持内置规则，自定义衍生子项会继承所属大类的有效参数。
+- Pin góc trên trái đổi thành chỉ tính phần chữ BioTracker tiêm vào lời nhắc tuyến chính; ưu tiên tokenizer của vật chủ, vật chủ không có hoặc tính thất bại mới lùi về ước tính tại chỗ, và ghi nguồn trong chữ gợi ý.
+- Lời nhắc chuẩn bị trang phục và thay đồ thống nhất coi main là bộ đồ nền hoàn chỉnh; áo thường và đồ dưới phải gộp thành cùng một main, và xét bốn chiều theo cả bộ.
+- Đăng ký xong thì ở lại trang Đăng ký, tiện chuẩn bị trang phục hoặc viết nhật ký tiếp cho nhân vật, không còn tự nhảy sang trang theo dõi nhân vật.
+- Tủ đồ chỉ hiện nhân vật đã chuẩn bị trang phục; nhân vật chưa chuẩn bị thì không vào trang chi tiết tủ đồ.
+- Thêm công tắc “chế độ cập nhật mô tả đầy đủ”: bật lên thì lời nhắc yêu cầu bsSetDescription mỗi lần trả về mọi trường con sẵn có của trường mô tả đó; chế độ thường cũng yêu cầu kiểm từng cột trước, tránh vì muốn gọn mà sót mô tả chịu ảnh hưởng của truyện.
+- Nhân vật chưa hoàn tất suy diễn sinh sản thì trang “Tâm trạng” ẩn biểu đồ radar tâm lý sinh sản, gợi ý giai đoạn và cờ, chỉ giữ nội dung nhật ký.
+- Quy trình đăng ký không còn tạo nhật ký đầu tiên hay truyền quy tắc viết nhật ký; nhật ký chỉ tạo và ghi được ở thẻ nhật ký độc lập.
+- Suy diễn sinh sản tương thích với cấu trúc JSON mà mô hình bọc kết quả vào psychology hoặc profile.psychology, tránh đã trả bảng giai đoạn mà vẫn bị xét nhầm là thiếu.
+- Nhân vật chưa suy diễn thì không còn gửi trạng thái tâm lý hay giải thích tâm lý vào yêu cầu theo dõi; công cụ tủ đồ và tâm lý cũng xác nhận ở tầng thực thi rằng nhân vật đích đã chuẩn bị trang phục／đã suy diễn, tránh dùng nhầm giữa các nhân vật.
+- Khi không nhân vật nào hoàn tất suy diễn sinh sản thì yêu cầu theo dõi ẩn bsUpdatePsychology, tránh gửi công cụ cập nhật tâm lý không có thiết lập giai đoạn để dùng.
+- Đăng ký trực tiếp không còn tạo hay áp dụng tâm lý sinh sản và thiết lập giai đoạn 6×6; chỉ khi hoàn tất và áp dụng suy diễn sinh sản trước thì yêu cầu đăng ký mới mang khối này.
+- Pin góc trên trái đổi thành ước tính token tại chỗ của lời nhắc theo dõi gần nhất; ngân sách chú ý mặc định 4096 token chỉnh được ở cài đặt hệ thống, vượt thì chỉ hiện cạn, không chặn yêu cầu.
+- Trang Đăng ký thêm thẻ “Nhật ký” độc lập, gọi AI tạo bản xem trước nhật ký theo quy tắc viết và ngày truyện tùy chọn, sửa xong thì ghi vào trạng thái nhân vật qua quy tắc nhật ký sẵn có.
+- Bách khoa tách thành trang con loại thường và loại phái sinh; Bách khoa phái sinh nay ghi đè được đoạn tả ngắn, mô tả Flux và tốc độ di truyền, phần miễn chuyển hóa giữ quy tắc dựng sẵn, mục con phái sinh tự định kế thừa tham số đang có hiệu lực của loại mẹ.
 
 ## v0.8.2
 
-這版新增 TauriTavern 支援，並將宿主資料操作集中至薄型 adapter，降低追蹤核心對 SillyTavern 內部結構的直接依賴。
+Bản này thêm hỗ trợ TauriTavern, và gom thao tác dữ liệu vật chủ về một adapter mỏng, giảm việc lõi theo dõi phụ thuộc trực tiếp vào cấu trúc bên trong của SillyTavern.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增宿主 adapter，集中封裝 context、聊天窗口、角色列表、聊天 ID、擴充設定、生成預設、世界書與宿主事件訂閱。
-- 在 TauriTavern 中透過 `windowInfo` 與 `history` API 按需建立絕對索引聊天視圖，避免將窗口內 index 誤當完整聊天樓層。
-- TauriTavern 使用 `stableId` 識別聊天，並以 per-chat `store` 作為聊天追蹤狀態的持久化來源；`extensionSettings` 只保存全域插件設定。標準 SillyTavern 仍維持原有 `extensionSettings.chatStates` 儲存方式。
-- TauriTavern 的狀態清除以當前聊天為單位；因宿主未提供跨聊天 store 枚舉，介面不會執行無法保證完整性的「清空所有聊天」。
-- 統一 World Info prompt、角色／全域世界書與 preset 的 fallback 存取，並集中處理聊天建立、切換、刪除等事件的重複訂閱與異步錯誤。
-- 新增雙宿主回歸測試，覆蓋標準 SillyTavern 設定保存、TauriTavern stableId／per-chat store、窗口歷史絕對索引與宿主 API fallback。
-- 修正自動追蹤請求失敗後會隨 poll 對同一訊息持續重試的問題；同一訊息失敗後會停止自動重送，新訊息會自然解除，手動分析仍可再次嘗試。
-- SillyTavern 的「清空所有聊天」改為只統計真正含有追蹤資料的聊天，並順帶清理空白殘留 key；TauriTavern 則隱藏宿主無法完整執行的全聊天清除入口。
+- Thêm adapter vật chủ, gom việc đóng gói context, cửa sổ trò chuyện, danh sách nhân vật, ID cuộc trò chuyện, thiết lập tiện ích, preset sinh, sách thế giới và đăng ký nhận sự kiện của vật chủ.
+- Trên TauriTavern dùng API `windowInfo` và `history` để dựng khung nhìn trò chuyện theo chỉ số tuyệt đối khi cần, tránh lấy nhầm index trong cửa sổ thành tầng của cả cuộc trò chuyện.
+- TauriTavern dùng `stableId` để nhận cuộc trò chuyện, và lấy `store` theo từng cuộc làm nguồn lưu bền của trạng thái theo dõi; `extensionSettings` chỉ lưu thiết lập toàn cục của tiện ích. SillyTavern chuẩn vẫn giữ cách lưu `extensionSettings.chatStates` như cũ.
+- Dọn trạng thái trên TauriTavern lấy cuộc trò chuyện hiện tại làm đơn vị; vì vật chủ không cho liệt kê store xuyên cuộc trò chuyện, giao diện không chạy “dọn trống mọi cuộc trò chuyện” khi không bảo đảm được là đủ.
+- Thống nhất cách lấy dự phòng của prompt World Info, sách thế giới của nhân vật／toàn cục và preset, và xử lý tập trung việc đăng ký nhận lặp cùng lỗi bất đồng bộ của các sự kiện tạo, đổi, xóa cuộc trò chuyện.
+- Thêm kiểm thử hồi quy hai vật chủ, bao gồm lưu thiết lập SillyTavern chuẩn, stableId／store theo từng cuộc của TauriTavern, chỉ số tuyệt đối của lịch sử cửa sổ và dự phòng API vật chủ.
+- Sửa lỗi yêu cầu theo dõi tự động thất bại rồi cứ thử lại liên tục cùng một tin nhắn theo poll; cùng một tin nhắn thất bại thì ngừng tự gửi lại, có tin mới thì tự gỡ, phân tích tay vẫn thử lại được.
+- “Dọn trống mọi cuộc trò chuyện” của SillyTavern đổi thành chỉ đếm cuộc thật sự có dữ liệu theo dõi, và tiện thể dọn key trống còn sót; TauriTavern thì ẩn lối vào dọn mọi cuộc trò chuyện mà vật chủ không thực hiện trọn vẹn được.
 
 ## v0.8.1
 
-這版改善備裝流程與 API 設定的容錯，減少角色名稱差異、模型列表端點與 AI 漏填欄位造成的操作中斷。
+Bản này cải thiện khả năng chịu lỗi của quy trình chuẩn bị trang phục và thiết lập API, giảm gián đoạn thao tác do khác tên nhân vật, endpoint danh sách mô hình và trường AI điền sót.
 
-### 修正與調整
+### Sửa lỗi và điều chỉnh
 
-- 備裝與追蹤目標的角色名稱比對現在會忽略大小寫、前後空白與連續空白，並可依已註冊狀態中的角色名稱解析實際鍵值。
-- 備裝 AI 漏填 `outfitDescription` 或 `outfitSelfView` 時，會依目前選定的主件與配件生成保底描述，仍可完成套用。
-- API Base URL 若誤填到 `/chat/completions` 或 `/models`，插件會自動移除 endpoint 尾巴。
-- API 不支援 `/models` 時，模型列表錯誤訊息會提示可手動填寫模型名稱；追蹤與註冊仍只要求 `/chat/completions` 可用。
+- Phép so tên nhân vật của đích chuẩn bị trang phục và theo dõi nay bỏ qua hoa thường, khoảng trắng đầu cuối và khoảng trắng liên tiếp, và phân giải được khóa thật theo tên nhân vật trong trạng thái đã đăng ký.
+- AI chuẩn bị trang phục điền sót `outfitDescription` hoặc `outfitSelfView` thì tạo mô tả phòng hờ theo món chính và phụ kiện đang chọn, vẫn áp dụng xong được.
+- API Base URL lỡ điền tới `/chat/completions` hoặc `/models` thì tiện ích tự bỏ đuôi endpoint.
+- API không hỗ trợ `/models` thì thông báo lỗi danh sách mô hình nhắc rằng tự điền tên mô hình được; theo dõi và đăng ký vẫn chỉ cần `/chat/completions` dùng được.
 
 ## v0.8.0
 
-這版新增妊娠服裝系統，讓角色的衣櫃、當前穿著與孕期體型變化能一起參與追蹤與敘事。
+Bản này thêm hệ thống trang phục thai kỳ, để tủ đồ, trang phục đang mặc và thay đổi dáng người trong thai kỳ của nhân vật cùng tham gia theo dõi và kể chuyện.
 
-### 新增
+### Thêm mới
 
-- 新增角色專屬 `wardrobe` 與 `outfit` 變量組；角色完成備裝後，才會啟用服裝相關 prompt 與 tool。
-- 手機首頁新增「衣櫃」入口，可查看已備裝角色的衣櫃、當前主件與配件。
-- 註冊頁新增「備裝」分頁，可讓 AI 根據角色卡、世界書、最近對話與已註冊狀態生成衣櫃 JSON，並可手動微調後套用。
-- 新增衣物四維：`masking`、`support`、`capacity`、`convenience`，分別描述遮掩輪廓、承托、容身與行動／穿脫便捷性。
-- 新增 `outfit.pregFit`，在真妊娠、產兆前驅與產程中依孕期進展與胎兒負荷計算 `pregWearPressure`，並生成四維 `gap` 供敘事判斷衣物是否吃緊。
-- 備裝結果新增 `outfitDescription` 與 `outfitSelfView`，會分別寫入 `normalDescription` 的「衣着动态」與「衣着自评」欄位。
-- 新增 `bsAddWardrobeItem`、`bsRemoveWardrobeItem`、`bsChangeOutfit` 三個工具，支援新增衣物、刪除衣物與更換當前穿著。
+- Thêm nhóm biến `wardrobe` và `outfit` riêng của nhân vật; nhân vật chuẩn bị trang phục xong thì mới bật prompt và tool liên quan trang phục.
+- Trang chủ điện thoại thêm lối vào “Tủ đồ”, xem được tủ đồ, món chính và phụ kiện đang mặc của nhân vật đã chuẩn bị trang phục.
+- Trang Đăng ký thêm thẻ “Trang phục chuẩn bị”, để AI tạo JSON tủ đồ theo thẻ nhân vật, sách thế giới, hội thoại gần đây và trạng thái đã đăng ký, chỉnh nhẹ bằng tay rồi áp dụng được.
+- Thêm bốn chiều quần áo: `masking`, `support`, `capacity`, `convenience`, lần lượt mô tả che giấu đường nét, nâng đỡ, độ rộng và độ tiện khi đi lại／mặc cởi.
+- Thêm `outfit.pregFit`, trong thai kỳ thật, Tiền triệu chuyển dạ và chuyển dạ tính `pregWearPressure` theo tiến triển thai kỳ và tải của thai, và tạo `gap` bốn chiều để phần kể xét quần áo có chật không.
+- Kết quả chuẩn bị trang phục thêm `outfitDescription` và `outfitSelfView`, lần lượt ghi vào trường “động thái trang phục” và “tự đánh giá trang phục” của `normalDescription`.
+- Thêm ba công cụ `bsAddWardrobeItem`, `bsRemoveWardrobeItem`, `bsChangeOutfit`, hỗ trợ thêm quần áo, xóa quần áo và đổi trang phục đang mặc.
 
 ## v0.7.2
 
-這版是小幅介面整理，讓完整變量頁承接全角色時間推進，也補上角色在場狀態的調試切換。
+Bản này sắp xếp giao diện ở mức nhỏ, để trang Biến số đầy đủ nhận phần đẩy thời gian cho mọi nhân vật, và bổ sung chuyển trạng thái có mặt của nhân vật trong gỡ lỗi.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 將全角色時間推進整合進 `完整变量` 頁面，不再保留獨立時間入口。
-- 角色調試工具新增「在場」切換，可快速標記角色在場或離場。
-- 舊的 `time-lapse` 頁面狀態會自動導向 `full-state`，避免舊 localStorage 記錄造成空頁或錯誤入口。
+- Gộp phần đẩy thời gian cho mọi nhân vật vào trang `Biến số đầy đủ`, không giữ lối vào thời gian riêng nữa.
+- Công cụ gỡ lỗi nhân vật thêm nút chuyển “có mặt”, đánh dấu nhanh nhân vật có mặt hoặc rời cảnh.
+- Trạng thái trang `time-lapse` cũ tự chuyển sang `full-state`, tránh bản ghi localStorage cũ gây trang trống hoặc lối vào sai.
 
 ## v0.7.1
 
-這版調整妊娠天數語義，使系統更符合產科定義。
+Bản này chỉnh nghĩa của số ngày thai, cho hệ thống hợp định nghĩa sản khoa hơn.
 
-### 調整
+### Điều chỉnh
 
-- 將 `pregnant.pregnantDays` 定義改為孕齡／產科孕周天數，等同從末次月經或本族等價週期起點開始計算。
-- 受精後著床等待期改為依角色實際月經週期長度縮放，不再固定 6 天；實際週期會同時考慮種族倍率、活力等級與情壓等級造成的週期波動。
-- 著床成功進入孕早期時，會以「受精後天數 + 實際週期一半」作為初始孕齡，並同步換算 `effectivePregnantDays`。
-- 追蹤頁與調試欄位將妊娠天數顯示改為「孕齡」，避免和受精後實際胚胎天數混淆。
-- 更新註冊與 tracker 變數說明，明確區分「孕幾週／懷孕幾週」與「受孕後／胚胎發育幾週」。
+- Định nghĩa của `pregnant.pregnantDays` đổi thành tuổi thai／số ngày thai sản khoa, tương đương tính từ kỳ kinh cuối hoặc điểm bắt đầu chu kỳ tương đương của tộc đó.
+- Thời gian chờ làm tổ sau thụ tinh đổi thành phóng thu theo độ dài chu kỳ kinh nguyệt thật của nhân vật, không còn cố định 6 ngày; chu kỳ thật xét cùng lúc bội số chủng tộc, dao động chu kỳ do cấp sinh lực và cấp áp lực tinh thần.
+- Làm tổ thành công vào thai kỳ đầu thì lấy “số ngày sau thụ tinh + một nửa chu kỳ thật” làm tuổi thai ban đầu, và quy đổi đồng bộ `effectivePregnantDays`.
+- Trang theo dõi và cột gỡ lỗi đổi cách hiện số ngày thai thành “tuổi thai”, tránh lẫn với số ngày thật của phôi sau thụ tinh.
+- Cập nhật giải thích biến của đăng ký và tracker, phân biệt rõ “tuần thai thứ mấy／mang thai mấy tuần” với “sau thụ thai／phôi phát triển mấy tuần”.
 
 ## v0.7.0
 
-這版新增角色繁育心情推演，讓角色在正式註冊前先建立更貼合個性與經歷的繁育心理底盤。
+Bản này thêm suy diễn tâm trạng sinh sản của nhân vật, để trước khi chính thức đăng ký nhân vật có nền tâm lý sinh sản sát với tính cách và trải nghiệm hơn.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 角色註冊頁拆分為「推演」與「註冊」分頁；可先執行繁育推演，再用推演結果註冊角色。
-- 繁育推演會根據角色卡、世界書、最近對話、種族與補充設定，判斷角色目前應使用月經期心理或孕期心理起始值。
-- 推演結果會暫存於註冊流程；若角色名、種族或補充設定未變更，按下註冊時會自動注入該次推演。
-- 已註冊角色可直接套用繁育推演；若角色尚未註冊，介面會提示改用註冊分頁完成注入。
-- 繁育推演結果可在文字框中手動微調 JSON，再註冊或套用。
-- 新增角色專屬 `psychology.stageProfiles`，保存 6 條心理軸 × 6 個階段區間的自訂詮釋，避免階段切換後退回通用預設。
-- 推演 prompt 要求同時產生月經期與孕期的完整 6x6 階段表，並禁止直接套用預設階段標籤。
-- 註冊與心理更新流程會保存並沿用角色專屬階段詮釋，使後續 `bsUpdatePsychology` 能在同一套心理底盤上推進。
-- 繁育推演會同步判定 `isChaste`、`hasContraception`、`knowsFatherSource`、`hasProfessionalPrenatalCare` 等目前狀態布林欄位。
-- 角色追蹤頁的心情雷達圖下方新增當前階段提示，顯示目前數值對應的角色專屬心理詮釋。
+- Trang Đăng ký nhân vật tách thành thẻ “Suy diễn” và “Đăng ký”; chạy suy diễn sinh sản trước, rồi dùng kết quả để đăng ký nhân vật được.
+- Suy diễn sinh sản theo thẻ nhân vật, sách thế giới, hội thoại gần đây, chủng tộc và thiết lập bổ sung mà xét nhân vật hiện nên dùng giá trị khởi đầu của tâm lý kỳ kinh nguyệt hay tâm lý thai kỳ.
+- Kết quả suy diễn được giữ tạm trong quy trình đăng ký; tên nhân vật, chủng tộc hoặc thiết lập bổ sung không đổi thì bấm đăng ký là tự tiêm lần suy diễn đó.
+- Nhân vật đã đăng ký thì áp dụng thẳng suy diễn sinh sản được; chưa đăng ký thì giao diện nhắc sang thẻ Đăng ký để tiêm.
+- Kết quả suy diễn sinh sản chỉnh nhẹ JSON bằng tay trong ô chữ được, rồi mới đăng ký hoặc áp dụng.
+- Thêm `psychology.stageProfiles` riêng của nhân vật, lưu phần diễn giải tự định của 6 trục tâm lý × 6 khoảng giai đoạn, tránh đổi giai đoạn thì lùi về mặc định chung.
+- Prompt suy diễn yêu cầu tạo cùng lúc bảng giai đoạn 6x6 đầy đủ của kỳ kinh nguyệt và thai kỳ, và cấm áp dụng thẳng nhãn giai đoạn mặc định.
+- Quy trình đăng ký và cập nhật tâm lý lưu và dùng tiếp phần diễn giải giai đoạn riêng của nhân vật, để `bsUpdatePsychology` về sau tiến triển trên cùng một nền tâm lý.
+- Suy diễn sinh sản xét đồng bộ các trường boolean trạng thái hiện tại như `isChaste`, `hasContraception`, `knowsFatherSource`, `hasProfessionalPrenatalCare`.
+- Dưới biểu đồ radar tâm trạng của trang theo dõi nhân vật thêm gợi ý giai đoạn hiện tại, hiện phần diễn giải tâm lý riêng của nhân vật ứng với trị số lúc này.
 
 ## v0.6.1
 
-此版主要為 Debug 修正。
+Bản này chủ yếu là sửa lỗi.
 
-### 修正
+### Sửa lỗi
 
-- 修正階段進度與妊娠天數的顯示邏輯，使追蹤頁以第 1 天起算呈現目前階段。
-- 修正混血／複合種族的妊娠速度合併方式，改以平均妊娠天數換算，避免速度倍率直接平均造成偏差。
-- 修正胎兒種族推導時會去重複組成的問題，保留父母雙方種族組合以反映實際混合來源。
-- 調整多胎妊娠生理計算，妊娠速度與分娩難度改以胎兒個體平均處理，降低體重權重造成的不合理偏移。
+- Sửa logic hiện tiến độ giai đoạn và số ngày thai, để trang theo dõi hiện giai đoạn hiện tại tính từ ngày 1.
+- Sửa cách gộp tốc độ thai của chủng tộc lai／phức hợp, đổi thành quy đổi theo số ngày thai trung bình, tránh lệch do lấy trung bình thẳng bội số tốc độ.
+- Sửa lỗi khi suy chủng tộc thai thì bỏ thành phần trùng, giữ tổ hợp chủng tộc của cả cha lẫn mẹ để phản ánh nguồn lai thật.
+- Chỉnh phép tính sinh lý của đa thai, tốc độ thai và độ khó sinh nở đổi thành lấy trung bình từng cá thể thai, giảm độ lệch vô lý do trọng số thể trọng gây ra.
 
 ## v0.6.0
 
-這版大幅重整代謝需求系統，使需求更貼近日常循環與妊娠症狀互動。
+Bản này sắp xếp lại nhiều ở hệ thống nhu cầu chuyển hóa, để nhu cầu sát với vòng tuần hoàn hằng ngày và tương tác với triệu chứng thai kỳ hơn.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 將尿意與便意合併為 `excretion`（泄意），將 `milk` 統一表述為乳意，並新增 `companionship`（伴意），形成泄、餓、困、乳、臭、伴六項需求。
-- 新增妊娠 `acceleration`（快積）症狀，與 `blockage`（阻塞）分別表現為加速累積／降低解除效果；同一需求不會同時被兩者作用。
-- 新增妊娠 `expansion`（擴容）症狀：命中的需求上限從 150 提高至 200，`flux` 對應極性也可擴至 ±200；三種症狀不會同時作用於同一需求。
-- 擴容需求的前端填色維持 0 至 100 為一般區段，並將警戒色區段由原本的 100 至 150 延伸為 100 至 200；需求等級判定亦隨擴容容量放寬。
-- 調整衍生類型的代謝抵免需求，並支援 `fluxPositive` / `fluxNegative` 的阻塞、快積與擴容症狀。
-- 更新需求顯示圖標：泄意改用廁紙、伴意改用對話泡泡、快積改用閃電、擴容改用氣球標記，並移除已不用的尿意與便意圖標。
-- 代謝互動新增生活循環：進食會帶來泄意與少量困意，睡眠後會產生少量餓意；排泄與泌乳型乳意的解除會帶來臭意，臭意過高會削弱陪伴的舒緩效果。
-- 乳意在普通週期表示乳房脹敏或週期不適，於黃體期／月經期隨時間累積，排卵期也可因性慾波動少量累積；妊娠、假孕與產後恢復時則包含泌乳需求。
-- 新增跨週生活結算：每滿一週會以基本清潔清除臭意、以日常往來降低部分伴意；普通週期進入新一輪卵泡期時會清除週期型乳意。
-- 快積現在也會使剛被緩解的對應需求較快回升，與阻塞形成不同的互動反應。
-- `bsUpdatePsychology` 與 `bsMaternalFetalInteraction` 加入每角色、每新小時一次的成功變動冷卻，母胎親和與產兆前驅抵抗統一使用同一個互動冷卻，避免模型重複呼叫造成數值或產程變化過快；解鎖依累積時間跨過完整一小時計算，例如推進 `30 + 30` 分鐘也會解除冷卻。
-- 妊娠不適的安撫回補改為累積 `symptomReliefPending` 次數，每次不適都會保留一次待補機會；`direction=maternal` 表示母體安撫胎兒，不傳 `change`、由系統隨機決定 affinity 變化，成功的小幅變化補回 `1` 點供養力、顯著變化補回 `2` 點；`direction=fetal` 則只按 `change` 調整 affinity，不混入供養回補。
-- `symptomReliefPending` 會同步提供給主敘事上下文，使一次性提示被後續事件覆蓋後，模型仍能理解尚未安撫完的妊娠不適。
-- 系統頁新增「清空所有聊天的追蹤狀態」按鈕，可在變量結構大改後一次移除所有舊聊天的角色狀態、快照、日記與累積時間，並保留插件設定與種族參數。
+- Gộp buồn tiểu và buồn đại tiện thành `excretion` (nhu cầu bài tiết), thống nhất gọi `milk` là căng sữa, và thêm `companionship` (nhu cầu bầu bạn), thành sáu nhu cầu: bài tiết, đói, buồn ngủ, căng sữa, mùi cơ thể, bầu bạn.
+- Thêm triệu chứng thai kỳ `acceleration` (tích nhanh), cùng `blockage` (tắc nghẽn) lần lượt biểu hiện thành tích nhanh hơn／giảm hiệu quả giải tỏa; cùng một nhu cầu không bị cả hai tác dụng cùng lúc.
+- Thêm triệu chứng thai kỳ `expansion` (nới dung lượng): giới hạn của nhu cầu trúng phải tăng từ 150 lên 200, cực tính tương ứng của `flux` cũng nới được tới ±200; ba triệu chứng không cùng tác dụng lên một nhu cầu.
+- Phần tô trên giao diện của nhu cầu được nới dung lượng giữ 0 tới 100 là đoạn thường, và kéo dài đoạn màu cảnh giới từ 100 tới 150 thành 100 tới 200; phép xét cấp nhu cầu cũng nới theo dung lượng.
+- Chỉnh nhu cầu chuyển hóa được loại phái sinh miễn, và hỗ trợ triệu chứng tắc nghẽn, tích nhanh, nới dung lượng của `fluxPositive` / `fluxNegative`.
+- Cập nhật biểu tượng nhu cầu: bài tiết đổi thành giấy vệ sinh, bầu bạn đổi thành bong bóng thoại, tích nhanh đổi thành tia chớp, nới dung lượng đổi thành dấu bóng bay, và bỏ biểu tượng buồn tiểu, buồn đại tiện không còn dùng.
+- Tương tác chuyển hóa thêm vòng sinh hoạt: ăn uống đem lại nhu cầu bài tiết và chút buồn ngủ, ngủ dậy thì sinh chút cơn đói; bài tiết và giải tỏa căng sữa kiểu tiết sữa đem lại mùi cơ thể, mùi cơ thể quá cao thì làm yếu tác dụng xoa dịu của bầu bạn.
+- Căng sữa ở chu kỳ thường biểu thị ngực căng nhạy hoặc khó chịu theo chu kỳ, tích theo thời gian ở giai đoạn hoàng thể／kỳ kinh nguyệt, kỳ rụng trứng cũng tích được chút ít do ham muốn dao động; thai kỳ, giả thai và hồi phục hậu sản thì gồm nhu cầu tiết sữa.
+- Thêm kết toán sinh hoạt qua tuần: mỗi đủ một tuần thì dọn mùi cơ thể nhờ vệ sinh cơ bản, giảm một phần nhu cầu bầu bạn nhờ qua lại hằng ngày; chu kỳ thường vào giai đoạn nang noãn của vòng mới thì dọn căng sữa kiểu chu kỳ.
+- Tích nhanh nay cũng làm nhu cầu tương ứng vừa được xoa dịu tăng lại nhanh hơn, tạo phản ứng tương tác khác với tắc nghẽn.
+- `bsUpdatePsychology` và `bsMaternalFetalInteraction` thêm hồi chiêu thay đổi thành công, mỗi nhân vật mỗi giờ mới một lần, độ thân thiết mẹ con và phép kháng của Tiền triệu chuyển dạ thống nhất dùng cùng một hồi chiêu tương tác, tránh mô hình gọi lặp làm trị số hoặc chuyển dạ đổi quá nhanh; mở khóa tính theo thời gian cộng dồn vượt qua đủ một giờ, ví dụ đẩy `30 + 30` phút cũng gỡ hồi chiêu.
+- Phần bù nhờ vỗ về khi khó chịu thai kỳ đổi thành cộng dồn số lần `symptomReliefPending`, mỗi lần khó chịu giữ một cơ hội chờ bù; `direction=maternal` là mẹ vỗ về thai, không truyền `change`, do hệ thống quyết định ngẫu nhiên thay đổi affinity, thay đổi nhỏ thành công thì bù lại `1` điểm sức nuôi dưỡng, thay đổi rõ thì bù `2` điểm; `direction=fetal` thì chỉ chỉnh affinity theo `change`, không lẫn phần bù nuôi dưỡng.
+- `symptomReliefPending` được cung cấp đồng bộ cho ngữ cảnh kể chuyện chính, để lời nhắc một lần bị sự kiện sau đè rồi thì mô hình vẫn hiểu còn khó chịu thai kỳ chưa vỗ về xong.
+- Trang Hệ thống thêm nút “dọn trống trạng thái theo dõi của mọi cuộc trò chuyện”, sau khi cấu trúc biến đổi lớn thì gỡ một lần trạng thái nhân vật, bản chụp, nhật ký và thời gian cộng dồn của mọi cuộc cũ, giữ thiết lập tiện ích và tham số chủng tộc.
 
-### 修正
+### Sửa lỗi
 
-- 修正需求轉換改用實際已緩解量計算，避免需求不足時仍產生過量連鎖累積。
-- 修正套用 ST 預設進行異步註冊／追蹤時，內部 payload 會被暫時塞入目前聊天，可能遭主流變量流程捕獲並顯示於角色卡內容的問題。
-- 修正主流模式依賴特定預設 prompt 文案黑名單篩選上下文的問題；現在僅採用 ST 實際解析出的已啟用世界書，並在無解析結果時回退至插件自身的條目篩選流程。
+- Sửa phép chuyển nhu cầu đổi sang tính theo lượng thật đã xoa dịu, tránh nhu cầu không đủ mà vẫn sinh tích dây chuyền quá mức.
+- Sửa lỗi khi áp preset của ST để đăng ký／theo dõi bất đồng bộ thì payload nội bộ bị tạm nhét vào cuộc trò chuyện hiện tại, có thể bị quy trình biến của tuyến chính bắt lấy và hiện trong nội dung thẻ nhân vật.
+- Sửa lỗi chế độ tuyến chính dựa vào danh sách đen câu chữ prompt của preset nhất định để lọc ngữ cảnh; nay chỉ dùng sách thế giới đang bật mà ST thật sự phân tích ra, và khi không có kết quả thì lùi về quy trình lọc mục của chính tiện ích.
 
 ## v0.5.0
 
-這版重整了待產到分娩的流程，並補足產程表現與調試工具。
+Bản này sắp xếp lại quy trình từ chờ sinh tới sinh, và bổ sung biểu hiện chuyển dạ cùng công cụ gỡ lỗi.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 將短暫的「产前阵痛」調整為可延續數日的「产兆前驱」；時間耗盡後才進入第一產程，抵抗分娩則可延長或縮短前驅時間，成功延產後返回孕期。
-- 將胎位校正移至產兆前驅；新增「真实产程」開關，使宮縮加速不會直接跳過產程階段，並可在阻塞自然娩出時提示手術產。
-- 細分產程階段：第一產程包含潛伏期、活躍期、過渡期；第二產程包含逐胎下降、娩出與間歇期；第三產程包含供養器官娩出與產後觀察。
-- 新增分娩疼痛表現，依產程、分娩難度、活力與情壓變化；前端改以階段卡光暈提示痛感。
-- 自然產經驗現在會縮短後續第一產程，並同步反映在前端產程進度顯示。
-- 調試頁新增產兆前驅進度控制與胎兒自主活動事件，可將自訂胎動敘事追加至 `notify.secondly`。
-- `产后观察` 時數改由 `stage_config.js` 統一設定；產後恢復不再向 LLM 傳送分娩疼痛資訊。
-- 一般人類的標準妊娠不再保存無意義的 `x1` 妊娠變速效果。
+- “Đau trước sinh” ngắn ngủi đổi thành “Tiền triệu chuyển dạ” kéo dài được mấy ngày; hết giờ mới vào Giai đoạn chuyển dạ 1, kháng sinh nở thì kéo dài hoặc rút ngắn thời gian tiền triệu, hoãn thành công thì trở lại thai kỳ.
+- Dời chỉnh ngôi thai sang Tiền triệu chuyển dạ; thêm công tắc “chuyển dạ chân thực”, để cơn gò tăng tốc không bỏ qua thẳng giai đoạn chuyển dạ, và khi tắc đường sinh tự nhiên thì nhắc sinh phẫu thuật.
+- Chia nhỏ giai đoạn chuyển dạ: Giai đoạn chuyển dạ 1 gồm pha tiềm ẩn, pha hoạt động, pha chuyển tiếp; Giai đoạn chuyển dạ 2 gồm từng thai xuống, sinh ra và khoảng nghỉ; Giai đoạn chuyển dạ 3 gồm sổ cơ quan nuôi dưỡng và theo dõi hậu sản.
+- Thêm biểu hiện đau khi sinh, thay đổi theo chuyển dạ, độ khó sinh nở, sinh lực và áp lực tinh thần; giao diện đổi sang dùng quầng sáng thẻ giai đoạn để báo mức đau.
+- Kinh nghiệm sinh tự nhiên nay rút ngắn Giai đoạn chuyển dạ 1 về sau, và phản ánh đồng bộ ở phần hiện tiến độ chuyển dạ trên giao diện.
+- Trang gỡ lỗi thêm điều khiển tiến độ Tiền triệu chuyển dạ và sự kiện hoạt động tự chủ của thai, thêm được phần kể thai máy tự định vào `notify.secondly`.
+- Số giờ của `Theo dõi hậu sản` đổi thành đặt thống nhất ở `stage_config.js`; hồi phục hậu sản không còn gửi thông tin đau khi sinh cho LLM.
+- Thai kỳ chuẩn của Nhân tộc thường không còn lưu hiệu ứng biến tốc thai kỳ `x1` vô nghĩa.
 
 ## v0.4.1
 
-此版為純 Debug 修正。
+Bản này thuần sửa lỗi.
 
-### 修正
+### Sửa lỗi
 
-- 修正樓層快照不匹配，導致變量消失的問題。
-- 修正妊娠不適流程中 `pregnant` 變量未宣告，導致 `bsTimepass` 報錯的問題。
-- 修正角色處於產程或逾期時，前端妊娠欄位消失的問題。
-- 修正非角色原生世界書無法勾選排除欄位的問題。
-- 現在也能勾選全域世界書條目。
+- Sửa lỗi bản chụp tầng không khớp làm biến số biến mất.
+- Sửa lỗi biến `pregnant` chưa khai báo trong quy trình khó chịu thai kỳ làm `bsTimepass` báo lỗi.
+- Sửa lỗi nhân vật đang chuyển dạ hoặc quá hạn thì cột thai kỳ trên giao diện biến mất.
+- Sửa lỗi sách thế giới không phải gốc của nhân vật thì không đánh dấu được trường loại trừ.
+- Nay cũng đánh dấu được mục sách thế giới toàn cục.
 
 ## v0.4.0
 
-這版主要強化妊娠與代謝追蹤，也順手修了幾個使用上的問題。
+Bản này chủ yếu tăng cường theo dõi thai kỳ và chuyển hóa, tiện tay sửa vài lỗi khi dùng.
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增 `nutrition`，用於支援胎兒體重的動態成長。
-- 新增 `blockage`，可讓部分代謝需求被阻塞，用來模擬妊娠症狀。
-- `metabolism` 新增 `milk`（奶意）與 `odor`（臭意，表示清潔）兩項追蹤。
-- 改善衍生型角色的代謝顯示與描述邏輯。
-- 新增代謝需求用 SVG icon，尿意、便意、飢餓、睡眠、奶意、臭意與 flux 都有更直觀的圖示。
+- Thêm `nutrition`, để hỗ trợ thể trọng thai lớn lên theo diễn biến.
+- Thêm `blockage`, làm một phần nhu cầu chuyển hóa bị tắc nghẽn được, dùng để mô phỏng triệu chứng thai kỳ.
+- `metabolism` thêm hai mục theo dõi `milk` (căng sữa) và `odor` (mùi cơ thể, biểu thị độ sạch).
+- Cải thiện logic hiện và mô tả chuyển hóa của nhân vật phái sinh.
+- Thêm SVG icon cho nhu cầu chuyển hóa, buồn tiểu, buồn đại tiện, đói, ngủ, căng sữa, mùi cơ thể và flux đều có biểu tượng trực quan hơn.
 
-### 修正
+### Sửa lỗi
 
-- 修正 snapshot 相關問題，降低手機上容易 OOM 的情況。
-- 修正完整變量頁流程：現在會先進入人物選單，點選角色後才顯示變量內容與調試工具。
+- Sửa các lỗi liên quan snapshot, giảm tình trạng dễ OOM trên điện thoại.
+- Sửa quy trình trang Biến số đầy đủ: nay vào danh sách nhân vật trước, bấm nhân vật rồi mới hiện nội dung biến số và công cụ gỡ lỗi.
 
 ## v0.3.0
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增日記系統：角色註冊時會產生第一篇日記，過了一個故事日後，LLM 能為角色撰寫新的一則內容。
-- 追蹤頁調整：妊娠的繁育資料（卵子、妊娠天數、羊膜、分娩時間）隱藏到其他 UI 顯示。
+- Thêm hệ thống nhật ký: đăng ký nhân vật thì tạo nhật ký đầu tiên, qua một ngày truyện thì LLM viết được một mục mới cho nhân vật.
+- Chỉnh trang theo dõi: dữ liệu sinh sản của thai kỳ (trứng, số ngày thai, màng ối, thời gian sinh) ẩn đi, hiện ở UI khác.
 
-### Debug / 修正
+### Gỡ lỗi / sửa lỗi
 
-- 修正前端左上角故事日顯示中，天數不會累進的問題。
-- 修正切換階段時從第 0 天開始，而不是第 1 天的問題。
-- 修正受精後立即懷孕，沒有維持等待著床的問題。
-- 修正異種角色的月經長度依然使用人類週期的問題。
-- 修正註冊孕婦時，懷孕天數會填入 `effectivePregnantDays` 的問題。
-- 修正 tracker 預設不會記憶上次使用，會退回裸預設的問題。
+- Sửa lỗi số ngày ở phần hiện ngày truyện góc trên trái giao diện không cộng dồn.
+- Sửa lỗi đổi giai đoạn thì bắt đầu từ ngày 0 chứ không phải ngày 1.
+- Sửa lỗi thụ tinh xong là mang thai ngay, không giữ thời gian chờ làm tổ.
+- Sửa lỗi độ dài kinh nguyệt của nhân vật dị chủng vẫn dùng chu kỳ Nhân tộc.
+- Sửa lỗi đăng ký người đang mang thai thì số ngày thai điền vào `effectivePregnantDays`.
+- Sửa lỗi preset của tracker không nhớ lần dùng trước, lùi về preset trống.
 
 ## v0.2.3
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增世界書排除新規則：主流 API 發什麼，tracker API 就同樣發一次。
-- 新增 tracker 預設管理器，現在和主流預設分開設定，更好搭配不同的模型。
+- Thêm quy tắc mới cho loại trừ sách thế giới: API tuyến chính gửi gì thì tracker API gửi y như vậy một lần.
+- Thêm trình quản lý preset của tracker, nay đặt riêng với preset tuyến chính, dễ phối với các mô hình khác nhau hơn.
 
 ## v0.2.2
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 讓樓層 snapshot 再壓縮，並讓 fork 繼承條件放寬。
-- 讓彈出視窗與主題顏色一致。
-- 增加主題頁，可以調整主題和字體大小，並可切換手機 / 平板配置。
-- 增加兩種氛圍主題，現為十二種。
+- Nén thêm snapshot của tầng, và nới điều kiện kế thừa khi fork.
+- Làm cửa sổ bật lên đồng màu với chủ đề.
+- Thêm trang chủ đề, chỉnh được chủ đề và cỡ chữ, và chuyển được bố cục điện thoại / máy tính bảng.
+- Thêm hai chủ đề không khí, nay là mười hai.
 
 ## v0.2.1
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 每次新對話都會 reload 世界書條目。
-- 現在可在變量 page 手動修改變量。
-- 增加四種氛圍主題，現為十種。
+- Mỗi cuộc trò chuyện mới đều reload mục sách thế giới.
+- Nay tự sửa biến số được ở trang biến số.
+- Thêm bốn chủ đề không khí, nay là mười.
 
-### 修正
+### Sửa lỗi
 
-- 修復受精失敗會吃掉卵子的問題。
+- Sửa lỗi thụ tinh thất bại làm mất trứng.
 
 ## v0.2.0
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 新增「妊娠變速」機制並兼顧敘事。支持妊娠加速、減速、凍結、超長孕期等設定，並區分 `pregnantDays` 與 `effectivePregnantDays`。
-- 新增「套用 ST 當前預設」。異步註冊與追蹤現在可盡量沿用 SillyTavern 當前預設，不只讀取採樣參數，也會跟隨目前啟用的 prompt blocks，提升破限表現。
-- 新增世界書「排除 / 參考」模式。可在 WORLDBOOK 頁用單一文本框管理過濾名單，並支持僅參考指定條目，即使條目處於 disabled 也可納入。
-- 百科頁新增獨立的衍生 / Flux 查閱區塊，作為純查閱用途。
+- Thêm cơ chế “biến tốc thai kỳ”, có tính cả phần kể chuyện. Hỗ trợ thiết lập thai kỳ tăng tốc, giảm tốc, đóng băng, thai kỳ siêu dài, và phân biệt `pregnantDays` với `effectivePregnantDays`.
+- Thêm “áp dụng preset hiện tại của ST”. Đăng ký và theo dõi bất đồng bộ nay dùng theo preset hiện tại của SillyTavern hết mức có thể, không chỉ đọc tham số lấy mẫu mà còn theo các prompt blocks đang bật, tăng hiệu quả vượt giới hạn.
+- Thêm chế độ “loại trừ / tham khảo” của sách thế giới. Quản lý danh sách lọc bằng một ô chữ duy nhất ở trang WORLDBOOK, và hỗ trợ chỉ tham khảo mục chỉ định, mục đang disabled cũng đưa vào được.
+- Trang Bách khoa thêm khu tra cứu phái sinh / Flux độc lập, chỉ để tra cứu.
 
-### 修正
+### Sửa lỗi
 
-- 修復註冊時世界書整包參考的問題。角色註冊現在也會遵守世界書過濾規則，不再無條件整包傳入 worldbook。
-- 修復 `after_ai` 在流式輸出未完成時提前發送的問題。現在會等待 assistant 最後一則消息穩定一段時間後再觸發，避免在流式生成中途誤送。
+- Sửa lỗi lúc đăng ký tham khảo nguyên gói sách thế giới. Đăng ký nhân vật nay cũng theo quy tắc lọc sách thế giới, không còn truyền vô điều kiện cả gói worldbook.
+- Sửa lỗi `after_ai` gửi sớm khi xuất dạng luồng chưa xong. Nay chờ tin nhắn cuối của assistant ổn định một lúc rồi mới kích hoạt, tránh gửi nhầm giữa lúc đang sinh.
 
 ## v0.1.2
 
-### 優化
+### Tối ưu
 
-- 優化宮壓流產與產程警告邏輯。
+- Tối ưu logic cảnh báo sẩy thai do áp lực tử cung và chuyển dạ.
 
-### 修正
+### Sửa lỗi
 
-- 修正新對話建立時殘留舊變量狀態的問題。
-- 修正懸浮球 pager 切換時 view 不再退回首頁。
+- Sửa lỗi tạo cuộc trò chuyện mới mà còn sót trạng thái biến cũ.
+- Sửa lỗi quả cầu nổi: chuyển trang bằng pager thì view không còn lùi về trang chủ.
 
 ## v0.1.1
 
-### 新增與調整
+### Thêm mới và điều chỉnh
 
-- 首頁按鈕改成 SVG icon。
-- 追蹤更新不再跳系統 log，改成懸浮球發光提示。
-- 精液 / 胎兒 / 孩子改成箭頭切換。
+- Nút trang chủ đổi thành SVG icon.
+- Cập nhật theo dõi không còn hiện log hệ thống, đổi thành quả cầu nổi phát sáng để báo.
+- Tinh dịch / thai / con đổi thành chuyển bằng mũi tên.
 
-### 修正
+### Sửa lỗi
 
-- 修掉高樓層內存膨脹。
-- 修掉聊天 fork 會繼承變量。
-- 修掉懸浮球點擊未正常展開。
+- Sửa phình bộ nhớ khi số tầng cao.
+- Sửa lỗi fork cuộc trò chuyện thì kế thừa biến số.
+- Sửa lỗi bấm quả cầu nổi không mở ra bình thường.
 
 ## v0.1.0
 
-首個公開版本。
+Bản công khai đầu tiên.
 
-本插件為 SillyTavern 擴充，提供角色生理狀態與時間演進追蹤系統，適用於 AIRP / 長期角色扮演場景。
+Tiện ích này là phần mở rộng của SillyTavern, cung cấp hệ thống theo dõi trạng thái sinh lý và diễn tiến thời gian của nhân vật, hợp với AIRP / nhập vai dài hạn.
