@@ -20,6 +20,10 @@ Thế giới tả thực toàn là Nhân tộc, biểu tượng chủng tộc v�
 
 Danh sách chờ ấp hiển thị tiến độ theo từng trứng. Thành viên thuộc diện nhiệt độ quyết định giới tính thì trước khi rời vỏ hiển thị “Chưa định”, con ấp sớm thì trước khi đuổi kịp tiến độ hiển thị thể nhược. [Ấp trứng ngoài cơ thể](pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể)
 
+Từ 1.8.2, trang Tổng quan và trang Tinh phương có hàng “Túi ấp” ghi số con non, số khối con non và số trứng chờ nở. Mở ra thì từng đứa hiện tiến độ rời túi, có phải nuôi hộ hay không và đã chăm mấy ngày; có thể giao một đứa, giao tất cả, trả lại mẹ sinh hoặc xem trứng chờ nở. Mẹ sinh không có túi thì nhờ nuôi hộ ở mục “Nuôi con trong túi” của tab Trải nghiệm. Gia phả hiện người chăm hiện tại hoặc trước đây. [Nuôi con trong túi](pregnancy-and-labor.md#nuôi-con-trong-túi)
+
+Mỗi thẻ trứng có ba nút “Tự ấp”, “Giao cho người khác”, “Đặt xuống”. Tự ấp là nhân vật người dùng hiện tại; nhân vật đó chưa đăng ký thì phải chọn người trước, có túi ấp thì chọn ấp ôm hay ấp túi trước. Vị trí, nhiệt độ, giai đoạn cảm nhiệt, thời gian chăm, vá vỏ và dời tổ nằm trong “Quản lý nâng cao”; cảnh báo vỡ màng và nút bảo dưỡng thì không gập lại. Khi bảng làm mới, phần đang điền dở được giữ; nếu cách chăm quả trứng đã đổi thì thay bằng biểu mẫu mới. Túi trữ tinh vẽ đối xứng hai bên và dùng chung một kho; chủng tộc chỉ có một buồng trứng phát triển thì chỉ vẽ ở bên đó. [Trang theo dõi](../../index.js), [hình tử cung](../../scripts/uterus_render.js)
+
 Từ 1.8.1, hàng triệu chứng ở trang trạng thái Noãn phương có thể hiện nhãn nhỏ “Trĩ”, “Sa hậu môn”, “Nứt hậu môn”. Hình âm hộ vẽ thay đổi của hậu môn theo phân cấp sa hậu môn (độ I～IV) và nứt hậu môn, đi theo hoạt ảnh của nhu cầu đại tiện và giãn mở; cơ thể dùng chung lỗ mở thì không vẽ riêng sa hậu môn. Thẻ Tinh phương liệt kê trải nghiệm ở “Kinh nghiệm & quan hệ”, đoạn Tinh phương của futanari có thêm “Lần đầu bên đưa vào”, trang trải nghiệm Noãn phương khi bật chi tiết và có hậu môn độc lập thì hiển thị “Lần đầu hậu môn”. [Trang theo dõi và biểu mẫu gỡ lỗi](../../index.js).
 
 ## Chỉ mục module
@@ -29,7 +33,9 @@ Từ 1.8.1, hàng triệu chứng ở trang trạng thái Noãn phương có th�
 | [index.js](../../index.js) | Lối vào của tiện ích, nối cài đặt với giao diện PDA. |
 | [host.js](../../scripts/host.js) | Giao diện trò chuyện, cài đặt, World Info và lưu trữ của SillyTavern, TauriTavern, Luker. |
 | [anal_prolapse.js](../../scripts/anal_prolapse.js) | Sa hậu môn, nứt hậu môn, hồi phục và xử trí của hậu môn độc lập, cùng chiết khấu đại tiện, sức nhịn và nhãn triệu chứng. |
-| [egg_incubation.js](../../scripts/egg_incubation.js) | Kỳ ấp, ấp thay, nhiệt độ quyết định giới tính, hao mòn màng trong, bảo dưỡng và thể nhược do ấp sớm. |
+| [pouch_care.js](../../scripts/pouch_care.js) | Số ngày nuôi con trong túi, ngày rời túi, cộng dồn thời gian chăm, bù giờ cho bản lưu cũ và tóm tắt trong túi. |
+| [egg_incubation.js](../../scripts/egg_incubation.js) | Kỳ ấp, tập tính ấp, ấp thay, nhiệt độ trong và ngoài cơ thể quyết định giới tính, hao mòn màng trong, vá vỏ, bảo dưỡng và thể nhược do ấp sớm. |
+| [environment.js](../../scripts/environment.js) | Nóng lạnh quanh nhân vật và Tinh phương, tổ có tên, thiết bị điều nhiệt và vị trí trứng. |
 | [self_test.js](../../scripts/self_test.js) | Mức tự thử thai, từ khóa trong tin nhắn và thời điểm thử ra. |
 | [state.js](../../scripts/state.js) | Giá trị mặc định, chuẩn hóa, trạng thái nhân vật và trò chuyện, chữ ký tin nhắn và bản chụp. |
 | [save_sync.js](../../scripts/save_sync.js) | Số phiên bản bản lưu, dấu chờ ghi và đồng bộ giữa các tab của cùng trình duyệt. |

@@ -60,7 +60,7 @@ test('手术产：孩子带出生纪录（方式、孕周、顺位）与固定�
   assert.doesNotMatch(second.prenatalLog, /被巫婆诅咒/, '只收跟这一胎有关的事件');
   assert.equal(first.prenatalLogPending, true);
   assert.ok(P(chatState).base.postpartumBulk > 1, '生下的胎量记在母体上，产后宫缩痛照它放大');
-  assert.deepEqual(P(chatState).base.pouchBrood, { count: 2, kind: 'fetus' }, '育儿袋：这次活产了两个胎');
+  assert.deepEqual([first, second].map(({ pouchCare }) => [pouchCare.kind, pouchCare.days, pouchCare.bearer, pouchCare.holder]), [['fetus', 56, 'A', null], ['fetus', 56, 'A', null]], '没有育儿袋：只留计时，不入袋');
 });
 
 test('孕期 log：下一轮的纪录整理改写成通顺一段；模型没回的留固定格式', () => {
@@ -170,7 +170,7 @@ test('v17 迁移：旧孩子从孕期摘要补出生健康；技能图鉴的预�
   chatState.schemaVersion = 16;
   settings.chatStates.v17 = chatState;
   const migrated = state.getChatState(ctx, settings);
-  assert.equal(migrated.schemaVersion, 27);
+  assert.equal(migrated.schemaVersion, 28);
   assert.deepEqual(migrated.characters.A.profile.children[0].birth, { healthRatio: 0.7 });
   assert.deepEqual(migrated.skillCatalog.map((item) => item.body), ['womb', 'any']);
 });

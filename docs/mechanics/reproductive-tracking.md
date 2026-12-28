@@ -105,17 +105,17 @@ Nguyên nhân hỏng ghi ở `lastCondomResult.condomFailReason`: vượt dung l
 
 | Bố cục | Là gì | Mặc định của chủng tộc |
 |---|---|---|
-| `separate` mở tách biệt | Âm đạo, niệu đạo, hậu môn mở riêng | 62 tộc (gồm Nhân tộc) |
-| `urogenital` niệu - sinh dục chung đường | Niệu đạo và đường sinh chung một ngoại khẩu không dạng ống, hậu môn độc lập. Hoạt ảnh rỉ tiểu đi theo vị trí ngoại khẩu | 20 tộc (gồm Thỉ tộc, Nhân Đà, Kình Đồn tộc) |
-| `cloaca` lỗ huyệt | Chỉ có một ngoại khẩu, không có hậu môn riêng, giao hợp hậu môn chính là đưa vào đường sinh | 80 tộc: chim, bò sát, cá, lưỡng cư, đa số thân mềm và bất định hình, cùng thú có túi theo ngoại khẩu kiểu kangaroo, thú đơn huyệt và hệ Chimera |
-| `tube` dạng ống | Cuối đường sinh là một ống (dương vật giả của linh cẩu, nhụy hoa, ống đẻ trứng), hậu môn tách riêng | 18 tộc: Linh Cẩu tộc, Quái Thực loại, Alraune, các loại Trùng Nhân, Xúc Tu Quái, Mi-go, Lô Nha, Hải Mã tộc |
+| `separate` mở tách biệt | Âm đạo, niệu đạo, hậu môn mở riêng | 67 tộc (gồm Nhân tộc) |
+| `urogenital` niệu - sinh dục chung đường | Niệu đạo và đường sinh chung một ngoại khẩu không dạng ống, hậu môn độc lập. Hoạt ảnh rỉ tiểu đi theo vị trí ngoại khẩu | 21 tộc (gồm Thỉ tộc, Nhân Đà, Kình Đồn tộc) |
+| `cloaca` lỗ huyệt | Chỉ có một ngoại khẩu, không có hậu môn riêng, giao hợp hậu môn chính là đưa vào đường sinh | 89 tộc: chim, bò sát, cá, lưỡng cư, đa số thân mềm và bất định hình, cùng thú có túi theo ngoại khẩu kiểu kangaroo, thú đơn huyệt và hệ Chimera |
+| `tube` dạng ống | Cuối đường sinh là một ống (dương vật giả của linh cẩu, nhụy hoa, ống đẻ trứng), hậu môn tách riêng | 22 tộc: Linh Cẩu tộc, Quái Thực loại, Alraune, Thụ Yêu, Mandrake, Ký Mộc tộc, các loại Trùng Nhân, Hoàng Ma, Xúc Tu Quái, Mi-go, Lô Nha, Hải Mã tộc |
 | `penile` sinh qua dương vật | Nam mang thai sinh từ lỗ niệu đạo ở dương vật, hậu môn tách riêng | Không có, chỉ cho nam mang thai |
 | `anal` sinh qua hậu môn | Đường sinh của nam mang thai thông tới hậu môn, hậu môn chính là đường sinh | Không có, chỉ cho nam mang thai |
 
 - Lai thì lấy tộc chiếm tỷ lệ huyết thống lớn nhất (bằng nhau thì theo [quy tắc bằng nhau của con lai](cycles-and-conception.md#chủng-tộc-và-di-truyền): bình thường theo mẹ, thụ thai nhờ vạn tộc tương dung thì theo cha), mục con theo chủng tộc gốc, chủng tộc tự định ngoài danh lục coi là mở tách biệt. Dáng âm hộ, tử cung buồng trứng, gợi ý về Kiếm và túi ấp cũng theo điều này.
 - Khi thuần Tinh phương mọc tử cung (`gainWomb`), chủng tộc thuộc mở tách biệt thì ghi thành `anal`; vốn là lỗ huyệt hoặc dạng ống thì theo chủng tộc.
 - Kiếm của người có lỗ huyệt kiêm Tinh phương là kiếm trong vỏ, bình thường thu trong vỏ bên cạnh lỗ huyệt, chỉ lộn ra khi đưa vào người khác. Đang được đưa vào mà đồng thời đưa vào người khác (hoặc ngược lại) thì công cụ vẫn ghi, thông điệp trả về nhắc rằng một lỗ chỉ dùng được một bên cùng lúc.
-- Prompt: mở tách biệt không gửi, còn lại gửi chữ. 30 tộc có vách trong đường sinh không phải huyết nhục thì gửi riêng một câu `canalTexture` (gân lá, nếp nấm, lót vảy, mặt tinh thể, giọt sáp, đường ghép, quầng mực, lưới kim loại, điểm ảnh, vân bóng), khỏi để mô hình viết thành vách thịt nóng ẩm. [getCharacterOutletLayout](../../scripts/race_config.js).
+- Prompt: mở tách biệt không gửi, còn lại gửi chữ. 34 tộc có vách trong đường sinh không phải huyết nhục thì gửi riêng một câu `canalTexture` (gân lá, nếp nấm, lót vảy, mặt tinh thể, giọt sáp, đường ghép, quầng mực, lưới kim loại, điểm ảnh, vân bóng), khỏi để mô hình viết thành vách thịt nóng ẩm. [getCharacterOutletLayout](../../scripts/race_config.js).
 
 **Hình dáng và khóa của Kiếm** (1.6.0): thuộc tính của Tinh phương, không giới hạn chủng tộc, Kiếm của futanari và nam mang thai cũng lưu ở hồ sơ Tinh phương cùng tên. Các mục độc lập với nhau, chỉ lưu mục khác giá trị mặc định:
 

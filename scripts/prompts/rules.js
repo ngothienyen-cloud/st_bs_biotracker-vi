@@ -26,7 +26,7 @@ import { normalizeTargetDays } from '../speed_states.js';
 import { DIAPAUSE_MODES, getRaceDiapauseMode } from '../diapause.js';
 import { getBaseRaceName } from '../race_config.js';
 import { calculatePregnancyPhysiology, isFetusKnownToCharacter } from '../maternal_body.js';
-import { describeEggCare, getEggCare } from '../egg_incubation.js';
+import { getThermalSexRule, summarizeHatchingEggs } from '../egg_incubation.js';
 import { getMainlinePlacentaNote } from '../nourishment.js';
 import { getActiveCalendar } from '../calendar.js';
 import {
@@ -285,7 +285,7 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- base.bloodline / fetuses[*].bloodline: 各种族的血脉份额（0到1），合计1；比例由系统遗传计算，不能用字串去重后的种族数重新均分。bloodlineSource=estimated 表示旧资料缺少比例，属于推定。',
   '- fetuses[*].fatherDerivedType: 父方衍生类型；若没有则为 null。',
   '- fetuses[*].fatherBodySize: 父方的个体体型（受孕当下精液纪录所载）；没有则为未记录。',
-  '- fetuses[*].gender: 胎儿性别。「未定」表示这一族的性别由体外孵化时的冷热决定，破壳才知道，不要替它指定。',
+  '- fetuses[*].gender: 胎儿性别。「未定」表示这一族的性别由冷热决定（体外的看孵化时、体内的看孕期中段母体身边），破壳或出生才知道，不要替它指定。',
   '- fetuses[*].embryoType: 胚胎型态，如 胎生、卵生、卵胎生、胎转卵生、不定型。',
   '- fetuses[*].companionEggCount: 这一胎伴随的背景卵数量（伴生卵），为 0 时不出现。出生时会随这一胎一起排出，可描写成产下整群卵，但只有这一胎会写入族谱；绝不能按伴生卵自行增加 fetusesCount、胎儿卡或孩子。',
   '- base.transforming: 她正在转化（血脉、衍生类型，或身体：长出／失去阴茎、子宫），写着转化成什么、约剩几小时；期间剧情照转化写（昏睡、发热、闭关…），时间到系统自己完成，不要再呼叫转化。',
@@ -326,6 +326,7 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- 最新改口不删除旧笔；按先后与来源解读。系统受孕、胎父、工具成功、GM 旁白描写或离场角色的秘密，均不得作为本轮任何角色的知情证据。未知身份不能用系统姓名补真相。',
   '- 多角色与共用配偶防串写（硬性）：bsRecordExperience(action=cognition) 的 female 必须严格填写实际形成该认知的承载者本人；若甲、乙两名卵方共用配偶丙，丙只得知甲的报告，绝不可因此误填 female=乙 改写乙的 pregnancyBelief，也不代表甲本人知情；丙得知、怀疑或误会甲怀孕，写成 female=丙、subject=甲（丙是卵方或纯精方都一样，两人不必是伴侣），省略 subject 就是丙对自己的认知，所以这里一定要写，严禁误写成丙本人的 pregnancyBelief；action=companion（female=甲、partner=丙）只记伴侣关系里明写的知情、同住、照料与共感契约。',
   '- payload.pregnancy_views 每行是 holder 对 subject 怀孕的看法，只列目前同场且写过的；没列不代表不知道，也不要因为没列就补记。看法可能是错的，不等于 subject 的真相，不会自动传给 subject 或第三人。',
+  '- 怀疑转为相信：belief.pregnancyBelief 仍是 suspected（本人看 profile.belief，对别人看 pregnancy_views），而新讯息写到这个人被明确告知并相信、看到检查结果并接受，或言行已把怀孕当成事实（例如照孕期安排产检、准备生产、谈论她腹中的孩子，且没有存疑），本轮就用 bsRecordExperience action=cognition 改成 convinced；得知的那一刻在旧讯息里、当时漏记的也一样，以新讯息的言行为依据补正，不必等正文再宣布一次。仍在猜测、试探、半信半疑才留 suspected；已是 convinced 就不用重复记。真的怀孕、是孩子的父亲、两人同场，都不能单独当作知情的依据。',
   '- hasCondom 与事后避孕在工具执行时结算，结果下一次回复承接，不预测或强制改写当轮正文；未结算的亲历结果不得预写。',
   '- 自然妊娠线索只提示较容易注意身体变化，不自动确认怀孕。假孕可由有效信念触发，明确得知假孕或自然到期后会结束；不得把假孕硬写成真孕。',
   '- 察觉分娩同理：产兆前驱、产程是系统结果，不等于她知道自己在生。认出之前，阵痛可能被当成腹痛、经痛、吃坏肚子或便意。何时认出照剧情与状态判断：经产妇（experience 有生产次数）通常一进第一产程就认得出；初产妇常要等到破水或宫缩变得规律密集；第二产程很难不察觉，但仍可能误以为是便意；急产可能来不及反应；连怀孕都不知道的人更难联想到分娩。她认出来时记一条认知（身体自觉 perception、被人点破 informed、产婆或医师判断 prenatal，并更新 belief.laborBelief），写明怎么认出来，重要的钉选。直到生下来都没认出也可以，分娩照常结算，事后补记。',
@@ -408,20 +409,25 @@ export const TRACKER_VARIABLE_GUIDE_PROMPT = [
   '- 对 derivedType 角色来说，被衍生代谢抵免的需求不会出现在 metabolism 中；未出现的需求不要主动提醒或要求处理。',
   '- base.pms 是经前症状（黄体期最后几天到月经期头两天，每个周期掷一次；文字）：乳房胀痛、嘴馋、腹胀水肿、疲倦嗜睡、烦躁易怒，作用由系统算，照剧情自然带进身体与情绪描写即可。',
   '',
+  '[environment]',
+  '- environment 是角色身边现在的冷热（冷、适中、热）与来源，只是客观条件；怕不怕冷热照种族与个性写。没列就是适中。',
+  '- 剧情明写角色进了冷热不同的地方（温泉、火山、暖房、冰窖、雪地）并待着，才用 bsUpdateCharacterStatus 的 options.envHeat（cool/mild/hot），已建档的精方改给 male。设定只到当天故事午夜，隔天还在同一处要再设；离开了给 season 改回跟季节。它要排在那段时间的 bsPassedTime 之前。只是天气描写、喝热汤、发烧都不算。',
+  '',
   '[wardrobe / outfit]',
   '- wardrobe.items 是长期衣柜；outfit 是当前穿着。衣柜无需预先准备。',
   '- item 使用整数 id、name、note 与 slot。id=0 是明确全裸；outfit.mainItemId=null 才是衣着未记录，不得把未知推断为裸体。note 只写颜色、材质、版型、长短、固定开口、图案与来源等稳定外观，不写角色感受、怀孕反应或衣物当下状态。',
-  '- slot=main 是一次只能穿一套的完整基础衣着；上下装合为一件 main，parts 可列出组成部件。main.fitProfile 使用语意档位：masking=very_low/low/medium/high，support=none/normal/strong，capacity=tight/fitted/stretch/loose，convenience=inconvenient/normal/convenient。',
-  '- fitProfile 必须与衣物的 name、note 一致，逐项判断：宽松、宽大、孕妇装的 capacity 用 stretch 或 loose，修身、紧身、孕前旧衣用 fitted 或 tight；有托腹或承托设计的 support 用 strong。',
-  '- slot=accessory 是可独立穿脱的内衣、外搭、鞋袜、头饰、饰品或支撑用品。category=underwear/outerwear/footwear/headwear/ornament/support/other；effects 最多两项，使用 masking/support/capacity/convenience 加 _up 或 _down。',
-  '- masking 是掩盖身体曲线与孕肚变化，不等于露肤；support 是胸腹腰与重心承托；capacity 是容许体型变化；convenience 是行动、穿脱、如厕、哺乳或排解需求的方便程度。',
+  '- slot=main 是一次只能穿一套的完整基础衣着；上下装合为一件 main，parts 可列出组成部件。main.fitProfile 使用语意档位：masking=very_low/low/medium/high，capacity=tight/fitted/stretch/loose，warmth=light/normal/warm，access=hard/normal/easy。',
+  '- fitProfile 必须与衣物的 name、note 一致，逐项判断：宽松、宽大、孕妇装的 capacity 用 stretch 或 loose，修身、紧身、孕前旧衣用 fitted 或 tight；薄纱、背心、泳衣的 warmth 用 light，毛衣、大衣、厚袍用 warm；绑带多、扣子多、要整件脱的 access 用 hard，开襟、好掀好解的用 easy。',
+  '- slot=accessory 是可独立穿脱的内衣、外搭、腰腹带（束腰、托腹带、腹卷，category=waist）、鞋袜、头饰或饰品。category=underwear/outerwear/waist/footwear/headwear/ornament/other；effects 最多两项，使用 masking/capacity/warmth/access 加 _up 或 _down。',
+  '- masking 是掩盖身体曲线与孕肚变化，不等于露肤；capacity 是容许体型变化；warmth 是衣料厚薄保暖；access 是衣襟、衣摆、扣件与绑带好不好掀、好不好解。',
+  '- outfit.climate 是系统照当前衣着、孕肚与 wearState 算出的保暖、漏风与掀解条件，只写事实；角色觉得冷、热还是舒服，照她的种族与个性写。掀起、敞开、解扣这类状态要写进 wearState，漏风才算得到。',
   '- 新衣可直接用 bsChangeOutfit 的 main/accessories 建立并穿上：scope=owned 收入长期衣柜，scope=temporary 仅保留到该衣物脱下。bsAddWardrobeItem 只收藏或更新长期衣物，引用正在穿的临时衣物时会把它转为长期衣物（id 与穿着不变）；bsChangeOutfit 的 discardItemIds 永久删除。衣物可用整数 id 或准确名称引用。',
   '- 衣柜也要跟着剧情减少：衣物被撕毁报废、丢弃、送人、卖掉、遗失、被没收，或角色明确把穿不下的衣服收起、丢掉时，用 bsChangeOutfit 的 discardItemIds 删除；只是脱下、换下、弄脏送洗不删。正在穿的衣物被毁时，同一次调用一并换下（或换上别的）再删除。',
   '- accessoryItemIds 覆盖当前配件整表；addAccessoryItemIds/removeAccessoryItemIds 用于增量穿脱。全裸传 mainItemId:0 与 accessoryItemIds:[]。wearState 只是 12 字内的状态标签，不会改变穿了哪些衣物；换主件而未传 wearState 时自动回到整齐。',
   '- recent_messages 出现穿脱、更衣、借穿、被脱除、淋湿、衣衫不整或洗浴后着装时，调用 bsChangeOutfit 使 outfit 与叙事一致。outfit.currentWearText 与 currentItems 只供核对，不要写回，也不要在 descriptions 另建衣着状态。',
   '- 幕外角色也会附精简衣柜名录与当前穿着摘要；重新登场时若衣着改变，应与 bsSetCharacterPresence 同轮换装。衣柜名录始终精简；当前衣物才附稳定外观，内部换算分数只在孕期窗口发送并参与 pregFit。',
-  '- outfit.pregFit 只在真实妊娠、产兆前驱、产程、产后恢复或回归期中存在；其余阶段为 null。gap 为四维余裕：masking/support/capacity/convenience，等于这套衣着该维度的总值减去 pregnant.bellySize（孕肚大小）。一般衣着四维最高 10，孕肚超过 10 即爆表，表示孕肚已大到衣服完全包不住，可描写衣料绷开、露出下半个肚子；衣物带 maternity=true 是特制孕妇用品，穿着任一件时四维上限放宽到 15，叠得够高才压得住。',
-  '- gap 约 3 以上表示仍有余裕；0 到 2 表示开始吃紧；-1 到 -3 表示明显冲突；-4 以下表示该维度严重失效。按具体维度叙述：masking 失效是轮廓、孕肚或胸腹变化难藏；support 失效是承托不足、下坠、晃动或重心负担外溢；capacity 失效是版型固定、尺寸死、腰腹胸臀被迫撑紧或扣合困难；convenience 失效是行动、穿脱、如厕或排解需求明显受阻。不要把 gap 数值直接写进叙事，除非是调试说明。',
+  '- outfit.pregFit 只在真实妊娠、产兆前驱、产程、产后恢复或回归期中存在；其余阶段为 null。gap 为藏肚 masking 与容身 capacity 两项余裕，等于这套衣着该维度的总值减去 pregnant.bellySize（孕肚大小）。一般衣着这两项最高 10，孕肚超过 10 即爆表，表示孕肚已大到衣服完全包不住，可描写衣料绷开、露出下半个肚子；衣物带 maternity=true 是特制孕妇用品，穿着任一件时这两项上限放宽到 15，叠得够高才压得住。',
+  '- gap 约 3 以上表示仍有余裕；0 到 2 表示开始吃紧；-1 到 -3 表示明显冲突；-4 以下表示该维度严重失效。按具体维度叙述：masking 失效是轮廓、孕肚或胸腹变化难藏；capacity 失效是版型固定、尺寸死、腰腹胸臀被迫撑紧或扣合困难。不要把 gap 数值直接写进叙事，除非是调试说明。',
   '',
   '[descriptions]',
   '- normalDescription / pregnantDescription 为文字描述栏位；pregnantDescription 只在妊娠相关阶段（有胎儿、孕期、产兆前驱、产程、产后恢复、假孕期）发送，其余阶段不要更新它。',
@@ -924,7 +930,7 @@ const BASE_FIELD_NOTES = Object.freeze([
   ['outletLayout', 'outletLayout 外口布局（没送就是阴道、尿道、肛门分开）：尿生殖共道是尿道与阴道共用一个非管状外口、外部没有独立可见的尿道口（体内可有尿道），肛门仍独立分开；泄殖腔只有一个外口、没有独立的肛门，她若兼有阴茎，那是收在泄殖腔旁鞘里的鞘内剑，只在插入别人时整根翻出，被插入时收着；管状是产道末端的一根管，生产也从管口出，兼有阴茎时同一根管既是产道也是剑，不另长阴茎；阴茎分娩是孕夫从阴茎的尿道口生；肛门分娩是孕夫的肛门就是产道'],
   ['canalTexture', 'canalTexture 产道内壁的质感，写内壁照它，不写成湿热的肉壁'],
   ['outletLook', 'outletLook 外口的样子（口缘、口上方与外缘的鳞、羽、软褶等），写到外阴照它'],
-  ['pouch', 'pouch 育儿袋：下腹有袋口、没有肚脐，产后恢复期写着袋里有几个幼体或蛋时，下腹是鼓的，描写照它'],
+  ['pouch', 'pouch 育儿袋：下腹有袋口、没有肚脐，写着袋里有几个幼体、几团或几颗蛋时，下腹是鼓的，描写照它；袋里可能是替别人照顾的'],
 ]);
 /** 精方的经历与关系（1.8.1）：有送才说明 */
 const SIRE_EXPERIENCE_NOTE = 'virginity 是他插入别人的初次给了谁（童贞＝还没有过；没有这栏是未记录，不等于童贞），latestSexPartner 最近的性对象，emotionalMates 交往对象，marriageMates 配偶。';
@@ -970,7 +976,7 @@ function buildMainFlowFieldNotes(existingState = {}, density = 'balanced', { per
       lines.push('- pain：生殖刺激的强度与来源。标有「痛即为爽」的角色把这份刺激体验为快感，按等级写快感强弱；其余角色按等级写疼痛。');
     }
     if (profiles.some((profile) => profile.hatchingEggs)) {
-      lines.push('- hatchingEggs 是已产出、可见的待孵蛋，未计入 children，不要重复描写分娩或自行判定孵化。写明由谁抱孵或袋孵的，蛋就在那人身上。');
+      lines.push('- hatchingEggs 是已产出、可见的待孵蛋，未计入 children，不要重复描写分娩或自行判定孵化。写明由谁抱孵或袋孵的，那人正贴身孵着；没写的放在环境里也会自己孵。');
     }
     if (profiles.some((profile) => profile.outfit)) {
       lines.push('- outfit.currentWearText 是当前穿着；mainItemId=null 表示衣着未记录，不代表裸体。pregFit.gap 低于 0 表示衣物已吃紧，只写成体感，不写数字。');
@@ -1014,7 +1020,7 @@ function buildMainFlowFieldNotes(existingState = {}, density = 'balanced', { per
     lines.push('- physiology 是她身体步调与平常不同的地方（妊娠、分娩、需求各自独立）与由来：用体感和旁人看得到的变化写，不报倍率。角色知不知道原因照剧情，不自动知情。刚结束的状态只写身体慢慢回到平常。');
   }
   if (profiles.some(p => p.hatchingEggs)) {
-    lines.push('- hatchingEggs 是已娩出、尚未孵化的整蛋；同壳多胎共用一枚。每枚按自己的种族与产下时刻各自计时，到期由系统孵化，与母体恢复无关。它们不在宫内，也未计入 children，不要重复描写分娩或自行判定孵化。写明由谁抱孵或袋孵的，蛋就在那人身上。');
+    lines.push('- hatchingEggs 是已娩出、尚未孵化的整蛋；同壳多胎共用一枚。每枚按自己的种族与产下时刻各自计时，到期由系统孵化，与母体恢复无关。它们不在宫内，也未计入 children，不要重复描写分娩或自行判定孵化。写明由谁抱孵或袋孵的，那人正贴身孵着；没写的放在环境里也会自己孵。');
   }
   if (profiles.some((profile) => profile.base?.stage === '胚前期')) {
     lines.push('- 胚前期：怀孕 5 周内，受精卵刚着床。没有孕吐、乳房胀痛、频尿等任何症状，肚子毫无变化，月经可能才刚迟到；除非验孕或世界观里的诊察手段，本人与旁人都察觉不到怀孕。胎儿性别还看不出来（fetuses 不带性别），不要写出性别。');
@@ -1026,7 +1032,7 @@ function buildMainFlowFieldNotes(existingState = {}, density = 'balanced', { per
     lines.push('- base.uterineAtony 子宫乏力级数：反复延产让子宫松弛无力，宫缩弱、产程慢、产后恢复久。');
   }
   if (profiles.some((profile) => profile.outfit)) {
-    lines.push('- outfit.currentWearText 是当前穿着；mainItemId=null 表示衣着未记录，不代表裸体。pregFit.gap 低于 0 表示该维度（遮蔽、承托、容身、方便）已被孕期变化压过，只写成体感，不写数字。');
+    lines.push('- outfit.currentWearText 是当前穿着；mainItemId=null 表示衣着未记录，不代表裸体。pregFit.gap 低于 0 表示该维度（藏肚、容身）已被孕期变化压过，只写成体感，不写数字。');
   }
   if (profiles.some((profile) => profile.psychology)) {
     lines.push('- psychology 各项的 *_interpret 是心理解释，优先依它描写。');
@@ -1208,21 +1214,16 @@ export function projectHatchingEggs(profile) {
   delete profile.lostEggs; // 只是纪录，发生当下已另外通知
   if (typeof profile.hatchingEggs === 'string') return;
   // 待孵蛋交接含原始记忆、编号与壳膜数值，提示只需要知道有几枚、各有几胎。
-  const eggs = profile.hatchingEggs;
-  if (Array.isArray(eggs) && eggs.length) {
-    const counts = eggs.map(egg => egg?.members?.length ? `${egg.members.length}胎` : '胎数未知');
-    const cared = new Map();
-    for (const egg of eggs) if (egg?.care && getEggCare(egg).site !== 'environment') cared.set(describeEggCare(egg), (cared.get(describeEggCare(egg)) || 0) + 1);
-    const breached = eggs.filter((egg) => egg?.breach).length;
-    profile.hatchingEggs = `待孵蛋${eggs.length}枚（${counts.join('、')}）${[...cared].map(([text, count]) => `；${text}${count}枚`).join('')}${breached ? `；${breached}枚内膜已破，幼体还不能离壳，等人保育` : ''}`;
-  } else {
-    delete profile.hatchingEggs;
-  }
+  // 巢名与谁还不知情要看整个聊天，由 tracker.js 先换成文字；这里是直接组装时的退路。
+  const text = summarizeHatchingEggs(profile.hatchingEggs);
+  if (text) profile.hatchingEggs = text;
+  else delete profile.hatchingEggs;
 }
 
 // 仅处理提示词副本。直接组装主线时也可能收到尚未投影的胎儿。
 export function stripFetalInternals(view) {
   delete view.sexFixed;
+  delete view.thermalSex;
   delete view.fluidVolume;
   delete view.nestedInEmbryoId;
   delete view.nestedReleased;
@@ -1788,6 +1789,14 @@ function getGenderRatioText(value) {
   return `后代偏雌性，约 ${Math.round(100 - num)}% 为雌性。`;
 }
 
+/** 性别受冷热影响的族（1.8.2）附一句；资料与引擎同一份（egg_incubation.js） */
+function getThermalSexText(race, bloodline = null, embryoType = null) {
+  const rule = getThermalSexRule(race, bloodline, embryoType);
+  if (!rule) return '';
+  const shift = (label, value) => (value ? `${label}时雄性${value > 0 ? '多' : '少'} ${Math.abs(value)} 个百分点` : '');
+  return `${rule.mode === 'egg' ? '体外孵化' : '孕期'}中段的冷热会改变性别比：全程${[shift('偏冷', rule.cool), shift('偏热', rule.hot)].filter(Boolean).join('、')}，${rule.mode === 'egg' ? '破壳' : '出生'}才揭晓。`;
+}
+
 function getInheritanceModeText(race) {
   switch (getRaceInheritanceMode(race)) {
     case 'paternal':
@@ -1881,7 +1890,7 @@ function buildSingleRacePhysiologyBlock(race, { growthDetail = false, compact = 
     // 同一型的说明在 <bs_race> 里只出一次（buildFetalGrowthDefinitionPrompt），这里只写型名；百科单页才写全
     `- 胎儿生长型: ${growthDetail ? getFetalGrowthShapeText(getFetalGrowthShapeByRace(race)) : FETAL_GROWTH_SHAPE_LABELS[getFetalGrowthShapeByRace(race)]}`,
     `- 多产性: ${getProlificacyText(profile.orgasmOvulationAmount, profile.identicalProbability)}；额外排卵倾向 ${formatNumber(profile.orgasmOvulationAmount)}（高潮时按当下活力占比排出，每周期黄体期前、黄体期各一次），同卵多胎概率 ${formatNumber(profile.identicalProbability)}%`,
-    `- 性别比: ${getGenderRatioText(profile.genderRatio)}`,
+    `- 性别比: ${getGenderRatioText(profile.genderRatio)}${getThermalSexText(race)}`,
     `- 体型: ${getBodySizeText(profile)}`,
     profile.bodyPlan ? `- 体态: ${getBodyPlanText(profile.bodyPlan)}` : '',
     getMetabolismPaceText(race) ? `- 代谢步调: ${getMetabolismPaceText(race)}` : '',
@@ -1946,7 +1955,7 @@ export function buildRaceEncyclopediaView(race) {
           { label: '经期', value: `约 ${active} 天`, note: cycleNote },
           { label: '受精难度', value: times(profile.impregnationDifficulty), note: getImpregnationDifficultyText(profile.impregnationDifficulty) },
           { label: '多产性', value: firstSentence(prolific), note: `高潮额外排卵 ${formatNumber(profile.orgasmOvulationAmount)} 颗，同卵分裂 ${formatNumber(profile.identicalProbability)}%。${prolific.split('。')[1] || ''}。`.replace('。。', '。') },
-          { label: '性别比', value: gender, note: getGenderRatioText(profile.genderRatio) },
+          { label: '性别比', value: gender, note: `${getGenderRatioText(profile.genderRatio)}${getThermalSexText(race)}` },
           { label: '遗传核型', value: inheritanceLabel, note: inheritanceNote },
           ...(Number(profile.spermStorageDays) > 0 ? [{ label: '储精', value: `约 ${formatNumber(profile.spermStorageDays)} 天减半`, note: `${formatSpermStorageShort(profile.spermStorageDays, { withHalfLife: false })}。` }] : []),
           ...(getRaceDiapauseMode(race) ? [{ label: '沉睡之种', value: DIAPAUSE_MODES[getRaceDiapauseMode(race)].label, note: DIAPAUSE_ENCYCLOPEDIA_NOTES[getRaceDiapauseMode(race)] }] : []),
@@ -2134,7 +2143,7 @@ function buildSpermCalculationBlock(characterState) {
           : `- 核型判定: 精方 ${fatherInheritanceMode} / 卵方 ${motherInheritanceMode}；双方皆一般或皆具核型时混血，只有一方具核型时雄核保留精方、雌核保留卵方。`,
         `- 核型判定后胎儿种族: ${sanitizePromptText(fetusRace)}`,
         `- 后代血脉: ${sanitizePromptText(formatBloodline(fetusRace, ancestry.bloodline, ancestry.bloodlineSource))}`,
-        `- 系统性别比计算: 以后代种族 ${sanitizePromptText(fetusRace)} 的 genderRatio 为准，当前结果为 ${getGenderRatioDisplay(fetusGenderRatio)} (${getGenderRatioText(fetusGenderRatio)})`,
+        `- 系统性别比计算: 以后代种族 ${sanitizePromptText(fetusRace)} 的 genderRatio 为准，当前结果为 ${getGenderRatioDisplay(fetusGenderRatio)} (${getGenderRatioText(fetusGenderRatio)}${getThermalSexText(fetusRace, ancestry.bloodline)})`,
       ].join('\n'),
     );
   });
@@ -2643,7 +2652,7 @@ export function buildRegistrySystemPrompt(settings, options = {}) {
     '- base.hasPenis: 角色设定明确说这名孕育者同时具有阴茎（如扶她）时，填布林值 true，系统就会一并建立同名精方档案。仅有男性身份、被称作孕夫或有管状产道，不能单独作为判断依据；不确定就省略。已经有精方档案时会保留。',
     '- base.outletLayout: 只有设定写明外口结构才选，未说明就省略，沿用种族预设。separate 为分离开口，urogenital 为尿生殖共道（尿道与阴道共用非管状外口、肛门独立），cloaca 为泄殖腔，tube 为管状产道，照该族的可选范围。明确写产道通到阴茎尿道口时可填 penile，通到肛门时可填 anal；这两种布局会一并建立同名精方档案。只写扶她、男性或孕夫时，不能据此推断分娩外口。注册页手动选择优先。',
     '- base.spermStorageDays: 储精（1.6.3），选填，只在角色卡明写她能（或不能）把精子存在体内、之后再用时才给：数字是存着的精子多少天减半（鸟约 7、爬虫 60–240、虫后可达数百），0＝不能。没写就省略（照种族：鸟、爬虫、虫系、媚魔、星繭族等能储精，人类不能）。',
-    '- base.pouch: 有没有育儿袋（下腹的袋子，产后幼体在袋里），true／false。只在角色卡明写时给，没写就省略（照种族预设：袋兽族、甲壳族与奇美拉系有）。注册后锁住。',
+    '- base.pouch: 有没有育儿袋（下腹的袋子，产后幼体在袋里），true／false。只在角色卡明写时给，没写就省略（照种族预设：袋兽族、虾蟹族与奇美拉系等有）。注册后锁住。',
     '- base.selfCareLevel: 自理档位，日常吃喝拉撒在镜头外拖到哪一级才处理：diligent 勤快（有点需要就去）、normal 一般、lax 拖延（邋遢、懒、专注时顾不上）、enduring 忍耐（羞耻、好强、怕麻烦，习惯憋到极限）。照角色卡的个性判断，没写就给 normal。',
     '- base.build: 体重比例 0–100，50 匀称、20 纤瘦、80 丰满肥硕。只管身上的量；是肉还是肌肉看 vitalityLevel。卡上没写身材就填 50。',
     '- base.bust: 胸部丰满度 0–100，每 10 一个罩杯：0＝AAA、10＝AA、20＝A、30＝B、40＝C、50＝D、60＝E、70＝F、80＝G、90＝H、100＝I。写明罩杯照换算；只写大小就估（平胸约 15、普通约 40、丰满约 60、巨乳 80 以上）；没写填 40。孕期变化系统自己算，这里填孕前的常态。',
@@ -2715,7 +2724,7 @@ export function buildRegistrySystemPrompt(settings, options = {}) {
     '- pregnant.extensionCount: 只在资料明确写角色已过预产期、正被某种手段（医疗、法术、契约等）延后生产时填，表示已经延产几次（≥1）；gestationalAgeDays 应至少 294（42 周），写得不足时系统会当作刚满 42 周。没有延产就省略。单纯过了预产期还没生是逾期，不要填。',
     '- base.uterineAtony: 子宫乏力级数，反复延产留下的后遗症；只在资料明确描写多次延产导致子宫松弛无力时填，省略时系统按延产次数推定（次数减 1）。',
     '- pregnant.fetusesCount: 这次怀孕的怀胎数',
-    '- 卵生的龟族、怪爬虫类、蜥蜴人、怪鱼类，性别由体外孵化时的冷热决定：资料没写明就让 gender 为 null，写明了才照填。',
+    '- 有些族的性别由冷热决定（卵生的龟族、冢雉族、怪爬虫类、蜥蜴人、鳄族、怪鱼类看体外孵化；渊蛟族、避役族、鱼人、人鱼、鲛人、蝾螈族、蛙族、河童、本耶普、宝石人看孕期中段）：资料没写明就让 gender 为 null，写明了才照填。',
     '- pregnant.fetuses: 每个胎儿包含 fathers、provider、race、gender、embryoType；也可填写 companionEggCount、weight、tendencyAngle、backSide、affinity',
     '- companionEggCount: 这一胎伴随的背景卵数量（伴生卵），它们不会发育，也不建立胎儿卡或孩子；不是 fetusesCount。一整群十枚卵、只有一名能长大时，就是一张胎儿卡加 9 枚伴生卵。不确定时省略，由系统依种族抽取。胎生与胎转卵生恒为 0。',
     '- 胎儿可带 tags 标注特殊来历，只接受这几个：identical（同卵）、superfetation（异期复孕）、nested（孕中孕）、rebirth（胎内回归）。代孕不必标——给了 provider 就会自动识别。写不出对应支撑栏位的标签会被撤销，宁可不标也不要留一个指向虚空的关系。',
@@ -3031,30 +3040,30 @@ export function buildRegistryBundlePrompt(options = {}) {
 export const DEFAULT_WARDROBE_PREP_PROMPT = [
   '请根据角色卡、世界书、最近对话与已注册状态，为指定角色补充少量可重复使用的衣柜项目 JSON。不要重建整个衣柜。',
   'main 是一套完整的基础衣着，同时只有一套；可用 parts 列出上衣、下装等组成。accessory 是可叠加配件。',
-  'main 使用 fitProfile：masking 只能为 very_low/low/medium/high，support 只能为 none/normal/strong，capacity 只能为 tight/fitted/stretch/loose，convenience 只能为 inconvenient/normal/convenient。',
-  'accessory 使用 category：underwear/outerwear/footwear/headwear/ornament/support/other；effects 最多两项，可选 masking/support/capacity/convenience 后缀 _up 或 _down。',
+  'main 使用 fitProfile：masking 只能为 very_low/low/medium/high，capacity 只能为 tight/fitted/stretch/loose，warmth 只能为 light/normal/warm，access 只能为 hard/normal/easy。',
+  'accessory 使用 category：underwear/outerwear/waist/footwear/headwear/ornament/other；effects 最多两项，可选 masking/capacity/warmth/access 后缀 _up 或 _down。',
   'note 只写稳定外观与来源，不写当前穿着反应、怀孕变化或感受。返回 items 数组，不需要手填数值分数。',
 ].join('\n');
 
 // 示例里的档位写成可选项而不是具体值：写具体值时模型常原样照抄，孕妇装也被存成 fitted
-const STARTING_OUTFIT_SAMPLE = '{"nude":false,"main":{"name":"string","note":"string","parts":[],"fitProfile":{"masking":"very_low|low|medium|high","support":"none|normal|strong","capacity":"tight|fitted|stretch|loose","convenience":"inconvenient|normal|convenient"}},"accessories":[{"name":"string","note":"string","category":"underwear|outerwear|footwear|headwear|ornament|support|other","effects":[]}],"wearState":"整齐"}';
+const STARTING_OUTFIT_SAMPLE = '{"nude":false,"main":{"name":"string","note":"string","parts":[],"fitProfile":{"masking":"very_low|low|medium|high","capacity":"tight|fitted|stretch|loose","warmth":"light|normal|warm","access":"hard|normal|easy"}},"accessories":[{"name":"string","note":"string","category":"underwear|outerwear|waist|footwear|headwear|ornament|other","effects":[]}],"wearState":"整齐"}';
 
 /** 衣物四维档位要跟文字描述对得上：新增衣物的三个流程与 tracker 共用 */
-export const WARDROBE_FIT_CONSISTENCY_RULE = 'fitProfile 必须与 name、note 的描述一致，逐项判断，不要照抄示例：写明宽松、宽大、孕妇装、罩衫的 capacity 用 stretch 或 loose，修身、紧身、孕前旧衣用 fitted 或 tight；有托腹或承托设计的 support 用 strong；长款、宽摆能遮住腹部的 masking 用 medium 以上。';
+export const WARDROBE_FIT_CONSISTENCY_RULE = 'fitProfile 必须与 name、note 的描述一致，逐项判断，不要照抄示例：写明宽松、宽大、孕妇装、罩衫的 capacity 用 stretch 或 loose，修身、紧身、孕前旧衣用 fitted 或 tight；薄纱、背心、泳衣的 warmth 用 light，毛衣、大衣、厚袍用 warm；绑带多、扣子多、要整件脱的 access 用 hard，开襟、好掀好解的用 easy；长款、宽摆能遮住腹部的 masking 用 medium 以上。';
 
 export function buildWardrobePrepSystemPrompt(settings, options = {}) {
   const userPrompt = String(options.wardrobePrepPrompt || settings?.wardrobePrepPrompt || '').trim();
   return [
     '你是 AIRP 角色备装器。代入 payload.target_character 的身份、处境与身体状态（payload.existing_state），按用户要求整理她的长期衣柜：补充衣物，必要时汰换穿不下或不再适合的衣物。不改变当前穿着。',
     '根据用户要求选择最必要的项目；用户明确列出要补的项目时只补那些，未指定数量时一般补充 2-4 项，避免为每个角色创建庞大专属衣柜。',
-    '只有用户要求整理、汰换、丢掉不合身衣物时才输出 remove。判断依据是 payload.existing_wardrobe 里衣物的 fitProfile 与角色现况：例如孕中后期 capacity=tight／fitted 的修身衣物通常穿不下，support=none 的衣物撑不住沉重的胸腹。',
+    '只有用户要求整理、汰换、丢掉不合身衣物时才输出 remove。判断依据是 payload.existing_wardrobe 里衣物的 fitProfile 与角色现况：例如孕中后期 capacity=tight／fitted 的修身衣物通常穿不下，天冷时 warmth=light 的衣物不够保暖。',
     'remove 只能引用 payload.existing_wardrobe 里既有衣物的 id，并写出 reason；不得丢掉 payload.existing_outfit 正在穿的衣物，也不得引用 id=0。',
     '只输出 JSON，不要输出额外解释。',
     'JSON 顶层结构必须是：{"items": [...], "remove": [{"id": 1, "reason": "string"}]}。没有要新增或丢掉的就给空数组。',
     'main 是完整基础套装，可附 parts，并使用 fitProfile 档位。accessory 使用 category 与最多两项 effects。',
-    'fitProfile：masking=very_low/low/medium/high，support=none/normal/strong，capacity=tight/fitted/stretch/loose，convenience=inconvenient/normal/convenient。',
+    'fitProfile：masking=very_low/low/medium/high，capacity=tight/fitted/stretch/loose，warmth=light/normal/warm，access=hard/normal/easy。',
     WARDROBE_FIT_CONSISTENCY_RULE,
-    'category：underwear/outerwear/footwear/headwear/ornament/support/other。effects：masking/support/capacity/convenience 加 _up 或 _down。',
+    'category：underwear/outerwear/waist/footwear/headwear/ornament/other。effects：masking/capacity/warmth/access 加 _up 或 _down。',
     'note 只写稳定外观与来源，不写当前反应或怀孕变化。不要输出数值四维。',
     '[用户备装要求]',
     userPrompt || '无',
@@ -3066,10 +3075,10 @@ function buildStartingOutfitRuleLines(outfitPrompt = '') {
   return [
     'currentOutfit 是这名角色此刻身上的起始着衣：一套完整基础衣着 main 加上正在穿戴的配件 accessories，不要顺便生成整个衣柜。',
     '依角色卡、世界观与当下处境设计穿着，包括它合不合身：例如已显怀的孕妇仍硬穿孕前的修身衣服时，fitProfile 如实填这件衣服原本的档位（capacity=tight 等），系统会依孕期自动算出它被撑紧的程度；穿着的当下状态写进 wearState。',
-    'main 使用 name/note/parts/fitProfile。fitProfile 档位：masking=very_low/low/medium/high，support=none/normal/strong，capacity=tight/fitted/stretch/loose，convenience=inconvenient/normal/convenient。',
+    'main 使用 name/note/parts/fitProfile。fitProfile 档位：masking=very_low/low/medium/high，capacity=tight/fitted/stretch/loose，warmth=light/normal/warm，access=hard/normal/easy。',
     WARDROBE_FIT_CONSISTENCY_RULE,
-    'accessories 的 category 为 underwear/outerwear/footwear/headwear/ornament/support/other，effects 最多两项，使用 masking/support/capacity/convenience 加 _up 或 _down（例如丝袜、孕妇托腹带、外套）。',
-    'category 只是分类标签，不是清单：只列有特色、会被描写到，或会影响遮蔽／承托／容身／方便的配件，通常 0～3 件；普通内衣、袜子等没有特色的不必列。',
+    'accessories 的 category 为 underwear/outerwear/waist/footwear/headwear/ornament/other，effects 最多两项，使用 masking/capacity/warmth/access 加 _up 或 _down（例如丝袜、孕妇托腹带、外套）。',
+    'category 只是分类标签，不是清单：只列有特色、会被描写到，或会影响藏肚／容身／保暖／掀解的配件，通常 0～3 件；普通内衣、袜子等没有特色的不必列。',
     'note 只写颜色、材质、版型、长短、图案与来源等稳定外观，不写角色感受、怀孕反应或衣物当下状态。',
     'wearState 是 12 字内的穿着状态标签，例如 整齐、扣子绷紧、衣衫不整。',
     '明确全裸时填 nude=true，此时不列 main 与 accessories。',

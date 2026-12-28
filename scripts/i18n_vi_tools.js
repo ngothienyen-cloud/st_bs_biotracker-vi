@@ -21,7 +21,9 @@ const TOOL_LABELS = Object.freeze({
   bsRegisterSkillDefinition: 'Đăng ký kỹ năng',
   bsReproductiveIntervention: 'Dùng thuốc',
   bsSetCharacterPresence: 'Đổi trạng thái có mặt',
+  bsUpdateCharacterStatus: 'Đổi trạng thái',
   bsSetMenstrualPhases: 'Đổi giai đoạn',
+  bsTransferEgg: 'Chuyển trứng / con non',
 });
 
 /** Phần sau dấu hai chấm: lý do bỏ qua hoặc kết quả */

@@ -24,14 +24,17 @@ const base = (chat, name = 'A') => chat.characters[name].profile.base;
 const sperm = (chat, args) => applyToolCall(chat, { name: 'bsAddSperm', arguments: { female: 'A', male: '乙', race: '人类', amount: 0, ...args } });
 const vaginalTotal = (chat) => (base(chat).sperms || []).reduce((sum, source) => sum + (Number(source.value) || 0), 0);
 
-test('种族预设：分离 62、尿生殖共道 20、泄殖腔 80、管状 18；孕夫的两种没有种族预设', () => {
+test('种族预设：分离 67、尿生殖共道 21、泄殖腔 89、管状 22；孕夫的两种没有种族预设', () => {
   const counts = {};
   for (const race of ALL_BUILTIN_RACES) counts[getRaceOutletLayout(race)] = (counts[getRaceOutletLayout(race)] || 0) + 1;
-  assert.deepEqual(counts, { separate: 62, urogenital: 20, cloaca: 80, tube: 18 });
+  assert.deepEqual(counts, { separate: 67, urogenital: 21, cloaca: 89, tube: 22 });
   assert.equal(getRaceOutletLayout('豕族'), 'urogenital', '母猪系默认非管状尿生殖共道');
   assert.equal(getRaceOutletLayout('河狸族'), 'urogenital');
   assert.equal(getRaceOutletLayout('凯尔派'), 'urogenital');
-  assert.equal(getRaceOutletLayout('蚊族'), 'tube');
+  assert.equal(getRaceOutletLayout('蚊魔'), 'tube');
+  assert.equal(getRaceOutletLayout('蚊族'), 'tube', '旧名仍认得');
+  assert.equal(getRaceOutletLayout('树懒族'), 'urogenital');
+  assert.equal(getRaceOutletLayout('阿米特'), 'cloaca');
   assert.equal(getRaceOutletLayout('冢雉族'), 'cloaca');
   assert.equal(getRaceOutletLayout('足具虫族'), 'cloaca');
   assert.equal(getRaceOutletOptions('沙番族').includes('urogenital'), true);
@@ -236,7 +239,8 @@ test('精量：系统照档案倍率乘 amount，提示词写成一句；一般�
 });
 
 test('提示词：外口的样子与育儿袋（含袋里的幼体）有才送，原始栏位不送', () => {
-  const chat = setup({ race: '奇美拉', stage: '产后恢复', pouchBrood: { count: 2, kind: 'fetus' }, isHere: true });
+  const chat = setup({ race: '奇美拉', stage: '产后恢复', days: 3, pouchBrood: { count: 2, kind: 'fetus' }, isHere: true });
+  chat.characters.A.profile.children = ['a', 'b'].map((id) => ({ id, name: null, race: '奇美拉', gender: '女', fathers: '乙', age: 3 / 365, birth: { mode: 'natural' } }));
   chat.characters.B = state.createDefaultFemaleState('B');
   chat.characters.B.initialized = true;
   Object.assign(chat.characters.B.profile.base, { stage: '卵泡期', days: 0, race: '人类', bodySize: 4, isHere: true });
@@ -250,6 +254,7 @@ test('提示词：外口的样子与育儿袋（含袋里的幼体）有才送�
   assert.match(sent.A.profile.base.outletLook, /短软褶/);
   assert.match(sent.A.profile.base.pouch, /没有肚脐.*2 个幼体/);
   assert.equal('pouchBrood' in sent.A.profile.base, false);
+  assert.equal(JSON.stringify(sent.A.profile.children).includes('pouchCare'), false);
   assert.equal('outletLook' in sent.B.profile.base, false);
   assert.equal('pouch' in sent.B.profile.base, false);
 });

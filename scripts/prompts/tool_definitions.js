@@ -93,11 +93,13 @@ export const TOOL_DEFINITIONS = Object.freeze([
     description: '对单一角色的活力、情压、性欲、宫压做增减更新。会联动代谢累积、高潮排卵、羊膜耐久警告等状态。'
       + '剧情中角色确实达到高潮时传 options.orgasm=true：系统把性欲推到上限、结算高潮排卵（每周期有冷却，按当下活力排出），之后性欲归零；同一段性事里多次高潮只传一次。不要用减少 libido 代替高潮。'
       + '四个数值传入的都是「变化量(delta)」而不是目标值：当前 vitality=80 传 -10 会变成 70，不是设为 -10。'
+      + 'options.envHeat 记角色身边的冷热（cool 冷、mild 适中、hot 热，season 改回跟季节），只到当天故事午夜；剧情写明进出冷热不同的地方才给，可以单独给。精方用 male 指名，只能给 envHeat；female 与 male 二选一。'
       + '结果会被夹在该角色的上限内，上限随其 vitalityLevel／psyStressLevel 与妊娠状态而不同，可从 existing_state 的 *_interpret 与上限文字判断，不必自行计算。',
     input_schema: {
       type: 'object',
       properties: {
         female: { type: 'string' },
+        male: { type: 'string' },
         options: {
           type: 'object',
           properties: {
@@ -106,17 +108,18 @@ export const TOOL_DEFINITIONS = Object.freeze([
             uterinePressure: { type: 'integer' },
             psyStress: { type: 'integer' },
             orgasm: { type: 'boolean' },
+            envHeat: { type: 'string', enum: ['cool', 'mild', 'hot', 'season'] },
           },
           additionalProperties: false,
         },
       },
-      required: ['female', 'options'],
+      required: ['options'],
       additionalProperties: false,
     },
   },
   {
     name: 'bsAddWardrobeItem',
-    description: '向单一角色的长期衣柜添加或更新衣物，无需先准备衣柜。main 是一套完整基础衣着，可用 parts 列出组成，fitProfile 使用隐藏四档与支撑/容身/方便档位。accessory 使用 category，effects 最多两项。新增可省略 id；更新传整数 id 或准确名称。以 id 或名称引用正在穿的临时衣物时，会把它转为长期衣物（id 与穿着不变），用于借来的衣服被送下等情况。note 只写稳定外观与来源。maternity=true 只给专为巨大孕肚设计的特制品（孕肚托、魔法伸缩布料、特制孕妇装等）：穿着任一件时，这套衣着四维的上限由 10 放宽到 15，叠得够高才压得住爆表的孕肚；一般孕妇装不要标。',
+    description: '向单一角色的长期衣柜添加或更新衣物，无需先准备衣柜。main 是一套完整基础衣着，可用 parts 列出组成，fitProfile 写藏肚、容身、保暖、掀解四项档位。accessory 使用 category，effects 最多两项。新增可省略 id；更新传整数 id 或准确名称。以 id 或名称引用正在穿的临时衣物时，会把它转为长期衣物（id 与穿着不变），用于借来的衣服被送下等情况。note 只写稳定外观与来源。maternity=true 只给专为巨大孕肚设计的特制品（孕肚托、魔法伸缩布料、特制孕妇装等）：穿着任一件时，这套衣着藏肚与容身的上限由 10 放宽到 15，叠得够高才压得住爆表的孕肚；一般孕妇装不要标。',
     input_schema: {
       type: 'object',
       properties: {
@@ -133,14 +136,14 @@ export const TOOL_DEFINITIONS = Object.freeze([
               type: 'object',
               properties: {
                 masking: { type: 'string', enum: ['very_low', 'low', 'medium', 'high'] },
-                support: { type: 'string', enum: ['none', 'normal', 'strong'] },
                 capacity: { type: 'string', enum: ['tight', 'fitted', 'stretch', 'loose'] },
-                convenience: { type: 'string', enum: ['inconvenient', 'normal', 'convenient'] },
+                warmth: { type: 'string', enum: ['light', 'normal', 'warm'] },
+                access: { type: 'string', enum: ['hard', 'normal', 'easy'] },
               },
               additionalProperties: false,
             },
-            category: { type: 'string', enum: ['underwear', 'outerwear', 'footwear', 'headwear', 'ornament', 'support', 'other'] },
-            effects: { type: 'array', maxItems: 2, items: { type: 'string', enum: ['masking_up', 'masking_down', 'support_up', 'support_down', 'capacity_up', 'capacity_down', 'convenience_up', 'convenience_down'] } },
+            category: { type: 'string', enum: ['underwear', 'outerwear', 'waist', 'footwear', 'headwear', 'ornament', 'other'] },
+            effects: { type: 'array', maxItems: 2, items: { type: 'string', enum: ['masking_up', 'masking_down', 'capacity_up', 'capacity_down', 'warmth_up', 'warmth_down', 'access_up', 'access_down'] } },
             maternity: { type: 'boolean' },
           },
           required: ['name', 'note', 'slot'],
@@ -170,11 +173,11 @@ export const TOOL_DEFINITIONS = Object.freeze([
               type: 'object',
               properties: {
                 masking: { type: 'string', enum: ['very_low', 'low', 'medium', 'high'] },
-                support: { type: 'string', enum: ['none', 'normal', 'strong'] },
                 capacity: { type: 'string', enum: ['tight', 'fitted', 'stretch', 'loose'] },
-                convenience: { type: 'string', enum: ['inconvenient', 'normal', 'convenient'] },
+                warmth: { type: 'string', enum: ['light', 'normal', 'warm'] },
+                access: { type: 'string', enum: ['hard', 'normal', 'easy'] },
               },
-              required: ['masking', 'support', 'capacity', 'convenience'],
+              required: ['masking', 'capacity', 'warmth', 'access'],
               additionalProperties: false,
             },
             maternity: { type: 'boolean' },
@@ -188,8 +191,8 @@ export const TOOL_DEFINITIONS = Object.freeze([
             type: 'object',
             properties: {
               name: { type: 'string' }, note: { type: 'string' },
-              category: { type: 'string', enum: ['underwear', 'outerwear', 'footwear', 'headwear', 'ornament', 'support', 'other'] },
-              effects: { type: 'array', maxItems: 2, items: { type: 'string', enum: ['masking_up', 'masking_down', 'support_up', 'support_down', 'capacity_up', 'capacity_down', 'convenience_up', 'convenience_down'] } },
+              category: { type: 'string', enum: ['underwear', 'outerwear', 'waist', 'footwear', 'headwear', 'ornament', 'other'] },
+              effects: { type: 'array', maxItems: 2, items: { type: 'string', enum: ['masking_up', 'masking_down', 'capacity_up', 'capacity_down', 'warmth_up', 'warmth_down', 'access_up', 'access_down'] } },
               maternity: { type: 'boolean' },
             },
             required: ['name', 'note', 'category', 'effects'],
@@ -279,7 +282,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
           type: 'object',
           description: '只用于 cognition：她现在怎么认为，写她以为的，可以和真相不同。只给这次变了的栏位；省略是不变，null 是清空（不再这样认为、没有想法）。不知道的不要替她填，也不要拿系统状态去校正；孕龄之后会随故事时间自己往前推，不用每轮更新。',
           properties: {
-            pregnancyBelief: { type: ['string', 'null'], enum: [...PREGNANCY_BELIEFS, null], description: 'unaware 没想过自己怀孕；suspected 怀疑；convinced 相信（含误会、假孕）；denied 认定没怀，或明确得知是假孕、怀孕已经结束。' },
+            pregnancyBelief: { type: ['string', 'null'], enum: [...PREGNANCY_BELIEFS, null], description: 'unaware 没想过自己怀孕；suspected 还在猜、半信半疑；convinced 相信（含误会、假孕），被告知并相信、接受检查结果，或言行已把怀孕当成事实就用这个，不要停在 suspected；denied 认定没怀，或明确得知是假孕、怀孕已经结束。' },
             gestationDays: { type: ['number', 'null'], minimum: 0, description: '她以为怀了几天。' },
             fetusCount: { type: ['integer', 'null'], minimum: 0, description: '她以为有几胎。' },
             gestationSpeed: { type: ['number', 'null'], minimum: 0, description: '她以为自己的孕程是人类的几倍快；只有她知道才给。' },
@@ -706,10 +709,12 @@ export const TOOL_DEFINITIONS = Object.freeze([
   {
     name: 'bsIncubateEgg',
     description: '剧情明确写到待孵蛋换了孵法、换了人、换了冷热或受了伤，或破膜后决定保育、放弃时才用；孵化进度由 bsPassedTime 自动累积，照原样孵着不用调用，也不能用它催破壳、定性别或判死活。'
-      + 'site：environment 放在环境里（产后预设，不需要有人孵）；brood 抱孵，由人贴身抱着或趴着孵；pouch 袋孵，放进育儿袋，快 1.5 倍，孵化者要有育儿袋。'
-      + 'holder 只给 brood、pouch：谁在孵，可以是别的已登记角色或精方，省略就是产下它的母体。交给别人、取回、转手都是同一个写法，已孵的进度照算。'
-      + 'heat 是蛋周围的冷热（cool 冰窖雪地、mild 适中、hot 沙滩温泉火山沙），持续到下次改变；省略就跟季节走。只改冷热时可以不给 site。'
+      + 'site：environment 放在环境里，不需要有人孵，也用来写孵的人或带着的人把蛋原地放下；brood 抱孵，由人贴身抱着或趴着孵；pouch 袋孵，放进育儿袋，孵得快一倍，孵化者要有育儿袋。'
+      + 'holder 只给 brood、pouch：谁在孵，可以是别的已登记角色或精方，孵法不变时省略就沿用原本的人，其余省略是产下它的母体；换人接手（包括母体自己接回来）都写明 holder。刚产下的蛋已照产蛋者的习性自动决定谁孵（看 hatchingEggList 的 care），剧情写法不同才改。只是搬运、看守、坐在巢边都不算孵。交给别人、取回、转手都是同一个写法，已孵的进度照算。'
+      + 'heat 是环境孵时这几颗蛋周围的冷热（cool 冰窖雪地、mild 适中、hot 沙滩温泉火山沙），持续到下次改变，省略就跟巢穴设备或季节走；只改冷热时可以不给 site。抱孵、袋孵看孵化者身边的冷热，改用 bsUpdateCharacterStatus 的 envHeat。'
+      + 'nestHeat 是整个巢的控温设备（剧情写明开了加热器、制冷法阵这类；off 关掉），eggIds 给巢里任一颗蛋，要单独调用；光是地名或天然热源不算设备。蛋要搬到别处先用 bsTransferEgg。'
       + 'damage 记蛋产下后新受的伤（摔落、撞击、被压、被啄咬）：slight 裂痕、significant 明显裂开、severe 碎了一大片、broken 连内膜都破了；一件事记一次，还在腹中的蛋不用这个。'
+      + 'repair 记已经修补完成的外壳：slight 蜡或树脂封住小裂、significant 固定并填补裂缝、severe 人工蛋壳或高阶魔法重建；只是提到裂痕或打算修都不算，内膜破了就修不了，不能和 damage 同时给。'
       + 'rescue、decline 只用在 hatchingEggList 里有 rescue 栏的蛋（内膜已破、还不能离壳）：剧情写到有人抢救照料就给 rescue=true，明确放弃才给 decline=true，没写就不要调用，蛋会停着等；memberIds 照 rescue 栏的 memberId，省略就是壳里全部。重复保育不会增加额度。'
       + 'eggIds 照 hatchingEggList 的 id，一次可以给多颗；有一颗不成立就整批不改。',
     input_schema: {
@@ -719,12 +724,50 @@ export const TOOL_DEFINITIONS = Object.freeze([
         site: { type: 'string', enum: ['environment', 'brood', 'pouch'] },
         holder: { type: 'string' },
         heat: { type: 'string', enum: ['cool', 'mild', 'hot'] },
+        nestHeat: { type: 'string', enum: ['cool', 'mild', 'hot', 'off'] },
         damage: { type: 'string', enum: ['slight', 'significant', 'severe', 'broken'] },
+        repair: { type: 'string', enum: ['slight', 'significant', 'severe'] },
         rescue: { type: 'boolean' },
         decline: { type: 'boolean' },
         memberIds: { type: 'array', items: { type: 'integer' } },
       },
       required: ['eggIds'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'bsTransferEgg',
+    description: '剧情明确写到待孵蛋被搬到别处、寄放、带走、偷走、调包或下落不明时才用；只改蛋在哪里，血缘、进度与伤都跟着蛋走。搬过去之后一律改为环境孵，另外有人抱孵、袋孵或要调温，成功后再用 bsIncubateEgg。原地换孵法、原地放下、直接交给别人孵都不用这个，用 bsIncubateEgg。'
+      + 'destination：具名地点直接写地名（如「温泉石洞」，第一次出现会自动建成巢，同名的沿用）；已知巢用 {"type":"nest","nestId":"nest-1"}；有人随身带着用 {"type":"carried","name":"人名"}；去向不明用 {"type":"unknown"}。'
+      + 'exchangeEggIds 只用在两个巢互换：eggIds 都来自同一个巢、搬去 destination 那个巢，exchangeEggIds 是原本在那里、要换回来的蛋。'
+      + '瞒着蛋主做的给 secret=true 与 actor（动手的人）：蛋主没发现之前，角色视角不会提到。'
+      + 'eggIds 照 hatchingEggList 的 id，一次可以给多颗；有一颗不成立就整批不动。'
+      + 'childIds 是另一种用法，和 eggIds 二择一：剧情明确把已出生的幼体托付、转交给有育儿袋的人放进袋里，或由生母接回时用，照 pouchChildList 的 id，destination 固定写 {"type":"pouch","name":"接手者"}，不给 exchangeEggIds、actor、secret。抱一下、探望、暂时离开、把头探出袋口都不算；没命名又分不清是哪一个就不要调用。离袋日从出生算，换人不会重算，也不用再调用 bsIncubateEgg。',
+    input_schema: {
+      type: 'object',
+      properties: {
+        eggIds: { type: 'array', items: { type: 'string' }, minItems: 1 },
+        childIds: { type: 'array', items: { type: 'string', minLength: 1 }, minItems: 1 },
+        destination: {
+          anyOf: [
+            { type: 'string', minLength: 1 },
+            {
+              type: 'object',
+              properties: {
+                type: { type: 'string', enum: ['nest', 'carried', 'unknown', 'pouch'] },
+                nestId: { type: 'string' },
+                name: { type: 'string' },
+              },
+              required: ['type'],
+              additionalProperties: false,
+            },
+          ],
+        },
+        exchangeEggIds: { type: 'array', items: { type: 'string' } },
+        actor: { type: 'string' },
+        secret: { type: 'boolean' },
+      },
+      required: ['destination'],
       additionalProperties: false,
     },
   },

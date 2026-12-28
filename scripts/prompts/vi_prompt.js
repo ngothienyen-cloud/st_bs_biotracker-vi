@@ -83,12 +83,16 @@ const templateRules = [...Object.entries(PROMPT_TEMPLATES), ...Object.entries(VI
       anchored: countCjk(literals[0]) >= 3,
       probe: literals.reduce((a, b) => (b.length > a.length ? b : a), ''),
       weight: countCjk(zh),
+      inner: /[。！？；]./.test(zh),
       slots: literals.length,
       open: !literals.at(-1),
       glued: literals.slice(1).map((next, index) => /[\u4e00-\u9fff]$/.test(literals[index]) || /^[\u4e00-\u9fff]/.test(next)),
       counts: literals.slice(1).map((text) => UNIT_NEXT.test(text)),
     };
   }).sort((a, b) => b.weight - a.weight || a.slots - b.slots);
+/** Mẫu có dấu ngắt câu ở giữa: khi nhiều câu nhắc được nối lại, phải ghép các vế rồi mới khớp được */
+const innerRules = templateRules.filter((rule) => rule.inner);
+const MAX_JOINED = 6;
 
 // ─── Dịch chữ gửi đi ────────────────────────────────────────────
 
@@ -121,8 +125,8 @@ function isBalanced(text) {
 }
 
 /** strict: chỗ chèn nằm giữa câu không được nuốt sang câu khác */
-function applyTemplates(core, strict) {
-  for (const rule of templateRules) {
+function applyTemplates(core, strict, rules = templateRules) {
+  for (const rule of rules) {
     if (!core.includes(rule.probe)) continue;
     const match = rule.re.exec(core);
     if (!match) continue;
@@ -249,6 +253,20 @@ function translateLabelList(core) {
   return out.reduce(join, '');
 }
 
+/** Từ vế index trở đi, ghép dài nhất có thể thành một câu có sẵn; trả về bản dịch và vế cuối đã dùng */
+function translateJoined(parts, index) {
+  for (let end = Math.min(parts.length - 1, index + (MAX_JOINED - 1) * 2); end > index; end -= 2) {
+    const text = parts.slice(index, end + 1).join('').trim();
+    if (!text || !parts[end]) continue;
+    const stop = parts[end + 1]?.trim() ?? '';
+    const full = stop ? exact(text + stop) ?? applyTemplates(text + stop, true, innerRules) : null;
+    if (full !== null) return { vi: full, end, closed: true };
+    const vi = exact(text) ?? applyTemplates(text, true, innerRules);
+    if (vi !== null) return { vi, end, closed: false };
+  }
+  return null;
+}
+
 /** Câu ghép lúc chạy: tách dần theo dấu câu; phần nào nhận ra thì dịch phần đó */
 function translateParts(core, level = 0) {
   for (let step = level; step < SPLITTERS.length; step += 1) {
@@ -256,10 +274,14 @@ function translateParts(core, level = 0) {
     if (parts.length < 3) continue;
     let changed = false;
     let closed = false;
+    let used = -1;
     const out = parts.map((part, index) => {
+      if (index <= used) return '';
       if (index % 2 === 1) return closed ? part.slice(1) : westernPunctuation(part);
       closed = false;
       if (!CJK.test(part)) return part;
+      const joined = step <= 1 ? translateJoined(parts, index) : null;
+      if (joined) { used = joined.end; closed = joined.closed; changed = true; return joined.vi; }
       // Câu có sẵn trong bảng thường kèm cả dấu chấm
       const whole = step <= 1 && parts[index + 1] ? exact(part + parts[index + 1].trim()) ?? applyTemplates(part + parts[index + 1].trim(), true) : null;
       if (whole !== null) { closed = true; changed = true; return whole; }
@@ -417,6 +439,11 @@ const RACE_KEY = /race|bloodline|derivedType|species/i;
 /** Khóa của khối này là tên nhân vật */
 const NAMED_MAP_KEYS = new Set(['existing_state', 'visible_pregnancy_physiology', 'self_test_results', 'nextUpdates', 'notify']);
 
+/** Dòng tạm mà hệ thống ghi khi tua thời gian, chờ AI viết lại */
+const ROUTINE_NOTE = /^（镜头外 [^，]+，待补写）/;
+/** Giá trị cố định của ô holder khi con non không nằm trong túi của ai */
+const NOT_IN_POUCH = '不在袋里';
+
 /** 「第3日」 */
 const PROMPT_TIME = /^第\s*\d+\s*[日天]$/;
 
@@ -444,6 +471,7 @@ function translateString(value, key, context) {
     const [text, note] = value.split(DRUG_NOTE);
     return `${exact(text.trim()) ?? text} Dược hiệu: ${translateLine(note)}`;
   }
+  if (key === 'content' && ROUTINE_NOTE.test(value)) return translateBlock(value, context);
   if (FREE_KEYS.has(key)) return known ?? translateSystemNote(value, context) ?? (value.includes('\n') ? value.split('\n').map((line) => exact(line.trim()) ?? line).join('\n') : value);
   if (known !== null) return known;
   return translateBlock(value, context);
@@ -475,7 +503,7 @@ function translateValue(value, key, context) {
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.entries(value).map(([childKey, child]) => [
     translateKey(childKey, key, context),
-    STORY_KEYS.has(childKey) ? child : translateValue(child, FREE_KEYS.has(key) && typeof child === 'string' && !childKey.endsWith('_interpret') ? key : childKey, context),
+    STORY_KEYS.has(childKey) ? (child === NOT_IN_POUCH ? exact(child) : child) : translateValue(child, FREE_KEYS.has(key) && typeof child === 'string' && !childKey.endsWith('_interpret') ? key : childKey, context),
   ]));
 }
 

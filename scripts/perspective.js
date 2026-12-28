@@ -153,7 +153,7 @@ export function projectNarrativeCues(chatState, perspective = 'gm') {
 // ---- 角色状态 ----
 const BASE_FIELDS = Object.freeze(['isHere', 'age', 'race', 'derivedType', 'vitality', 'libido', 'psyStress', 'vitalityLevelText', 'psyStressLevelText', 'selfCareLevel',
   'sword', 'outletLayout', 'outletLook', 'canalTexture', 'penetrationState', 'penetrationSource', 'penetrationCondom', 'penetrationChannel', 'penetrationLocked', 'analPenetration', 'analSemen']);
-const PROFILE_FIELDS = Object.freeze(['cognitionRecords', 'cognitionEarlier', 'diary', 'metabolism', 'wardrobe', 'outfit', 'skills', 'talents', 'bodyFamiliarity']);
+const PROFILE_FIELDS = Object.freeze(['cognitionRecords', 'cognitionEarlier', 'diary', 'metabolism', 'environment', 'wardrobe', 'outfit', 'skills', 'talents', 'bodyFamiliarity']);
 const EXPERIENCE_FIELDS = Object.freeze(['virginity', 'analVirginity', 'swordVirginity', 'latestSexPartner', 'emotionalMates', 'marriageMates', 'naturalBirthExperience', 'surgicalBirthExperience']);
 const CHILD_FIELDS = Object.freeze(['name', 'gender', 'age', 'race', 'derivedType', 'selectedFather', 'paternityClaims', 'registeredAs']);
 const pick = (source, fields) => Object.fromEntries(fields.filter((key) => source?.[key] !== undefined && source[key] !== null).map((key) => [key, source[key]]));
@@ -168,6 +168,8 @@ function listPerceptible(view, source, symptomTexts, names) {
   if (['产兆前驱', '第一产程', '第二产程', '第三产程'].includes(stage)) items.push('腹部一阵阵发紧、往下坠');
   if (stage === '产后恢复') items.push('身体虚，下身还有少量出血');
   const belly = String(view?.pregnant?.bellySize || '');
+  // 袋里有东西是她自己感觉得到的；那句话不写幼体是谁生的
+  if (String(view?.base?.pouch || '').includes('袋里有')) items.push(String(view.base.pouch).split('；').slice(1).join('；'));
   if (belly && belly !== '平坦') out.bellySize = belly === '足月大小' ? '又圆又大' : belly;
   if (view?.pregnant?.fetalMovementFelt === true) items.push('肚子里有时传来动静');
   const figure = dropNotes(view?.base?.figure);
@@ -189,7 +191,9 @@ export function projectCharacterView(view, source, { symptomTexts = [], names = 
   if (profile.outfit) { const { pregFit: _pregFit, ...outfit } = profile.outfit; profile.outfit = outfit; }
   const experience = pick(from.experience, EXPERIENCE_FIELDS);
   if (Object.keys(experience).length) profile.experience = experience;
-  if (Array.isArray(from.children) && from.children.length) profile.children = from.children.map((child) => pick(child, CHILD_FIELDS));
+  // secret：蛋被暗中移走，她还不知道有这个孩子
+  const children = (Array.isArray(from.children) ? from.children : []).filter((child) => !child?.secret);
+  if (children.length) profile.children = children.map((child) => pick(child, CHILD_FIELDS));
   // 心理的哪一侧跟着真实阶段走：与她的认知一致才送，否则「在妊娠侧」本身就说破了
   const side = from.psychology?.activeSide;
   if (side && (side === 'preg') === suspectsPregnancy(source)) profile.psychology = { activeSide: side, [side]: from.psychology[side] };

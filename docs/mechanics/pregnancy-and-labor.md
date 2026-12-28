@@ -154,7 +154,7 @@ Prompt theo dõi và tuyến chính dùng `pregnant.burden` mô tả đi lại, 
 | ≥ 0.8 và < 1.6 | Nặng nề: bước đi lặc lè, đứng dậy vất vả, vận động mạnh lực bất tòng tâm |
 | ≥ 1.6 | Cực kỳ nặng nề: hành động bị hạn chế nhiều, phần lớn cần người dìu hoặc nằm giường |
 
-Khi độ lớn bụng bầu ≥ 6 mà `fetalEnergyDrain` thấp hơn giới hạn trên của “hơi có gánh nặng” (hiện là 0.5), chữ thêm “bụng bầu tuy to, cơ thể vẫn gánh nổi:”. Chỉ gửi khi trạng thái thai kỳ đã được chiếu ra, có ít nhất một thai làm tổ, độ lớn bụng bầu > 0 và giai đoạn không phải hồi phục hậu sản. Bốn chiều của đồ bầu mô tả độ dư của quần áo với bụng bầu, sinh lực phản ánh thể lực lúc đó trong truyện, cấp sinh lực đại diện thể chất lâu dài; việc phân cấp và trình bày chữ gánh nặng không sửa các trị số này. [Bản chiếu prompt](../../scripts/tracker.js), [độ vừa trong thai kỳ](wardrobe-and-skills.md#độ-vừa-vặn-khi-mang-thai).
+Khi độ lớn bụng bầu ≥ 6 mà `fetalEnergyDrain` thấp hơn giới hạn trên của “hơi có gánh nặng” (hiện là 0.5), chữ thêm “bụng bầu tuy to, cơ thể vẫn gánh nổi:”. Chỉ gửi khi trạng thái thai kỳ đã được chiếu ra, có ít nhất một thai làm tổ, độ lớn bụng bầu > 0 và giai đoạn không phải hồi phục hậu sản. Độ giấu bụng và độ rộng của đồ bầu mô tả độ dư của quần áo với bụng bầu, sinh lực phản ánh thể lực lúc đó trong truyện, cấp sinh lực đại diện thể chất lâu dài; việc phân cấp và trình bày chữ gánh nặng không sửa các trị số này. [Bản chiếu prompt](../../scripts/tracker.js), [độ vừa trong thai kỳ](wardrobe-and-skills.md#độ-vừa-vặn-khi-mang-thai).
 
 Kết quả của mẫu hiệu chuẩn Nhân tộc đại thể không đổi. Đơn thai ở ngày thai hữu hiệu 120, 180 khoảng 0.41, 0.74, đủ tháng khoảng 0.90～0.93, song thai đủ tháng khoảng 1.88～1.93. Mẫu đơn thai đủ tháng có sức chịu tải 5 khoảng 0.18. Ghi chép thay đổi 1.7.1 còn liệt kê trị số đủ tháng của các tộc dưới đây. [Ghi chép thay đổi 1.7.1](../../Changelog.md#v171), [kiểm thử gánh nặng](../../tests/fetal_health.test.mjs).
 
@@ -373,33 +373,93 @@ Mỗi quả trứng ở lại dưới tên nhân vật đẻ ra nó (`profile.ha
 |---|---:|---:|---:|
 | Ấp môi trường `environment` | 1 | Toàn phần | 1 |
 | Ấp ôm `brood` | 1 | Một nửa | 1 |
-| Ấp túi `pouch` | 1.5 | Một nửa | 0.7 |
+| Ấp túi `pouch` | 2 | Một nửa | 0.5 |
 
-“Túc Cụ Trùng tộc”, “Giáp Xác tộc” có túi ấp thì mặc định tự ấp túi, còn lại mặc định ấp môi trường. Ấp ôm, ấp túi đều giao được cho nhân vật hoặc Tinh phương đã đăng ký, người ấp túi phải có túi. Chỉ rời cảnh thì vẫn ấp thay được. Khi người ấp không còn trong danh sách theo dõi, đã thai quy vào cơ thể người khác, hoặc người ấp túi mất túi ấp, trứng quay về ấp môi trường, lại theo mùa, tiến độ đã ấp thì giữ. Đổi người, bị thương hoặc quyết định bảo dưỡng mới cần dùng [`bsIncubateEgg`](tool-reference.md#ấp-trứng-ngoài-cơ-thể).
+Trước 1.8.2, ấp túi là 1.5 lần tốc độ, hệ số hao mòn 0.7. Khi nâng cấp, hệ thống kết toán tới hiện tại theo quy tắc cũ rồi mới áp dụng giá trị mới.
+
+#### Trứng mới do ai chăm
+
+Từ 1.8.2, trứng vừa đẻ được quyết định cách chăm một lần theo huyết thống chính của **người đẻ trứng**, tính từ đúng phút đẻ ra. [Bảng tập tính và cách phán định](../../scripts/egg_incubation.js)
+
+| Tập tính | Chủng tộc | Cách chăm ban đầu |
+|---|---|---|
+| Cha ấp ôm | Xí Nga tộc, Lục Hành Điểu | Người cha được nhận định và biết chuyện ấp ôm, không đủ điều kiện thì người đẻ trứng ấp ôm |
+| Người đẻ trứng ấp ôm | Nguyên Thú tộc, Điểu tộc, Quái Điểu loại, Tiên Hạc, Dạ Kiêu, Kê Xà tộc, Siren, Bách Túc thị, Thiên Cẩu, Byakhee, Cẩu Đầu Nhân, Khung Bằng tộc, Phong Điểu | Người đẻ trứng ấp ôm |
+| Tự ấp túi | Hà Giải tộc, Túc Cụ Trùng tộc | Có túi ấp thì ấp túi, không thì ấp môi trường |
+| Ở lại tổ | Quần Cư Trùng Nhân, Tích Dịch Nhân, Khủng Long tộc, Bảo Tương Quái, Arachne, Đỗ Quyên tộc, Trủng Trĩ tộc, Ngạc tộc | Ấp môi trường |
+| Nở tự nhiên | 25 tộc noãn sinh còn lại | Ấp môi trường |
+
+- Người cha xét theo nhận định của người đẻ trứng, không xét huyết thống ẩn. Thai đã có nhận định thì theo nhận định. Chưa có nhận định thì xét manh mối ghi lại đúng lúc thụ thai: những ai đã gần gũi trong khoảng thời gian trước đó và túi trữ tinh đang giữ tinh của ai; chỉ khi có đúng một người khả dĩ mới tính. Qua lại sau khi thụ thai thì không tính; bản lưu cũ không còn manh mối lúc đó mà cũng không chứng minh được thì coi là thiếu ghi chép. Có từ hai người trở lên hoặc thiếu ghi chép thì người đẻ trứng ấp ôm trước. Người cha thật sự sẽ không vì vậy mà được báo hay được phân lại.
+- Người cha này còn phải đã đăng ký, cùng có mặt với người đẻ trứng, không bị thu vào cơ thể người khác, đồng thời biết và tin là có thai, bản thân cũng không cho rằng con là của người khác. Các thành viên cùng vỏ có nhận định khác nhau thì người đẻ trứng ấp ôm.
+- Thai chuyển noãn sinh và chủng tộc tự định luôn ấp môi trường. Người đẻ trứng đang bị thu vào cơ thể người khác thì không tự ấp được, cũng đổi thành ấp môi trường.
+
+**Túi ấp và cách chăm ban đầu**: trong 199 tộc gốc có 28 tộc mặc định có túi. Các tộc được thêm túi ở 1.8.2 là Dương Loa, Thái Tuế, Nano Tùng tộc, Slime, Shoggoth, Dark Young, Decarabia tộc, Flying Polyp, Ký Mộc tộc, Cảnh Thiên tộc và Bảo Tương Quái, đều nhận ấp túi được. Nhân vật đã đặt rõ có túi hay không túi thì ưu tiên theo đó. Ấp túi được không có nghĩa là lúc đẻ sẽ tự ấp túi, Bảo Tương Quái vẫn theo tập tính chăm vốn có.
+- Lượt truyện đã viết rõ cách chăm thì theo truyện. Sau đó đặt xuống, bàn giao hay đọc bản lưu đều không phân lại, trứng có từ trước khi nâng cấp cũng không phân lại.
+
+#### Vị trí và tổ
+
+Trứng không có ai ấp có thể để nguyên chỗ, đặt vào tổ có tên, được ai đó mang theo, hoặc không rõ tung tích. Chỉ mang theo, trông coi hay ngồi cạnh tổ đều tính là ấp môi trường.
+
+- **Đặt xuống**: người đang ấp hoặc mang trứng để trứng lại tại chỗ thì dùng `site=environment` của `bsIncubateEgg`. Chuyển sang nơi khác thì dùng [`bsTransferEgg`](tool-reference.md#ấp-trứng-ngoài-cơ-thể), chuyển xong luôn thành ấp môi trường.
+- **Thiết bị**: tổ có thể bật thiết bị sưởi hoặc làm lạnh, trứng nào không chỉ định nóng lạnh riêng đều theo thiết bị đó. Tổ bị xóa thì trứng bên trong ở lại chỗ cũ.
+- **Lén chuyển**: có thể giấu chủ trứng mà chuyển trứng đi, hoặc đổi với trứng ở tổ khác, huyết thống không đổi. Khi chủ trứng chưa biết, tuyến chính theo góc nhìn nhân vật không nhắc tới tung tích, đứa con nở ra cũng tạm chưa liệt kê; trang theo dõi và góc nhìn toàn tri thì thấy được. Nhật ký của chính người biết chuyện vẫn có thể viết tới, và ghi rõ là chỉ thuộc về người đó.
+
+Ấp ôm, ấp túi đều giao được cho nhân vật hoặc Tinh phương đã đăng ký, người ấp túi phải có túi. Chỉ rời cảnh thì vẫn ấp thay được. Khi người ấp không còn trong danh sách theo dõi, đã thai quy vào cơ thể người khác, hoặc người ấp túi mất túi ấp, trứng quay về ấp môi trường, lại theo mùa, tiến độ đã ấp thì giữ. Đổi người, bị thương hoặc quyết định bảo dưỡng mới cần dùng [`bsIncubateEgg`](tool-reference.md#ấp-trứng-ngoài-cơ-thể).
+
+#### Nuôi con trong túi
+
+Từ 1.8.2, con non thai sinh, noãn thai sinh, bất định hình và thai chuyển noãn sinh nở trong cơ thể được định ngày rời túi riêng ngay lúc ra đời; mẹ sinh có túi ấp thì tự nuôi trong túi của mình. Đẻ ra dạng trứng thì theo quy trình ấp trứng, phá vỏ xong không cộng thêm giai đoạn này. [Nuôi con trong túi](../../scripts/pouch_care.js)
+
+- **Số ngày**: lấy 56 × hệ số hồi phục của chủng tộc (con lai tính chung theo tỷ lệ huyết thống) làm số ngày cơ bản. Trong 168 ngày thì dùng nguyên, phần vượt quá giảm một nửa, cuối cùng làm tròn. Bất định hình là 28 × hệ số, không giảm một nửa. Đại Thú tộc 168 ngày, Kỳ Lân 308 ngày, Slime 7 ngày.
+- **Tính từ đâu**: từ đúng phút thật sự ra đời, sinh non không kéo dài thêm. Đổi người, cơ thể mẹ hồi phục, mang thai lại, nóng lạnh và chủng tộc của người chăm đều không đổi ngày rời túi. Tới hạn là rời túi ngay, không có cách rời túi sớm; bế ra ngoài chốc lát thì không ảnh hưởng.
+- **Nuôi hộ**: giao được cho bất kỳ nhân vật hoặc Tinh phương đã đăng ký nào có túi ấp, cũng nhận lại được. Mẹ sinh không có túi thì trước thời hạn lúc nào cũng nhờ được, những ngày trước đó không tính vào ghi chép chăm. Ví dụ mẹ Đại Thú tộc chăm 60 ngày, nuôi hộ 80 ngày, nhận lại 28 ngày thì đứa con ghi mẹ sinh 88 ngày, người nuôi hộ 80 ngày.
+- **Người chăm không còn**: nhân vật chết hoặc không xuất hiện nữa thì người chơi tự hủy đăng ký. Khi bị hủy đăng ký, mất túi ấp hoặc bị thu vào cơ thể người khác, con non được trả lại mẹ sinh có túi; mẹ sinh không nhận được thì kết thúc nuôi trong túi, sau đó không vào túi nữa. Chỉ rời cảnh thì vẫn nuôi như thường. Hủy đăng ký mẹ sinh sẽ xóa cả những đứa con đứng tên người đó, cửa sổ xác nhận có ghi số lượng. Trùng đúng phút tới hạn thì chỉ tính là rời túi bình thường.
+- **Chung một túi**: con non, khối con non và trứng chờ nở có thể cùng ở trong túi, mỗi thứ tính riêng, không đặt giới hạn số lượng. Đặc tả thân thể mang thai vẽ đúng những gì có trong túi.
+- **Huyết thống**: nuôi hộ không đổi cha mẹ, gia phả hay ghi chép lúc sinh.
+
+Cách thao tác xem [`childIds` của `bsTransferEgg`](tool-reference.md#ấp-trứng-ngoài-cơ-thể). Con non còn trong túi từ trước khi nâng cấp được bù ngày rời túi, còn trước đó ai đã chăm thì không điền lại.
 
 #### Nhiệt độ và giới tính
 
 Chỉ cộng dồn nóng lạnh trong khoảng tiến độ ấp từ 1/3 tới 2/3, vỡ màng là ngừng cộng dồn. Không chỉ định nhiệt độ thì theo [mùa của lịch pháp](settings-and-encyclopedia.md#lịch-pháp-hội-thoại), không có dữ liệu mùa thì tính là vừa. Bảng dưới là số điểm phần trăm thay đổi của tỷ lệ đực khi ấp môi trường và giữ cùng một nhiệt độ suốt đoạn. Giữa chừng đổi mùa hoặc đổi cách ấp thì gia quyền theo tiến độ tích của từng đoạn.
 
+Nguồn nóng lạnh tùy cách ấp. Ấp môi trường lần lượt xét nhiệt độ chỉ định riêng cho quả trứng, thiết bị của tổ, rồi mùa. Ấp ôm và ấp túi xét nóng lạnh quanh người ấp, không chỉ định thì xét mùa. Quần áo của người ấp chỉ giảm phần bị lạnh: độ giữ ấm hữu hiệu từ 2 trở lên thì độ lệch lạnh còn 25%, dưới 0.5 thì 75%, các trường hợp khác và không rõ trang phục đều là 50%. Lệch nóng luôn là 50%. [Độ giữ ấm của quần áo](wardrobe-and-skills.md#giữ-ấm-và-dễ-cởi)
+
 | Chủng tộc chính noãn sinh | Lạnh `cool` | Vừa `mild` | Nóng `hot` |
 |---|---:|---:|---:|
 | Quy tộc, Trủng Trĩ tộc | +30 | 0 | −30 |
-| Quái Bò Sát loại, Tích Dịch Nhân | −30 | 0 | −30 |
+| Quái Bò Sát loại, Tích Dịch Nhân, Ngạc tộc | −30 | 0 | −30 |
 | Quái Ngư loại | −30 | 0 | +30 |
 
 Thông thường giới hạn trong 5%～95%, vốn đã vượt ranh giới thì không ép kéo về. Thai phù hợp điều kiện hiển thị “Chưa định”, phá vỏ mới biết. Truyện chỉ định giới tính, giới tính cố định, song tính, vô tính, thể khảm và dung noãn thì không áp dụng. Trứng cũ không có giá trị rút thăm thì giữ giới tính cũ.
 
+**Cảm nhiệt trong cơ thể** (1.8.2) dùng cùng bộ quy tắc, xét một phần ba ở giữa tiến trình thai của chính thai đó. Nóng lạnh lấy theo nóng lạnh quanh người mẹ, không chỉ định thì theo mùa, ra đời mới biết. Quần áo của mẹ không ảnh hưởng. Thai đã mang trước khi nâng cấp giữ giới tính cũ. [Cảm nhiệt trong cơ thể](../../scripts/egg_incubation.js)
+
+| Chủng tộc chính | Lạnh | Nóng |
+|---|---:|---:|
+| Uyên Giao tộc, Tị Dịch tộc | −30 | −30 |
+| Ngư Nhân, Nhân Ngư, Giao Nhân, Vinh Nguyên tộc, Oa tộc, Hà Đồng | 0 | +30 |
+| Bunyip | −15 | 0 |
+| Bảo Thạch Nhân (bất định hình) | +15 | −15 |
+
+**Nóng lạnh quanh nhân vật** do `envHeat` của `bsUpdateCharacterStatus` hoặc trang theo dõi đặt, Noãn phương và Tinh phương mỗi bên ghi một phần, hết hiệu lực lúc nửa đêm hôm đó trong truyện. Trước khi đổi thì kết toán theo nóng lạnh cũ. [Môi trường cục bộ](../../scripts/environment.js)
+
 #### Bị thương, ấp sớm và bảo dưỡng
 
 - **Ngoại thương** theo `slight`, `significant`, `severe` lần lượt trừ vỏ trứng 10, 25, 50 điểm phần trăm, phần vượt quá lượng vỏ còn lại mới trừ màng trong. `broken` thì vỡ luôn cả màng trong. Cùng một ngày truyện chỉ bù tới lần nặng nhất, ví dụ nhẹ trước rồi nghiêm trọng, lần thứ hai chỉ trừ thêm 40 điểm.
+- **Vá vỏ** (1.8.2) theo `slight`, `significant`, `severe` lần lượt bù 10, 25, 50 điểm phần trăm, cùng một ngày truyện chỉ bù tới mức cao nhất. Màng trong đã vỡ thì không vá được, màng trong và tiến độ ấp không đổi.
 - **Hao mòn** tính theo độ nguyên vẹn vỏ `I` từ 0～1. `K = 1.5 × max(0, 1 − I/0.75)² × hệ số hao mòn màng trong`, lượng trừ màng trong của đoạn này là `K × số ngày ấp tăng thêm của đoạn này ÷ tổng kỳ ấp`. Độ nguyên vẹn vỏ ít nhất 75% thì không có khoản hao mòn này.
 - **Khi vỡ màng**, từng con so tiến độ với ngưỡng rời vỏ `T = 0.80 + 0.10 × (1 − H) + 0.05 × (1 − R)`. `H = health/50`, `R = reserve/0.78` mỗi thứ giới hạn trong 0～1. Đạt chuẩn thì rời vỏ sớm, còn lại dừng ở tiến độ vỡ màng đợi quyết định. Cùng vỏ cũng có thể một con nở trước, con kia vẫn chờ bảo dưỡng.
 - **Bảo dưỡng** (`rescue`) tiếp tục bù phần thiếu theo tốc độ của cách ấp, nhiều nhất bù 0.12 tiến độ. Thiếu 0.08 thì bù tới ngưỡng là rời vỏ, thiếu 0.15 thì dùng hết 0.12 rồi vẫn mất. Bảo dưỡng lặp lại không đặt lại được hạn mức. Thành viên bị từ bỏ rõ ràng (`decline`) hoặc hết hạn mức mà vẫn chưa đủ thì ghi vào `profile.lostEggs`, không vào danh sách con cái.
 - **Thể nhược do ấp sớm** lấy tiến độ rời vỏ `p` (gồm phần được bảo dưỡng bù) tính `g = 1 − p`. Con chưa đủ kỳ có `frailDays = max(1, round(2 × g × tổng kỳ ấp))`, tỷ lệ sức khỏe lúc ra đời nhân `1 − 2g`, bội số cân nặng lúc ra đời nhân `p` rồi giới hạn trong 0.33～3. Trước khi đuổi kịp thì hiển thị thể nhược, dấu này không gây xấu đi kéo dài hay tử vong.
 
+- **Ghi chép ấp nuôi** (1.8.2): `incubation` của đứa con ghi số ngày ấp ôm, ấp túi thực tế của từng người chăm và phá vỏ lúc đang ở chỗ ai. Trứng đang ấp từ trước khi nâng cấp thì ghi từ lúc nâng cấp, có đánh dấu là phần ghi chép ban đầu không đủ.
+
+Kỳ ấp của sáu tộc mới thêm hoặc đổi sang noãn sinh ở 1.8.2: Trường Sinh Dân 14, Hoàng Ma 18, Hấu tộc 35, Thụ Yêu 70, Ngạc tộc 84, Yith tộc 101 ngày.
+
 **Bản lưu cũ** giữ lại trứng đang tính giờ. Trứng đạt chuẩn chưa tính giờ khi nâng từ 1.7.6, đang trong hồi phục hậu sản thì quy đổi tiến độ theo số ngày hồi phục còn lại. Còn đang chuyển dạ hoặc thiếu số ngày hồi phục thì ước trọn kỳ ấp từ lúc nâng cấp. Đã qua kỳ hồi phục thì xử lý như còn lại không ngày. [Chuyển đổi bản lưu cũ](../../scripts/state_migration.js)
 
-41 tộc noãn sinh có sẵn được tăng gấp đôi tốc độ thai dựng sẵn, thai đã mang trước khi nâng cấp thì dùng tiếp tốc độ cũ. Đối chiếu được [tính thử kỳ thai và vết thương vỏ](../v180-egg-calibration.md), [tính thử số ổ, noãn kèm và ấp túi](../v180-clutch.md) và [tính thử trứng hai lòng đỏ](../v180-double-yolk.md). Cả ba đều chạy lại bằng động cơ chính thức, và liệt kê riêng đường nền lịch sử trước khi cài đặt thật. Nhóm hiện hành gồm 45 tộc noãn sinh, bốn tộc mới thêm không có tốc độ thai cũ, chỉ liệt kê tốc độ hiện hành.
+41 tộc noãn sinh có sẵn được tăng gấp đôi tốc độ thai dựng sẵn, thai đã mang trước khi nâng cấp thì dùng tiếp tốc độ cũ. Đối chiếu được [tính thử kỳ thai và vết thương vỏ](../v180-egg-calibration.md), [tính thử số ổ, noãn kèm và ấp túi](../v180-clutch.md) và [tính thử trứng hai lòng đỏ](../v180-double-yolk.md). Phần đầu của cả ba bài đều dùng động cơ 1.8.2 tính thử 50 tộc noãn sinh với ấp tổ trọn kỳ và ấp túi 2 lần tốc độ. Cuối bài giữ mẫu lịch sử của 1.8.0 để tra lại kết quả chuyển dạ và vết thương vỏ thời đó.
 
 ### Bội số cung cấp và dưỡng thai
 

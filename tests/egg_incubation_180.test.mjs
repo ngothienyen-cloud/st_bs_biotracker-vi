@@ -61,9 +61,12 @@ function advanceTo(chat, target, steps) {
 
 const summary = (chat) => P(chat).children.map((child) => [child.birthEmbryoId, child.race, child.gender, Math.round(child.age * 525600)]);
 
-test('孵化天数表：45 族卵生、30 族胎转卵生都有独立数值，混血看主血脉，同壳看最慢的', () => {
-  const races = [...OVIPAROUS_RACES, ...METOVIVIPAROUS_RACES];
-  assert.equal(Object.keys(EGG_HATCH_DAYS).length, 75);
+test('孵化天数表：卵生、胎转卵生各族都有独立数值，混血看主血脉，同壳看最慢的', () => {
+  // 修格斯 1.8.2 改为不定型，表上不再列
+  const races = [...OVIPAROUS_RACES, ...METOVIVIPAROUS_RACES].filter((race) => race !== '修格斯');
+  // 1.8.2 新增与改名的族，族表合入前后都查得到
+  const v182 = ['树妖', '蝗魔', '长生民', '鳄族', '鲎族', '虾蟹族', '蚊魔', '甲壳族', '蚊族', '聂法雷姆', '獬豸', '阿米特', '伊斯族'];
+  assert.deepEqual(Object.keys(EGG_HATCH_DAYS).filter((race) => !races.includes(race) && !v182.includes(race)), []);
   for (const race of races) {
     assert.ok(EGG_HATCH_DAYS[race] > 0, race);
     assert.equal(getRaceHatchDays(race), EGG_HATCH_DAYS[race], race);

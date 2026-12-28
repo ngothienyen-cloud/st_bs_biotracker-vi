@@ -67,6 +67,8 @@ Tủ đồ và kỹ năng là các hệ thống mở rộng tắt được, do c
 ### Trạng thái sinh sản và bản chiếu prompt
 
 - Tiến độ của trứng chờ ấp lưu ở `profile.hatchingEggs` của người đẻ ra. Phần theo dõi dùng `hatchingEggList` để cung cấp trứng thao tác được và thành viên chờ bảo dưỡng, người ấp thay không lưu thêm một bản. Thành viên đã mất vào `profile.lostEggs`. [Ấp trứng ngoài cơ thể](pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể)
+- Việc nuôi con trong túi lưu ở `pouchCare` của chính đứa con: phút ra đời, số ngày tới lúc rời túi, mẹ sinh, người chăm hiện tại và thời gian cộng dồn của từng người. Người nuôi hộ không lưu thêm một bản. Con non có thể giao được liệt kê ở `pouchChildList` cho phần theo dõi, tuyến chính chỉ nhận số con trong túi và tiến độ. [Nuôi con trong túi](pregnancy-and-labor.md#nuôi-con-trong-túi)
+- Từ 1.8.2, tổ và thiết bị lưu ở `nests` tầng trên cùng của cuộc trò chuyện, quay lại theo bản chụp. Nóng lạnh quanh nhân vật lưu ở `envHeat` trong `profile` của Noãn phương hoặc trong hồ sơ Tinh phương, kèm giờ hết hạn. Giá trị rút thăm nội bộ của giới tính theo nhiệt độ không gửi cho mô hình. [Môi trường và tổ](../../scripts/environment.js)
 - `self_test` nói rõ thiết lập của thế giới. Khi hai tin nhắn không phải hệ thống gần nhất nhắc tới thử thai, luồng chính mới có thể nhận `self_test_results`. Kết quả không tự ghi vào nhận thức của nhân vật. [Tự thử thai](reproductive-tracking.md#tự-thử-thai)
 
 Mô hình theo dõi của 1.7.2 nhận `memories` bằng lời thường của từng thai thấy được, anh em gọi bằng “thai thứ N” mà nhân vật đã biết. Mỗi thai gửi tối đa 5 mục; số thai thấy được ≥ 5 thì mỗi thai chỉ gửi 3 mục mạnh nhất. Việc này chỉ cắt phần chữ gửi lần này, bản lưu vẫn giữ 3 ô với người, 2 ô về bản thân và môi trường tử cung. Khi có khủng hoảng tương tàn, `pregnant.broodCrisis` chỉ nhắc ấu thể trong bụng bồn chồn vì thiếu sữa. [Bản chiếu ký ức thai nhi](../../scripts/tracker.js), [khủng hoảng tương tàn](pregnancy-and-labor.md#khủng-hoảng-anh-em-tương-tàn).
@@ -108,6 +110,8 @@ Các dịch vụ như DeepSeek, Gemini tự động cache phần nội dung prom
 ## Bản chụp và lưu trữ của host
 
 [Chuyển đổi bản lưu](../../scripts/state_migration.js) khi nâng từ v26 lên v27 thì cuộc trò chuyện và bản chụp mỗi thứ bù giờ ấp cho trứng cũ theo thời gian lúc đó. Thai đã mang thuộc diện chịu ảnh hưởng thì giữ `legacyEggSpeed`, giới tính đã biết không đổi lại thành “Chưa định”. Phôi ngủ say tỉnh lại và làm tổ rồi mới dùng tốc độ thai mới, tốc độ thai của mẹ đặt bằng tay thì giữ nguyên giá trị.
+
+1.8.2 nâng cấu trúc bản lưu từ v27 lên v28; cuộc trò chuyện, tệp nhân vật đã tắt và bản chụp mỗi thứ xử lý theo thời gian lúc đó: Giáp Xác tộc đổi tên thành Hà Giải tộc, Văn tộc thành Văn Ma, quần áo đổi sang bốn chiều mới, trứng chờ ấp kết toán tới hiện tại theo bội số cũ, con non trong túi đổi sang tính giờ từng đứa. Thai đã mang giữ giới tính cũ, thai cũ của Shoggoth và Yith tộc giữ phôi hình và tốc độ thai cũ. 1.8.1 không nhận ra trường quần áo của v28 và sẽ đổi về mức mặc định, nên sau khi nâng cấp đừng mở lại bằng bản cũ.
 
 Bản lưu của 1.7.2 nhớ các dữ liệu thai kỳ này, đọc lại thì kết toán tiếp theo tiến độ cũ.
 

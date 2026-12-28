@@ -17,6 +17,7 @@ import { normalizeNextSkillId, normalizeSkillCatalog, normalizeSkillHistory, nor
 import { dropExpiredBoons, getBoonConflictKeys, normalizePregnancyBoons } from './pregnancy_boons.js';
 import { GESTATION_MODIFIER_MAX, LABOR_SPEED_MAX, NEED_SPEED_MAX, normalizeSpeedStates, normalizeTargetDays, resolveGestationSpeed } from './speed_states.js';
 import { moveContraceptiveRates } from './repro_effects.js';
+import { adoptLegacyPouchCare } from './pouch_care.js';
 import { CHAT_STATE_SCHEMA_VERSION, assignPresetSkillBodies, getChatStateSchemaVersion, migrateCharacters, normalizeCharacterBloodlines, renameStoredRaces } from './state_migration.js';
 import { backfillSireVirginity, createEmptySires, normalizeSires, pruneFutaSireRecord } from './sires.js';
 import { normalizePregnancyViews } from './pregnancy_views.js';
@@ -37,7 +38,9 @@ import {
   normalizeWardrobeItem,
   normalizeWardrobeItemId,
   sanitizeWearState,
+  WARDROBE_BELLY_DIMENSIONS,
 } from './wardrobe_config.js';
+import { exportNests, restoreNests } from './environment.js';
 import {
   buildScopedChatKey,
   canLoadHostWorldInfo,
@@ -468,13 +471,11 @@ function normalizePregFitState(value) {
   const totalsSource = value.totals && typeof value.totals === 'object' ? value.totals : null;
   const cap = Number(value.cap) === 15 ? 15 : 10;
   return {
-    ...(totalsSource ? { totals: Object.fromEntries(['masking', 'support', 'capacity', 'convenience'].map((key) => [key, Math.max(0, Math.min(15, Number(totalsSource[key]) || 0))])) } : {}),
+    ...(totalsSource ? { totals: Object.fromEntries(WARDROBE_BELLY_DIMENSIONS.map((key) => [key, Math.max(0, Math.min(15, Number(totalsSource[key]) || 0))])) } : {}),
     cap,
     gap: {
       masking: normalizeGap(gapSource.masking),
-      support: normalizeGap(gapSource.support),
       capacity: normalizeGap(gapSource.capacity),
-      convenience: normalizeGap(gapSource.convenience),
     },
   };
 }
@@ -638,12 +639,6 @@ export function normalizeCharacterPsychologyState(characterState) {
   // 育儿袋（1.6.0）：注册时决定的布林，没填照种族
   if (characterState.profile.base.pouch !== undefined && typeof characterState.profile.base.pouch !== 'boolean') {
     delete characterState.profile.base.pouch;
-  }
-  // 育儿袋里的幼体（1.6.0）：只在产后恢复期留着，格式不对就不存
-  const pouchBrood = characterState.profile.base.pouchBrood;
-  if (pouchBrood !== undefined && !(characterState.profile.base.stage === '产后恢复' && pouchBrood && typeof pouchBrood === 'object'
-    && Number(pouchBrood.count) >= 1 && ['fetus', 'egg', 'blob'].includes(pouchBrood.kind))) {
-    delete characterState.profile.base.pouchBrood;
   }
   // 肛门那一格（1.6.0）：肛门分开的布局才有；开发中用过的 penetrationChannel=anal（产道那一格插着肛门）搬过来
   const pbase = characterState.profile.base;
@@ -1983,6 +1978,7 @@ export function getChatState(ctx, settings) {
     if (JSON.stringify(chatState.sires[name]) !== before) shouldSave = true;
   }
   if (backfillSireVirginity(chatState)) shouldSave = true;
+  if (chatState.nests !== undefined) restoreNests(chatState, chatState);
   const normalizedSkillCatalog = normalizeSkillCatalog(chatState.skillCatalog);
   if (JSON.stringify(chatState.skillCatalog || []) !== JSON.stringify(normalizedSkillCatalog)) shouldSave = true;
   chatState.skillCatalog = normalizedSkillCatalog;
@@ -2023,7 +2019,8 @@ export function getChatState(ctx, settings) {
   }
   const characters = chatState.characters;
   if (characters && typeof characters === 'object') {
-    for (const item of Object.values(characters)) {
+    for (const [name, item] of Object.entries(characters)) {
+      adoptLegacyPouchCare(item, name, chatState.minutesPassed);
       normalizeCharacterPsychologyState(item);
       if (item?.profile && !Array.isArray(item.profile.diary)) item.profile.diary = [];
     }
@@ -2068,6 +2065,8 @@ function migrateChatStateSchema(chatState) {
   if (fromVersion < 23) renameStoredRaces(chatState.sires);
   // v23 → v24（三巨兽改名）：比蒙族→洪兽族、雷鸟→穹鹏族、利维亚桑族→渊蛟族
   if (fromVersion < 24) renameStoredRaces(chatState.sires);
+  // v27 → v28（1.8.2）：甲壳族→虾蟹族、蚊族→蚊魔
+  if (fromVersion < 28) renameStoredRaces(chatState.sires);
   // v16 → v17（1.4.2）：技能图鉴的内置预设补上适用身体
   if (fromVersion < 17) assignPresetSkillBodies(chatState.skillCatalog);
   // v11 → v12（1.2.4 精方周期）：剑偏移、存量由正规化补预设；季节起点对齐同族已注册者，没有就用名字杂凑
@@ -2092,6 +2091,7 @@ function migrateChatStateSchema(chatState) {
       if (fromVersion < 16 && payload.sires) renameStoredRaces(payload.sires);
       if (fromVersion < 23 && payload.sires) renameStoredRaces(payload.sires);
       if (fromVersion < 24 && payload.sires) renameStoredRaces(payload.sires);
+      if (fromVersion < 28 && payload.sires) renameStoredRaces(payload.sires);
       if (fromVersion < 17) assignPresetSkillBodies(payload.skillCatalog);
       const characters = unpackSnapshotCharacters(payload.characters, false, true);
       if (fromVersion < 12 && payload.sires) {
@@ -2117,7 +2117,8 @@ export function isChatStateEffectivelyEmpty(chatState) {
   const hasSnapshots = Array.isArray(chatState.snapshots) && chatState.snapshots.length > 0;
   const hasSceneSummary = Boolean(String(chatState.sceneSummary || '').trim());
   const hasMinutesPassed = Number(chatState.minutesPassed) > 0;
-  return !(hasCharacters || hasSkillCatalog || hasSkillBaseline || hasConsumedSkillIds || hasSnapshots || hasSceneSummary || hasMinutesPassed || chatState.cardSkillSeedApplied === true);
+  const hasNests = Array.isArray(chatState.nests) && chatState.nests.length > 0;
+  return !(hasNests || hasCharacters || hasSkillCatalog || hasSkillBaseline || hasConsumedSkillIds || hasSnapshots || hasSceneSummary || hasMinutesPassed || chatState.cardSkillSeedApplied === true);
 }
 
 export function inheritChatStateFromMatchingChat(ctx, settings) {
@@ -2869,6 +2870,7 @@ function exportChatStateSnapshotPayload(chatState) {
     lastRunAt: chatState.lastRunAt || 0,
     sceneSummary: chatState.sceneSummary || '',
     minutesPassed: chatState.minutesPassed || 0,
+    ...exportNests(chatState),
     characters: packSnapshotCharacters(chatState.characters),
     // 精方档案进快照，删楼回溯与卵方一样还原；转成普通物件才能做差异比对
     sires: cloneValue({ ...normalizeSires(chatState.sires, chatState.minutesPassed || 0) }),
@@ -3265,6 +3267,8 @@ export function restoreChatStateFromSnapshot(chatState, snapshot) {
   chatState.lastRunAt = payload.lastRunAt || 0;
   chatState.sceneSummary = payload.sceneSummary || '';
   chatState.minutesPassed = payload.minutesPassed || 0;
+  // 1.8.2 以前的快照没有巢穴
+  restoreNests(chatState, payload);
   if (payload.skillBaselinePrompt !== undefined) chatState.skillBaselinePrompt = String(payload.skillBaselinePrompt || '');
   if (payload.skillCatalog !== undefined) chatState.skillCatalog = normalizeSkillCatalog(payload.skillCatalog);
   if (payload.nextSkillId !== undefined) chatState.nextSkillId = normalizeNextSkillId(chatState.skillCatalog, payload.nextSkillId);

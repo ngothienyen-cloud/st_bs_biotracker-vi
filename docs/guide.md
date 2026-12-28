@@ -59,7 +59,7 @@ Muốn đối chiếu vì sao một lần gọi của mô hình có hiệu lực
 
 Vào `Biến số`, ở `Đẩy thời gian toàn bộ nhân vật` nhập năm, tháng, tuần, ngày, giờ, phút rồi thực hiện. Việc này tác động đồng thời lên các nhân vật đã đăng ký trong cuộc trò chuyện hiện tại, hãy kiểm tra khoảng thời gian trước.
 
-> Ghi chú của bản dịch: ở phiên bản 1.8.1, ô đẩy thời gian nằm ở cuối trang `Lịch`.
+> Ghi chú của bản dịch: từ phiên bản 1.8.1, ô đẩy thời gian nằm ở cuối trang `Lịch`.
 
 Cùng lối vào đó cũng xem được `Nội dung biến số`, `Bản chụp` và `Gỡ lỗi` của từng nhân vật. Thao tác gỡ lỗi thay đổi trạng thái trực tiếp, hợp với việc hiệu chỉnh dữ liệu hoặc thử thiết lập.
 
@@ -67,7 +67,15 @@ Cùng lối vào đó cũng xem được `Nội dung biến số`, `Bản chụp
 
 ### Sau khi đẻ trứng
 
-Cứ đẩy thời gian như thường, mỗi quả trứng tự tính giờ, không phải đợi người mẹ hồi phục. Muốn nhờ người khác ấp thay thì viết rõ trong truyện quả nào giao cho ai, ấp ôm hay đặt vào túi ấp. Nếu màng trong rách mà ấu thể chưa rời vỏ được, thời gian sẽ dừng ở tiến độ vỡ màng của quả trứng đó, đợi truyện cho biết bảo dưỡng hay từ bỏ. Các trứng khác vẫn ấp tiếp. [Xem ấp trứng và bảo dưỡng](mechanics/pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể)
+Cứ đẩy thời gian như thường, mỗi quả trứng tự tính giờ, không phải đợi người mẹ hồi phục. Trứng vừa đẻ sẽ tự quyết định ai ấp theo chủng tộc. Muốn đổi người thì viết rõ trong truyện quả nào giao cho ai, ấp ôm hay đặt vào túi ấp, hoặc bấm `Tự ấp`, `Giao cho người khác`, `Đặt xuống` trên thẻ trứng ở tab `Trải nghiệm` của nhân vật. Nóng lạnh, vá vỏ, dời tổ và thiết bị điều nhiệt nằm trong `Quản lý nâng cao` và mục `Tổ và thiết bị điều nhiệt` bên dưới.
+
+Nhân vật có túi ấp mà sinh ra con non trực tiếp thì đứa con ở trong túi tới ngày rời túi, cứ đẩy thời gian như thường. Muốn nhờ người khác nuôi hộ thì viết rõ trong truyện đặt đứa nào vào túi của ai, hoặc mở hàng `Túi ấp` ở Tổng quan rồi chọn người để giao hay trả lại mẹ sinh. Mẹ sinh không có túi thì nhờ nuôi hộ từ mục `Nuôi con trong túi` của tab `Trải nghiệm`. Đổi người không tính lại ngày rời túi. [Nuôi con trong túi](mechanics/pregnancy-and-labor.md#nuôi-con-trong-túi)
+
+Nếu màng trong rách mà ấu thể chưa rời vỏ được, thời gian sẽ dừng ở tiến độ vỡ màng của quả trứng đó, đợi truyện cho biết bảo dưỡng hay từ bỏ. Các trứng khác vẫn ấp tiếp. [Xem ấp trứng và bảo dưỡng](mechanics/pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể)
+
+### Nóng lạnh và trang phục
+
+Khi truyện viết rõ nhân vật vào kho đông lạnh, suối nước nóng hay nơi tương tự, trình theo dõi sẽ ghi nóng lạnh quanh nhân vật; cũng có thể đổi thẳng ở trang theo dõi nhân vật. Hiệu lực tới nửa đêm hôm đó trong truyện, sau đó trở lại theo mùa. Nóng lạnh ảnh hưởng tới trứng đang ấp và giới tính thai nhi của một số chủng tộc. Độ giữ ấm và dễ cởi của quần áo hiện ở vùng trang phục. [Nóng lạnh và giới tính](mechanics/pregnancy-and-labor.md#nhiệt-độ-và-giới-tính) · [Chỉ số quần áo](mechanics/wardrobe-and-skills.md#chỉ-số-quần-áo)
 
 ### Thử thai và dùng thuốc
 

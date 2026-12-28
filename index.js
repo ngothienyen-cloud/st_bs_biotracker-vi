@@ -175,6 +175,7 @@ import { SEASON_HEATS, SEASON_HEATS_VI, averageYearDays, birthdayOf, dateAt, ear
 import { CALENDAR_STAGE_GROUPS, buildStageTimeline, stageOnDay } from './scripts/story_calendar.js';
 import { getEggQualityTier } from './scripts/egg_quality.js';
 import { SELF_TEST_LEVELS } from './scripts/self_test.js';
+import { canPouchChild, describePouchCaregivers, describePouchProgress, listPouchedChildren, summarizePouchedYoung } from './scripts/pouch_care.js';
 import { countPouchedEggs, describeEggCare, describeEggStatus, getDisclosedFetusSex, hasEggTiming, isHatchableEgg, listRescueStates } from './scripts/egg_incubation.js';
 import { DEFAULT_DRUG_CATALOG, RELIABILITY_ONLY_EFFECTS, getDrugReliability, REPRO_EFFECTS, REPRO_EFFECT_KEYS, REPRO_STRENGTHS, REPRO_STRENGTH_LABELS, describeReproEffects, getActiveDrugCatalog, normalizeDrugCatalog, normalizeReproEffects, setDrugCatalogProvider } from './scripts/repro_effects.js';
 import { WORLD_PRESETS, applyDrugCatalogPreset, applyRaceCatalogPreset, applyReproductiveSettingsPreset, getWorldPreset } from './scripts/world_presets.js';
@@ -200,6 +201,9 @@ import {
   WARDROBE_ACCESSORY_EFFECTS,
   WARDROBE_MAIN_LEVEL_LABELS,
 } from './scripts/wardrobe_config.js';
+import * as toolsApi from './scripts/tools.js';
+import * as eggApi from './scripts/egg_incubation.js';
+import * as wardrobeApi from './scripts/wardrobe_config.js';
 import {
   canLoadHostWorldInfo,
   extractDeletedChatKey,
@@ -294,8 +298,171 @@ const MAINFLOW_PROMPT_KEY = `${MODULE_NAME}_mainflow`;
 const MAINFLOW_CUE_KEY = `${MODULE_NAME}_mainflow_cues`;
 const LAST_VIEW_STORAGE_KEY = `${MODULE_NAME}_last_view`;
 const TRACK_SUBPAGES = ['overview', 'description', 'pregnancy', 'experience', 'diary'];
-const WARDROBE_DIMENSION_LABELS = Object.freeze({ masking: '掩形', support: '支撑', capacity: '容身', convenience: '便捷' });
-const PREG_FIT_GAP_LABELS = Object.freeze({ masking: '掩形', support: '支撑', capacity: '容身', convenience: '便捷' });
+const WARDROBE_DIMENSION_LABELS = Object.freeze({ masking: '藏肚', capacity: '容身', warmth: '保暖', access: '掀解' });
+const PREG_FIT_GAP_LABELS = Object.freeze({ masking: '藏肚', capacity: '合身' });
+const V182_MAIN_LEVEL_LABELS = Object.freeze({
+  masking: Object.freeze({ very_low: '极低', low: '低', medium: '中', high: '高' }),
+  // 「紧绷」在界面字典里是心理压力，这里直接写越南文
+  capacity: Object.freeze({ tight: 'Bó sát', fitted: '合身', stretch: '弹性', loose: '宽松' }),
+  warmth: Object.freeze({ light: '轻薄', normal: '普通', warm: '保暖' }),
+  access: Object.freeze({ hard: '难解', normal: '普通', easy: '易解' }),
+});
+const V182_DEFAULT_FIT_PROFILE = Object.freeze({
+  masking: 'medium', capacity: 'fitted', warmth: 'normal', access: 'normal',
+});
+const V182_ACCESSORY_CATEGORY_LABELS = Object.freeze({
+  underwear: '内衣', outerwear: '外搭', waist: '腰腹带', footwear: '鞋袜', headwear: '头饰', ornament: '饰品', other: '其他',
+});
+const V182_ACCESSORY_EFFECTS = Object.freeze({
+  masking_up: Object.freeze({ dimension: 'masking', amount: 2, label: '藏肚上升' }),
+  masking_down: Object.freeze({ dimension: 'masking', amount: -2, label: '藏肚下降' }),
+  capacity_up: Object.freeze({ dimension: 'capacity', amount: 2, label: '容身上升' }),
+  capacity_down: Object.freeze({ dimension: 'capacity', amount: -2, label: '容身下降' }),
+  warmth_up: Object.freeze({ dimension: 'warmth', amount: 1, label: '保暖上升' }),
+  warmth_down: Object.freeze({ dimension: 'warmth', amount: -1, label: '保暖下降' }),
+  access_up: Object.freeze({ dimension: 'access', amount: 1, label: '掀解上升' }),
+  access_down: Object.freeze({ dimension: 'access', amount: -1, label: '掀解下降' }),
+});
+const ENV_HEAT_LABELS = Object.freeze({ cool: '偏冷', mild: '适中', hot: '偏热' });
+const ENV_HEAT_SOURCE_LABELS = Object.freeze({ override: '手动设定', season: '季节', default: '默认' });
+const THERMAL_PHASE_LABELS = Object.freeze({ before: '感温尚未开始', during: '感温进行中', after: '感温已结束' });
+const REPAIR_DEGREE_LABELS = Object.freeze({ slight: '轻修', significant: '中修', severe: '重修' });
+
+function getWardrobeMainLevelLabels() {
+  return wardrobeApi.WARDROBE_MAIN_LEVEL_LABELS?.warmth
+    ? wardrobeApi.WARDROBE_MAIN_LEVEL_LABELS
+    : V182_MAIN_LEVEL_LABELS;
+}
+
+function getWardrobeDefaultFitProfile() {
+  return wardrobeApi.DEFAULT_MAIN_FIT_PROFILE?.warmth
+    ? wardrobeApi.DEFAULT_MAIN_FIT_PROFILE
+    : V182_DEFAULT_FIT_PROFILE;
+}
+
+function getWardrobeAccessoryCategoryLabels() {
+  return wardrobeApi.WARDROBE_ACCESSORY_CATEGORY_LABELS?.waist
+    ? wardrobeApi.WARDROBE_ACCESSORY_CATEGORY_LABELS
+    : V182_ACCESSORY_CATEGORY_LABELS;
+}
+
+function getWardrobeAccessoryEffects() {
+  return wardrobeApi.WARDROBE_ACCESSORY_EFFECTS?.warmth_up
+    ? wardrobeApi.WARDROBE_ACCESSORY_EFFECTS
+    : V182_ACCESSORY_EFFECTS;
+}
+
+function normalizeWardrobeCategoryKey(category) {
+  const key = String(category || '').trim();
+  if (key === 'support') return 'waist';
+  return Object.hasOwn(getWardrobeAccessoryCategoryLabels(), key) ? key : 'other';
+}
+
+function normalizeWardrobeEffectKey(effect) {
+  const key = String(effect || '').trim();
+  if (key === 'convenience_up') return 'access_up';
+  if (key === 'convenience_down') return 'access_down';
+  return Object.hasOwn(getWardrobeAccessoryEffects(), key) ? key : '';
+}
+
+function getMainFitProfileForUi(fitProfile = {}) {
+  const defaults = getWardrobeDefaultFitProfile();
+  const legacyAccess = fitProfile?.convenience === 'inconvenient' ? 'hard'
+    : fitProfile?.convenience === 'convenient' ? 'easy'
+      : fitProfile?.convenience === 'normal' ? 'normal' : '';
+  return {
+    masking: String(fitProfile?.masking || defaults.masking),
+    capacity: String(fitProfile?.capacity || defaults.capacity),
+    warmth: String(fitProfile?.warmth || defaults.warmth),
+    access: String(fitProfile?.access || legacyAccess || defaults.access),
+  };
+}
+
+function runWithThermalSettlement(chatState, mutate) {
+  if (typeof toolsApi.withThermalSettlement === 'function' && chatState) {
+    return toolsApi.withThermalSettlement(chatState, mutate);
+  }
+  return mutate();
+}
+
+function getEnvHeatInfoView(chatState, name) {
+  if (typeof toolsApi.getEnvHeatInfo === 'function' && chatState) {
+    return toolsApi.getEnvHeatInfo(chatState, name);
+  }
+  // 只读回退：不自行结算，仅读取现存栏位与历法季节
+  const profile = chatState?.characters?.[name]?.profile || null;
+  const sire = !profile ? chatState?.sires?.[name] || null : null;
+  const holder = profile || sire;
+  const now = Number(chatState?.minutesPassed) || 0;
+  const rawHeat = holder?.envHeat;
+  const untilMinute = Number.isFinite(Number(holder?.envHeatUntilMinute)) ? Number(holder.envHeatUntilMinute) : null;
+  const validOverride = ['cool', 'mild', 'hot'].includes(rawHeat) && (untilMinute === null || untilMinute > now);
+  if (validOverride) return { envHeat: rawHeat, untilMinute, heat: rawHeat, source: 'override' };
+  const cal = getActiveCalendar();
+  const calDate = cal ? dateAt(cal, now) : null;
+  const seasonHeat = calDate?.season?.heat && ['cool', 'mild', 'hot'].includes(calDate.season.heat) ? calDate.season.heat : null;
+  return { envHeat: null, untilMinute: null, heat: seasonHeat || 'mild', source: seasonHeat ? 'season' : 'default' };
+}
+
+function getOutfitClimateView(chatState, name, profile = null) {
+  if (typeof toolsApi.describeOutfitClimate === 'function' && chatState && name) {
+    return toolsApi.describeOutfitClimate(chatState, name);
+  }
+  // 只读回退：直接呈现已有派生字段或基本环境来源，不另建结算规则
+  const targetProfile = profile || chatState?.characters?.[name]?.profile || {};
+  const outfit = targetProfile?.outfit && typeof targetProfile.outfit === 'object' ? targetProfile.outfit : {};
+  const envInfo = getEnvHeatInfoView(chatState, name);
+  const hasMain = outfit.mainItemId !== null && outfit.mainItemId !== undefined;
+  const thermal = outfit.thermal && typeof outfit.thermal === 'object'
+    ? { ...outfit.thermal, heat: outfit.thermal.heat || envInfo.heat, source: outfit.thermal.source || envInfo.source, untilMinute: outfit.thermal.untilMinute ?? envInfo.untilMinute }
+    : {
+      known: false,
+      pendingCore: hasMain,
+      heat: envInfo.heat,
+      source: envInfo.source,
+      untilMinute: envInfo.untilMinute,
+      clothWarmth: null,
+      draftPenalty: null,
+      effectiveWarmth: null,
+      bellyHeat: null,
+      drafty: false,
+      highBellyHeat: false,
+    };
+  const access = outfit.access && typeof outfit.access === 'object'
+    ? outfit.access
+    : { known: false, pendingCore: hasMain, base: null, level: null, label: hasMain ? '待核心合入' : '未知', hardToVent: false };
+  return { thermal, access, envInfo };
+}
+
+function formatEnvHeatUntil(untilMinute, nowMinutes = 0) {
+  const until = Number(untilMinute);
+  const now = Number(nowMinutes) || 0;
+  if (!Number.isFinite(until) || until <= now) return '';
+  const remainHours = Math.max(1, Math.round((until - now) / 60));
+  if (remainHours < 24) return `约 ${remainHours} 小时后恢复季节`;
+  const days = Math.round((remainHours / 24) * 10) / 10;
+  return `约 ${days} 天后恢复季节`;
+}
+
+function describeChildIncubation(incubation) {
+  if (!incubation || typeof incubation !== 'object') return '';
+  const parts = [];
+  const caregivers = Array.isArray(incubation.caregivers) ? incubation.caregivers : [];
+  for (const entry of caregivers) {
+    const person = String(entry?.name || '').trim();
+    if (!person) continue;
+    const detail = [];
+    const brood = Number(entry?.broodDays) || 0;
+    const pouch = Number(entry?.pouchDays) || 0;
+    if (brood > 0) detail.push(`抱孵 ${formatFixedDisplay(brood, 1)} 天`);
+    if (pouch > 0) detail.push(`袋孵 ${formatFixedDisplay(pouch, 1)} 天`);
+    if (detail.length > 0) parts.push(`${person}（${detail.join('、')}）`);
+  }
+  const hatchedBy = String(incubation.hatchedBy || '').trim();
+  if (hatchedBy) parts.push(`离壳照护：${hatchedBy}`);
+  if (parts.length === 0) return incubation.partial ? '自升级起统计（无抱孵／袋孵记录）' : '';
+  return `${parts.join('；')}${incubation.partial ? '（自升级起统计）' : ''}`;
+}
 const MAX_PROGRESS_BAR_CAP = 200;
 const MODAL_EDGE_GAP = 24;
 const UPDATE_CUE_EVENT = 'bs-biotracker:update-cue';
@@ -2001,6 +2168,9 @@ function deleteSelectedSire(ctx) {
   // 由孩子注册来的精方：删掉档案时把孩子的「已注册为」一并清掉，孩子才能再注册
   const childSource = getSireRecord(chatState, selectedSireName)?.childSource;
   const sourceChild = childSource ? chatState.characters?.[childSource.motherName]?.profile?.children?.[childSource.childIndex] : null;
+  if (!Object.prototype.hasOwnProperty.call(chatState.characters || {}, selectedSireName)) {
+    toolsApi.removePersonFromEggs?.(chatState, selectedSireName);
+  }
   const result = deleteSireRecord(chatState, selectedSireName);
   if (result.applied && sourceChild && String(sourceChild.registeredAs || '') === selectedSireName) delete sourceChild.registeredAs;
   if (!result.applied) {
@@ -2735,9 +2905,23 @@ function getEditorFieldSource(key, name, field) {
 }
 
 async function saveEncyclopediaPatch(ctx, patch) {
-  if (isEditingCard()) await updateCardSettings(ctx, patch);
-  else Object.assign(getSettings(ctx), typeof patch === 'function' ? patch(getSettings(ctx)) : patch);
-  syncRacePhysiologyOverrides(getSettings(ctx), ctx);
+  const touchesCalendar = typeof patch === 'function' || (patch && typeof patch === 'object' && Object.prototype.hasOwnProperty.call(patch, 'calendar'));
+  const chatState = touchesCalendar ? getChatState(ctx, getSettings(ctx)) : null;
+  if (isEditingCard()) {
+    const applyCardPatch = async () => {
+      await updateCardSettings(ctx, patch);
+      syncRacePhysiologyOverrides(getSettings(ctx), ctx);
+    };
+    if (touchesCalendar && chatState) await runWithThermalSettlement(chatState, applyCardPatch);
+    else await applyCardPatch();
+  } else {
+    const applyPatch = () => {
+      Object.assign(getSettings(ctx), typeof patch === 'function' ? patch(getSettings(ctx)) : patch);
+      syncRacePhysiologyOverrides(getSettings(ctx), ctx);
+    };
+    if (touchesCalendar && chatState) runWithThermalSettlement(chatState, applyPatch);
+    else applyPatch();
+  }
   saveSettings(ctx);
   updateMainFlowPrompt(ctx);
   renderRaceEncyclopediaPage(ctx);
@@ -5562,7 +5746,7 @@ function renderWardrobeItemRow(item = {}, options = {}) {
     <div class="bs-bt-wardrobe-row-wrap">
       <button class="bs-bt-wardrobe-row${options.current ? ' is-current' : ''}" type="button" data-wardrobe-item-id="${escapeHtml(item.id)}">
         <span class="bs-bt-wardrobe-row-main">
-          <span class="bs-bt-wardrobe-row-title">${escapeHtml(item.name || item.id || '未命名')}${item.maternity ? '<span class="bs-bt-wardrobe-maternity-tag" title="特制孕妇用品：穿着时衣着四维上限放宽到 15">特制</span>' : ''}</span>
+          <span class="bs-bt-wardrobe-row-title">${escapeHtml(item.name || item.id || '未命名')}${item.maternity ? '<span class="bs-bt-wardrobe-maternity-tag" title="特制孕妇用品：穿着时藏肚与容身上限放宽到 15（保暖与掀解上限仍为 4）">特制</span>' : ''}</span>
           ${item.note ? `<span class="bs-bt-wardrobe-row-note">${escapeHtml(item.note)}</span>` : ''}
         </span>
       </button>
@@ -5572,8 +5756,9 @@ function renderWardrobeItemRow(item = {}, options = {}) {
   `;
 }
 
-function buildOutfitView(profile = {}) {
-  if (profile?.wardrobe?.enabled !== true) return { enabled: false, main: null, accessories: [], wearState: '', pregFit: null };
+function buildOutfitView(profile = {}, chatState = null, characterName = '') {
+  const climate = getOutfitClimateView(chatState, characterName, profile);
+  if (profile?.wardrobe?.enabled !== true) return { enabled: false, main: null, accessories: [], wearState: '', pregFit: null, climate };
   const outfit = profile?.outfit && typeof profile.outfit === 'object' ? profile.outfit : {};
   const main = outfit.mainItemId === null || outfit.mainItemId === undefined
     ? null
@@ -5581,7 +5766,7 @@ function buildOutfitView(profile = {}) {
   const accessories = Array.isArray(outfit.accessoryItemIds)
     ? outfit.accessoryItemIds.map((id) => findOutfitViewItem(profile, id, 'accessory')).filter(Boolean)
     : [];
-  return { enabled: true, main, accessories, wearState: String(outfit.wearState || '整齐'), pregFit: outfit.pregFit || null };
+  return { enabled: true, main, accessories, wearState: String(outfit.wearState || '整齐'), pregFit: outfit.pregFit || null, climate };
 }
 
 function getOutfitSummary(outfit = {}) {
@@ -5593,10 +5778,14 @@ function getOutfitSummary(outfit = {}) {
 
 function renderWardrobeDescriptionSection(viewModel = {}) {
   const outfitView = viewModel.outfit || {};
-  if (!outfitView.enabled || !extensionSystems.wardrobe) return '';
+  const climateHtml = renderOutfitClimateCapsules(outfitView.climate, viewModel.overview?.nowMinutes);
+  if (!outfitView.enabled || !extensionSystems.wardrobe) {
+    if (!climateHtml) return '';
+    return '<div class="bs-bt-track-section bs-bt-track-section--wardrobe-description"><div class="bs-bt-track-section-title">衣着与体感环境</div>' + climateHtml + '</div>';
+  }
   const accessories = Array.isArray(outfitView.accessories) ? outfitView.accessories : [];
-  const innerNames = accessories.filter((item) => item?.category === 'underwear').map((item) => item.name || item.id);
-  const outerNames = accessories.filter((item) => item?.category !== 'underwear').map((item) => item.name || item.id);
+  const innerNames = accessories.filter((item) => normalizeWardrobeCategoryKey(item?.category) === 'underwear').map((item) => item.name || item.id);
+  const outerNames = accessories.filter((item) => normalizeWardrobeCategoryKey(item?.category) !== 'underwear').map((item) => item.name || item.id);
   const rows = [
     '<div class="bs-bt-track-meta-row"><span class="bs-bt-track-meta-label">主衣装</span><span class="bs-bt-track-meta-value">' + escapeHtml(outfitView.main?.name || '衣着未记录') + '</span></div>',
     '<div class="bs-bt-track-meta-row"><span class="bs-bt-track-meta-label">状态</span><span class="bs-bt-track-meta-value">' + escapeHtml(outfitView.wearState || '整齐') + '</span></div>',
@@ -5605,9 +5794,9 @@ function renderWardrobeDescriptionSection(viewModel = {}) {
       ? ['<div class="bs-bt-track-meta-row"><span class="bs-bt-track-meta-label">贴身</span><span class="bs-bt-track-meta-value">' + escapeHtml(innerNames.join('、')) + '</span></div>']
       : []),
   ];
-  // 有孕肚时附上衣服合身的四维量表（与衣柜页同一份）
+  // 有孕肚时附上藏肚、合身两条量表；保暖与掀解两枚状态胶囊非孕也显示
   const fitGauge = renderPregFitGauge(outfitView.pregFit, viewModel.overview?.bellySize);
-  return '<div class="bs-bt-track-section bs-bt-track-section--wardrobe-description"><div class="bs-bt-track-section-title">衣着</div><div class="bs-bt-track-meta">' + rows.join('') + '</div>' + fitGauge + '</div>';
+  return '<div class="bs-bt-track-section bs-bt-track-section--wardrobe-description"><div class="bs-bt-track-section-title">衣着</div><div class="bs-bt-track-meta">' + rows.join('') + '</div>' + fitGauge + climateHtml + '</div>';
 }
 
 function renderWardrobeCharacterList(characters = []) {
@@ -5629,18 +5818,15 @@ function renderWardrobeCharacterList(characters = []) {
   }).join('');
 }
 
-const PREGFIT_DIM_LABELS = { masking: '遮蔽', support: '承托', capacity: '余裕', convenience: '便利' };
+const PREGFIT_DIM_LABELS = Object.freeze({ masking: '藏肚', capacity: '合身' });
 
 /**
- * 衣服合身度：这套衣服的四维对上孕肚。量表满格是这套衣服的上限：一般 10，穿着任一件特制孕妇用品时 15。
- * 长条是该维度的衣物总值，刻线是该维度实际要撑住的量：通常就是孕肚大小，
- * 遮蔽另乘显怀系数、承托另加胸部长大的那份（1.3.1），所以四条的刻线不一定对齐。
- * 条子没顶到刻线就是压不住，差额用红色补在缺口上。
- * 旧存档的 pregFit 没有 totals 时退回「总值 ＝ 余裕 ＋ 孕肚大小」。
+ * 衣服合身度（1.8.2）：孕肚量表只留藏肚（masking）与合身（capacity）两条；
+ * 保暖与掀解改在下方以两枚状态胶囊呈现。
  */
 function renderPregFitGauge(pregFit, bellySize) {
   const belly = Number(bellySize);
-  if (!pregFit || !Number.isFinite(belly)) return '';
+  if (!pregFit || !Number.isFinite(belly) || belly <= 0) return '';
   const cap = Number(pregFit.cap) === 15 ? 15 : 10;
   const pct = (value) => Math.max(0, Math.min(100, (value / cap) * 100));
   const burst = belly > cap;
@@ -5669,7 +5855,7 @@ function renderPregFitGauge(pregFit, bellySize) {
   return `
     <div class="bs-bt-pregfit${burst ? ' is-burst' : ''}">
       <div class="bs-bt-pregfit__head">
-        <span class="bs-bt-pregfit__label">衣服合身${cap === 15 ? '·特制品' : ''}${burst ? '<span class="bs-bt-pregfit__burst">爆表</span>' : ''}</span>
+        <span class="bs-bt-pregfit__label">藏肚与合身${cap === 15 ? '·特制品' : ''}${burst ? '<span class="bs-bt-pregfit__burst">爆表</span>' : ''}</span>
         <span class="bs-bt-pregfit__value">孕肚 ${escapeHtml(formatFixedDisplay(belly, 1))}<span class="bs-bt-pregfit__scale">/${cap}</span></span>
       </div>
       <div class="bs-bt-pregfit__dims">${dims}</div>
@@ -5678,14 +5864,82 @@ function renderPregFitGauge(pregFit, bellySize) {
   `;
 }
 
-function renderWardrobeCharacterPage(character) {
+/**
+ * 衣着客观状态胶囊（1.8.2）：保暖与环境 + 掀解状态，非孕时也显示。
+ * 只展示客观来源、有效保暖、漏风、孕腹产热与掀解难易，不替模型下主观冷热结论。
+ */
+function renderOutfitClimateCapsules(climate, nowMinutes = 0) {
+  if (!climate || typeof climate !== 'object') return '';
+  const thermal = climate.thermal && typeof climate.thermal === 'object' ? climate.thermal : {};
+  const access = climate.access && typeof climate.access === 'object' ? climate.access : {};
+  const heatKey = String(thermal.heat || climate.envInfo?.heat || 'mild');
+  const sourceKey = String(thermal.source || climate.envInfo?.source || 'default');
+  const heatText = ENV_HEAT_LABELS[heatKey] || '适中';
+  const sourceText = ENV_HEAT_SOURCE_LABELS[sourceKey] || '默认';
+  const untilText = sourceKey === 'override' ? formatEnvHeatUntil(thermal.untilMinute ?? climate.envInfo?.untilMinute, nowMinutes) : '';
+
+  const thermalKnown = thermal.known === true;
+  const effWarmth = Number(thermal.effectiveWarmth);
+  const clothWarmth = Number(thermal.clothWarmth);
+  const draftPenalty = Number(thermal.draftPenalty);
+  const bellyHeat = Number(thermal.bellyHeat);
+
+  const thermalMain = thermalKnown && Number.isFinite(effWarmth)
+    ? `有效保暖 ${formatFixedDisplay(effWarmth, 1)} / 4`
+    : thermal.pendingCore ? '已着装（待核心结算）' : '衣着未知';
+  const thermalChips = [
+    `<span class="bs-bt-climate-chip">环境 ${escapeHtml(heatText)}·${escapeHtml(sourceText)}</span>`,
+    ...(thermalKnown && Number.isFinite(clothWarmth) && Number.isFinite(draftPenalty) && draftPenalty > 0
+      ? [`<span class="bs-bt-climate-chip${thermal.drafty ? ' is-alert' : ''}">${thermal.drafty ? '漏风' : '微漏'} -${escapeHtml(formatFixedDisplay(draftPenalty, 1))}（原 ${escapeHtml(formatFixedDisplay(clothWarmth, 1))}）</span>`]
+      : []),
+    ...(Number.isFinite(bellyHeat) && bellyHeat > 0
+      ? [`<span class="bs-bt-climate-chip${thermal.highBellyHeat ? ' is-alert' : ''}">孕腹产热 +${escapeHtml(formatFixedDisplay(bellyHeat, 2))}${thermal.highBellyHeat ? '·偏高' : ''}</span>`]
+      : []),
+    ...(untilText ? [`<span class="bs-bt-climate-chip">${escapeHtml(untilText)}</span>`] : []),
+  ];
+
+  const accessKnown = access.known === true;
+  const accessLabel = accessKnown ? String(access.label || '普通') : (access.pendingCore ? '已着装（待核心结算）' : '衣着未知');
+  const accessChips = [
+    ...(accessKnown && Number.isFinite(Number(access.base)) && Number.isFinite(Number(access.level)) && Number(access.base) !== Number(access.level)
+      ? [`<span class="bs-bt-climate-chip">孕肚受限 ${escapeHtml(String(access.base))}→${escapeHtml(String(access.level))}</span>`]
+      : []),
+    ...(access.hardToVent ? ['<span class="bs-bt-climate-chip is-alert">不易散热</span>'] : []),
+    ...(!accessKnown ? [`<span class="bs-bt-climate-chip">${access.pendingCore ? '由 describeOutfitClimate 即时计算' : '未记录主衣装'}</span>`] : []),
+  ];
+
+  return `
+    <div class="bs-bt-climate-capsules" aria-label="保暖与掀解状态">
+      <div class="bs-bt-climate-capsule${thermal.drafty || thermal.highBellyHeat ? ' has-alert' : ''}">
+        <div class="bs-bt-climate-capsule__head">
+          <span class="bs-bt-climate-capsule__title">保暖与环境</span>
+          <strong class="bs-bt-climate-capsule__value">${escapeHtml(thermalMain)}</strong>
+        </div>
+        <div class="bs-bt-climate-capsule__chips">${thermalChips.join('')}</div>
+      </div>
+      <div class="bs-bt-climate-capsule${access.hardToVent ? ' has-alert' : ''}">
+        <div class="bs-bt-climate-capsule__head">
+          <span class="bs-bt-climate-capsule__title">掀解状态</span>
+          <strong class="bs-bt-climate-capsule__value">${escapeHtml(accessLabel)}</strong>
+        </div>
+        ${accessChips.length > 0 ? `<div class="bs-bt-climate-capsule__chips">${accessChips.join('')}</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderWardrobeCharacterPage(character, chatState = null) {
   const profile = character?.profile || {};
-  const outfit = buildOutfitView(profile);
+  const outfit = buildOutfitView(profile, chatState, character?.name || '');
   const pregFitHtml = renderPregFitGauge(outfit?.pregFit, getBellySize(profile));
+  const climateHtml = renderOutfitClimateCapsules(outfit?.climate, Number(chatState?.minutesPassed) || 0);
   const currentIds = new Set([outfit.main?.id, ...(outfit.accessories || []).map((item) => item.id)].filter((id) => id !== undefined && id !== null));
   const items = getWardrobeItems(profile).filter((item) => Number(item?.id) !== 0);
   const mainItems = items.filter((item) => item.slot !== 'accessory');
   const accessoryItems = items.filter((item) => item.slot === 'accessory');
+  const categoryLabels = getWardrobeAccessoryCategoryLabels();
+  const levelLabels = getWardrobeMainLevelLabels();
+  const effectDefs = getWardrobeAccessoryEffects();
   // 临时衣物只挂在当前穿着上；选单也要列出来，否则一按「套用当前穿着」就被当成脱掉
   const transientItems = getTransientOutfitItems(profile).filter((item) => currentIds.has(item.id));
   const pickMains = [...mainItems, ...transientItems.filter((item) => item.slot !== 'accessory')];
@@ -5700,12 +5954,20 @@ function renderWardrobeCharacterPage(character) {
     </div>`).join('')}
   </div>` : '';
   const editingItem = items.find((item) => Number(item.id) === Number(selectedWardrobeItemId)) || null;
+  const editingFit = editingItem && editingItem.slot !== 'accessory' ? getMainFitProfileForUi(editingItem.fitProfile) : null;
+  const editingCategory = editingItem && editingItem.slot === 'accessory' ? normalizeWardrobeCategoryKey(editingItem.category) : 'other';
+  const editingEffects = new Set((Array.isArray(editingItem?.effects) ? editingItem.effects : []).map(normalizeWardrobeEffectKey).filter(Boolean));
+  const editSemanticFields = !editingItem ? '' : editingItem.slot === 'accessory'
+    ? `<label>配件分类<select id="bs-bt-wardrobe-edit-category" class="text_pole">${Object.entries(categoryLabels).map(([catKey, catLabel]) => `<option value="${escapeHtml(catKey)}"${editingCategory === catKey ? ' selected' : ''}>${escapeHtml(catLabel)}</option>`).join('')}</select></label>
+      <fieldset class="bs-bt-wardrobe-edit-effects"><legend>配件效果（最多两项、不同维度）</legend>${Object.entries(effectDefs).map(([effKey, def]) => `<label><input type="checkbox" data-wardrobe-edit-effect="${escapeHtml(effKey)}" data-wardrobe-effect-dim="${escapeHtml(def.dimension)}"${editingEffects.has(effKey) ? ' checked' : ''}> ${escapeHtml(def.label)}</label>`).join('')}</fieldset>`
+    : `<div class="bs-bt-wardrobe-edit-dims">${Object.entries(WARDROBE_DIMENSION_LABELS).map(([dimKey, dimLabel]) => `<label>${escapeHtml(dimLabel)}<select id="bs-bt-wardrobe-edit-${escapeHtml(dimKey)}" class="text_pole">${Object.entries(levelLabels[dimKey] || {}).map(([val, text]) => `<option value="${escapeHtml(val)}"${editingFit?.[dimKey] === val ? ' selected' : ''}>${escapeHtml(text)}</option>`).join('')}</select></label>`).join('')}</div>`;
   const editForm = editingItem ? `<div class="bs-bt-wardrobe-item-editor">
     <div class="bs-bt-wardrobe-group-title">编辑衣物 #${escapeHtml(editingItem.id)}</div>
     <label>名称<input id="bs-bt-wardrobe-edit-name" class="text_pole" type="text" value="${escapeHtml(editingItem.name)}"></label>
     <label>稳定描述 Prompt<textarea id="bs-bt-wardrobe-edit-note" class="text_pole bs-bt-textarea bs-bt-compact-textarea" rows="3">${escapeHtml(editingItem.note || '')}</textarea></label>
-    <label class="bs-bt-wardrobe-maternity-check"><input id="bs-bt-wardrobe-edit-maternity" type="checkbox"${editingItem.maternity ? ' checked' : ''}> 特制孕妇用品（穿着时四维上限放宽到 15，压得住爆表）</label>
-    <div class="bs-bt-inline-status">此描述会随衣柜资料送入 Tracker；保存不会改变衣物 ID 或当前穿着。</div>
+    ${editSemanticFields}
+    <label class="bs-bt-wardrobe-maternity-check"><input id="bs-bt-wardrobe-edit-maternity" type="checkbox"${editingItem.maternity ? ' checked' : ''}> 特制孕妇用品（穿着时藏肚与容身上限放宽到 15，压得住爆表；保暖与掀解上限仍为 4）</label>
+    <div class="bs-bt-inline-status">此描述会随衣柜资料送入 Tracker；保存不会改变衣物 ID、当前穿着或像素外观。</div>
     <div class="bs-bt-wardrobe-editor-actions">
       <button class="menu_button" type="button" data-wardrobe-item-edit-save="${escapeHtml(editingItem.id)}">保存衣物</button>
       <button class="menu_button" type="button" data-wardrobe-item-edit-cancel>取消</button>
@@ -5728,6 +5990,7 @@ function renderWardrobeCharacterPage(character) {
         <div class="bs-bt-wardrobe-summary"><b>配件</b>${escapeHtml((outfit.accessories || []).length > 0 ? outfit.accessories.map((item) => item.name || item.id).join('、') : '无')}</div>
         ${transientHtml}
         ${pregFitHtml}
+        ${climateHtml}
         <div class="bs-bt-wardrobe-outfit-editor">
           <label>主衣装<select id="bs-bt-wardrobe-outfit-main" class="text_pole">
             <option value="unknown"${outfit.main === null ? ' selected' : ''}>衣着未记录</option>
@@ -5735,31 +5998,35 @@ function renderWardrobeCharacterPage(character) {
             ${pickMains.map((item) => `<option value="${escapeHtml(item.id)}"${Number(outfit.main?.id) === Number(item.id) ? ' selected' : ''}>${escapeHtml(pickLabel(item))}</option>`).join('')}
           </select></label>
           <label>状态<input id="bs-bt-wardrobe-outfit-state" class="text_pole" type="text" maxlength="60" value="${escapeHtml(outfit.wearState || '整齐')}"></label>
-          <div class="bs-bt-wardrobe-accessory-checks">${pickAccessories.length > 0 ? Object.entries(WARDROBE_ACCESSORY_CATEGORY_LABELS).map(([category, label]) => {
-            const group = pickAccessories.filter((item) => (item.category || 'other') === category);
+          <div class="bs-bt-wardrobe-accessory-checks">${pickAccessories.length > 0 ? Object.entries(categoryLabels).map(([category, label]) => {
+            const group = pickAccessories.filter((item) => normalizeWardrobeCategoryKey(item.category) === category);
             return group.length > 0 ? `<fieldset><legend>${escapeHtml(label)}</legend>${group.map((item) => `<label><input type="checkbox" data-wardrobe-outfit-accessory="${escapeHtml(item.id)}"${currentIds.has(item.id) ? ' checked' : ''}> ${escapeHtml(pickLabel(item))}</label>`).join('')}</fieldset>` : '';
           }).join('') : '无配件'}</div>
           <button class="menu_button" type="button" data-wardrobe-outfit-apply>套用当前穿着</button>
         </div>
       </div>
       ${editForm}
-      ${renderGroup('主衣装', mainItems, 'main')}${Object.entries(WARDROBE_ACCESSORY_CATEGORY_LABELS).map(([category, label]) => renderGroup(label, accessoryItems.filter((item) => (item.category || 'other') === category), 'accessory', category)).join('')}
+      ${renderGroup('主衣装', mainItems, 'main')}${Object.entries(categoryLabels).map(([category, label]) => renderGroup(label, accessoryItems.filter((item) => normalizeWardrobeCategoryKey(item.category) === category), 'accessory', category)).join('')}
       <div id="bs-bt-wardrobe-manual-status" class="bs-bt-inline-status"></div>
     </div>
   `;
 }
 
 function renderWardrobeAddPage(slot = 'main', category = 'other') {
-  const levelSelect = (dimension, label) => `<label data-wardrobe-type-field="main">${escapeHtml(label)}<select id="bs-bt-wardrobe-item-${dimension}" class="text_pole">${Object.entries(WARDROBE_MAIN_LEVEL_LABELS[dimension]).map(([value, text]) => `<option value="${value}"${DEFAULT_MAIN_FIT_PROFILE[dimension] === value ? ' selected' : ''}>${escapeHtml(text)}</option>`).join('')}</select></label>`;
+  const levelLabels = getWardrobeMainLevelLabels();
+  const defaultFit = getWardrobeDefaultFitProfile();
+  const effectDefs = getWardrobeAccessoryEffects();
+  const normalizedCategory = normalizeWardrobeCategoryKey(category);
+  const levelSelect = (dimension, label) => `<label data-wardrobe-type-field="main">${escapeHtml(label)}<select id="bs-bt-wardrobe-item-${dimension}" class="text_pole">${Object.entries(levelLabels[dimension] || {}).map(([value, text]) => `<option value="${value}"${defaultFit[dimension] === value ? ' selected' : ''}>${escapeHtml(text)}</option>`).join('')}</select></label>`;
   return `<div class="bs-bt-wardrobe-add-form">
     <label class="bs-bt-wardrobe-editor-wide">名称<input id="bs-bt-wardrobe-item-name" class="text_pole" type="text"></label>
     <input id="bs-bt-wardrobe-item-slot" type="hidden" value="${escapeHtml(slot)}">
-    <input id="bs-bt-wardrobe-item-category" type="hidden" value="${escapeHtml(category)}">
+    <input id="bs-bt-wardrobe-item-category" type="hidden" value="${escapeHtml(normalizedCategory)}">
     <label class="bs-bt-wardrobe-editor-wide">稳定描述 Prompt<textarea id="bs-bt-wardrobe-item-note" class="text_pole bs-bt-textarea bs-bt-compact-textarea" rows="2"></textarea></label>
     <label id="bs-bt-wardrobe-item-parts-field" class="bs-bt-wardrobe-editor-wide" data-wardrobe-type-field="main">组成部件（逗号分隔）<input id="bs-bt-wardrobe-item-parts" class="text_pole" type="text"></label>
-    ${levelSelect('masking', '隐藏')}${levelSelect('support', '支撑')}${levelSelect('capacity', '容身')}${levelSelect('convenience', '方便')}
-    <fieldset id="bs-bt-wardrobe-item-effects-field" class="bs-bt-wardrobe-editor-wide" data-wardrobe-type-field="accessory" hidden><legend>配件效果（最多两项）</legend>${Object.entries(WARDROBE_ACCESSORY_EFFECTS).map(([value, definition]) => `<label><input type="checkbox" data-wardrobe-item-effect="${value}"> ${escapeHtml(definition.label)}</label>`).join('')}</fieldset>
-    <label class="bs-bt-wardrobe-editor-wide bs-bt-wardrobe-maternity-check"><input id="bs-bt-wardrobe-item-maternity" type="checkbox"> 特制孕妇用品（孕肚托、魔法伸缩布料等；穿着时四维上限放宽到 15，压得住爆表）</label>
+    ${levelSelect('masking', '藏肚')}${levelSelect('capacity', '容身')}${levelSelect('warmth', '保暖')}${levelSelect('access', '掀解')}
+    <fieldset id="bs-bt-wardrobe-item-effects-field" class="bs-bt-wardrobe-editor-wide" data-wardrobe-type-field="accessory" hidden><legend>配件效果（最多两项、不同维度）</legend>${Object.entries(effectDefs).map(([value, definition]) => `<label><input type="checkbox" data-wardrobe-item-effect="${value}" data-wardrobe-effect-dim="${escapeHtml(definition.dimension)}"> ${escapeHtml(definition.label)}</label>`).join('')}</fieldset>
+    <label class="bs-bt-wardrobe-editor-wide bs-bt-wardrobe-maternity-check"><input id="bs-bt-wardrobe-item-maternity" type="checkbox"> 特制孕妇用品（孕肚托、魔法伸缩布料等；穿着时藏肚与容身上限放宽到 15，压得住爆表）</label>
     <button class="menu_button bs-bt-wardrobe-editor-wide" type="button" data-wardrobe-item-save>新增衣物</button>
     <div id="bs-bt-wardrobe-add-status" class="bs-bt-inline-status bs-bt-wardrobe-editor-wide"></div>
   </div>`;
@@ -5836,7 +6103,7 @@ function renderWardrobePage(ctx) {
     container.innerHTML = '<div class="bs-bt-track-description-empty">尚无注册角色。</div>';
     return;
   }
-  container.innerHTML = selected ? renderWardrobeCharacterPage(selected) : renderWardrobeCharacterList(characters);
+  container.innerHTML = selected ? renderWardrobeCharacterPage(selected, chatState) : renderWardrobeCharacterList(characters);
 }
 
 function getWardrobeDetailItem(profile = {}, itemId = '') {
@@ -5872,7 +6139,7 @@ function positionWardrobeItemBubble(bubble, anchor) {
   if (left < bounds.left + margin) left = bounds.left + margin;
   bubble.style.top = top + 'px';
   bubble.style.left = left + 'px';
-  // 有的主题在面板上用滤镜：fixed 会改以面板为原点，照实际落点补回来
+  // 机身带 backdrop-filter 的主题（全息）里，fixed 以机身为基准而不是视窗：量出差距补回来
   const placed = bubble.getBoundingClientRect();
   bubble.style.top = top * 2 - placed.top + 'px';
   bubble.style.left = left * 2 - placed.left + 'px';
@@ -5889,13 +6156,17 @@ function showWardrobeItemBubble(ctx, characterName, itemId, anchor) {
   const bubble = document.createElement('div');
   bubble.className = 'bs-bt-wardrobe-detail-bubble';
   if (item.slot === 'accessory') {
-    const category = WARDROBE_ACCESSORY_CATEGORY_LABELS[item.category] || WARDROBE_ACCESSORY_CATEGORY_LABELS.other;
-    const effects = (Array.isArray(item.effects) ? item.effects : []).map((effect) => WARDROBE_ACCESSORY_EFFECTS[effect]?.label).filter(Boolean);
+    const categoryLabels = getWardrobeAccessoryCategoryLabels();
+    const effectDefs = getWardrobeAccessoryEffects();
+    const category = categoryLabels[normalizeWardrobeCategoryKey(item.category)] || categoryLabels.other;
+    const effects = (Array.isArray(item.effects) ? item.effects : []).map((effect) => effectDefs[normalizeWardrobeEffectKey(effect)]?.label).filter(Boolean);
     bubble.innerHTML = `<div class="bs-bt-wardrobe-summary"><b>分类</b>${escapeHtml(category)}</div><div class="bs-bt-wardrobe-summary"><b>效果</b>${escapeHtml(effects.join('、') || '无')}</div>`;
   } else if (Number(item.id) === 0) {
     bubble.innerHTML = '<div class="bs-bt-wardrobe-summary"><b>特殊状态</b>明确全裸</div>';
   } else {
-    bubble.innerHTML = '<div class="bs-bt-wardrobe-metrics">' + Object.entries(WARDROBE_DIMENSION_LABELS).map(([key, label]) => `<div class="bs-bt-wardrobe-metric"><span>${escapeHtml(label)}</span><strong>${escapeHtml(WARDROBE_MAIN_LEVEL_LABELS[key]?.[item.fitProfile?.[key]] || '普通')}</strong></div>`).join('') + '</div>';
+    const fit = getMainFitProfileForUi(item.fitProfile);
+    const levelLabels = getWardrobeMainLevelLabels();
+    bubble.innerHTML = '<div class="bs-bt-wardrobe-metrics">' + Object.entries(WARDROBE_DIMENSION_LABELS).map(([key, label]) => `<div class="bs-bt-wardrobe-metric"><span>${escapeHtml(label)}</span><strong>${escapeHtml(levelLabels[key]?.[fit[key]] || '普通')}</strong></div>`).join('') + '</div>';
   }
   // 挂在主题根节点底下才吃得到当前主题的配色与字体；挂在 body 会退回预设的绿色萤幕
   (document.getElementById(PANEL_ID) || document.body).appendChild(bubble);
@@ -6014,7 +6285,8 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
   const pregnant = profile.pregnant || {};
   const experience = profile.experience || {};
   const descriptions = profile.descriptions || {};
-  const outfitView = buildOutfitView(profile);
+  const effectiveChatState = chatState || runtimeChatState || null;
+  const outfitView = buildOutfitView(profile, effectiveChatState, character?.name || '');
   const immune = profile.immune || {};
   const bio = profile.bio || {};
   const gestationSpeciesSpeed = getGestationSpeciesSpeed(profile);
@@ -6068,6 +6340,9 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
       sheathLabel: formatSheathLabel(base, profile.experience || {}),
       bodyFigure: formatBodyFigureLabel(profile),
       bellySize: getBellySize(profile),
+      pouchHtml: renderPouchSection(effectiveChatState, character?.name || '', base, Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0),
+      envHeat: getEnvHeatInfoView(effectiveChatState, character?.name || ''),
+      nowMinutes: Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0,
       stage,
       stageProgress: getStageProgress(profile),
       stats: [
@@ -6219,8 +6494,9 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
         display: normalizeDisplay(profile.display),
         // 上一次生下的胎量（妊娠纹的旧纹照它）
         pastBulk: Number(base.postpartumBulk) || 0,
-        // 育儿袋（注册时决定，预设照种族）与袋里的幼体（产后恢复期）
-        pouch: getPouchView(base, countPouchedEggs((chatState || runtimeChatState)?.characters, character?.name || '')),
+        // 育儿袋（注册时决定，预设照种族）与袋里现在的幼体、团块和蛋（含替别人照顾的）
+        pouch: getPouchView(base, countPouchedEggs((chatState || runtimeChatState)?.characters, character?.name || ''),
+          summarizePouchedYoung((chatState || runtimeChatState)?.characters, character?.name || '', Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0)),
         // 体型等级（量尺旁的数字）；可变或未知时没有
         bodySizeValue: (() => { const resolved = resolveBodySize({ race: base.race, bloodline: base.bloodline, bodySize: base.bodySize }); return resolved.kind === 'fixed' ? resolved.size : null; })(),
         sigma: getBodySizeSigma(base),
@@ -6299,16 +6575,10 @@ function buildTrackCharacterViewModel(character, minutesPassed = null, chatState
         ...(profile.lostEggs?.length ? [['未能孵化', `${profile.lostEggs.length}名`]] : []),
       ],
       // 只取展示所需信息。整枚蛋保留一行，不并入已出生子女。
-      hatchingEggs: (Array.isArray(profile.hatchingEggs) ? profile.hatchingEggs : []).map(egg => {
-        const now = Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0;
-        const members = Array.isArray(egg?.members) ? egg.members : [];
-        const races = [...new Set(members.map(member => String(member?.race || '').trim()).filter(Boolean))];
-        const status = describeEggStatus(egg, now);
-        const id = typeof egg?.id === 'string' && egg.id.trim() ? egg.id.trim() : null;
-        const breach = Boolean(egg?.breach && id && isHatchableEgg(egg) && hasEggTiming(egg));
-        const rescueStates = breach ? listRescueStates(egg, now) : [];
-        return { id, count: members.length, races, timing: hasEggTiming(egg) ? `${describeEggCare(egg)} · ${status}` : status, breach, rescueStates };
-      }),
+      hatchingEggs: (Array.isArray(profile.hatchingEggs) ? profile.hatchingEggs : []).map(egg => buildHatchingEggView(effectiveChatState, character?.name || '', egg, Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0)),
+      nests: Array.isArray(effectiveChatState?.nests) ? effectiveChatState.nests : [],
+      eggManageContext: buildEggManageContext(effectiveChatState, character?.name || '', base),
+      entrustHtml: renderEntrustSection(effectiveChatState, profile.children, Number(minutesPassed ?? runtimeChatState?.minutesPassed) || 0),
       children: Array.isArray(profile.children) ? profile.children.map((child) => ({
         ...child,
         talents: (Array.isArray(child?.talents) ? child.talents : []).map(enrichTalent),
@@ -6522,6 +6792,59 @@ function renderLaborEffort(pregnancy) {
   return `<div class="${classes}" title="${escapeHtml(detail)}" aria-label="${escapeHtml(`${label}，${detail}`)}" role="status">${label}</div>`;
 }
 
+function renderEnvHeatControl(targetKind, name, envInfo, nowMinutes = 0, { readOnly = false } = {}) {
+  const info = envInfo && typeof envInfo === 'object' ? envInfo : { envHeat: null, untilMinute: null, heat: 'mild', source: 'default' };
+  const currentChoice = info.source === 'override' && ['cool', 'mild', 'hot'].includes(info.envHeat) ? info.envHeat : 'season';
+  const heatText = ENV_HEAT_LABELS[info.heat] || '适中';
+  const sourceText = ENV_HEAT_SOURCE_LABELS[info.source] || '默认';
+  const untilText = info.source === 'override' ? formatEnvHeatUntil(info.untilMinute, nowMinutes) : '';
+  const options = [
+    ['season', '跟随季节'],
+    ['cool', '偏冷'],
+    ['mild', '适中'],
+    ['hot', '偏热'],
+  ];
+  const buttons = options.map(([value, label]) => `
+    <button type="button" class="bs-bt-env-heat-btn${currentChoice === value ? ' is-active' : ''}" data-env-heat-set="${escapeHtml(value)}" data-env-heat-kind="${escapeHtml(targetKind)}" data-env-heat-name="${escapeHtml(name)}" aria-pressed="${currentChoice === value}">${escapeHtml(label)}</button>
+  `).join('');
+  return `
+    <div class="bs-bt-track-section bs-bt-env-heat-section">
+      <div class="bs-bt-track-section-title bs-bt-track-section-title--split">
+        <span class="bs-bt-track-title-left">${renderTrackTitle('环境温度', `${heatText}·${sourceText}`)}</span>
+      </div>
+      ${readOnly
+        ? '<div class="bs-bt-track-description-empty">同名卵方已注册（扶她），环境温度请于卵方概览切换</div>'
+        : `<div class="bs-bt-env-heat-group" role="group" aria-label="环境温度切换">${buttons}</div>
+           ${untilText ? `<div class="bs-bt-env-heat-note">${escapeHtml(untilText)}</div>` : ''}`}
+    </div>
+  `;
+}
+
+function applyEnvHeatChange(ctx, { targetKind = 'female', name = '', envHeat = 'season' } = {}) {
+  const person = String(name || '').trim();
+  if (!person || !['season', 'cool', 'mild', 'hot'].includes(envHeat)) return;
+  const settings = getSettings(ctx);
+  const chatState = getChatState(ctx, settings);
+  const isSireOnly = targetKind === 'sire' && !Object.prototype.hasOwnProperty.call(chatState.characters || {}, person);
+  const args = isSireOnly
+    ? { male: person, options: { envHeat } }
+    : { female: person, options: { envHeat } };
+  const result = applyToolCall(chatState, { name: 'bsUpdateCharacterStatus', arguments: args });
+  if (!result?.applied) {
+    const msg = String(result?.message || '环境温度切换未生效');
+    globalThis.toastr?.warning?.(msg, '[BS BioTracker]');
+    return result;
+  }
+  recordChatStateSnapshot(ctx, chatState, { reason: 'manual_env_heat' });
+  saveSettings(ctx);
+  renderStatusPanel(ctx);
+  renderWardrobePage(ctx);
+  renderFullStatePage(ctx);
+  updateMainFlowPrompt(ctx);
+  globalThis.toastr?.success?.(`[BS BioTracker] 已将 ${person} 的环境温度设为「${envHeat === 'season' ? '跟随季节' : (ENV_HEAT_LABELS[envHeat] || envHeat)}」`);
+  return result;
+}
+
 function renderTrackOverview(viewModel) {
   const progress = viewModel.overview.stageProgress;
   const currentStage = viewModel.overview.stage;
@@ -6563,6 +6886,7 @@ function renderTrackOverview(viewModel) {
         ${!hasBellyCloseup(viewModel) && viewModel.overview.bodySizeLabel ? `<div class="bs-bt-track-meta-row"><span class="bs-bt-track-meta-label">体型</span><span class="bs-bt-track-meta-value">${escapeHtml(viewModel.overview.bodySizeLabel)}${viewModel.overview.altFormBodySizeLabel ? `（变化态 ${escapeHtml(viewModel.overview.altFormBodySizeLabel)}）` : ''}</span></div>` : ''}
       </div>
     </div>
+    ${renderEnvHeatControl('female', viewModel.name, viewModel.overview.envHeat, viewModel.overview.nowMinutes)}
     <div class="bs-bt-track-section bs-bt-track-stage-progress${stageSectionClass}"${stageSectionStyle}>
       ${seasonBadge
         ? `<div class="bs-bt-track-section-title bs-bt-track-section-title--split"><span class="bs-bt-track-title-left">${renderTrackTitle('阶段', pendingBadge)}</span>${seasonBadge}</div>`
@@ -6584,6 +6908,7 @@ function renderTrackOverview(viewModel) {
       <div class="bs-bt-track-section-title">代谢需求</div>
       ${renderMetabolismSummary(viewModel.overview.metabolismSummary)}
     </div>
+    ${viewModel.overview.pouchHtml || ''}
     ${renderPacePanel(viewModel.name, viewModel.overview.pace)}
     ${viewModel.futaSireHtml || ''}
     <div class="bs-bt-action-row">
@@ -7130,6 +7455,10 @@ function renderWombFetusCard(item, index, data) {
   if (item?.supplyLabel && !isMilkFed(item, data)) statusChips.push({ text: item.supplyLabel, warn: true });
   if (eggCount > 0) statusChips.push({ text: `伴生卵 ${eggCount} 枚`, warn: false });
   if (crossRowChip) statusChips.push({ text: crossRowChip, warn: false });
+  const thermalPhase = typeof eggApi.getThermalPhase === 'function' ? eggApi.getThermalPhase(item, ownAge) : null;
+  if (thermalPhase && THERMAL_PHASE_LABELS[thermalPhase]) {
+    statusChips.push({ text: THERMAL_PHASE_LABELS[thermalPhase], warn: thermalPhase === 'during' });
+  }
   const statusRow = statusChips.length > 0
     ? `<div class="bs-bt-fetus-tags bs-bt-womb-status-chips">${statusChips.map((chip) => `<span class="bs-bt-fetus-tag${chip.warn ? ' is-warn' : ''}">${escapeHtml(chip.text)}</span>`).join('')}</div>`
     : '';
@@ -8101,7 +8430,9 @@ function renderHatchingEggs(eggs) {
       <span>${escapeHtml(egg.races.join('、') || '种族未记录')}</span>
       <strong>${egg.count > 1 ? '同壳 ' : ''}${egg.count ? `${egg.count} 胎` : '胎数未记录'}</strong>
       <span class="bs-bt-egg-timing">${escapeHtml(egg.timing)}</span>
+      ${egg.metaHtml || ''}
       ${renderHatchingEggActions(egg)}
+      ${egg.manageHtml || ''}
     </li>`).join('')}</ol>
     <div class="bs-bt-egg-feedback" data-egg-feedback role="alert" hidden></div>
   </section>`;
@@ -8150,6 +8481,598 @@ function applyManualEggAction(ctx, { eggId, action, memberId = null, feedbackNod
   return result;
 }
 
+function listAllTrackedPeople(chatState) {
+  const names = new Set([
+    ...Object.keys(chatState?.characters || {}),
+    ...Object.keys(chatState?.sires || {}),
+  ]);
+  return [...names].filter(Boolean).sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'));
+}
+
+function listAllOtherEggs(chatState, excludeEggId = '') {
+  const list = [];
+  for (const [ownerName, character] of Object.entries(chatState?.characters || {})) {
+    const eggs = Array.isArray(character?.profile?.hatchingEggs) ? character.profile.hatchingEggs : [];
+    eggs.forEach((egg, idx) => {
+      const id = typeof egg?.id === 'string' && egg.id.trim() ? egg.id.trim() : '';
+      if (!id || id === excludeEggId) return;
+      const races = [...new Set((egg.members || []).map((m) => String(m?.race || '').trim()).filter(Boolean))];
+      list.push({ id, label: `${ownerName} · 第 ${idx + 1} 枚（${races.join('／') || id}）` });
+    });
+  }
+  return list;
+}
+
+function getEggLocationView(chatState, ownerName, egg) {
+  const resolver = typeof toolsApi.getEggLocation === 'function'
+    ? toolsApi.getEggLocation
+    : typeof eggApi.getEggLocation === 'function'
+      ? eggApi.getEggLocation
+      : null;
+  if (resolver) return resolver(chatState, ownerName, egg);
+  const care = egg?.care && typeof egg.care === 'object' ? egg.care : {};
+  if (care.site === 'brood' && care.holder) return { type: 'brood', name: care.holder };
+  if (care.site === 'pouch' && care.holder) return { type: 'pouch', name: care.holder };
+  if (egg?.location && typeof egg.location === 'object') return egg.location;
+  if (care.nestId) return { type: 'nest', nestId: care.nestId };
+  return { type: 'environment' };
+}
+
+function formatEggLocationLabel(chatState, location) {
+  if (!location || typeof location !== 'object') return '环境置放';
+  if (location.type === 'nest') {
+    const nest = (Array.isArray(chatState?.nests) ? chatState.nests : []).find((item) => item?.id === location.nestId);
+    return nest ? `巢穴「${nest.name}」` : `巢穴 ${location.nestId || ''}`.trim();
+  }
+  if (location.type === 'carried') return `由 ${location.name || '他人'} 随身携带`;
+  if (location.type === 'brood') return `由 ${location.name || '他人'} 抱孵`;
+  if (location.type === 'pouch') return `在 ${location.name || '他人'} 的育儿袋中`;
+  if (location.type === 'unknown') return '下落不明';
+  return '环境置放';
+}
+
+function formatEggTempSourceLabel(chatState, egg, ownerName) {
+  const care = egg?.care && typeof egg.care === 'object' ? egg.care : {};
+  if (care.site === 'brood' || care.site === 'pouch') {
+    const name = care.holder || ownerName;
+    const env = getEnvHeatInfoView(chatState, name);
+    return `${name}所在环境：${ENV_HEAT_LABELS[env.heat] || '适中'}`;
+  }
+  if (['cool', 'mild', 'hot'].includes(care.heat)) return `单蛋温控：${ENV_HEAT_LABELS[care.heat]}`;
+  if (care.nestId) {
+    const nest = (Array.isArray(chatState?.nests) ? chatState.nests : []).find((item) => item?.id === care.nestId);
+    if (nest?.device?.on && ENV_HEAT_LABELS[nest.device.heat]) {
+      return `巢穴设备：${ENV_HEAT_LABELS[nest.device.heat]}`;
+    }
+  }
+  const env = getEnvHeatInfoView(chatState, '');
+  return `环境：${ENV_HEAT_LABELS[env.heat] || '适中'}（${ENV_HEAT_SOURCE_LABELS[env.source] || '默认'}）`;
+}
+
+function buildEggManageContext(chatState, ownerName, base = {}) {
+  const nests = Array.isArray(chatState?.nests) ? chatState.nests : [];
+  const people = listAllTrackedPeople(chatState);
+  const raceProfile = getRacePhysiologyProfile(base?.race || '人类') || {};
+  const isEggLaying = raceProfile.embryoType === '卵生' || raceProfile.embryoType === '胎转卵生';
+  const eggCountsByNest = new Map();
+  for (const character of Object.values(chatState?.characters || {})) {
+    for (const egg of (Array.isArray(character?.profile?.hatchingEggs) ? character.profile.hatchingEggs : [])) {
+      const nestId = String(egg?.care?.nestId || '').trim();
+      if (nestId) eggCountsByNest.set(nestId, (eggCountsByNest.get(nestId) || 0) + 1);
+    }
+  }
+  return { ownerName, nests, people, isEggLaying, eggCountsByNest };
+}
+
+// 体外感温按整颗蛋的实际孵法推算，体内胎儿的 thermalSex 在这里不适用。
+function eggThermalPhase(egg, now) {
+  if (!Array.isArray(egg?.members) || !eggApi.hasEggTiming(egg) ||
+      !egg.members.some(member => Number.isFinite(member?.sexRoll))) return null;
+  const { from, to } = eggApi.getEggHeatWindow(egg);
+  if (egg.breach || now >= to) return 'after';
+  return now < from ? 'before' : 'during';
+}
+
+function buildHatchingEggView(chatState, ownerName, egg, now = 0) {
+  const members = Array.isArray(egg?.members) ? egg.members : [];
+  const races = [...new Set(members.map((member) => String(member?.race || '').trim()).filter(Boolean))];
+  const status = describeEggStatus(egg, now);
+  const id = typeof egg?.id === 'string' && egg.id.trim() ? egg.id.trim() : null;
+  const breach = Boolean(egg?.breach && id && isHatchableEgg(egg) && hasEggTiming(egg));
+  const rescueStates = breach ? listRescueStates(egg, now) : [];
+  const location = getEggLocationView(chatState, ownerName, egg);
+  const locationLabel = ['brood', 'pouch'].includes(egg?.care?.site)
+    ? formatEggLocationLabel(chatState, { type: egg.care.site, name: egg.care.holder || ownerName })
+    : formatEggLocationLabel(chatState, location);
+  const tempSourceLabel = formatEggTempSourceLabel(chatState, egg, ownerName);
+  const thermalPhaseLabel = THERMAL_PHASE_LABELS[eggThermalPhase(egg, now)];
+  const disclosedSexes = [...new Set(members.map((m) => String(getDisclosedFetusSex(m) || '未定').trim()).filter(Boolean))];
+  const shellPct = Number.isFinite(Number(egg?.shellIntegrity)) ? Math.round(Math.max(0, Math.min(1, Number(egg.shellIntegrity))) * 100) : null;
+  const repair = egg?.repair && typeof egg.repair === 'object' ? egg.repair : null;
+  const secrecy = egg?.secrecy && typeof egg.secrecy === 'object' ? egg.secrecy : null;
+  const knownBy = Array.isArray(secrecy?.knownBy) ? secrecy.knownBy : [];
+
+  const metaChips = [
+    ...(shellPct !== null ? [`<span class="bs-bt-egg-chip${shellPct < 60 ? ' is-alert' : ''}">蛋壳 ${shellPct}%</span>`] : []),
+    ...(breach ? ['<span class="bs-bt-egg-chip is-alert">破膜预警</span>'] : []),
+  ];
+  const detailChips = [
+    `<span class="bs-bt-egg-chip">位置：${escapeHtml(locationLabel)}</span>`,
+    `<span class="bs-bt-egg-chip">温度：${escapeHtml(tempSourceLabel)}</span>`,
+    ...(thermalPhaseLabel ? [`<span class="bs-bt-egg-chip">${escapeHtml(thermalPhaseLabel)}</span>`] : []),
+    ...(disclosedSexes.length > 0 ? [`<span class="bs-bt-egg-chip">性别：${escapeHtml(disclosedSexes.join('／'))}</span>`] : []),
+    ...(repair ? [`<span class="bs-bt-egg-chip">已修壳：${escapeHtml(REPAIR_DEGREE_LABELS[repair.degree] || repair.degree || '是')}${Number.isFinite(Number(repair.day)) ? `（第${Math.round(repair.day)}天）` : ''}</span>`] : []),
+    ...(secrecy ? [`<span class="bs-bt-egg-chip is-secret">秘密移蛋 · 知情：${escapeHtml(knownBy.join('、') || '无')}</span>`] : []),
+  ];
+  const metaHtml = `<div class="bs-bt-egg-meta">${metaChips.join('')}</div>`;
+  const manageHtml = id && chatState ? renderHatchingEggManageDrawer(chatState, ownerName, egg, { location, shellPct, breach, secrecy, knownBy, detailChips }) : '';
+  return { id, count: members.length, races, timing: hasEggTiming(egg) ? `${describeEggCare(egg, ownerName || '本人', chatState?.nests || [])} · ${status}` : status, breach, rescueStates, metaHtml, manageHtml };
+}
+
+function formatEggCareDuration(minutes) {
+  const total = Math.max(0, Math.floor(Number(minutes) || 0));
+  const days = Math.floor(total / 1440);
+  const hours = Math.floor(total % 1440 / 60);
+  const rest = total % 60;
+  return [days && `${days} 天`, hours && `${hours} 小时`, rest && `${rest} 分钟`].filter(Boolean).join(' ') || '0 分钟';
+}
+
+function renderEggCareHistory(egg) {
+  const rows = Array.isArray(egg.incubation?.caregivers) ? egg.incubation.caregivers : [];
+  if (!rows.length && !egg.incubation?.partial) return '';
+  const lines = rows.map(row => {
+    const parts = [];
+    if (row.broodMinutes) parts.push(`抱孵 ${formatEggCareDuration(row.broodMinutes)}`);
+    if (row.pouchMinutes) parts.push(`袋孵 ${formatEggCareDuration(row.pouchMinutes)}`);
+    return `<div>${escapeHtml(row.name)} · ${parts.join('，')}</div>`;
+  });
+  return `<div class="bs-bt-egg-manage__group">
+    <div class="bs-bt-egg-manage__label">已结算照护时间${egg.incubation?.partial ? '（早期记录不全）' : ''}</div>
+    ${lines.join('')}
+  </div>`;
+}
+
+function renderHatchingEggManageDrawer(chatState, ownerName, egg, info = {}) {
+  const id = String(egg?.id || '').trim();
+  if (!id) return '';
+  const care = egg?.care && typeof egg.care === 'object' ? egg.care : { site: 'environment', holder: null, heat: null, nestId: null };
+  const site = ['environment', 'brood', 'pouch'].includes(care.site) ? care.site : 'environment';
+  const people = listAllTrackedPeople(chatState);
+  const nests = Array.isArray(chatState?.nests) ? chatState.nests : [];
+  const otherEggs = listAllOtherEggs(chatState, id);
+  const currentDest = info.location?.type === 'nest' && info.location?.nestId ? `nest:${info.location.nestId}`
+    : info.location?.type === 'carried' && info.location?.name ? `carried:${info.location.name}`
+      : info.location?.type === 'unknown' ? 'unknown' : 'new_nest';
+  const canRepair = !info.breach && (info.shellPct === null || info.shellPct < 100);
+  const knownSet = new Set(Array.isArray(info.knownBy) ? info.knownBy : []);
+  const holders = people.filter(name => {
+    const base = chatState.characters?.[name]?.profile?.base ?? chatState.sires?.[name];
+    return base && !String(base.wombReturnHost || '').trim();
+  });
+  const holderOptions = holders.map(name => {
+    const base = chatState.characters?.[name]?.profile?.base ?? chatState.sires?.[name];
+    return `<option value="${escapeHtml(name)}" data-pouch="${hasPouch(base)}">${escapeHtml(name)}</option>`;
+  }).join('');
+  return `
+    <div class="bs-bt-egg-quick" data-egg-quick="${escapeHtml(id)}">
+      <div class="bs-bt-egg-manage__row">
+        <button type="button" class="menu_button bs-bt-egg-btn" data-egg-quick-action="self">自己孵</button>
+        <button type="button" class="menu_button bs-bt-egg-btn" data-egg-quick-action="give">交给他人</button>
+        <button type="button" class="menu_button bs-bt-egg-btn" data-egg-quick-action="down"${site === 'environment' && info.location?.type !== 'carried' ? ' disabled' : ''}>放下</button>
+      </div>
+      <div class="bs-bt-egg-manage__row" data-egg-picker hidden>
+        <select class="text_pole bs-bt-egg-select" aria-label="接手角色" data-egg-recipient>
+          <option value="">选择接手角色</option>${holderOptions}
+        </select>
+        <button type="button" class="menu_button bs-bt-egg-btn" data-egg-quick-action="brood">抱孵</button>
+        <button type="button" class="menu_button bs-bt-egg-btn" data-egg-quick-action="pouch" hidden>袋孵</button>
+      </div>
+    </div>
+    <details class="bs-bt-egg-manage" data-egg-manage="${escapeHtml(id)}" data-current-site="${site}">
+      <summary>进阶管理 · 温控、修壳与移巢</summary>
+      <div class="bs-bt-egg-manage__body">
+        <div class="bs-bt-egg-meta">${(info.detailChips || []).join('')}</div>
+        ${renderEggCareHistory(egg)}
+        <div class="bs-bt-egg-manage__group">
+          <div class="bs-bt-egg-manage__label">照护与温控</div>
+          <div class="bs-bt-egg-manage__row">
+            <select class="text_pole bs-bt-egg-select" data-egg-care-site>
+              <option value="environment"${site === 'environment' ? ' selected' : ''}>环境／巢穴</option>
+              <option value="brood"${site === 'brood' ? ' selected' : ''}>抱孵</option>
+              <option value="pouch"${site === 'pouch' ? ' selected' : ''}>袋孵</option>
+            </select>
+            <select class="text_pole bs-bt-egg-select" data-egg-care-holder>
+              <option value="">选择照护者（抱孵／袋孵）</option>
+              ${people.map((person) => `<option value="${escapeHtml(person)}"${site !== 'environment' && (care.holder || ownerName) === person ? ' selected' : ''}>${escapeHtml(person)}</option>`).join('')}
+            </select>
+            <select class="text_pole bs-bt-egg-select" data-egg-care-heat>
+              <option value="season"${!care.heat ? ' selected' : ''}>跟随巢穴／季节</option>
+              <option value="cool"${care.heat === 'cool' ? ' selected' : ''}>单蛋偏冷</option>
+              <option value="mild"${care.heat === 'mild' ? ' selected' : ''}>单蛋适中</option>
+              <option value="hot"${care.heat === 'hot' ? ' selected' : ''}>单蛋偏热</option>
+            </select>
+            <button type="button" class="menu_button bs-bt-egg-btn" data-egg-care-apply="${escapeHtml(id)}">套用照护</button>
+          </div>
+        </div>
+        <div class="bs-bt-egg-manage__group">
+          <div class="bs-bt-egg-manage__label">三级修壳${info.shellPct !== null ? `（当前 ${info.shellPct}%）` : ''}</div>
+          <div class="bs-bt-egg-manage__row">
+            <button type="button" class="menu_button bs-bt-egg-btn" data-egg-repair="slight" data-egg-id="${escapeHtml(id)}"${canRepair ? '' : ' disabled'}>轻修 +10%</button>
+            <button type="button" class="menu_button bs-bt-egg-btn" data-egg-repair="significant" data-egg-id="${escapeHtml(id)}"${canRepair ? '' : ' disabled'}>中修 +25%</button>
+            <button type="button" class="menu_button bs-bt-egg-btn" data-egg-repair="severe" data-egg-id="${escapeHtml(id)}"${canRepair ? '' : ' disabled'}>重修 +50%</button>
+          </div>
+        </div>
+        <div class="bs-bt-egg-manage__group">
+          <div class="bs-bt-egg-manage__label">移巢／携带／换卵</div>
+          <div class="bs-bt-egg-manage__row">
+            <select class="text_pole bs-bt-egg-select" data-egg-transfer-dest>
+              ${nests.map((nest) => `<option value="nest:${escapeHtml(nest.id)}"${currentDest === `nest:${nest.id}` ? ' selected' : ''}>巢穴：${escapeHtml(nest.name)}</option>`).join('')}
+              <option value="new_nest"${currentDest === 'new_nest' ? ' selected' : ''}>自动建新巢…</option>
+              ${people.map((person) => `<option value="carried:${escapeHtml(person)}"${currentDest === `carried:${person}` ? ' selected' : ''}>随身携带：${escapeHtml(person)}</option>`).join('')}
+              <option value="unknown"${currentDest === 'unknown' ? ' selected' : ''}>下落不明</option>
+            </select>
+            <input type="text" class="text_pole bs-bt-egg-input" data-egg-new-nest-name placeholder="新巢穴名称（选自动建新巢时填）" />
+          </div>
+          <div class="bs-bt-egg-manage__row">
+            ${otherEggs.length > 0 ? `<select class="text_pole bs-bt-egg-select" data-egg-exchange-id>
+              <option value="">不换卵（单纯移动）</option>
+              ${otherEggs.map((other) => `<option value="${escapeHtml(other.id)}">互换：${escapeHtml(other.label)}</option>`).join('')}
+            </select>` : ''}
+            <select class="text_pole bs-bt-egg-select" data-egg-transfer-actor>
+              <option value="">操作者（选填）</option>
+              ${people.map((person) => `<option value="${escapeHtml(person)}"${ownerName === person ? ' selected' : ''}>${escapeHtml(person)}</option>`).join('')}
+            </select>
+            <label class="bs-bt-egg-secret-check"><input type="checkbox" data-egg-transfer-secret> 秘密移巢／换卵</label>
+            <button type="button" class="menu_button bs-bt-egg-btn" data-egg-transfer-apply="${escapeHtml(id)}">执行移巢</button>
+          </div>
+        </div>
+        ${people.length > 0 ? `<div class="bs-bt-egg-manage__group">
+          <div class="bs-bt-egg-manage__label">知情权限（GM／玩家管理视角）</div>
+          <div class="bs-bt-egg-aware-list">
+            ${people.map((person) => `<label class="bs-bt-egg-aware-item"><input type="checkbox" data-egg-aware-toggle="${escapeHtml(id)}" data-egg-aware-person="${escapeHtml(person)}"${knownSet.has(person) ? ' checked' : ''}> ${escapeHtml(person)}</label>`).join('')}
+          </div>
+        </div>` : ''}
+      </div>
+    </details>
+  `;
+}
+
+function renderNestManagerSection(context = null, hasEggs = false) {
+  if (!context) return '';
+  const nests = Array.isArray(context.nests) ? context.nests : [];
+  if (!hasEggs && nests.length === 0 && !context.isEggLaying) return '';
+  const deviceOptions = [
+    ['off', '关'],
+    ['cool', '偏冷'],
+    ['mild', '适中'],
+    ['hot', '偏热'],
+  ];
+  const nestRows = nests.length > 0
+    ? nests.map((nest) => {
+      const count = context.eggCountsByNest?.get(nest.id) || 0;
+      const activeDevice = nest.device?.on && ENV_HEAT_LABELS[nest.device.heat] ? nest.device.heat : 'off';
+      const deviceLabel = activeDevice === 'off' ? '设备关（跟随季节）' : `控温：${ENV_HEAT_LABELS[activeDevice]}`;
+      return `
+        <div class="bs-bt-nest-row" data-nest-id="${escapeHtml(nest.id)}">
+          <div class="bs-bt-nest-row__head">
+            <strong>${escapeHtml(nest.name || nest.id)}</strong>
+            <span class="bs-bt-egg-chip">${count} 枚蛋</span>
+            <span class="bs-bt-egg-chip">${escapeHtml(deviceLabel)}</span>
+          </div>
+          <div class="bs-bt-nest-row__controls">
+            <div class="bs-bt-env-heat-group bs-bt-nest-device-group" role="group" aria-label="巢穴控温设备">
+              ${deviceOptions.map(([val, label]) => `<button type="button" class="bs-bt-env-heat-btn${activeDevice === val ? ' is-active' : ''}" data-nest-device="${escapeHtml(val)}" data-nest-id="${escapeHtml(nest.id)}" aria-pressed="${activeDevice === val}">${escapeHtml(label)}</button>`).join('')}
+            </div>
+            <button type="button" class="menu_button bs-bt-egg-btn" data-nest-rename="${escapeHtml(nest.id)}" data-nest-name="${escapeHtml(nest.name || '')}">改名</button>
+            <button type="button" class="menu_button bs-bt-egg-btn bs-bt-egg-btn--decline" data-nest-remove="${escapeHtml(nest.id)}" data-nest-name="${escapeHtml(nest.name || '')}">删巢</button>
+          </div>
+        </div>
+      `;
+    }).join('')
+    : '<div class="bs-bt-track-description-empty">尚无巢穴（移巢输入地名也会自动建巢）</div>';
+  return `
+    <details class="bs-bt-track-section bs-bt-nest-manager">
+      <summary class="bs-bt-track-section-title">${renderTrackTitle('巢穴与控温设备', `${nests.length} 处`)}</summary>
+      <div class="bs-bt-nest-list">${nestRows}</div>
+      <div class="bs-bt-nest-create-row">
+        <input type="text" class="text_pole bs-bt-egg-input" id="bs-bt-new-nest-name" placeholder="新巢穴名称（如：暖炕孵化巢）" />
+        <button type="button" class="menu_button bs-bt-egg-btn" data-nest-create>新建巢穴</button>
+      </div>
+    </details>
+  `;
+}
+
+// ---- 袋内育幼（1.8.2）：育儿袋一览、移交、交还与首次托付，都走 bsTransferEgg 的 childIds ----
+
+/** 展开着的育儿袋清单（名字）；例行重绘后维持原样 */
+const openPouchLists = new Set();
+
+function childCallName(child) {
+  const name = String(child?.name || '').trim();
+  if (name) return name;
+  const order = Number(child?.birth?.order);
+  return `未命名（${[child?.gender, child?.race, order > 0 ? `第${order}胎` : ''].filter(Boolean).join('·')}）`;
+}
+
+/** 选接手的人；ids 是要移交的幼体。没有别人能接手时回空字串 */
+function renderPouchForm(ids, carers, holder, label) {
+  const others = carers.filter((name) => name !== holder);
+  if (!others.length) return '';
+  return `<div class="bs-bt-egg-manage__row bs-bt-pouch-form" data-pouch-form="${escapeHtml(`${holder || ''}:${ids.join(',')}`)}">
+      <select class="text_pole bs-bt-egg-select" aria-label="接手育幼的角色" data-pouch-recipient>
+        <option value="">选择接手角色</option>${others.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('')}
+      </select>
+      <button type="button" class="menu_button bs-bt-egg-btn" data-pouch-move="${escapeHtml(ids.join(','))}">${label}</button>
+    </div>`;
+}
+
+function renderPouchChild(child, now, extra) {
+  const { days, passed, left, ratio } = describePouchProgress(child.pouchCare, now);
+  const past = describePouchCaregivers(child.pouchCare);
+  return `<li class="bs-bt-pouch-child" data-pouch-child="${escapeHtml(child.id)}">
+      <div class="bs-bt-pouch-child__head"><strong>${escapeHtml(childCallName(child))}</strong>${child.pouchCare.kind === 'blob' ? '<span class="bs-bt-egg-chip">团块</span>' : ''}${extra.chips || ''}</div>
+      <div class="bs-bt-pouch-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${days}" aria-valuenow="${Math.floor(passed)}" aria-label="育幼进度"><span style="width:${(ratio * 100).toFixed(1)}%"></span></div>
+      <div class="bs-bt-pouch-child__meta">出生第 ${Math.floor(passed)} 天／共 ${days} 天，约 ${Math.ceil(left)} 天后离袋${past ? `<br>已照护：${escapeHtml(past)}` : ''}</div>
+      ${extra.controls || ''}
+    </li>`;
+}
+
+/** 概览与精方页共用：这个人袋里现在的幼体、团块与待孵蛋，照实际照护的人算 */
+function renderPouchSection(chatState, name, base, now) {
+  const characters = chatState?.characters;
+  const inside = characters ? listPouchedChildren(characters, name).map(({ child }) => child) : [];
+  const eggs = characters ? countPouchedEggs(characters, name) : 0;
+  if (!hasPouch(base || {}) && !inside.length && !eggs) return '';
+  const blobs = inside.filter((child) => child.pouchCare.kind === 'blob').length;
+  const summary = [inside.length - blobs ? `幼体 ${inside.length - blobs} 名` : '', blobs ? `团块 ${blobs} 团` : '', eggs ? `待孵蛋 ${eggs} 枚` : ''].filter(Boolean).join('、') || '空';
+  const title = `育儿袋 · ${summary}`;
+  if (!inside.length && !eggs) return `<div class="bs-bt-track-section bs-bt-pouch"><div class="bs-bt-track-section-title">${title}</div></div>`;
+  const carers = toolsApi.listPouchCarers(chatState);
+  const rows = inside.map((child) => {
+    const { bearer } = child.pouchCare;
+    const fostered = bearer !== name;
+    return renderPouchChild(child, now, {
+      chips: fostered ? `<span class="bs-bt-egg-chip">代育</span>${bearer ? `<span class="bs-bt-egg-chip">生母：${escapeHtml(bearer)}</span>` : ''}` : '',
+      controls: `${renderPouchForm([child.id], carers, name, '移交代育')}${fostered && carers.includes(bearer) ? `<button type="button" class="menu_button bs-bt-egg-btn bs-bt-pouch-return" data-pouch-return="${escapeHtml(child.id)}" data-pouch-bearer="${escapeHtml(bearer)}">交还生母</button>` : ''}`,
+    });
+  });
+  const owners = Object.entries(characters).filter(([owner, item]) => (item?.profile?.hatchingEggs || []).some((egg) => egg?.care?.site === 'pouch' && (egg.care.holder || owner) === name)).map(([owner]) => owner);
+  return `<details class="bs-bt-track-section bs-bt-pouch" data-pouch-list="${escapeHtml(name)}"${openPouchLists.has(name) ? ' open' : ''}>
+      <summary class="bs-bt-track-section-title">${title}</summary>
+      ${rows.length ? `<ul class="bs-bt-pouch-children">${rows.join('')}</ul>` : ''}
+      ${inside.length > 1 ? `<div class="bs-bt-pouch-all">${renderPouchForm(inside.map((child) => child.id), carers, name, '全部移交')}</div>` : ''}
+      ${owners.length ? `<div class="bs-bt-egg-manage__row">${owners.map((owner) => `<button type="button" class="menu_button bs-bt-egg-btn" data-pouch-eggs="${escapeHtml(owner)}">查看${owner === name ? '' : `${escapeHtml(owner)}的`}待孵蛋</button>`).join('')}</div>` : ''}
+    </details>`;
+}
+
+/** 经历页的子女托付：还没到离袋日的直接活产幼体；在袋里的只显示由谁育幼，操作在那个人的育儿袋里 */
+function renderEntrustSection(chatState, children, now) {
+  const young = (Array.isArray(children) ? children : []).filter((child) => canPouchChild(child, now));
+  if (!chatState || !young.length) return '';
+  const carers = toolsApi.listPouchCarers(chatState);
+  if (!carers.length && !young.some((child) => child.pouchCare.holder)) return '';
+  return `<div class="bs-bt-track-section bs-bt-pouch">
+      <div class="bs-bt-track-section-title">${renderTrackTitle('袋内育幼', `${young.length} 名`)}</div>
+      <ul class="bs-bt-pouch-children">${young.map((child) => renderPouchChild(child, now, child.pouchCare.holder
+    ? { chips: `<span class="bs-bt-egg-chip">由${escapeHtml(child.pouchCare.holder)}育幼</span>` }
+    : { chips: '<span class="bs-bt-egg-chip">不在袋里</span>', controls: renderPouchForm([child.id], carers, null, '托付育幼') })).join('')}</ul>
+    </div>`;
+}
+
+function movePouchChildren(ctx, ids, name) {
+  if (!name) {
+    globalThis.toastr?.warning?.('请先选择接手角色。', '[BS BioTracker]');
+    return;
+  }
+  const chatState = getChatState(ctx, getSettings(ctx));
+  const result = applyToolCall(chatState, { name: 'bsTransferEgg', arguments: { childIds: ids, destination: { type: 'pouch', name } } });
+  if (!result?.applied) globalThis.toastr?.warning?.(String(result?.message || '移交未生效'), '[BS BioTracker]');
+  else if (result.unchanged) globalThis.toastr?.info?.('设置与当前相同，没有变动。', '[BS BioTracker]');
+  else finalizeEggMutation(ctx, chatState, 'manual_pouch_transfer', `已把 ${ids.length} 名幼体交给${name}育幼`);
+  return result;
+}
+
+/** 卵方与精方两页共用的点击；处理了回 true */
+function handlePouchClick(ctx, event) {
+  const button = event.target?.closest?.('[data-pouch-move], [data-pouch-return], [data-pouch-eggs]');
+  if (!button) return false;
+  event.preventDefault();
+  if (button.dataset.pouchEggs) {
+    selectedTrackName = button.dataset.pouchEggs;
+    selectedTrackSubpage = 'experience';
+    setView('track-char');
+    renderStatusPanel(ctx);
+    document.querySelector('#bs-bt-track-content .bs-bt-hatching-eggs')?.scrollIntoView({ block: 'nearest' });
+  } else if (button.dataset.pouchReturn) movePouchChildren(ctx, [button.dataset.pouchReturn], button.dataset.pouchBearer);
+  else movePouchChildren(ctx, button.dataset.pouchMove.split(','), button.closest('[data-pouch-form]').querySelector('[data-pouch-recipient]').value);
+  return true;
+}
+
+function rememberPouchToggle(event) {
+  const name = event.target?.dataset?.pouchList;
+  if (name === undefined) return;
+  if (event.target.open) openPouchLists.add(name);
+  else openPouchLists.delete(name);
+}
+
+function finalizeEggMutation(ctx, chatState, reason, successMsg) {
+  const content = document.getElementById('bs-bt-track-content');
+  if (content) trackContentRenderCache.delete(content);
+  recordChatStateSnapshot(ctx, chatState, { reason });
+  saveSettings(ctx);
+  renderStatusPanel(ctx);
+  renderFullStatePage(ctx);
+  updateMainFlowPrompt(ctx);
+  if (successMsg) globalThis.toastr?.success?.(`[BS BioTracker] ${successMsg}`);
+}
+
+function updateEggRecipient(select) {
+  const row = select.closest('[data-egg-picker]');
+  row.querySelector('[data-egg-quick-action="pouch"]').hidden = select.selectedOptions[0]?.dataset.pouch !== 'true';
+  row.querySelector('[data-egg-quick-action="brood"]').disabled = !select.value;
+}
+
+function quickEggCare(ctx, button) {
+  const root = button.closest('[data-egg-quick]');
+  const action = button.dataset.eggQuickAction;
+  const select = root.querySelector('[data-egg-recipient]');
+  if (action === 'self' || action === 'give') {
+    const self = String(ctx?.name1 || '').trim();
+    select.value = action === 'self' ? self : '';
+    if (!select.value) select.value = '';
+    updateEggRecipient(select);
+    if (!select.value || select.selectedOptions[0]?.dataset.pouch === 'true') {
+      root.querySelector('[data-egg-picker]').hidden = false;
+      select.focus();
+      return;
+    }
+  }
+  const site = action === 'down' ? 'environment' : action === 'pouch' ? 'pouch' : 'brood';
+  if (site !== 'environment' && !select.value) return;
+  const args = { eggIds: [root.dataset.eggQuick], site };
+  if (site !== 'environment') args.holder = select.value;
+  return submitEggCare(ctx, args);
+}
+
+function applyManualEggCare(ctx, eggId, drawer) {
+  const site = String(drawer?.querySelector('[data-egg-care-site]')?.value || 'environment');
+  const holder = String(drawer?.querySelector('[data-egg-care-holder]')?.value || '').trim();
+  const heat = String(drawer?.querySelector('[data-egg-care-heat]')?.value || 'season');
+  if (site !== 'environment' && !holder) {
+    globalThis.toastr?.warning?.('请先选择照护者。', '[BS BioTracker]');
+    return;
+  }
+  // 携带中的蛋只调温时不传 site，明确传 environment 会被当成原地放下。
+  const heatOnly = site === 'environment' && drawer?.dataset.currentSite === site;
+  const args = {
+    eggIds: [eggId],
+    ...(!heatOnly ? { site } : {}),
+    ...(site !== 'environment' ? { holder } : {}),
+    ...(site === 'environment' ? { heat: heat === 'season' ? null : heat } : {}),
+  };
+  return submitEggCare(ctx, args);
+}
+
+// 孵法重复时引擎回 skipped，移巢与设备则回 unchanged。两者都不写快照。
+function eggOperationUnchanged(result) {
+  return result?.unchanged === true ||
+    (result?.applied === false && result.message === 'bsIncubateEgg skipped: 这些蛋已经是这样孵了。');
+}
+
+function submitEggCare(ctx, args) {
+  const chatState = getChatState(ctx, getSettings(ctx));
+  const result = applyToolCall(chatState, { name: 'bsIncubateEgg', arguments: args });
+  if (eggOperationUnchanged(result)) {
+    globalThis.toastr?.info?.('设置与当前相同，没有变动。', '[BS BioTracker]');
+    return result;
+  }
+  if (!result?.applied) {
+    globalThis.toastr?.warning?.(String(result?.message || '照护设定未生效'), '[BS BioTracker]');
+    return result;
+  }
+  finalizeEggMutation(ctx, chatState, 'manual_egg_care', '已更新孵蛋照护设置');
+  return result;
+}
+
+function applyManualEggRepair(ctx, eggId, degree) {
+  if (!['slight', 'significant', 'severe'].includes(degree)) return;
+  const settings = getSettings(ctx);
+  const chatState = getChatState(ctx, settings);
+  const result = applyToolCall(chatState, { name: 'bsIncubateEgg', arguments: { eggIds: [eggId], repair: degree } });
+  if (!result?.applied) {
+    globalThis.toastr?.warning?.(String(result?.message || '修壳操作未生效'), '[BS BioTracker]');
+    return result;
+  }
+  finalizeEggMutation(ctx, chatState, 'manual_egg_repair', `已完成${REPAIR_DEGREE_LABELS[degree]}修壳`);
+  return result;
+}
+
+function applyManualEggTransfer(ctx, eggId, drawer) {
+  const settings = getSettings(ctx);
+  const chatState = getChatState(ctx, settings);
+  const rawDest = String(drawer?.querySelector('[data-egg-transfer-dest]')?.value || '');
+  let destination = null;
+  if (rawDest.startsWith('nest:')) destination = { type: 'nest', nestId: rawDest.slice(5) };
+  else if (rawDest.startsWith('carried:')) destination = { type: 'carried', name: rawDest.slice(8) };
+  else if (rawDest === 'unknown') destination = { type: 'unknown' };
+  else if (rawDest === 'new_nest') {
+    const newName = String(drawer?.querySelector('[data-egg-new-nest-name]')?.value || '').trim();
+    if (!newName) {
+      globalThis.toastr?.warning?.('请填写新巢穴名称。', '[BS BioTracker]');
+      return;
+    }
+    destination = newName;
+  }
+  const exchangeId = String(drawer?.querySelector('[data-egg-exchange-id]')?.value || '').trim();
+  const actor = String(drawer?.querySelector('[data-egg-transfer-actor]')?.value || '').trim();
+  const secret = Boolean(drawer?.querySelector('[data-egg-transfer-secret]')?.checked);
+  const args = {
+    eggIds: [eggId],
+    destination,
+    ...(exchangeId ? { exchangeEggIds: [exchangeId] } : {}),
+    ...(actor ? { actor } : {}),
+    ...(secret ? { secret: true } : {}),
+  };
+  const result = applyToolCall(chatState, { name: 'bsTransferEgg', arguments: args });
+  if (eggOperationUnchanged(result)) {
+    globalThis.toastr?.info?.('设置与当前相同，没有变动。', '[BS BioTracker]');
+    return result;
+  }
+  if (!result?.applied) {
+    globalThis.toastr?.warning?.(String(result?.message || '移巢／换卵未生效'), '[BS BioTracker]');
+    return result;
+  }
+  finalizeEggMutation(ctx, chatState, 'manual_egg_transfer', `已完成${secret ? '秘密' : ''}${exchangeId ? '换卵' : '移巢'}`);
+  return result;
+}
+
+function applyManualEggAwareness(ctx, eggId, personName, aware) {
+  if (typeof toolsApi.setEggAwareness !== 'function') {
+    globalThis.toastr?.warning?.('暂时无法更新知情权限，请重新加载扩展。', '[BS BioTracker]');
+    renderStatusPanel(ctx);
+    return;
+  }
+  const settings = getSettings(ctx);
+  const chatState = getChatState(ctx, settings);
+  const result = toolsApi.setEggAwareness(chatState, [eggId], personName, Boolean(aware));
+  if (!result?.applied) {
+    globalThis.toastr?.warning?.(String(result?.message || '知情权限更新未生效'), '[BS BioTracker]');
+    renderStatusPanel(ctx);
+    return;
+  }
+  finalizeEggMutation(ctx, chatState, 'manual_egg_awareness', `已更新 ${personName} 的知情权限`);
+}
+
+function applyManualNestAction(ctx, action, payload = {}) {
+  const settings = getSettings(ctx);
+  const chatState = getChatState(ctx, settings);
+  const fnMap = {
+    create: toolsApi.createNest,
+    rename: toolsApi.renameNest,
+    remove: toolsApi.removeNest,
+    device: toolsApi.setNestDevice,
+  };
+  const fn = fnMap[action];
+  if (typeof fn !== 'function') {
+    globalThis.toastr?.warning?.('暂时无法管理巢穴和控温设备，请重新加载扩展。', '[BS BioTracker]');
+    return;
+  }
+  let result;
+  if (action === 'create') result = fn(chatState, payload.name);
+  else if (action === 'rename') result = fn(chatState, payload.nestId, payload.name);
+  else if (action === 'remove') result = fn(chatState, payload.nestId);
+  else if (action === 'device') result = fn(chatState, payload.nestId, payload.heat);
+  if (eggOperationUnchanged(result)) {
+    globalThis.toastr?.info?.('设置与当前相同，没有变动。', '[BS BioTracker]');
+    return result;
+  }
+  if (!result?.applied) {
+    globalThis.toastr?.warning?.(String(result?.message || '巢穴操作未生效'), '[BS BioTracker]');
+    return;
+  }
+  finalizeEggMutation(ctx, chatState, `manual_nest_${action}`, result.message || '已更新巢穴');
+}
+
 function renderTrackExperience(viewModel) {
   return `
     <div class="bs-bt-track-section">
@@ -8164,8 +9087,10 @@ function renderTrackExperience(viewModel) {
       </div>
     </div>
     ${renderHatchingEggs(viewModel.experience.hatchingEggs)}
+    ${renderNestManagerSection(viewModel.experience.eggManageContext, Boolean(viewModel.experience.hatchingEggs?.length))}
     ${renderTrackIntimacySection(viewModel)}
     ${renderTrackSkillSection(viewModel)}
+    ${viewModel.experience.entrustHtml || ''}
     ${renderTrackLineageEntry(viewModel)}
   `;
 }
@@ -8237,6 +9162,19 @@ function lineageDetailRows(node) {
     rows.push(['其他来源', `${node.extraSources.join('、')}（嵌合体，仅首位连线）`]);
   }
   if (node.birth) rows.push(['出生', describeBirthRecord(node.birth)]);
+  if (node.incubation) {
+    const incubationText = describeChildIncubation(node.incubation);
+    if (incubationText) rows.push(['孵育', incubationText]);
+  }
+  if (node.pouchCare) {
+    const { holder } = node.pouchCare;
+    const past = describePouchCaregivers(node.pouchCare);
+    if (holder || past) rows.push(['袋内育幼', [holder ? `现在由${holder}育幼` : '已经离袋', past].filter(Boolean).join('；')]);
+  }
+  if (node.secrecy) {
+    const known = Array.isArray(node.secrecy.knownBy) ? node.secrecy.knownBy.filter(Boolean) : [];
+    rows.push(['秘密移蛋', known.length > 0 ? `知情：${known.join('、')}` : '尚无他人知情']);
+  }
   if (node.prenatalSummary) rows.push(['孕期', describePrenatalSummary(node.prenatalSummary)]);
   return rows
     .map(([label, value]) => `<div class="bs-bt-lineage__detail-row"><span class="bs-bt-lineage__detail-label">${escapeHtml(label)}</span><span class="bs-bt-lineage__detail-value">${escapeHtml(String(value))}</span></div>`)
@@ -10615,6 +11553,9 @@ function appendSireTrackEntries(ctx, list, chatState) {
  * 精方单页：精方没有孕期、心情这些动态状态，不分分页，一页唯读资料；
  * 修改与卵方一样到变量页。
  */
+/** 上次画的是哪个聊天的哪一位 */
+let drawnSirePage = {};
+
 function renderTrackSirePage(chatState) {
   const content = document.getElementById('bs-bt-track-sire-content');
   if (!content) return;
@@ -10631,6 +11572,9 @@ function renderTrackSirePage(chatState) {
   const sword = formatSwordLabel(base || {}, record.swordOffset);
   const metaRow = (label, value, title = '') => `<div class="bs-bt-track-meta-row"${title ? ` title="${escapeHtml(title)}"` : ''}><span class="bs-bt-track-meta-label">${escapeHtml(label)}</span><span class="bs-bt-track-meta-value">${escapeHtml(String(value))}</span></div>`;
   const section = (title, rows) => `<div class="bs-bt-track-section"><div class="bs-bt-track-section-title">${escapeHtml(title)}</div><div class="bs-bt-track-meta">${rows}</div></div>`;
+  // 同一聊天的同一位才保留还没送出的接手选择
+  const drafts = drawnSirePage.chatState === chatState && drawnSirePage.name === name ? rememberEggForms(content) : null;
+  drawnSirePage = { chatState, name };
   content.innerHTML = [
     section('精方概览', [
       metaRow('姓名', name),
@@ -10654,6 +11598,8 @@ function renderTrackSirePage(chatState) {
         .join('、') || '无'),
       ...(isFuta ? [metaRow('卵方', '同名卵方已注册（扶她），资料与描述读卵方')] : []),
     ].join('')),
+    renderEnvHeatControl('sire', name, getEnvHeatInfoView(chatState, name), minutesPassed, { readOnly: isFuta }),
+    renderPouchSection(chatState, name, base, minutesPassed),
     // 转化中（1.5.1）：与卵方同一条独立进度条
     !isFuta && record.transforming ? `<div class="bs-bt-track-section bs-bt-track-stage-progress"><div class="bs-bt-track-section-title">转化</div>${renderProgressList(getTransformProgressItems({ base: { transforming: record.transforming } }, minutesPassed))}</div>` : '',
     section('经历与关系', renderSireExperienceRows(chatState, name, metaRow, isFuta)),
@@ -10685,6 +11631,8 @@ function renderTrackSirePage(chatState) {
       <button type="button" class="menu_button" data-sire-full-state="${escapeHtml(name)}">变量</button>
     </div>`,
   ].join('');
+  content.querySelectorAll(eggFormSelector).forEach((node) => eggFormMarkup.set(node, node.outerHTML));
+  drafts?.();
   bindSymptomBadges(content, isFuta ? [] : listCouvadeBadges(chatState, name));
 }
 
@@ -10834,6 +11782,36 @@ function renderSireCycleSections(chatState, name) {
     </div>`;
 }
 
+// 宿主会给按钮补上 interactable、tabindex 等属性，只比对插入当下的原始表单。
+const eggFormSelector = '[data-egg-quick], [data-egg-manage], .bs-bt-nest-manager, [data-pouch-form]';
+const eggFormMarkup = new WeakMap();
+
+function rememberEggForms(content) {
+  const key = node => JSON.stringify([node.dataset.eggQuick, node.dataset.eggManage, node.dataset.pouchForm]);
+  const forms = new Map([...content.querySelectorAll(eggFormSelector)].map(node => [key(node), node]));
+  const focus = document.activeElement;
+  const anchor = content.contains(focus) && focus.closest(eggFormSelector) ? focus : null;
+  const top = anchor?.getBoundingClientRect().top;
+  const scroll = content.scrollTop;
+  return () => {
+    for (const fresh of content.querySelectorAll(eggFormSelector)) {
+      const old = forms.get(key(fresh));
+      if (!old) continue;
+      if (eggFormMarkup.get(old) === eggFormMarkup.get(fresh)) fresh.replaceWith(old);
+      else if (fresh.tagName === 'DETAILS') fresh.open = old.open;
+    }
+    content.scrollTop = scroll;
+    if (!anchor || !content.contains(anchor)) return;
+    anchor.focus({ preventScroll: true });
+    // 上方蛋卡换行会改变输入框的纵坐标，补偿实际滚动容器里的高度差。
+    for (let box = anchor.parentElement; box; box = box.parentElement) {
+      if (box.scrollHeight <= box.clientHeight || !/^(auto|scroll)$/.test(getComputedStyle(box).overflowY)) continue;
+      box.scrollTop += anchor.getBoundingClientRect().top - top;
+      break;
+    }
+  };
+}
+
 function renderStatusPanel(ctx) {
   const settings = getSettings(ctx);
   const chatState = getChatState(ctx, settings);
@@ -10938,8 +11916,14 @@ function renderStatusPanel(ctx) {
   }
   // 展开着「调适」或正在看症状气泡而内容没变：例行刷新不重画，免得填到一半的表单被清掉、气泡自己关掉
   if (selectedTrackSubpage === 'overview' && cached?.viewKey === viewKey && cached.markup === markup && content.querySelector('.bs-bt-pace[open], [data-symptom-badge].is-open')) return;
+  // 相同聊天、角色和分页才保留草稿。蛋的操作选项有变化时使用新表单。
+  const keepEggDrafts = cached?.viewKey === viewKey && content.querySelector('[data-egg-manage], .bs-bt-nest-manager, [data-pouch-form]');
+  if (keepEggDrafts && cached.markup === markup) return;
+  const drafts = keepEggDrafts ? rememberEggForms(content) : null;
   closeSymptomBubble();
   content.innerHTML = markup;
+  content.querySelectorAll(eggFormSelector).forEach(node => eggFormMarkup.set(node, node.outerHTML));
+  drafts?.();
   trackContentRenderCache.set(content, { viewKey, markup });
   restoreCognitionTimeline(content, owner);
   fitSkillNumerals(content);
@@ -11632,7 +12616,10 @@ function applyFullStateManualEdit(ctx) {
   }
   // 外口布局与育儿袋注册后锁住（1.6.0）：手改不算数，换回原本的
   const lockedChanged = keepLockedFields(chatState.characters[selectedFullStateName].profile?.base, result.value.profile?.base, LOCKED_BODY_FIELDS);
-  chatState.characters[selectedFullStateName] = result.value;
+  runWithThermalSettlement(chatState, () => {
+    chatState.characters[selectedFullStateName] = result.value;
+  });
+  reconcileEggCare(chatState);
   recordChatStateSnapshot(ctx, chatState, { reason: 'manual_full_state_edit' });
   saveSettings(ctx);
   renderStatusPanel(ctx);
@@ -11837,6 +12824,9 @@ function purgeUnregisteredCrossState(chatState, name) {
 
 function deleteFullStateSire(ctx, name) {
   const chatState = getChatState(ctx, getSettings(ctx));
+  if (!Object.prototype.hasOwnProperty.call(chatState.characters || {}, name)) {
+    toolsApi.removePersonFromEggs?.(chatState, name);
+  }
   const result = deleteSireRecord(chatState, name);
   if (!result.applied) {
     globalThis.toastr?.warning?.(`[BS BioTracker] ${result.message}`);
@@ -11884,7 +12874,7 @@ function openFullStateMenu(ctx) {
   setView('full-state');
 }
 
-function openFullStateConfirm() {
+function openFullStateConfirm(ctx) {
   if (!selectedFullStateName) {
     globalThis.toastr?.warning?.('[BS BioTracker] 请先选择角色');
     return;
@@ -11893,7 +12883,7 @@ function openFullStateConfirm() {
   const textEl = document.getElementById('bs-bt-full-state-confirm-text');
   if (textEl) textEl.textContent = selectedFullStateKind === 'sire'
     ? `确定要删除精方 ${selectedFullStateName} 吗？既有胎儿与孩子保留当时的父方快照。`
-    : `确定要注销角色 ${selectedFullStateName} 吗？`;
+    : `确定要注销角色 ${selectedFullStateName} 吗？${toolsApi.describeUnregisterLoss?.(getChatState(ctx, getSettings(ctx)), selectedFullStateName) || ''}`;
   if (box) {
     box.style.display = '';
     box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -11909,8 +12899,11 @@ async function unregisterCharacter(ctx, name) {
   }
   const chatKey = getChatKey(ctx);
   const previousChatState = cloneValue(chatState);
+  // 1.8.2：删除前先从待孵蛋结算并解除该人，避免丢失代孵者体温与衣着环境
+  const hadEggRemovalApi = typeof toolsApi.removePersonFromEggs === 'function';
+  if (hadEggRemovalApi) toolsApi.removePersonFromEggs(chatState, name);
   delete chatState.characters[name];
-  reconcileEggCare(chatState);
+  if (!hadEggRemovalApi) reconcileEggCare(chatState);
   for (const character of Object.values(chatState.characters || {})) {
     for (const child of (Array.isArray(character?.profile?.children) ? character.profile.children : [])) {
       if (String(child?.registeredAs || '') === name) delete child.registeredAs;
@@ -13466,7 +14459,15 @@ function readSettingsFromForm(ctx) {
   settings.keepOriginalColors = document.getElementById('bs-bt-keep-original-colors') ? Boolean(document.getElementById('bs-bt-keep-original-colors').checked) : settings.keepOriginalColors === true;
   const couvadeBefore = settings.couvadeEnabled !== false;
   settings.couvadeEnabled = document.getElementById('bs-bt-couvade-enabled') ? Boolean(document.getElementById('bs-bt-couvade-enabled').checked) : settings.couvadeEnabled !== false;
-  settings.wardrobeSystemEnabled = Boolean(document.getElementById('bs-bt-wardrobe-system-enabled')?.checked);
+  const wardrobeBefore = isWardrobeSystemEnabled(settings);
+  const nextWardrobeEnabled = Boolean(document.getElementById('bs-bt-wardrobe-system-enabled')?.checked);
+  if (wardrobeBefore !== nextWardrobeEnabled) {
+    runWithThermalSettlement(getChatState(ctx, settings), () => {
+      settings.wardrobeSystemEnabled = nextWardrobeEnabled;
+    });
+  } else {
+    settings.wardrobeSystemEnabled = nextWardrobeEnabled;
+  }
   settings.pseudoPregnancyEnabled = document.getElementById('bs-bt-pseudo-pregnancy-enabled')?.checked ?? (settings.pseudoPregnancyEnabled !== false);
   const prolapseBefore = settings.prolapseEnabled !== false;
   settings.prolapseEnabled = document.getElementById('bs-bt-prolapse-enabled')?.checked ?? (settings.prolapseEnabled !== false);
@@ -13913,9 +14914,32 @@ async function ensureModal(ctx) {
   });
   const wardrobeList = document.getElementById('bs-bt-wardrobe-list');
   const wardrobeAddPage = document.getElementById('bs-bt-wardrobe-add-page');
+  const enforceAccessoryEffectLimit = (container, selector, changedInput) => {
+    if (!container || !(changedInput instanceof HTMLInputElement) || !changedInput.checked) return;
+    const dim = String(changedInput.getAttribute('data-wardrobe-effect-dim') || '');
+    const checked = Array.from(container.querySelectorAll(`${selector}:checked`));
+    for (const box of checked) {
+      if (box !== changedInput && dim && String(box.getAttribute('data-wardrobe-effect-dim') || '') === dim) {
+        box.checked = false;
+      }
+    }
+    const remaining = Array.from(container.querySelectorAll(`${selector}:checked`));
+    if (remaining.length > 2) {
+      changedInput.checked = false;
+      globalThis.toastr?.info?.('配件效果最多只能选择两项（不同维度）。', '[BS BioTracker]');
+    }
+  };
   wardrobeAddPage?.addEventListener('change', (event) => {
     const target = event.target;
-    if (target instanceof Element && target.matches('#bs-bt-wardrobe-item-slot')) updateWardrobeAddTypeFields();
+    if (!(target instanceof Element)) return;
+    if (target.matches('#bs-bt-wardrobe-item-slot')) updateWardrobeAddTypeFields();
+    if (target.matches('[data-wardrobe-item-effect]')) enforceAccessoryEffectLimit(wardrobeAddPage, '[data-wardrobe-item-effect]', target);
+  });
+  wardrobeList?.addEventListener('change', (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.matches('[data-wardrobe-edit-effect]')) {
+      enforceAccessoryEffectLimit(wardrobeList, '[data-wardrobe-edit-effect]', target);
+    }
   });
   wardrobeList?.addEventListener('click', (event) => {
     const target = event.target;
@@ -13985,12 +15009,28 @@ async function ensureModal(ctx) {
         if (!name) throw new Error('衣物名称不能为空。');
         const duplicate = getWardrobeItems(character?.profile).some((item) => item.id !== itemId && String(item.name || '').trim().toLocaleLowerCase() === name.toLocaleLowerCase());
         if (duplicate) throw new Error(`衣物名称「${name}」已存在。`);
+        const defaultFit = getWardrobeDefaultFitProfile();
+        const editedSemantic = existing.slot === 'accessory'
+          ? {
+            category: normalizeWardrobeCategoryKey(document.getElementById('bs-bt-wardrobe-edit-category')?.value || existing.category),
+            effects: Array.from(wardrobeList.querySelectorAll('[data-wardrobe-edit-effect]:checked'))
+              .map((node) => String(node.getAttribute('data-wardrobe-edit-effect') || ''))
+              .filter(Boolean)
+              .slice(0, 2),
+          }
+          : {
+            fitProfile: Object.fromEntries(Object.keys(WARDROBE_DIMENSION_LABELS).map((key) => [
+              key,
+              String(document.getElementById(`bs-bt-wardrobe-edit-${key}`)?.value || defaultFit[key]),
+            ])),
+          };
         const result = applyManualWardrobeTool(ctx, {
           name: 'bsAddWardrobeItem',
           arguments: {
             female: selectedWardrobeName,
             item: {
               ...existing,
+              ...editedSemantic,
               id: itemId,
               name,
               note: String(document.getElementById('bs-bt-wardrobe-edit-note')?.value || '').trim(),
@@ -14056,13 +15096,14 @@ async function ensureModal(ctx) {
     if (!character) return;
     try {
       const slot = String(document.getElementById('bs-bt-wardrobe-item-slot')?.value || 'main');
+      const defaultFit = getWardrobeDefaultFitProfile();
       const item = {
         name: String(document.getElementById('bs-bt-wardrobe-item-name')?.value || '').trim(),
         note: String(document.getElementById('bs-bt-wardrobe-item-note')?.value || '').trim(),
         slot,
         maternity: Boolean(document.getElementById('bs-bt-wardrobe-item-maternity')?.checked),
         ...(slot === 'accessory' ? {
-          category: String(document.getElementById('bs-bt-wardrobe-item-category')?.value || 'other'),
+          category: normalizeWardrobeCategoryKey(document.getElementById('bs-bt-wardrobe-item-category')?.value || 'other'),
           effects: Array.from(document.querySelectorAll('[data-wardrobe-item-effect]:checked'))
             .map((node) => String(node.getAttribute('data-wardrobe-item-effect') || ''))
             .filter(Boolean)
@@ -14070,7 +15111,7 @@ async function ensureModal(ctx) {
         } : {}),
         ...(slot === 'main' ? {
           parts: String(document.getElementById('bs-bt-wardrobe-item-parts')?.value || '').split(/[,，]/).map((part) => part.trim()).filter(Boolean),
-          fitProfile: Object.fromEntries(Object.keys(WARDROBE_DIMENSION_LABELS).map((key) => [key, String(document.getElementById(`bs-bt-wardrobe-item-${key}`)?.value || DEFAULT_MAIN_FIT_PROFILE[key])])),
+          fitProfile: Object.fromEntries(Object.keys(WARDROBE_DIMENSION_LABELS).map((key) => [key, String(document.getElementById(`bs-bt-wardrobe-item-${key}`)?.value || defaultFit[key])])),
         } : {}),
       };
       if (!item.name) throw new Error('衣物名称不能为空。');
@@ -14279,7 +15320,29 @@ async function ensureModal(ctx) {
   document.getElementById('bs-bt-track-back')?.addEventListener('click', () => setView('track-list'));
   document.getElementById('bs-bt-track-sire-back')?.addEventListener('click', () => setView('track-list'));
   // 卵方概览底部的「变量」：与精方单页一样跳到完整变量页（追踪页整段重绘，用委派）
-  document.getElementById('bs-bt-track-content')?.addEventListener('click', (event) => {
+  const trackContentEl = document.getElementById('bs-bt-track-content');
+  trackContentEl?.addEventListener('change', (event) => {
+    if (event.target.matches('[data-egg-recipient]')) updateEggRecipient(event.target);
+  });
+  trackContentEl?.addEventListener('toggle', rememberPouchToggle, true);
+  trackContentEl?.addEventListener('click', (event) => {
+    if (handlePouchClick(ctx, event)) return;
+    const quick = event.target?.closest?.('[data-egg-quick-action]');
+    if (quick) {
+      event.preventDefault();
+      quickEggCare(ctx, quick);
+      return;
+    }
+    const envBtn = event.target?.closest?.('[data-env-heat-set]');
+    if (envBtn) {
+      event.preventDefault();
+      applyEnvHeatChange(ctx, {
+        targetKind: envBtn.getAttribute('data-env-heat-kind') || 'female',
+        name: envBtn.getAttribute('data-env-heat-name') || selectedTrackName,
+        envHeat: envBtn.getAttribute('data-env-heat-set') || 'season',
+      });
+      return;
+    }
     const eggButton = event.target?.closest?.('[data-egg-action]');
     if (eggButton) {
       event.preventDefault();
@@ -14294,12 +15357,79 @@ async function ensureModal(ctx) {
       });
       return;
     }
+    const careApplyBtn = event.target?.closest?.('[data-egg-care-apply]');
+    if (careApplyBtn) {
+      event.preventDefault();
+      applyManualEggCare(ctx, careApplyBtn.getAttribute('data-egg-care-apply'), careApplyBtn.closest('[data-egg-manage]'));
+      return;
+    }
+    const repairBtn = event.target?.closest?.('[data-egg-repair]');
+    if (repairBtn) {
+      event.preventDefault();
+      applyManualEggRepair(ctx, repairBtn.getAttribute('data-egg-id'), repairBtn.getAttribute('data-egg-repair'));
+      return;
+    }
+    const transferApplyBtn = event.target?.closest?.('[data-egg-transfer-apply]');
+    if (transferApplyBtn) {
+      event.preventDefault();
+      applyManualEggTransfer(ctx, transferApplyBtn.getAttribute('data-egg-transfer-apply'), transferApplyBtn.closest('[data-egg-manage]'));
+      return;
+    }
+    if (event.target?.closest?.('[data-nest-create]')) {
+      event.preventDefault();
+      const name = String(document.getElementById('bs-bt-new-nest-name')?.value || '').trim();
+      if (!name) {
+        globalThis.toastr?.warning?.('请输入新巢穴名称。', '[BS BioTracker]');
+        return;
+      }
+      applyManualNestAction(ctx, 'create', { name });
+      return;
+    }
+    const nestDeviceBtn = event.target?.closest?.('[data-nest-device]');
+    if (nestDeviceBtn) {
+      event.preventDefault();
+      applyManualNestAction(ctx, 'device', {
+        nestId: nestDeviceBtn.getAttribute('data-nest-id'),
+        heat: nestDeviceBtn.getAttribute('data-nest-device'),
+      });
+      return;
+    }
+    const nestRenameBtn = event.target?.closest?.('[data-nest-rename]');
+    if (nestRenameBtn) {
+      event.preventDefault();
+      const current = nestRenameBtn.getAttribute('data-nest-name') || '';
+      const next = typeof globalThis.prompt === 'function' ? globalThis.prompt(viText('输入新的巢穴名称：'), current) : null;
+      if (next && next.trim() && next.trim() !== current) {
+        applyManualNestAction(ctx, 'rename', { nestId: nestRenameBtn.getAttribute('data-nest-rename'), name: next.trim() });
+      }
+      return;
+    }
+    const nestRemoveBtn = event.target?.closest?.('[data-nest-remove]');
+    if (nestRemoveBtn) {
+      event.preventDefault();
+      const nestName = nestRemoveBtn.getAttribute('data-nest-name') || nestRemoveBtn.getAttribute('data-nest-remove');
+      if (typeof globalThis.confirm !== 'function' || globalThis.confirm(viText(`确定删除巢穴「${nestName}」？巢内待孵蛋会留在原位环境。`))) {
+        applyManualNestAction(ctx, 'remove', { nestId: nestRemoveBtn.getAttribute('data-nest-remove') });
+      }
+      return;
+    }
     const button = event.target?.closest?.('[data-character-full-state]');
     if (button) showFullState(ctx, button.dataset.characterFullState);
     const sireButton = event.target?.closest?.('[data-fetus-sire]');
     if (sireButton) {
       event.preventDefault();
       openSireFromFetusCard(ctx, sireButton.dataset.fetusSire, sireButton.dataset.fetusEmbryo);
+    }
+  });
+  trackContentEl?.addEventListener('change', (event) => {
+    const awareBox = event.target?.closest?.('[data-egg-aware-toggle]');
+    if (awareBox instanceof HTMLInputElement) {
+      applyManualEggAwareness(
+        ctx,
+        awareBox.getAttribute('data-egg-aware-toggle'),
+        awareBox.getAttribute('data-egg-aware-person'),
+        awareBox.checked,
+      );
     }
   });
   document.querySelectorAll('#bs-bt-track-kind-tabs [data-track-kind]').forEach((node) => {
@@ -14310,9 +15440,21 @@ async function ensureModal(ctx) {
     });
   });
   document.getElementById('bs-bt-track-sire-content')?.addEventListener('toggle', (event) => {
+    rememberPouchToggle(event);
     if (event.target?.classList?.contains('bs-bt-track-sire-fetuses')) sireFetusesOpen = event.target.open;
   }, true);
   document.getElementById('bs-bt-track-sire-content')?.addEventListener('click', (event) => {
+    if (handlePouchClick(ctx, event)) return;
+    const envBtn = event.target?.closest?.('[data-env-heat-set]');
+    if (envBtn) {
+      event.preventDefault();
+      applyEnvHeatChange(ctx, {
+        targetKind: 'sire',
+        name: envBtn.getAttribute('data-env-heat-name') || selectedTrackSireName,
+        envHeat: envBtn.getAttribute('data-env-heat-set') || 'season',
+      });
+      return;
+    }
     const button = event.target?.closest?.('[data-sire-full-state]');
     if (button) showFullStateSire(ctx, button.dataset.sireFullState);
   });
@@ -15257,7 +16399,7 @@ async function ensureModal(ctx) {
   });
   document.getElementById('bs-bt-full-state-unregister')?.addEventListener('click', () => {
     if (!selectedFullStateName) return;
-    openFullStateConfirm();
+    openFullStateConfirm(ctx);
   });
   document.getElementById('bs-bt-full-state-apply')?.addEventListener('click', () => {
     applyFullStateManualEdit(ctx);

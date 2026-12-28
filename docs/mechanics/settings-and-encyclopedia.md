@@ -91,7 +91,7 @@ Vào từ “Biến” của nhân vật ở trang Theo dõi thì chỉ xem mộ
 
 ## Bách khoa
 
-Chủng tộc dựng sẵn tăng từ 163 tộc lên **180 tộc**, thêm mới 17 tộc. Chia theo phôi hình dựng sẵn: thai sinh 45 tộc, noãn sinh 45 tộc, noãn thai sinh 30 tộc, thai chuyển noãn sinh 30 tộc và bất định hình 30 tộc. Ngoài ra có 13 loại phái sinh, đếm riêng. [Danh lục chủng tộc](../../scripts/race_config.js)
+Chủng tộc dựng sẵn tăng từ 180 tộc lên **199 tộc**, 1.8.2 thêm mới 19 tộc. Chia theo phôi hình dựng sẵn: thai sinh 50 tộc, noãn sinh 50 tộc, noãn thai sinh 33 tộc, thai chuyển noãn sinh 33 tộc và bất định hình 33 tộc. Chủng tộc có giới tính chịu ảnh hưởng của nhiệt độ thì có nhãn “Giới tính theo nhiệt độ”. Ngoài ra có 13 loại phái sinh, đếm riêng. [Danh lục chủng tộc](../../scripts/race_config.js)
 
 ### Ghi đè tham số chủng tộc và loại phái sinh
 
@@ -111,7 +111,7 @@ Chủng tộc dựng sẵn tăng từ 163 tộc lên **180 tộc**, thêm mới 
 
 ### Chủng tộc tự định
 
-Chủng tộc ngoài 180 tộc dựng sẵn (ví dụ Pokémon) có thể thêm ở khối “Chủng tộc tự định” của trang chủng tộc trong Bách khoa, sau đó danh lục, bảng pha, đăng ký, theo dõi, máy tính và gia phả đều xử lý như chủng tộc chính thức.
+Chủng tộc ngoài 199 tộc dựng sẵn (ví dụ Pokémon) có thể thêm ở khối “Chủng tộc tự định” của trang chủng tộc trong Bách khoa, sau đó danh lục, bảng pha, đăng ký, theo dõi, máy tính và gia phả đều xử lý như chủng tộc chính thức.
 
 - **Thêm**: nhập tên, chọn một chủng tộc có sẵn làm bản mẫu (sao chép toàn bộ trị số của nó), chọn một chủng tộc dựng sẵn để mượn biểu tượng gia phả, bấm “Thêm chủng tộc”. Sau đó chọn nó ở danh sách phía trên, bấm “chỉnh sửa chủng tộc tự định” để chỉnh trị số và câu kể ngắn; các trường giống hệt chủng tộc dựng sẵn.
 - **Tên**: tối đa 12 chữ; không được trùng với chủng tộc dựng sẵn, tên cũ, loại phái sinh (phồn thể, giản thể đều tính); không được chứa `-`, `x`, `×`, `[]`, `%`, `/` hoặc khoảng trắng, vì chúng dùng để viết mục con, lai và phái sinh. Loài cụ thể vẫn viết mục con, ví dụ “宝可梦-皮卡丘” (Pokémon-Pikachu).
@@ -152,7 +152,7 @@ Chủng tộc ngoài 180 tộc dựng sẵn (ví dụ Pokémon) có thể thêm 
 
 ### Lịch pháp hội thoại
 
-Nóng lạnh của mùa ảnh hưởng [ấp trứng ngoài cơ thể](pregnancy-and-labor.md#nhiệt-độ-và-giới-tính). Không có mùa tương ứng thì tính là vừa, nhiệt độ ấp trứng do truyện chỉ định được ưu tiên. [Nóng lạnh của mùa](../../scripts/calendar.js)
+Nóng lạnh của mùa ảnh hưởng [ấp trứng ngoài cơ thể và cảm nhiệt trong cơ thể](pregnancy-and-labor.md#nhiệt-độ-và-giới-tính). Không có mùa tương ứng thì tính là vừa. Nóng lạnh quanh nhân vật, nhiệt độ của từng quả trứng và thiết bị của tổ đều được ưu tiên hơn mùa. [Nóng lạnh của mùa](../../scripts/calendar.js)
 
 Thẻ “Lịch pháp” của Bách khoa đặt lịch pháp cho truyện này, để thanh tiêu đề, prompt và tuổi tác đi theo ngày tháng của thế giới này. Lịch pháp thuộc chuẩn thế giới, lưu được toàn cục hoặc gắn vào thẻ nhân vật (“Xóa ghi đè chuẩn của thẻ” cũng xóa lịch pháp của thẻ). [Lịch pháp](../../scripts/calendar.js).
 
