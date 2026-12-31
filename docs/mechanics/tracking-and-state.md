@@ -4,7 +4,7 @@
 
 ## Nhân vật từ đâu mà có
 
-Nhân vật phải được khởi tạo / đăng ký trước; không có nhân vật đã đăng ký thì theo dõi bỏ qua luôn. [runRegistry](../../scripts/registry.js) đọc mục tiêu được chỉ định, thẻ nhân vật, World Info và tư liệu sẵn có, gọi API, rồi [applyRegistryResult](../../scripts/registry.js) ghi vào nhân vật. Tên mục tiêu do bên gọi quyết định, đầu ra của mô hình không thể đặt lại tên. Khởi tạo kỹ năng, suy luận tâm lý, chuẩn bị tủ đồ, viết bù nhật ký là các quy trình con riêng trong quy trình đăng ký; không phải lần theo dõi nào cũng khởi tạo lại. Lối vào liên quan xem [registry.js](../../scripts/prompts/rules.js).
+Nhân vật phải được khởi tạo / đăng ký trước; không có nhân vật đã đăng ký thì theo dõi bỏ qua luôn. [runRegistry](../../scripts/registry.js) đọc mục tiêu được chỉ định, thẻ nhân vật, World Info và tư liệu sẵn có, gọi API, rồi [applyRegistryResult](../../scripts/registry.js) ghi vào nhân vật. Tên mục tiêu do bên gọi quyết định, đầu ra của mô hình không thể đặt lại tên. Khởi tạo kỹ năng, chuẩn bị tủ đồ, viết bù nhật ký là các quy trình con riêng trong quy trình đăng ký; không phải lần theo dõi nào cũng khởi tạo lại. Lối vào liên quan xem [registry.js](../../scripts/prompts/rules.js).
 
 Mỗi cuộc trò chuyện có `chatState` riêng, gồm từ điển nhân vật, thời gian tích lũy, danh mục kỹ năng, tóm tắt cảnh, kết quả cuối và bản chụp. `profile` của nhân vật lại chia thành các khối `base`, `pregnant`, `experience`, `psychology`, `bio`, `metabolism`, `wardrobe` v.v.; ngoài ra có `runtime` lưu phần lẻ thời gian và giá trị sinh lý gốc. Từ điển nhân vật trong [cấu trúc mặc định](../../scripts/state.js) dùng đối tượng không nguyên mẫu, tránh tên nhân vật đặc biệt đụng thuộc tính dựng sẵn của JavaScript.
 
@@ -40,7 +40,7 @@ Các nhóm công cụ chính:
 | Sinh sản và sinh nở | `bsAddSperm`, `bsDrainSperm`, `bsImplantEmbryo`, `bsAbortion`, `bsChildbirth`, `bsIncubateEgg`, `bsAssistFetalPosition`, `bsFetalEvent` (`treatment` / `eggTransition` v.v.), `bsReproductiveCare` (gồm phương châm chăm sóc trước sinh `target=policy`), `bsReproductiveExam`, `bsWombReturn` |
 | Ghi chép và mô tả | `bsWriteDiary`, `bsRecordExperience` (`cognition` gồm `belief` và `psychology`, quan hệ, `child`, `claim`, `companion`), `bsSetDescription` |
 | Kỹ năng và quần áo | `bsTrainSkill` (gồm `define` đăng ký kỹ năng mới), `bsAddWardrobeItem`, `bsChangeOutfit` (gồm `discardItemIds` xóa quần áo) |
-| Thử nghiệm / chẩn đoán | `bsDebugInjectPregnancy`, `bsDebugClearContainers`, `bsDebugSetGestationModifier`, `bsDebugFetalActivity`, `bsDebugSetProdromal`, `bsDebugSetFetalPosition` |
+| Thử nghiệm / chẩn đoán | `bsDebugInjectPregnancy`, `bsDebugClearContainers`, `bsDebugSetGestationModifier`, `bsDebugSetProdromal`, `bsDebugSetFetalPosition`, `bsDebugSetGestationFluid`, `bsDebugSetAfterbirth` |
 
 Tên thực sự được hỗ trợ lấy theo [bộ phân phối](../../scripts/tools.js); danh sách gửi được cho mô hình theo dõi còn bị lọc theo cài đặt và trạng thái nhân vật, xem [getTrackerToolDefinitions](../../scripts/tracker.js).
 
@@ -69,13 +69,14 @@ Tủ đồ và kỹ năng là các hệ thống mở rộng tắt được, do c
 - Tiến độ của trứng chờ ấp lưu ở `profile.hatchingEggs` của người đẻ ra. Phần theo dõi dùng `hatchingEggList` để cung cấp trứng thao tác được và thành viên chờ bảo dưỡng, người ấp thay không lưu thêm một bản. Thành viên đã mất vào `profile.lostEggs`. [Ấp trứng ngoài cơ thể](pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể)
 - Việc nuôi con trong túi lưu ở `pouchCare` của chính đứa con: phút ra đời, số ngày tới lúc rời túi, mẹ sinh, người chăm hiện tại và thời gian cộng dồn của từng người. Người nuôi hộ không lưu thêm một bản. Con non có thể giao được liệt kê ở `pouchChildList` cho phần theo dõi, tuyến chính chỉ nhận số con trong túi và tiến độ. [Nuôi con trong túi](pregnancy-and-labor.md#nuôi-con-trong-túi)
 - Từ 1.8.2, tổ và thiết bị lưu ở `nests` tầng trên cùng của cuộc trò chuyện, quay lại theo bản chụp. Nóng lạnh quanh nhân vật lưu ở `envHeat` trong `profile` của Noãn phương hoặc trong hồ sơ Tinh phương, kèm giờ hết hạn. Giá trị rút thăm nội bộ của giới tính theo nhiệt độ không gửi cho mô hình. [Môi trường và tổ](../../scripts/environment.js)
+- Từ 1.8.3, dữ liệu hằng ngày của thuần Tinh phương nằm ở `sires[tên].profile`, hoàn tác theo bản chụp. Bản chính của Noãn phương và nhân vật hai thân phận vẫn là `characters[tên].profile`, hai thân phận không lưu hai bản. Chương trình luôn đọc ghi qua [lối vào nhân vật](../../scripts/person.js), không phải phán dữ liệu nằm bên nào. Thuần Tinh phương có mặt thì gửi mô hình dáng người, trạng thái, trang phục, nhận thức và tâm trạng đang bật; miễn nhiễm nhu cầu thì không gửi nhu cầu, rời cảnh thì không gửi dữ liệu đầy đủ.
 - `self_test` nói rõ thiết lập của thế giới. Khi hai tin nhắn không phải hệ thống gần nhất nhắc tới thử thai, luồng chính mới có thể nhận `self_test_results`. Kết quả không tự ghi vào nhận thức của nhân vật. [Tự thử thai](reproductive-tracking.md#tự-thử-thai)
 
 Mô hình theo dõi của 1.7.2 nhận `memories` bằng lời thường của từng thai thấy được, anh em gọi bằng “thai thứ N” mà nhân vật đã biết. Mỗi thai gửi tối đa 5 mục; số thai thấy được ≥ 5 thì mỗi thai chỉ gửi 3 mục mạnh nhất. Việc này chỉ cắt phần chữ gửi lần này, bản lưu vẫn giữ 3 ô với người, 2 ô về bản thân và môi trường tử cung. Khi có khủng hoảng tương tàn, `pregnant.broodCrisis` chỉ nhắc ấu thể trong bụng bồn chồn vì thiếu sữa. [Bản chiếu ký ức thai nhi](../../scripts/tracker.js), [khủng hoảng tương tàn](pregnancy-and-labor.md#khủng-hoảng-anh-em-tương-tàn).
 
 `base.spermPool` (bể chung, ngưỡng trứng, hạt giống ngẫu nhiên) và từng lần tiếp xúc `base.spermContacts` của mỗi nhân vật được lưu trong trạng thái nhân vật; trong đó `spermPool.segment` là mốc của đoạn liên tục, nguồn đóng băng, hệ số và dữ liệu lần xuyên đầu tiên, nạp lại bản lưu thì tính tiếp từ đoạn cũ. Khi dựng payload theo dõi và prompt luồng chính, sau khi sao chép sâu sẽ xóa **cả bể** và lịch sử tiếp xúc; nguồn tinh tổng hợp chỉ giữ danh sách cho phép phục vụ lời kể, phần kiểm toán công khai của thai nhi chỉ để lại phút hiển thị, kiểm toán thụ thai của con bị lược khỏi prompt thường ngày. Bản chiếu này không sửa bể đang lưu. [Bản chiếu](../../scripts/tracker.js).
 
-Bản chiếu thai kỳ của theo dõi và tuyến chính sẽ kèm `pregnant.burden` khi có thai đã làm tổ, độ lớn bụng bầu > 0 và giai đoạn không phải hồi phục hậu sản. Đây là lời văn về gánh nặng di chuyển và thể lực được chuyển từ `fetalEnergyDrain` nội bộ. [Bản chiếu prompt](../../scripts/tracker.js), [gánh nặng thai kỳ](pregnancy-and-labor.md#gánh-nặng-di-chuyển-thai-kỳ).
+Trong thai kỳ, tiền triệu và chuyển dạ, chỉ cần còn thai đã làm tổ thì theo dõi và tuyến chính toàn tri sẽ kèm `pregnant.burden`, chưa lộ bụng cũng vậy. Góc nhìn nhân vật chỉ mô tả gánh nặng di chuyển cảm nhận được ở `perceivedBody.burden`, không tiết lộ nguyên nhân. Đây là lời văn về gánh nặng di chuyển và thể lực được chuyển từ `fetalEnergyDrain` nội bộ. [Bản chiếu prompt](../../scripts/tracker.js), [gánh nặng thai kỳ](pregnancy-and-labor.md#gánh-nặng-di-chuyển-thai-kỳ).
 
 Từ 1.8.1, sa hậu môn, nứt hậu môn cùng thời hạn nâng đỡ, nghỉ dưỡng của hậu môn độc lập lưu ở `profile.base`. Bản chiếu cho prompt gỡ bỏ trị số gốc và thời hạn, có triệu chứng mới đặt phân cấp và chữ tả cảm giác ở `base.analProlapse`. `experience.analVirginity` của Noãn phương chỉ gửi khi bật chi tiết cơ quan sinh dục và hậu môn độc lập; trải nghiệm của thuần Tinh phương lưu ở `sires` tầng trên cùng của cuộc trò chuyện, quay lui theo bản chụp cùng Noãn phương, lần đầu chưa ghi thì lược. Xem [hồ sơ Tinh phương](registration.md#hồ-sơ-tinh-phương), [bản chiếu trạng thái](../../scripts/tracker.js).
 
@@ -108,6 +109,18 @@ Phần bị bỏ: phẩm chất trứng, phẩm chất trứng của vòng này,
 Các dịch vụ như DeepSeek, Gemini tự động cache phần nội dung prompt “giống hệt tính từ đầu”, phần trúng cache rẻ hơn nhiều. Vì thế thứ tự yêu cầu theo dõi được sắp xếp có chủ ý (1.5.4): prompt hệ thống chỉ chứa quy tắc không đổi trong cùng cuộc trò chuyện (ngày hôm nay, tên nhân vật ưu tiên chuyển sang payload), payload đặt trước định nghĩa công cụ, cài đặt, danh lục dược phẩm, bản thân lịch pháp và thẻ nhân vật, tiếp theo là World Info thay đổi theo từ khóa, cuối cùng mới là Tinh phương có mặt, trạng thái nhân vật, hôm nay (`calendar_today`) và hội thoại gần nhất. Giữa hai lượt liên tiếp, phần giống nhau tính từ đầu khoảng 97%. Mô tả thẻ nhân vật và World Info chỉ gửi một bản. [buildTrackerPayload](../../scripts/tracker.js).
 
 ## Bản chụp và lưu trữ của host
+
+1.8.3 nâng cấu trúc bản lưu từ v28 lên v29; cuộc trò chuyện, hồ sơ cơ thể đã ngừng dùng và từng bản chụp tầng đều xử lý cùng lúc:
+
+| Dữ liệu | Sau khi nâng cấp |
+|---|---|
+| Dáng người | Bù vóc dáng, khung xương 50, lượng cơ 50. Noãn phương bù vóc nữ, thuần Tinh phương bù vóc nam. Cân nặng, ngực, mông sẵn có không động, không suy theo sinh lực. |
+| Thay đổi dài hạn | Coi như chưa dùng, ngay mùa nâng cấp đã ghi được một lần. `bodyChangedAtAge` giữ lại nhưng không dùng nữa. |
+| Tâm lý | Đổi thành [tâm trạng sinh sản](reproductive-tracking.md#bản-lưu-cũ), nội dung suy diễn cũ để ở `psychology.legacy`. |
+| Thuần Tinh phương | Bù `profile` của riêng mình, nhu cầu trao đổi chất mặc định miễn nhiễm. |
+| Hai thân phận | Lấy phần Noãn phương làm chuẩn, hồ sơ Tinh phương chỉ giữ trường riêng của Tinh phương. |
+
+Việc chuyển là một chiều. 1.8.2 không nhận ra trường của v29, nâng cấp rồi thì đừng mở lại bằng bản cũ; muốn quay về thì khôi phục bản sao lưu trước khi nâng cấp.
 
 [Chuyển đổi bản lưu](../../scripts/state_migration.js) khi nâng từ v26 lên v27 thì cuộc trò chuyện và bản chụp mỗi thứ bù giờ ấp cho trứng cũ theo thời gian lúc đó. Thai đã mang thuộc diện chịu ảnh hưởng thì giữ `legacyEggSpeed`, giới tính đã biết không đổi lại thành “Chưa định”. Phôi ngủ say tỉnh lại và làm tổ rồi mới dùng tốc độ thai mới, tốc độ thai của mẹ đặt bằng tay thì giữ nguyên giá trị.
 

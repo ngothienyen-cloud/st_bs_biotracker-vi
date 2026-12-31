@@ -353,6 +353,8 @@ function applyTemplates(text, minWeight = 0) {
     // Short templates are ambiguous: accept them only when nothing long stays untranslated.
     const limit = rule.weight < 2 ? 0 : (rule.weight < 5 ? 12 : Infinity);
     if (Object.values(values).some((value) => countCjk(value) > limit)) continue;
+    // Mẫu ngắn khớp nhầm vào lời truyện: phần còn chữ Trung mà có dấu câu thì là văn, không phải tên hay nhãn
+    if (rule.weight < 5 && Object.values(values).some((value) => CJK_RE.test(value) && /[。！？，；]/.test(value))) continue;
     return rule.vi.replace(/\{(\d+)\}/g, (whole, id, at) => {
       const value = values[id] ?? whole;
       // Chinese runs values together; Vietnamese needs a space between adjacent words.
@@ -648,6 +650,7 @@ export function usePromptTranslator(translate) {
 }
 
 const MAX_COMPOSED_LENGTH = 4000;
+const TOOL_LINE_RE = /^(?:\[BS BioTracker\] )?bs[A-Z]\w+(?: \w+)? (?:skipped|applied)\b/;
 const COMPOSED = new Map();
 /** Dịch chữ hiện trên giao diện. Kho của lời nhắc chỉ được dùng khi dịch trọn cả câu, nên lời truyện không bị dịch nửa vời */
 export function viText(raw) {
@@ -656,7 +659,9 @@ export function viText(raw) {
   const cached = COMPOSED.get(raw);
   if (cached !== undefined) return cached;
   const composed = promptTranslator(raw);
-  const result = CJK_RE.test(composed) ? text : composed;
+  // Dòng kết quả công cụ là câu của hệ thống, chữ Trung còn lại chỉ là tên nhân vật: nhận bản dịch dù chưa hết chữ Trung
+  const partial = TOOL_LINE_RE.test(raw) && countCjk(composed) < countCjk(text);
+  const result = CJK_RE.test(composed) && !partial ? text : composed;
   if (COMPOSED.size >= 2000) COMPOSED.clear();
   COMPOSED.set(raw, result);
   return result;
@@ -677,6 +682,11 @@ function isFormField(el) {
   return (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && !el.classList?.contains('bs-bt-no-i18n');
 }
 
+// 「标签：<b>值</b>」 được tách thành nhiều nút chữ: dịch xong thì đổi dấu câu toàn khổ và chừa khoảng trắng sau dấu hai chấm
+function tidyMarks(text) {
+  return CJK_RE.test(text) ? text : text.replace(/([：、；])\s*/g, (_, mark) => ({ '：': ': ', '、': ', ', '；': '; ' })[mark]).replace(/([\p{L})]):$/u, '$1: ');
+}
+
 function translateNodeTree(root) {
   if (!root) return;
   if (root.nodeType === 3) {
@@ -684,7 +694,7 @@ function translateNodeTree(root) {
     if (parent && isSkippedElement(parent)) return;
     const val = root.nodeValue;
     if (val && needsVi(val)) {
-      const next = viText(val);
+      const next = tidyMarks(viText(val));
       if (next !== val) root.nodeValue = next;
     }
     return;

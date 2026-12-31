@@ -1,23 +1,23 @@
-# Giải thích cơ chế (v1.1.0)
+# Giải thích cơ chế (v1.8.3)
 
 Tài liệu này được sắp xếp theo mã nguồn hiện tại, dành cho người muốn hiểu quy tắc, tra lỗi trạng thái hoặc sửa cơ chế. Chữ trên giao diện có thể đã giản lược phép tính; khi thấy khác biệt, lấy mã nguồn được liên kết ở từng mục làm chuẩn. Thao tác nhập môn xem [Hướng dẫn sử dụng](../guide.md).
 
-> Ghi chú của bản dịch: các bài dưới đây dịch từ bản tiếng Trung v1.8.1. Giá trị dữ liệu cố định (tên giai đoạn, tên chủng tộc trong bản lưu) vẫn giữ tiếng Trung; biên bản hiệu chuẩn, kiểm chứng và nhật ký thay đổi chưa dịch.
+> Ghi chú của bản dịch: các bài dưới đây dịch từ bản tiếng Trung v1.8.3. Giá trị dữ liệu cố định (tên giai đoạn, tên chủng tộc trong bản lưu) vẫn giữ tiếng Trung; biên bản hiệu chuẩn, kiểm chứng và nhật ký thay đổi chưa dịch.
 
 ## Thứ tự đọc
 
-1. [Đăng ký nhân vật và giá trị ban đầu](registration.md): bảy cấp sinh lực / áp lực tinh thần, trạng thái khởi đầu, mang thai từ lúc mở đầu và đăng ký lại.
+1. [Đăng ký nhân vật và giá trị ban đầu](registration.md): ba thân phận sinh sản, vóc dáng, bảy cấp sinh lực / áp lực tinh thần, trạng thái khởi đầu, mang thai từ lúc mở đầu và đăng ký lại.
 2. [Theo dõi, API và bản lưu](tracking-and-state.md): một tin nhắn trở thành lệnh gọi công cụ ra sao, và cách tránh xử lý trùng.
 3. [Thời gian, chu kỳ và thụ thai](cycles-and-conception.md): đơn vị thời gian, rụng trứng, trữ tinh chung và thụ tinh tích điểm theo sự kiện, dị kỳ phục thai, làm tổ và kế thừa chủng tộc.
 4. [Thai kỳ, nuôi dưỡng và sinh nở](pregnancy-and-labor.md): tiến trình thai, cơ quan nuôi dưỡng, sức khỏe và ký ức thai nhi, ngôi thai, màng ối, đồng hồ sinh nở, các giai đoạn chuyển dạ và ra đời.
-5. [Trao đổi chất và các hệ thống phụ của nhân vật](character-systems.md): nhu cầu, tâm lý, kỹ năng, tủ đồ, nhật ký và trải nghiệm.
+5. [Trao đổi chất và các hệ thống phụ của nhân vật](character-systems.md): nhu cầu, tâm trạng sinh sản, kỹ năng, tủ đồ, nhật ký và trải nghiệm.
 6. [Cơ chế trang phục và kỹ năng](wardrobe-and-skills.md): chỉ số quần áo, độ vừa vặn khi mang thai, thay đồ và cách tính kỹ năng / thiên phú.
-7. [Tham khảo toàn bộ công cụ](tool-reference.md): giải thích từng mục cho 22 công cụ công khai và 6 công cụ chẩn đoán trên UI.
+7. [Tham khảo toàn bộ công cụ](tool-reference.md): giải thích từng mục cho 22 công cụ công khai và các công cụ chẩn đoán trên UI.
 8. [Quy trình đặc biệt và điều kiện bất biến của dữ liệu](special-cases.md): cách sinh ra chín loại tag phôi thai, cấy chuyển phôi, thai nội hồi quy, thai ẩn và sẩy thai trực tiếp.
 9. [Hiển thị và bản đồ mã nguồn](presentation-and-source-map.md): PDA, bảng vẽ tử cung, prompt của luồng chính và chỉ mục module.
 10. [Cài đặt hệ thống, bách khoa và công cụ tính toán](settings-and-encyclopedia.md): cài đặt kết nối và theo dõi, công tắc chức năng, ghi đè tham số, chuẩn thế giới, danh lục prompt và công cụ tính toán.
 
-11. [Nhận thức sinh sản và tránh thai](reproductive-tracking.md): công cụ ghi chép thống nhất, tâm lý một phía, tránh thai từng lần, dấu hiệu tự nhiên và chuyển đổi dữ liệu.
+11. [Nhận thức sinh sản và tránh thai](reproductive-tracking.md): công cụ ghi chép thống nhất, tâm trạng sinh sản, tránh thai từng lần, dấu hiệu tự nhiên và chuyển đổi dữ liệu.
 
 Tra cứu thường dùng: [ấp trứng ngoài cơ thể và bảo dưỡng](pregnancy-and-labor.md#ấp-trứng-ngoài-cơ-thể) · [tham số công cụ ấp trứng](tool-reference.md#ấp-trứng-ngoài-cơ-thể) · [tự thử thai](reproductive-tracking.md#tự-thử-thai) · [độ tin cậy của thuốc](settings-and-encyclopedia.md#độ-tin-cậy-của-thuốc)
 
@@ -41,6 +41,8 @@ Mô hình theo dõi chịu trách nhiệm phán đoán chuyện gì đã xảy r
 
 | Trường | Ý nghĩa |
 | --- | --- |
+| `characters[tên].profile` | Bản chính dữ liệu của Noãn phương và nhân vật hai thân phận. |
+| `sires[tên].profile` | Bản chính dữ liệu hằng ngày của thuần Tinh phương (1.8.3). Hai thân phận không có phần này, hồ sơ Tinh phương chỉ giữ trường riêng của Tinh phương. |
 | `base.days` | Số ngày đã trôi qua của giai đoạn sinh lý hiện tại. |
 | `pregnant.pregnantDays` | Ngày thai thực tế; mỗi lần tăng theo số ngày trôi qua trong truyện. |
 | `pregnant.effectivePregnantDays` | Ngày thai hữu hiệu; tăng theo tốc độ thai kỳ, dùng để phán định giai đoạn thai kỳ. |

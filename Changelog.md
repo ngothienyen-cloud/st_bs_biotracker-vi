@@ -1,5 +1,45 @@
 # Changelog
 
+## v1.8.3
+
+### Thêm mới
+
+- **Tinh phương là nhân vật đầy đủ**: thuần Tinh phương cũng có sinh lực, áp lực tinh thần, ham muốn, nhu cầu, tủ đồ, nhật ký, ghi chép nhận thức, tâm trạng và kỹ năng phát triển, cập nhật theo truyện. Không có áp lực tử cung, kinh nguyệt và thai kỳ.
+  - Nhu cầu trao đổi chất mặc định miễn nhiễm, gỡ được ở `Gỡ lỗi` trong Biến đầy đủ.
+  - Nhân vật hai thân phận chỉ có một cơ thể, hai thân phận dùng chung cùng một phần dữ liệu hằng ngày.
+- **Trang Đăng ký dùng chung**: bốn trang `Đăng ký`, `Trang phục`, `Nhật ký`, `Kỹ năng`, thân phận chọn Noãn phương, Tinh phương hoặc hai thân phận.
+  - Nhân vật đã có một thân phận thì bổ sung được thân phận kia, tủ đồ, nhật ký và tâm trạng đều giữ.
+- **Vóc dáng, khung xương và lượng cơ**: vóc nam hay vóc nữ không liên quan thân phận sinh sản, phối tự do được. Khung xương và lượng cơ mỗi thứ 0～100, không đánh dấu `Chỉ định thủ công` thì do mô hình phán.
+  - Cận cảnh thân thể mang thai vẽ đường viền và đường cơ khác nhau theo vóc dáng, khung xương và cơ bắp. Độ rung của ngực đổi theo cỡ cúp và lượng cơ.
+- **Thẻ Ngoại hình**: Biến đầy đủ thêm `Ngoại hình`, chỉnh được vóc dáng, khung xương, cơ bắp, cân nặng, ngực, mông và màu da, vừa chỉnh vừa xem trước, bấm áp dụng mới ghi vào.
+- **Tâm trạng sinh sản**: năm mục thường trực là làm chủ sinh lý, ý muốn thụ thai, ý muốn gieo thai, tự chủ và tự tin nuôi con, khi mang thai có thêm năm mục của thai này.
+  - Mỗi người có công tắc riêng, người chơi mặc định tắt, nhân vật khác mặc định bật.
+  - Tâm trạng của bạn đời với đứa con ghi riêng, phải tự cho mình là người thân, được đối phương chỉ nhận, tự nhận hoặc hẹn cùng nuôi thì mới lập. Chỉ biết đối phương mang thai thì không tính.
+  - Cái chưa biết hiện là chưa rõ, không coi là 0. Trang Tâm trạng dùng hai biểu đồ radar để hiện tâm trạng thường trực và thai kỳ hiện tại.
+- **Xuất tinh ngoài cơ thể**: Tinh phương xuất tinh ngoài thì chỉ trừ trữ lượng, không thụ thai, cũng không để lại tinh dịch tồn.
+- **Theo dõi lại sau khi sửa**
+  - `Theo dõi lại sau khi sửa tầng mới nhất` tắt được, mặc định bật.
+  - Nguồn quyết định thêm Google Decisions, OpenAI Decisions, API tương thích OpenAI và dùng luôn mô hình theo dõi, SystemOne sẵn có vẫn giữ. Tên mô hình quyết định điền tay được, mỗi nguồn lưu cài đặt riêng. Có thể thử trước bằng ví dụ có sẵn.
+
+### Điều chỉnh
+
+- **Bỏ suy diễn sinh sản**: trang Đăng ký không còn thẻ `Suy diễn`, cũng không gửi yêu cầu riêng nữa. Chữ sáu giai đoạn của suy diễn cũ để lại trong bản lưu, không hiển thị cũng không gửi mô hình.
+- **Thay đổi dáng người dài hạn**: từ mỗi sinh nhật một lần đổi thành mỗi người mỗi mùa tối đa một lần, lượt chưa dùng không cộng dồn. Tinh phương cũng dùng được, và sửa được khung xương cùng lượng cơ.
+- **Cơ bắp không còn xét sinh lực**: săn chắc hay vạm vỡ nay xét lượng cơ, sinh lực chỉ đại diện thể lực. Người nhiều cơ thì lộ bụng muộn hơn.
+- **Phẩm chất tinh dịch**: Tinh phương có sinh lực dưới ba phần mười hoặc áp lực tinh thần trên tám phần mười thì phẩm chất giảm, trữ lượng hồi nhanh hay chậm cũng chịu ảnh hưởng của cả hai.
+- **Chuyển hóa cơ thể** viết rõ được cùng lúc vóc dáng, khung xương, thể hình, cân nặng, cơ bắp, ngực và mông sau chuyển hóa.
+- **Danh sách theo dõi** gộp thành một, không còn chia hai trang Noãn phương và Tinh phương.
+- **Nhận thức và sự kiện thai nhi** đổi thành đủ 10 mục mới chỉnh lý một lần. Nguyên văn chưa chỉnh lý thành tóm tắt thì luôn gửi.
+- **Bội số nhu cầu** đặt được cho cả ba thân phận.
+- Trang Gỡ lỗi bỏ chức năng nhập tay câu kể thai máy, việc theo dõi bình thường của sự kiện thai nhi không bị ảnh hưởng.
+- Cấu trúc bản lưu lên từ `v28` tới `v29`, bản chụp tầng chuyển đổi cùng lúc. Bản lưu sau khi nâng cấp đừng mở lại bằng 1.8.2. Hãy sao lưu trước.
+
+### Sửa lỗi
+
+- Khi việc chỉnh lý nhận thức và sự kiện thai nhi thất bại liên tục, nguyên văn cũ hơn bị mất. Nay giữ lại cho tới khi chỉnh lý thành công.
+- Khi chưa lộ bụng cũng cung cấp gánh nặng di chuyển cho tuyến chính, tránh việc chỉ vì mang thai mà tả đứng dậy khó khăn. Góc nhìn nhân vật vẫn giữ lời tả bụng nhô lên nhưng đi lại như thường.
+- Trên một số điện thoại, cửa sổ Nhật ký API sai vị trí và chiều cao, bàn phím hiện lên thì nội dung bị che.
+
 ## v1.8.2
 
 ### Thêm mới

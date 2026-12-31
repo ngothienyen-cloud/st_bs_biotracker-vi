@@ -441,6 +441,8 @@ const NAMED_MAP_KEYS = new Set(['existing_state', 'visible_pregnancy_physiology'
 
 /** Dòng tạm mà hệ thống ghi khi tua thời gian, chờ AI viết lại */
 const ROUTINE_NOTE = /^（镜头外 [^，]+，待补写）/;
+/** Nhãn hệ thống đặt trước lý do của bsGrowBody; phần sau là lời AI viết, giữ nguyên */
+const FIGURE_NOTE = '身材变化：';
 /** Giá trị cố định của ô holder khi con non không nằm trong túi của ai */
 const NOT_IN_POUCH = '不在袋里';
 
@@ -472,6 +474,7 @@ function translateString(value, key, context) {
     return `${exact(text.trim()) ?? text} Dược hiệu: ${translateLine(note)}`;
   }
   if (key === 'content' && ROUTINE_NOTE.test(value)) return translateBlock(value, context);
+  if (key === 'content' && value.startsWith(FIGURE_NOTE)) return `Thay đổi dáng người: ${value.slice(FIGURE_NOTE.length)}`;
   if (FREE_KEYS.has(key)) return known ?? translateSystemNote(value, context) ?? (value.includes('\n') ? value.split('\n').map((line) => exact(line.trim()) ?? line).join('\n') : value);
   if (known !== null) return known;
   return translateBlock(value, context);

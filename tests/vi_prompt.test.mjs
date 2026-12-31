@@ -11,7 +11,7 @@ import { getTrackerToolDefinitions } from '../scripts/tracker.js';
 import { applyRegistryResult, sanitizeSireExtractionResult } from '../scripts/registry.js';
 import { createEmptyChatState } from '../scripts/state.js';
 import { applyToolCall } from '../scripts/tools.js';
-import { PSY_MENS_FIELDS, PSY_PREG_FIELDS, buildPsychInterpret } from '../scripts/registry_psy_config.js';
+import { MOOD_CONSTANT_AXES, MOOD_PARENTAL_AXES, MOOD_PREGNANCY_AXES, getMoodText } from '../scripts/mood_axes.js';
 import { viText } from '../scripts/i18n_vi.js';
 import { GUIDE_NAMES, raceInputText } from '../scripts/vi_fields.js';
 import { callOpenAICompatible } from '../scripts/api.js';
@@ -42,11 +42,11 @@ test('bảng dịch: chỗ chèn khớp nhau, bản dịch không còn chữ Há
 });
 
 test('mọi lời nhắc hệ thống đều sang tiếng Việt', () => {
-  const flags = ['includeBreedingPsychology', 'includeOutfit', 'includeSkills', 'includeDiary', 'realistic'];
+  const flags = ['moodEnabled', 'pureSire', 'withTalents', 'includeOutfit', 'includeSkills', 'includeDiary', 'realistic'];
   for (let mask = 0; mask < 1 << flags.length; mask += 1) {
     const options = Object.fromEntries(flags.map((flag, index) => [flag, Boolean((mask >> index) & 1)]));
     for (const text of [
-      rules.buildRegistrySystemPrompt({}, options), rules.buildSireExtractionSystemPrompt({}, options), rules.buildBreedingInferenceSystemPrompt({}, options),
+      rules.buildRegistrySystemPrompt({}, options), rules.buildSireExtractionSystemPrompt({}, options),
       rules.buildRegistrySkillSystemPrompt(options), rules.buildRegistryBundlePrompt(options), rules.buildWardrobePrepSystemPrompt({}, options),
       rules.buildStartingOutfitSystemPrompt(options),
     ]) assert.deepEqual(leftover(text), []);
@@ -152,8 +152,9 @@ test('câu AI tự viết giữ đúng thứ tự chữ; phần hệ thống gh�
 
 test('giao diện: tên trường mô tả, câu tâm lý và câu hệ thống ghép lúc chạy đều hiện tiếng Việt', () => {
   for (const [zh, vi] of Object.entries(GUIDE_NAMES)) assert.equal(viText(zh), vi, zh);
-  for (const fields of [PSY_MENS_FIELDS, PSY_PREG_FIELDS]) for (const field of Object.values(fields)) for (const value of [0, 10, 30, 60, 90, 120]) {
-    assert.doesNotMatch(viText(buildPsychInterpret(field, value)), CJK);
+  for (const axis of [MOOD_CONSTANT_AXES, MOOD_PREGNANCY_AXES, MOOD_PARENTAL_AXES].flatMap(Object.values)) {
+    for (const text of [axis.label, axis.question, axis.low, axis.high]) assert.doesNotMatch(viText(text), CJK, text);
+    for (const value of [null, 0, 30, 50, 70, 100]) assert.doesNotMatch(viText(getMoodText(axis, value)), CJK);
   }
   for (const text of [
     'Lan开始转化（由血族转化为修炼（uống đan）），约需 48 小时，腹中开始血脉排斥', 'Lan的身体步调新增「Ôn dưỡng」：足月约 120 天', 'Bé回到了Lan的子宫内', '踢过第2胎',

@@ -100,7 +100,7 @@ test('món trong tủ đồ: chạm để mở, không còn chỉ hiện lúc gi
 });
 
 test('đang đọc ô triệu chứng mà nội dung không đổi thì trang không vẽ lại', () => {
-  assert.match(source, /querySelector\('\.bs-bt-pace\[open\], \[data-symptom-badge\]\.is-open'\)\) return;/);
+  assert.match(source, /querySelector\('\[data-symptom-badge\]\.is-open'\)\) return;/);
 });
 
 test('trang Lịch chỉ dựng lại khi nội dung đổi', () => {

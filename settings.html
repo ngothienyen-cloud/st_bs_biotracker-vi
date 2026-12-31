@@ -98,15 +98,15 @@
             <details>
               <summary>Đăng ký & Lần theo dõi đầu tiên</summary>
               <ol>
-                <li>Về trang chủ mở「Đăng ký」, điền tên nhân vật và chủng tộc; có thể bổ sung thiết lập ở thẻ「Đăng ký」rồi tiến hành đăng ký.</li>
-                <li>Nếu muốn xây dựng tâm lý sinh sản riêng cho nhân vật trước, hãy chạy Suy diễn sinh sản ở thẻ「Suy diễn」; đăng ký trực tiếp cũng được.</li>
+                <li>Về trang chủ mở「Đăng ký」, điền tên nhân vật, chủng tộc và chọn「Noãn phương / Tinh phương / Hai thân phận」; có thể mở phần bên dưới để chỉnh vóc dáng, khung xương, cơ bắp và tâm trạng sinh sản thường trực rồi mới đăng ký.</li>
+                <li>Nhân vật đã có một thân phận có thể bổ sung thân phận còn lại ngay ở trang Đăng ký, giữ nguyên tư liệu dùng chung, tủ đồ, nhật ký và thiết lập tâm trạng.</li>
                 <li>Mở「Theo dõi」, bấm「Phân tích hội thoại hiện tại ngay」để thử một lần. Xong thì chọn nhân vật để xem kết quả.</li>
               </ol>
             </details>
 
             <details>
               <summary>Xem hằng ngày & Đẩy thời gian</summary>
-              <p>Trang nhân vật trong「Theo dõi」gồm các thẻ: Tổng quan, Mô tả, Thai kỳ, Trải nghiệm và Tâm trạng. Theo dõi bất đồng bộ sẽ phân tích hội thoại mới theo điều kiện cài đặt ở SYSTEM, hoặc bạn có thể bấm phân tích thủ công bất cứ lúc nào.</p>
+              <p>Trang「Theo dõi」của Noãn phương có năm thẻ: Tổng quan, Mô tả, Thai kỳ, Trải nghiệm và Tâm trạng; trang của Tinh phương có bốn thẻ: Tổng quan, Mô tả, Trải nghiệm và Tâm trạng; nhân vật hai thân phận dùng chung một bộ dữ liệu cơ thể và sinh hoạt. Theo dõi bất đồng bộ sẽ phân tích hội thoại mới vào thời điểm đặt ở SYSTEM, cũng có thể phân tích thủ công bất cứ lúc nào.</p>
               <p>Khi cần đẩy thời gian sinh lý tiến tới, vào cuối trang「Lịch」điền Năm, Tháng, Tuần, Ngày, Giờ, Phút rồi bấm Đẩy thời gian toàn bộ nhân vật. Hãy kiểm tra kỹ khoảng thời gian trước khi thực hiện.</p>
             </details>
 
@@ -418,8 +418,39 @@
                 <details class="bs-bt-drawer bs-bt-drawer--nested bs-bt-decision-api">
                   <summary>API mô hình phán đoán (tùy chọn)</summary>
                   <div class="bs-bt-drawer__body">
-                    <small>Chỉ trả lời lựa chọn định sẵn kèm xác suất, không sinh văn bản nên rất rẻ. Định dạng API là /v1/systemone, khác với API chat bên trên nên cần điền riêng. Hiện dùng cho「Phán đoán theo dõi lại sau khi sửa」.</small>
+                    <label for="bs-bt-edit-source">Nguồn quyết định</label>
+                    <select id="bs-bt-edit-source" class="text_pole">
+                      <option value="systemone">SystemOne</option>
+                      <option value="gemini">Google Decisions (AI Studio)</option>
+                      <option value="openai-decisions">OpenAI Decisions</option>
+                      <option value="openai">Tương thích OpenAI (gồm Gemini AI Studio)</option>
+                      <option value="tracker">Dùng luôn mô hình theo dõi</option>
+                    </select>
                     <div id="bs-bt-decision-api-status" class="bs-bt-inline-status" hidden></div>
+                    <div id="bs-bt-edit-tracker" hidden><small>Dùng kết nối và mô hình theo dõi hiện tại. Mỗi lần phán đoán cũng tốn hạn mức.</small></div>
+                    <div id="bs-bt-edit-gemini" hidden>
+                      <label for="bs-bt-edit-gemini-key">Google AI Studio API Key</label>
+                      <input id="bs-bt-edit-gemini-key" class="text_pole" type="password" autocomplete="off" spellcheck="false" />
+                      <label for="bs-bt-edit-gemini-model">Tên mô hình quyết định Google</label>
+                      <input id="bs-bt-edit-gemini-model" class="text_pole" type="text" placeholder="Mặc định gemini-decision-2" spellcheck="false" />
+                    </div>
+                    <div id="bs-bt-edit-openai-decisions" hidden>
+                      <label for="bs-bt-edit-openai-decisions-key">OpenAI API Key</label>
+                      <input id="bs-bt-edit-openai-decisions-key" class="text_pole" type="password" autocomplete="off" spellcheck="false" />
+                      <label for="bs-bt-edit-openai-decisions-model">Tên mô hình quyết định OpenAI</label>
+                      <input id="bs-bt-edit-openai-decisions-model" class="text_pole" type="text" placeholder="Mặc định gpt-6-luna" spellcheck="false" />
+                      <small>Dùng API Decisions chính thức. Mô hình trò chuyện thông thường thì hãy chọn Tương thích OpenAI.</small>
+                    </div>
+                    <div id="bs-bt-edit-openai" hidden>
+                      <label for="bs-bt-edit-chat-url">Địa chỉ API (điền đến phiên bản hoặc /chat/completions)</label>
+                      <input id="bs-bt-edit-chat-url" class="text_pole" type="text" placeholder="https://generativelanguage.googleapis.com/v1beta/openai" />
+                      <small>Google AI Studio có thể điền https://generativelanguage.googleapis.com/v1beta/openai</small>
+                      <label for="bs-bt-edit-chat-key">API Key</label>
+                      <input id="bs-bt-edit-chat-key" class="text_pole" type="password" autocomplete="off" />
+                      <label for="bs-bt-edit-chat-model">Tên mô hình</label>
+                      <input id="bs-bt-edit-chat-model" class="text_pole" type="text" />
+                    </div>
+                    <div id="bs-bt-edit-systemone">
                     <label for="bs-bt-edit-gate-url">Địa chỉ API phán đoán</label>
                     <input id="bs-bt-edit-gate-url" class="text_pole" type="text" placeholder="https://example.com/v1/systemone" />
                     <small>Điền URL đầy đủ và phải cho phép trình duyệt truy cập trực tiếp (CORS).</small>
@@ -427,10 +458,25 @@
                     <input id="bs-bt-edit-gate-key" class="text_pole" type="password" placeholder="sk-..." />
                     <label for="bs-bt-edit-gate-model">Tên mô hình</label>
                     <input id="bs-bt-edit-gate-model" class="text_pole" type="text" placeholder="Tên mô hình phán đoán" />
+                    </div>
+                    <button type="button" class="menu_button" id="bs-bt-edit-save">Lưu cấu hình quyết định</button>
+                    <small id="bs-bt-edit-saved" role="status">Mỗi nguồn được nhớ riêng, sửa xong tự động lưu.</small>
+                    <label for="bs-bt-edit-example">Nội dung kiểm tra</label>
+                    <select id="bs-bt-edit-example" class="text_pole">
+                      <option value="style">Trau chuốt câu chữ · nên giữ kết quả</option>
+                      <option value="image">Chèn nhãn vẽ ảnh · nên giữ kết quả</option>
+                      <option value="time">Đổi thời gian trôi qua · nên theo dõi lại</option>
+                      <option value="clothes">Đổi trang phục · nên theo dõi lại</option>
+                      <option value="custom">Tự nhập chỗ sửa</option>
+                    </select>
+                    <div id="bs-bt-edit-custom" hidden>
+                      <textarea class="text_pole" id="bs-bt-edit-before" aria-label="Trước khi sửa" placeholder="Trước khi sửa"></textarea>
+                      <textarea class="text_pole" id="bs-bt-edit-after" aria-label="Sau khi sửa" placeholder="Sau khi sửa"></textarea>
+                    </div>
                     <div class="bs-bt-action-row">
                       <button id="bs-bt-edit-gate-test" class="menu_button" type="button">Thử API phán đoán</button>
                     </div>
-                    <small>Gửi thử một đoạn sửa mẫu (đổi「bắn vào trong」thành「bắn lên bụng dưới」) để kiểm tra API có hoạt động và nhận biết cần theo dõi lại hay không.</small>
+                    <small>Mỗi lần chỉ gửi một nhóm thay đổi cho mô hình đã chọn, có thể mất phí, không ảnh hưởng cuộc trò chuyện. Chỉ kiểm tra phán đoán của mô hình, theo dõi tự động vẫn xử lý theo các quy tắc như viết tiếp, sửa lớn.</small>
                     <div id="bs-bt-edit-gate-test-status" class="bs-bt-inline-status"></div>
                   </div>
                 </details>
@@ -662,75 +708,97 @@
 
             <div class="settings_section">
               <div class="bs-bt-track-tabs" id="bs-bt-register-tabs">
-                <button type="button" class="bs-bt-track-tab is-active" data-register-tab="inference">Suy diễn</button>
-                <button type="button" class="bs-bt-track-tab" data-register-tab="registry">Đăng ký</button>
-                <button type="button" class="bs-bt-track-tab" data-register-tab="sire">Tinh phương</button>
+                <button type="button" class="bs-bt-track-tab is-active" data-register-tab="registry">Đăng ký</button>
                 <button type="button" class="bs-bt-track-tab" data-register-tab="outfit">Trang phục</button>
                 <button type="button" class="bs-bt-track-tab" data-register-tab="diary">Nhật ký</button>
                 <button type="button" class="bs-bt-track-tab" data-register-tab="skills">Kỹ năng</button>
               </div>
             </div>
 
-            <div class="bs-bt-register-page is-active" data-register-page="inference">
-              <div id="bs-bt-breeding-inference-target" class="bs-bt-inference-target" hidden></div>
-              <div class="settings_section">
-                <label for="bs-bt-breeding-inference-prompt">Gợi ý suy diễn bổ sung</label>
-                <textarea id="bs-bt-breeding-inference-prompt" class="text_pole bs-bt-textarea" rows="4" placeholder="Chỉ ảnh hưởng lần suy diễn sinh sản này. Có thể ghi hướng tâm lý cần chú trọng, quá khứ, cách lý giải quan hệ, hay nên thiên về tâm lý kinh nguyệt / thai kỳ..."></textarea>
+            <div class="bs-bt-register-page is-active" data-register-page="registry">
+              <div class="settings_section bs-bt-register-role-section">
+                <label>Thân phận sinh sản</label>
+                <div class="bs-bt-track-tabs bs-bt-register-role-tabs" id="bs-bt-register-role-tabs" role="radiogroup" aria-label="Thân phận sinh sản">
+                  <button type="button" class="bs-bt-track-tab is-active" data-register-role="egg" role="radio" aria-checked="true">Noãn phương</button>
+                  <button type="button" class="bs-bt-track-tab" data-register-role="sire" role="radio" aria-checked="false">Tinh phương</button>
+                  <button type="button" class="bs-bt-track-tab" data-register-role="dual" role="radio" aria-checked="false">Hai thân phận</button>
+                </div>
+                <small>Noãn phương là khả năng thụ thai, Tinh phương là khả năng làm người khác thụ thai; vóc nam hay vóc nữ đều phối được với bất kỳ thân phận nào, đổi thân phận không xóa bản nháp của cùng một người.</small>
               </div>
 
-              <div class="settings_section bs-bt-action-row">
-                <button id="bs-bt-breeding-inference-run" class="menu_button" type="button">Suy diễn sinh sản</button>
-                <button id="bs-bt-breeding-inference-apply" class="menu_button" type="button">Áp dụng cho nhân vật đã đăng ký</button>
-              </div>
+              <div id="bs-bt-register-supplement-banner" class="bs-bt-supplement-banner" hidden></div>
 
-              <hr class="sysHR" />
-
-              <div class="settings_section">
-                <label for="bs-bt-breeding-inference-status">Suy diễn sinh sản</label>
-                <textarea id="bs-bt-breeding-inference-status" class="text_pole bs-bt-textarea bs-bt-status-box"
-                  rows="14">Chưa chạy suy diễn sinh sản. Đăng ký trực tiếp sẽ không tạo thiết lập tâm lý sinh sản.</textarea>
-                <div id="bs-bt-breeding-inference-message" class="bs-bt-inline-status"></div>
-              </div>
-            </div>
-
-            <div class="bs-bt-register-page" data-register-page="registry" hidden>
               <div class="settings_section">
                 <label for="bs-bt-register-custom-notes">Thiết lập bổ sung nhân vật</label>
                 <textarea id="bs-bt-register-custom-notes" class="text_pole bs-bt-textarea" rows="3"
-                  placeholder="Chỉ dùng cho lần đăng ký nhân vật này. Ví dụ: màng ối - màng đệm dạng MCMA, thể chất thường xuyên tiết sữa, thiết lập sinh sản đặc biệt..."></textarea>
+                  placeholder="Chỉ dùng cho lần đăng ký nhân vật này. Có thể viết đặc điểm vóc dáng, màng ối màng đệm, thể chất tiết sữa, thiết lập sinh sản đặc biệt hoặc thông tin bối cảnh."></textarea>
               </div>
 
               <details class="settings_section bs-bt-register-body">
-                <summary>Vóc dáng & Vỏ (chỉ định thủ công)</summary>
-                <p class="bs-bt-hint">Không chọn sẽ giao mô hình phán đoán theo thẻ nhân vật; khuynh hướng mẫu thể và xu hướng tăng ngực/hông không ghi trên thẻ sẽ do hệ thống lấy mẫu ngẫu nhiên. Chỉ ảnh hưởng ngoại hình, độ vừa y phục và ảnh pixel; kích cỡ ngực không liên quan lượng sữa.</p>
-                <div id="bs-bt-register-sheath" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Độ lệch Vỏ cá nhân, biểu thị độ sâu thoải mái thực tế: tử cung ngả sau, cổ tử cung thấp hoặc nông thì nghiêng âm, sâu thì nghiêng dương. Không chọn sẽ giao mô hình phán đoán theo thẻ (không ghi là 0)">
+                <summary>Vóc dáng & thể thái dùng chung (tùy chọn, không đánh dấu thì giao cho mô hình)</summary>
+                <p class="bs-bt-hint">Vóc dáng, khung xương liên tục và lượng cơ độc lập với thân phận sinh sản; không đánh dấu thì mô hình xét theo thẻ nhân vật và thiết lập, chỉ định rõ 0 thì giữ nguyên 0.</p>
+                <div class="settings_section">
+                  <label for="bs-bt-register-physique">Khuôn nền vóc dáng</label>
+                  <select id="bs-bt-register-physique" class="text_pole">
+                    <option value="">Giao cho mô hình</option>
+                    <option value="female">Vóc nữ</option>
+                    <option value="male">Vóc nam</option>
+                  </select>
+                </div>
+                <div id="bs-bt-register-frame" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Khung xương liên tục 0–100: mô tả tỷ lệ nền của lồng ngực, eo và khung chậu; không quy đổi từ cân nặng, lượng cơ hay sinh lực">
                   <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công độ lệch Vỏ</label>
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công khung xương liên tục</label>
                     <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
                   </div>
-                  <input type="range" data-role="range" min="-1" max="1" step="0.25" value="0" disabled aria-label="Chỉ định thủ công độ lệch Vỏ" />
-                  <div class="bs-bt-gestation-slider-scale"><span>Nông −1</span><span>0</span><span>Sâu +1</span></div>
+                  <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công khung xương liên tục" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Nhỏ nhắn 0</span><span>Tiêu chuẩn 50</span><span>Lực lưỡng 100</span></div>
+                  <div class="bs-bt-color-swatches bs-bt-frame-presets" data-register-frame-presets>
+                    <button type="button" class="bs-bt-option-chip bs-bt-frame-preset" data-register-frame-preset="0">Nhỏ nhắn 0</button>
+                    <button type="button" class="bs-bt-option-chip bs-bt-frame-preset" data-register-frame-preset="25">Mảnh 25</button>
+                    <button type="button" class="bs-bt-option-chip bs-bt-frame-preset" data-register-frame-preset="50">Tiêu chuẩn 50</button>
+                    <button type="button" class="bs-bt-option-chip bs-bt-frame-preset" data-register-frame-preset="75">Rộng dày 75</button>
+                    <button type="button" class="bs-bt-option-chip bs-bt-frame-preset" data-register-frame-preset="100">Lực lưỡng 100</button>
+                  </div>
                 </div>
-                <div class="settings_section" title="Đường sinh nối ra từ lỗ nào. Có thể chọn bố cục theo chủng tộc hoặc 2 dạng bố cục nam mang thai; khi chọn bố cục nam mang thai sẽ tự động lập thêm hồ sơ Tinh phương cùng tên.">
-                  <label for="bs-bt-register-outlet">Bố cục ngoại khẩu</label>
-                  <select id="bs-bt-register-outlet" class="text_pole" aria-describedby="bs-bt-register-outlet-help"></select>
-                  <small id="bs-bt-register-outlet-help">Có thể chọn thủ công bố cục ngoại khẩu (gồm niệu-sinh dục chung đường, lỗ huyệt... tùy chủng tộc và đường sinh nam mang thai); chọn đường sinh nam mang thai sẽ đồng thời lập hồ sơ Tinh phương cùng tên.</small>
+                <div id="bs-bt-register-muscle" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Mức phát triển cơ bắp 0–100: nam nữ dùng chung thang đo, độc lập với cấp sinh lực; 0 nghĩa là bên ngoài không thấy đường cơ rõ">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công lượng cơ</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công lượng cơ" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Cực ít 0</span><span>Tiêu chuẩn 50</span><span>Cực nhiều 100</span></div>
+                </div>
+                <div id="bs-bt-register-build" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Cân nặng tương đối 0–100: quyết định béo gầy và độ dày bên ngoài, cùng lượng cơ mô tả thể thái nền">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công tỷ lệ thể trọng</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công tỷ lệ thể trọng" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Mảnh mai 0</span><span>Cân đối 50</span><span>Đầy đặn 100</span></div>
+                </div>
+                <div id="bs-bt-register-bust" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Độ đầy đặn của ngực: mỗi 10 là một cỡ cúp, 0=AAA, 40=C, 100=I; cơ ngực không quy ra cúp">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công vòng ngực</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="100" step="1" value="40" disabled aria-label="Chỉ định thủ công vòng ngực" />
+                  <div class="bs-bt-gestation-slider-scale"><span>AAA</span><span>D</span><span>I</span></div>
+                </div>
+                <div id="bs-bt-register-hip" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Độ đầy đặn vòng hông: gồm xương chậu và mông">
+                  <div class="bs-bt-gestation-slider-head">
+                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công vòng hông</label>
+                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  </div>
+                  <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công vòng hông" />
+                  <div class="bs-bt-gestation-slider-scale"><span>Hẹp 0</span><span>Vừa phải 50</span><span>Nở nang 100</span></div>
                 </div>
                 <div class="settings_section" title="Túi ấp ở bụng dưới: khi con non ở trong túi trong kỳ hồi phục hậu sản, bụng dưới sẽ nhô lên. Khóa sau khi đăng ký">
                   <label for="bs-bt-register-pouch">Túi ấp</label>
                   <select id="bs-bt-register-pouch" class="text_pole"></select>
                 </div>
-                <div class="settings_section" title="Túi trữ tinh: có thể lưu trữ tinh trùng rồi giải phóng vào tử cung thụ tinh sau. Có = theo chu kỳ bán rã của chủng tộc (chủng tộc vốn không có thì khoảng 30 ngày); Không = không thể trữ tinh">
-                  <label for="bs-bt-register-sperm-storage">Túi trữ tinh</label>
-                  <select id="bs-bt-register-sperm-storage" class="text_pole"></select>
-                </div>
-                <div id="bs-bt-register-egg-quality" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="log2" title="Chuẩn phẩm chất noãn cá nhân: mỗi chu kỳ mới sẽ tung ngẫu nhiên quanh mức này; phẩm chất quyết định khả năng làm tổ, sức khỏe & cân nặng thai ban đầu, độ ổn định chu kỳ. Không chọn sẽ giao mô hình phán đoán theo thẻ (không ghi sẽ theo bậc sinh lực)">
-                  <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công phẩm chất noãn</label>
-                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
-                  </div>
-                  <input type="range" data-role="range" min="-2" max="2" step="0.25" value="0" disabled aria-label="Chỉ định thủ công phẩm chất noãn" />
-                  <div class="bs-bt-gestation-slider-scale"><span>Rất kém ×0.25</span><span>Thường ×1</span><span>Tuyệt hảo ×4</span></div>
+                <div class="settings_section" title="0 là tạm dừng, 1 là trở lại tốc độ gốc, để trống thì theo thiết lập cũ">
+                  <label for="bs-bt-register-need-speed">Bội số nhu cầu (0～10)</label>
+                  <input id="bs-bt-register-need-speed" class="text_pole" type="number" min="0" max="10" step="any" placeholder="Để trống = giữ nguyên, nhân vật mới mặc định là 1" />
                 </div>
                 <div id="bs-bt-register-birthday" class="settings_section bs-bt-gestation-slider bs-bt-birthday-picker" data-birthday-picker hidden title="Sinh nhật (chỉ có khi đã đặt Lịch pháp hội thoại): không chọn sẽ theo thẻ nhân vật, nếu thẻ không ghi hệ thống tự chọn ngẫu nhiên một ngày; chọn sẽ điền sẵn một ngày tung ra, có thể tung lại hoặc tự sửa">
                   <div class="bs-bt-gestation-slider-head">
@@ -744,154 +812,255 @@
                     <button data-role="roll" class="menu_button" type="button" disabled title="Tung lại sinh nhật" aria-label="Tung lại sinh nhật">⚄ Tung lại</button>
                   </div>
                 </div>
-                <div id="bs-bt-register-build" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Tỷ lệ thể trọng: lượng cơ thể, là mỡ mềm hay cơ bắp tùy thuộc bậc sinh lực">
-                  <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công tỷ lệ thể trọng</label>
-                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
-                  </div>
-                  <input type="range" data-role="range" min="0" max="100" step="5" value="50" disabled aria-label="Chỉ định thủ công tỷ lệ thể trọng" />
-                  <div class="bs-bt-gestation-slider-scale"><span>Mảnh mai 0</span><span>Cân đối 50</span><span>Đầy đặn 100</span></div>
+              </details>
+
+              <details class="settings_section bs-bt-register-mood" id="bs-bt-register-mood-details">
+                <summary>Tâm trạng sinh sản thường trực & đời sống (tùy chọn)</summary>
+                <div class="bs-bt-setting-toggle-row bs-bt-register-mood-toggle-row">
+                  <input id="bs-bt-register-mood-enabled" type="checkbox" data-mood-toggle-entry="register" />
+                  <label for="bs-bt-register-mood-enabled">Bật tâm trạng sinh sản (người chơi mặc định tắt, NPC mặc định bật)</label>
                 </div>
-                <div id="bs-bt-register-bust" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Độ đầy đặn vòng ngực: mỗi 10 điểm là 1 cúp, 0 = AAA, 40 = C, 100 = I">
-                  <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công vòng ngực</label>
-                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                <small id="bs-bt-register-mood-hint">Tắt thì ẩn biểu đồ radar tâm trạng của nhân vật và ngừng cho mô hình suy đoán tâm trạng, nhật ký và ghi chép nhận thức vẫn giữ. Ba nơi (Đăng ký, thẻ Tâm trạng, Gỡ lỗi nhanh) đồng bộ với nhau.</small>
+                <div id="bs-bt-register-mood-sliders" class="bs-bt-register-mood-sliders">
+                  <div id="bs-bt-register-mood-mastery" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công Làm chủ sinh lý</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công Làm chủ sinh lý" />
+                    <div class="bs-bt-gestation-slider-scale"><span>0</span><span>50</span><span>100</span></div>
                   </div>
-                  <input type="range" data-role="range" min="0" max="100" step="5" value="40" disabled aria-label="Chỉ định thủ công vòng ngực" />
-                  <div class="bs-bt-gestation-slider-scale"><span>AAA</span><span>D</span><span>I</span></div>
-                </div>
-                <div id="bs-bt-register-hip" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Độ đầy đặn vòng hông: gồm xương chậu và mông">
-                  <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công vòng hông</label>
-                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  <div id="bs-bt-register-mood-conception" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" data-register-mood-role="egg">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công Ý muốn thụ thai</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công Ý muốn thụ thai" />
+                    <div class="bs-bt-gestation-slider-scale"><span>0</span><span>50</span><span>100</span></div>
                   </div>
-                  <input type="range" data-role="range" min="0" max="100" step="5" value="50" disabled aria-label="Chỉ định thủ công vòng hông" />
-                  <div class="bs-bt-gestation-slider-scale"><span>Hẹp 0</span><span>Vừa phải 50</span><span>Nở nang 100</span></div>
-                </div>
-                <div id="bs-bt-register-allocation" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Khuynh hướng mẫu thể: khi mang thai dưỡng chất thiên về bản thân hay thai nhi. Thiên dưỡng mẫu sẽ đẫy đà, hông đùi đầy đặn; thiên dưỡng thai thì thai lớn nhanh, mẫu thể gầy đi">
-                  <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công khuynh hướng mẫu thể</label>
-                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  <div id="bs-bt-register-mood-impregnation" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" data-register-mood-role="sire" hidden>
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công Ý muốn gieo thai</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công Ý muốn gieo thai" />
+                    <div class="bs-bt-gestation-slider-scale"><span>0</span><span>50</span><span>100</span></div>
                   </div>
-                  <input type="range" data-role="range" min="-1" max="1" step="0.1" value="0" disabled aria-label="Chỉ định thủ công khuynh hướng mẫu thể" />
-                  <div class="bs-bt-gestation-slider-scale"><span>Thiên dưỡng mẫu −1</span><span>Cân bằng</span><span>Thiên dưỡng thai +1</span></div>
-                </div>
-                <div id="bs-bt-register-bust-gain" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Xu hướng tăng ngực: ở mức cân bằng, đơn thai đủ tháng ngực tăng mấy cúp (do thể chất nội tiết, không liên quan khuynh hướng mẫu thể)">
-                  <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công xu hướng tăng ngực</label>
-                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  <div id="bs-bt-register-mood-autonomy" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công Tự chủ trong quan hệ</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công Tự chủ trong quan hệ" />
+                    <div class="bs-bt-gestation-slider-scale"><span>0</span><span>50</span><span>100</span></div>
                   </div>
-                  <input type="range" data-role="range" min="0" max="3" step="0.25" value="1.5" disabled aria-label="Chỉ định thủ công xu hướng tăng ngực" />
-                  <div class="bs-bt-gestation-slider-scale"><span>Không đổi 0</span><span>1.5</span><span>3 cúp ngực</span></div>
-                </div>
-                <div id="bs-bt-register-hip-gain" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Xu hướng tăng hông: ở mức cân bằng, đơn thai đủ tháng xương chậu và hông mở rộng mấy bậc (mỗi bậc 10 điểm)">
-                  <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công xu hướng tăng hông</label>
-                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                  <div id="bs-bt-register-mood-confidence" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công Tự tin nuôi con</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="0" max="100" step="1" value="50" disabled aria-label="Chỉ định thủ công Tự tin nuôi con" />
+                    <div class="bs-bt-gestation-slider-scale"><span>0</span><span>50</span><span>100</span></div>
                   </div>
-                  <input type="range" data-role="range" min="0" max="2" step="0.25" value="0.5" disabled aria-label="Chỉ định thủ công xu hướng tăng hông" />
-                  <div class="bs-bt-gestation-slider-scale"><span>Không đổi 0</span><span>1</span><span>2 bậc</span></div>
                 </div>
               </details>
+
+              <div class="bs-bt-register-role-section-box" data-register-role-section="egg">
+                <details class="settings_section bs-bt-register-egg-details">
+                  <summary>Thiết lập riêng của Noãn phương (cơ quan, phẩm chất & khuynh hướng thai kỳ)</summary>
+                  <div id="bs-bt-register-sheath" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Độ lệch Vỏ cá nhân, biểu thị độ sâu thoải mái thực tế: tử cung ngả sau, cổ tử cung thấp hoặc nông thì nghiêng âm, sâu thì nghiêng dương. Không chọn sẽ giao mô hình phán đoán theo thẻ (không ghi là 0)">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công độ lệch Vỏ</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="-1" max="1" step="0.25" value="0" disabled aria-label="Chỉ định thủ công độ lệch Vỏ" />
+                    <div class="bs-bt-gestation-slider-scale"><span>Nông −1</span><span>0</span><span>Sâu +1</span></div>
+                  </div>
+                  <div class="settings_section" title="Đường sinh nối ra từ lỗ nào. Có thể chọn bố cục theo chủng tộc hoặc 2 dạng bố cục nam mang thai; khi chọn bố cục nam mang thai sẽ tự động lập thêm hồ sơ Tinh phương cùng tên.">
+                    <label for="bs-bt-register-outlet">Bố cục ngoại khẩu</label>
+                    <select id="bs-bt-register-outlet" class="text_pole" aria-describedby="bs-bt-register-outlet-help"></select>
+                    <small id="bs-bt-register-outlet-help">Có thể chọn thủ công bố cục ngoại khẩu (gồm niệu-sinh dục chung đường, lỗ huyệt... tùy chủng tộc và đường sinh nam mang thai); chọn đường sinh nam mang thai sẽ đồng thời lập hồ sơ Tinh phương cùng tên.</small>
+                  </div>
+                  <div class="settings_section" title="Túi trữ tinh: có thể lưu trữ tinh trùng rồi giải phóng vào tử cung thụ tinh sau. Có = theo chu kỳ bán rã của chủng tộc (chủng tộc vốn không có thì khoảng 30 ngày); Không = không thể trữ tinh">
+                    <label for="bs-bt-register-sperm-storage">Túi trữ tinh</label>
+                    <select id="bs-bt-register-sperm-storage" class="text_pole"></select>
+                  </div>
+                  <div id="bs-bt-register-egg-quality" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="log2" title="Chuẩn phẩm chất noãn cá nhân: mỗi chu kỳ mới sẽ tung ngẫu nhiên quanh mức này; phẩm chất quyết định khả năng làm tổ, sức khỏe & cân nặng thai ban đầu, độ ổn định chu kỳ. Không chọn sẽ giao mô hình phán đoán theo thẻ (không ghi sẽ theo bậc sinh lực)">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công phẩm chất noãn</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="-2" max="2" step="0.25" value="0" disabled aria-label="Chỉ định thủ công phẩm chất noãn" />
+                    <div class="bs-bt-gestation-slider-scale"><span>Rất kém ×0.25</span><span>Thường ×1</span><span>Tuyệt hảo ×4</span></div>
+                  </div>
+                  <div id="bs-bt-register-allocation" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Khuynh hướng mẫu thể: khi mang thai dưỡng chất thiên về bản thân hay thai nhi. Thiên dưỡng mẫu sẽ đẫy đà, hông đùi đầy đặn; thiên dưỡng thai thì thai lớn nhanh, mẫu thể gầy đi">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công khuynh hướng mẫu thể</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="-1" max="1" step="0.1" value="0" disabled aria-label="Chỉ định thủ công khuynh hướng mẫu thể" />
+                    <div class="bs-bt-gestation-slider-scale"><span>Thiên dưỡng mẫu −1</span><span>Cân bằng</span><span>Thiên dưỡng thai +1</span></div>
+                  </div>
+                  <div id="bs-bt-register-bust-gain" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Xu hướng tăng ngực: ở mức cân bằng, đơn thai đủ tháng ngực tăng mấy cúp (do thể chất nội tiết, không liên quan khuynh hướng mẫu thể)">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công xu hướng tăng ngực</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="0" max="3" step="0.25" value="1.5" disabled aria-label="Chỉ định thủ công xu hướng tăng ngực" />
+                    <div class="bs-bt-gestation-slider-scale"><span>Không đổi 0</span><span>1.5</span><span>3 cúp ngực</span></div>
+                  </div>
+                  <div id="bs-bt-register-hip-gain" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="plain" title="Xu hướng tăng hông: ở mức cân bằng, đơn thai đủ tháng xương chậu và hông mở rộng mấy bậc (mỗi bậc 10 điểm)">
+                    <div class="bs-bt-gestation-slider-head">
+                      <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công xu hướng tăng hông</label>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="0" max="2" step="0.25" value="0.5" disabled aria-label="Chỉ định thủ công xu hướng tăng hông" />
+                    <div class="bs-bt-gestation-slider-scale"><span>Không đổi 0</span><span>1</span><span>2 bậc</span></div>
+                  </div>
+                </details>
+
+                <details class="settings_section">
+                  <summary>Biến tốc cơ thể (tùy chọn)</summary>
+                  <div class="bs-bt-setting-toggle-row">
+                    <input id="bs-bt-register-gestation-modifier" type="checkbox" />
+                    <label for="bs-bt-register-gestation-modifier">Nhân vật này dùng biến tốc thai kỳ</label>
+                    <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#mở-đầu-đã-mang-thai-và-hiệu-ứng-đặc-biệt" target="_blank" rel="noopener noreferrer" title="Giải thích biến tốc thai kỳ" aria-label="Giải thích biến tốc thai kỳ">?</a>
+                  </div>
+                  <div id="bs-bt-register-gestation-slider" hidden></div>
+                  <div id="bs-bt-register-gestation-days-row" hidden>
+                    <label for="bs-bt-register-gestation-days">Hoặc điền thẳng tổng số ngày cả thai kỳ (điền vào sẽ bỏ qua thanh trượt trên)</label>
+                    <input id="bs-bt-register-gestation-days" class="text_pole" type="number" min="1" max="9333" step="any" placeholder="Ví dụ: mang thai 10 ngày đủ tháng điền 10, hoài thai 3 năm 6 tháng điền 1277" />
+                  </div>
+                  <label for="bs-bt-register-labor-speed">Bội số sinh nở & hồi phục (0～24)</label>
+                  <input id="bs-bt-register-labor-speed" class="text_pole" type="number" min="0" max="24" step="any" placeholder="Để trống = giữ nguyên, nhân vật mới mặc định là 1" />
+                </details>
+
+                <details class="settings_section bs-bt-special-fetus">
+                  <summary>Nguồn gốc thai nhi đặc biệt (tùy chọn) <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#mở-đầu-đã-mang-thai-và-hiệu-ứng-đặc-biệt" target="_blank" rel="noopener noreferrer" title="Giải thích nguồn gốc thai nhi đặc biệt" aria-label="Giải thích nguồn gốc thai nhi đặc biệt">?</a></summary>
+                  <div class="bs-bt-special-list">
+                    <div class="bs-bt-special-item">
+                      <label class="bs-bt-special-head">
+                        <input id="bs-bt-special-toggle-rebirth" type="checkbox" data-special-toggle="rebirth" />
+                        <span class="bs-bt-special-name">Thai nội hồi quy</span>
+                        <span class="bs-bt-special-mode" data-mode="hard">Ghi trực tiếp</span>
+                      </label>
+                      <div class="bs-bt-special-body" data-special-body="rebirth" hidden>
+                        <small>Nhân vật đã chào đời quay ngược vào tử cung trở thành một thai nhi.</small>
+                        <input id="bs-bt-special-rebirth" class="text_pole" type="text"
+                          placeholder="Người quay lại tử cung (có thể điền tên user)" />
+                      </div>
+                    </div>
+
+                    <div class="bs-bt-special-item">
+                      <label class="bs-bt-special-head">
+                        <input id="bs-bt-special-toggle-surrogacy" type="checkbox" data-special-toggle="surrogacy" />
+                        <span class="bs-bt-special-name">Mang thai hộ / Ký noãn</span>
+                        <span class="bs-bt-special-mode" data-mode="hard">Ghi trực tiếp</span>
+                      </label>
+                      <div class="bs-bt-special-body" data-special-body="surrogacy" hidden>
+                        <small>Noãn đến từ người khác, người mang thai chỉ cung cấp tử cung, không phải mẹ di truyền.</small>
+                        <input id="bs-bt-special-surrogacy" class="text_pole" type="text"
+                          placeholder="Người cung cấp noãn" />
+                      </div>
+                    </div>
+
+                    <div class="bs-bt-special-item">
+                      <label class="bs-bt-special-head">
+                        <input id="bs-bt-special-chimera" type="checkbox" data-special-toggle="chimera" data-special-hint="chimera" />
+                        <span class="bs-bt-special-name">Thể khảm (Chimera)</span>
+                        <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
+                      </label>
+                      <div class="bs-bt-special-body" data-special-body="chimera" hidden>
+                        <small>Nhiều trứng thụ tinh hợp nhất thành một cá thể.</small>
+                      </div>
+                    </div>
+
+                    <div class="bs-bt-special-item">
+                      <label class="bs-bt-special-head">
+                        <input id="bs-bt-special-identical" type="checkbox" data-special-toggle="identical" data-special-hint="identical" />
+                        <span class="bs-bt-special-name">Đa thai cùng trứng</span>
+                        <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
+                      </label>
+                      <div class="bs-bt-special-body" data-special-body="identical" hidden>
+                        <small>Một trứng thụ tinh phân tách thành 2–4 thai. Muốn mấy nhóm, mỗi nhóm mấy thai hãy ghi trong Thiết lập bổ sung nhân vật, ví dụ:「Hai trứng thụ tinh, lần lượt phân tách thành tứ thai nam và tam thai nữ」.</small>
+                      </div>
+                    </div>
+
+                    <div class="bs-bt-special-item">
+                      <label class="bs-bt-special-head">
+                        <input id="bs-bt-special-superfetation" type="checkbox" data-special-toggle="superfetation" data-special-hint="superfetation" />
+                        <span class="bs-bt-special-name">Dị kỳ phục thai (Bội thụ thai)</span>
+                        <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
+                      </label>
+                      <div class="bs-bt-special-body" data-special-body="superfetation" hidden>
+                        <small>Đã mang thai lại thụ tinh thêm lần nữa, thai đến sau phát triển chậm hơn.</small>
+                      </div>
+                    </div>
+
+                    <div class="bs-bt-special-item">
+                      <label class="bs-bt-special-head">
+                        <input id="bs-bt-special-nested" type="checkbox" data-special-toggle="nested" data-special-hint="nested" />
+                        <span class="bs-bt-special-name">Thai trong thai</span>
+                        <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
+                      </label>
+                      <div class="bs-bt-special-body" data-special-body="nested" hidden>
+                        <small>Một thai nhi phát triển bên trong cơ thể một thai nhi khác.</small>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="settings_section bs-bt-register-fold">
+                  <summary title="Quy tắc viết mặc định cho pregnantDescription khi đăng ký">Quy tắc mô tả thai thái</summary>
+                  <textarea id="bs-bt-registry-pregnant-description" class="text_pole bs-bt-textarea" rows="8" aria-label="Quy tắc pregnantDescription mặc định khi đăng ký"></textarea>
+                </details>
+              </div>
+
+              <div class="bs-bt-register-role-section-box" data-register-role-section="sire" hidden>
+                <details class="settings_section bs-bt-register-sire-details" open>
+                  <summary>Thiết lập riêng của Tinh phương (phẩm chất, độ lệch kiếm & lượng tinh)</summary>
+                  <div id="bs-bt-sire-quality" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="log2" title="Phẩm chất tinh trùng trên hồ sơ, ảnh hưởng thụ thai, lưu giữ và bài xuất; lúc xuất tinh còn nhân thêm mùa, chu kỳ sinh lực, trữ lượng và thời gian kiêng cữ. Không chọn sẽ giao mô hình phán đoán (thường là 1)">
+                    <div class="bs-bt-gestation-slider-head">
+                      <span class="bs-bt-slider-title"><label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công phẩm chất tinh trùng</label> <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#hồ-sơ-tinh-phương" target="_blank" rel="noopener noreferrer" title="Giải thích phẩm chất tinh trùng" aria-label="Giải thích phẩm chất tinh trùng">?</a></span>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="-2" max="2" step="0.25" value="0" disabled aria-label="Chỉ định thủ công phẩm chất tinh trùng" />
+                    <div class="bs-bt-gestation-slider-scale"><span>Loãng ×0.25</span><span>Thường ×1</span><span>Cực vượng ×4</span></div>
+                  </div>
+
+                  <div id="bs-bt-sire-sword" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Kiếm = Thể hình + Độ lệch: lớn hoặc nhỏ hơn mấy bậc so với người cùng thể hình. Không chọn sẽ giao mô hình phán đoán theo thẻ nhân vật (thường là 0)">
+                    <div class="bs-bt-gestation-slider-head">
+                      <span class="bs-bt-slider-title"><label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công độ lệch Kiếm</label> <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#hồ-sơ-tinh-phương" target="_blank" rel="noopener noreferrer" title="Giải thích độ lệch Kiếm" aria-label="Giải thích độ lệch Kiếm">?</a></span>
+                      <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
+                    </div>
+                    <input type="range" data-role="range" min="-2" max="2" step="0.5" value="0" disabled aria-label="Chỉ định thủ công độ lệch Kiếm" />
+                    <div class="bs-bt-gestation-slider-scale"><span>Nhỏ −2</span><span>0</span><span>Lớn +2</span></div>
+                  </div>
+
+                  <div class="settings_section" title="Lượng xuất tinh mỗi lần gấp mấy lần người cùng thể hình (thể hình lớn vốn đã xuất nhiều hơn). Mô hình xuất lượng như thường, hệ thống sẽ nhân với bội số này; sau có thể sửa ở trang Biến số">
+                    <label for="bs-bt-sire-volume">Lượng tinh</label>
+                    <select id="bs-bt-sire-volume" class="text_pole">
+                      <option value="">Giao cho mô hình</option>
+                      <option value="0.5">Ít ×0.5</option>
+                      <option value="1">Thường ×1</option>
+                      <option value="2">Nhiều ×2</option>
+                      <option value="4">Rất nhiều ×4</option>
+                      <option value="8">Cực đại ×8</option>
+                    </select>
+                  </div>
+
+                  <details class="settings_section bs-bt-register-fold">
+                    <summary title="Quy tắc viết mặc định cho normalDescription khi đăng ký Tinh phương">Quy tắc mô tả Tinh phương</summary>
+                    <textarea id="bs-bt-registry-sire-description" class="text_pole bs-bt-textarea" rows="5" aria-label="Quy tắc mô tả Tinh phương"></textarea>
+                  </details>
+                </details>
+              </div>
 
               <details class="settings_section">
                 <summary>Ghi nhận nhận thức ban đầu (tùy chọn)</summary>
-                <p>Điền những gì nàng biết, suy đoán hoặc hiểu lầm lúc mở đầu; tách biệt với trạng thái sinh lý thật. Để trống vẫn đăng ký bình thường.</p>
+                <p>Điền những gì nhân vật biết, đoán hoặc hiểu lầm lúc mở đầu; tách riêng với trạng thái sinh lý thật. Để trống vẫn đăng ký bình thường.</p>
                 <div id="bs-bt-initial-cognition-rows"></div>
                 <button id="bs-bt-initial-cognition-add" class="menu_button" type="button">Thêm một mục</button>
-              </details>
-
-              <details class="settings_section">
-                <summary>Biến tốc cơ thể (tùy chọn)</summary>
-                <div class="bs-bt-setting-toggle-row">
-                  <input id="bs-bt-register-gestation-modifier" type="checkbox" />
-                  <label for="bs-bt-register-gestation-modifier">Nhân vật này dùng biến tốc thai kỳ</label>
-                  <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#mở-đầu-đã-mang-thai-và-hiệu-ứng-đặc-biệt" target="_blank" rel="noopener noreferrer" title="Giải thích biến tốc thai kỳ" aria-label="Giải thích biến tốc thai kỳ">?</a>
-                </div>
-                <div id="bs-bt-register-gestation-slider" hidden></div>
-                <div id="bs-bt-register-gestation-days-row" hidden>
-                  <label for="bs-bt-register-gestation-days">Hoặc điền thẳng tổng số ngày cả thai kỳ (điền vào sẽ bỏ qua thanh trượt trên)</label>
-                  <input id="bs-bt-register-gestation-days" class="text_pole" type="number" min="1" max="9333" step="any" placeholder="Ví dụ: mang thai 10 ngày đủ tháng điền 10, hoài thai 3 năm 6 tháng điền 1277" />
-                </div>
-                <label for="bs-bt-register-labor-speed">Bội số sinh nở & hồi phục (0～24)</label>
-                <input id="bs-bt-register-labor-speed" class="text_pole" type="number" min="0" max="24" step="any" placeholder="Để trống = giữ nguyên, nhân vật mới mặc định là 1" />
-                <label for="bs-bt-register-need-speed">Bội số nhu cầu (0～10)</label>
-                <input id="bs-bt-register-need-speed" class="text_pole" type="number" min="0" max="10" step="any" placeholder="Để trống = giữ nguyên, nhân vật mới mặc định là 1" />
-              </details>
-
-              <details class="settings_section bs-bt-special-fetus">
-                <summary>Nguồn gốc thai nhi đặc biệt (tùy chọn) <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#mở-đầu-đã-mang-thai-và-hiệu-ứng-đặc-biệt" target="_blank" rel="noopener noreferrer" title="Giải thích nguồn gốc thai nhi đặc biệt" aria-label="Giải thích nguồn gốc thai nhi đặc biệt">?</a></summary>
-                <div class="bs-bt-special-list">
-                  <div class="bs-bt-special-item">
-                    <label class="bs-bt-special-head">
-                      <input id="bs-bt-special-toggle-rebirth" type="checkbox" data-special-toggle="rebirth" />
-                      <span class="bs-bt-special-name">Thai nội hồi quy</span>
-                      <span class="bs-bt-special-mode" data-mode="hard">Ghi trực tiếp</span>
-                    </label>
-                    <div class="bs-bt-special-body" data-special-body="rebirth" hidden>
-                      <small>Nhân vật đã chào đời quay ngược vào tử cung trở thành một thai nhi.</small>
-                      <input id="bs-bt-special-rebirth" class="text_pole" type="text"
-                        placeholder="Người quay lại tử cung (có thể điền tên user)" />
-                    </div>
-                  </div>
-
-                  <div class="bs-bt-special-item">
-                    <label class="bs-bt-special-head">
-                      <input id="bs-bt-special-toggle-surrogacy" type="checkbox" data-special-toggle="surrogacy" />
-                      <span class="bs-bt-special-name">Mang thai hộ / Ký noãn</span>
-                      <span class="bs-bt-special-mode" data-mode="hard">Ghi trực tiếp</span>
-                    </label>
-                    <div class="bs-bt-special-body" data-special-body="surrogacy" hidden>
-                      <small>Noãn đến từ người khác, người mang thai chỉ cung cấp tử cung, không phải mẹ di truyền.</small>
-                      <input id="bs-bt-special-surrogacy" class="text_pole" type="text"
-                        placeholder="Người cung cấp noãn" />
-                    </div>
-                  </div>
-
-                  <div class="bs-bt-special-item">
-                    <label class="bs-bt-special-head">
-                      <input id="bs-bt-special-chimera" type="checkbox" data-special-toggle="chimera" data-special-hint="chimera" />
-                      <span class="bs-bt-special-name">Thể khảm (Chimera)</span>
-                      <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
-                    </label>
-                    <div class="bs-bt-special-body" data-special-body="chimera" hidden>
-                      <small>Nhiều trứng thụ tinh hợp nhất thành một cá thể.</small>
-                    </div>
-                  </div>
-
-                  <div class="bs-bt-special-item">
-                    <label class="bs-bt-special-head">
-                      <input id="bs-bt-special-identical" type="checkbox" data-special-toggle="identical" data-special-hint="identical" />
-                      <span class="bs-bt-special-name">Đa thai cùng trứng</span>
-                      <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
-                    </label>
-                    <div class="bs-bt-special-body" data-special-body="identical" hidden>
-                      <small>Một trứng thụ tinh phân tách thành 2–4 thai. Muốn mấy nhóm, mỗi nhóm mấy thai hãy ghi trong Thiết lập bổ sung nhân vật, ví dụ:「Hai trứng thụ tinh, lần lượt phân tách thành tứ thai nam và tam thai nữ」.</small>
-                    </div>
-                  </div>
-
-                  <div class="bs-bt-special-item">
-                    <label class="bs-bt-special-head">
-                      <input id="bs-bt-special-superfetation" type="checkbox" data-special-toggle="superfetation" data-special-hint="superfetation" />
-                      <span class="bs-bt-special-name">Dị kỳ phục thai (Bội thụ thai)</span>
-                      <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
-                    </label>
-                    <div class="bs-bt-special-body" data-special-body="superfetation" hidden>
-                      <small>Đã mang thai lại thụ tinh thêm lần nữa, thai đến sau phát triển chậm hơn.</small>
-                    </div>
-                  </div>
-
-                  <div class="bs-bt-special-item">
-                    <label class="bs-bt-special-head">
-                      <input id="bs-bt-special-nested" type="checkbox" data-special-toggle="nested" data-special-hint="nested" />
-                      <span class="bs-bt-special-name">Thai trong thai</span>
-                      <span class="bs-bt-special-mode" data-mode="hint">Giao cho mô hình</span>
-                    </label>
-                    <div class="bs-bt-special-body" data-special-body="nested" hidden>
-                      <small>Một thai nhi phát triển bên trong cơ thể một thai nhi khác.</small>
-                    </div>
-                  </div>
-                </div>
               </details>
 
               <details class="settings_section bs-bt-register-fold">
@@ -899,15 +1068,10 @@
                 <textarea id="bs-bt-registry-normal-description" class="text_pole bs-bt-textarea" rows="7" aria-label="Quy tắc normalDescription mặc định khi đăng ký"></textarea>
               </details>
 
-              <details class="settings_section bs-bt-register-fold">
-                <summary title="Quy tắc viết mặc định cho pregnantDescription khi đăng ký">Quy tắc mô tả thai thái</summary>
-                <textarea id="bs-bt-registry-pregnant-description" class="text_pole bs-bt-textarea" rows="8" aria-label="Quy tắc pregnantDescription mặc định khi đăng ký"></textarea>
-              </details>
-
               <div class="settings_section bs-bt-action-row">
                 <button id="bs-bt-register-run" class="menu_button" type="button">Đăng ký nhân vật hiện tại</button>
-                <button id="bs-bt-register-run-bundle" class="menu_button" type="button">Đăng ký một lần (gồm nhật ký, kỹ năng)</button>
-                <button id="bs-bt-register-run-body" class="menu_button" type="button" title="Nhân vật đã đăng ký sẽ được phán đoán lại thể trọng, ngực, hông, khuynh hướng mẫu thể và xu hướng tăng ngực/hông theo thẻ nhân vật; chỉ sửa các mục này, tư liệu khác giữ nguyên. Thanh trượt vóc dáng nào được đánh dấu sẽ lấy theo thanh trượt">Chỉ bổ sung vóc dáng</button>
+                <button id="bs-bt-register-run-bundle" class="menu_button" type="button">Đăng ký một lần (gồm trang phục, nhật ký, kỹ năng)</button>
+                <button id="bs-bt-register-run-body" class="menu_button" type="button" title="Nhân vật đã đăng ký được xét lại vóc dáng, khung xương, cơ bắp, cân nặng, ngực, mông và khuynh hướng theo thẻ nhân vật, chỉ đổi các mục này, tư liệu khác giữ nguyên. Thanh kéo nào đã đánh dấu thì lấy theo thanh kéo">Chỉ bổ sung vóc dáng</button>
               </div>
               <small><span id="bs-bt-register-bundle-note"></span> <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#các-lối-đi-của-trang-đăng-ký" target="_blank" rel="noopener noreferrer" title="Giải thích đăng ký gộp một lần" aria-label="Giải thích đăng ký gộp một lần">?</a></small>
 
@@ -916,78 +1080,8 @@
               <div class="settings_section">
                 <div class="bs-bt-status-title">Trạng thái đăng ký</div>
                 <pre id="bs-bt-register-status"
-                  class="bs-bt-status-box">Nhập tên và quy tắc Description rồi gửi yêu cầu đăng ký; sau khi hoàn tất có thể xem biến trạng thái nhân vật tại「Biến đầy đủ」.</pre>
+                  class="bs-bt-status-box">Nhập tên và thân phận sinh sản rồi gửi yêu cầu đăng ký; xong có thể xem trạng thái nhân vật ở “Theo dõi nhân vật” và “Biến đầy đủ”.</pre>
               </div>
-            </div>
-            <div class="bs-bt-register-page" data-register-page="sire" hidden>
-              <div class="settings_section">
-                <label for="bs-bt-sire-select">Hồ sơ Tinh phương <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#hồ-sơ-tinh-phương" target="_blank" rel="noopener noreferrer" title="Giải thích Tinh phương" aria-label="Giải thích Tinh phương">?</a></label>
-                <select id="bs-bt-sire-select" class="text_pole">
-                  <option value="">Tinh phương mới</option>
-                </select>
-              </div>
-
-              <div id="bs-bt-sire-futa-note" class="bs-bt-inline-status" hidden>Noãn phương cùng tên đã đăng ký (Futanari): chỉ lưu phẩm chất tinh trùng, phần còn lại đọc từ Noãn phương.</div>
-
-              <div class="settings_section">
-                <label for="bs-bt-sire-custom-notes">Thiết lập bổ sung nhân vật</label>
-                <textarea id="bs-bt-sire-custom-notes" class="text_pole bs-bt-textarea" rows="3"
-                  placeholder="Có thể để trống. Ví dụ: hắn là nam chính trong thẻ, ngoài ba mươi tuổi, cao 195 cm"></textarea>
-              </div>
-
-              <div id="bs-bt-sire-quality" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="log2" title="Phẩm chất tinh trùng trên hồ sơ, ảnh hưởng thụ thai, lưu giữ và bài xuất; lúc xuất tinh còn nhân thêm mùa, chu kỳ sinh lực, trữ lượng và thời gian kiêng cữ. Không chọn sẽ giao mô hình phán đoán (thường là 1)">
-                <div class="bs-bt-gestation-slider-head">
-                  <span class="bs-bt-slider-title"><label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công phẩm chất tinh trùng</label> <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#hồ-sơ-tinh-phương" target="_blank" rel="noopener noreferrer" title="Giải thích phẩm chất tinh trùng" aria-label="Giải thích phẩm chất tinh trùng">?</a></span>
-                  <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
-                </div>
-                <input type="range" data-role="range" min="-2" max="2" step="0.25" value="0" disabled aria-label="Chỉ định thủ công phẩm chất tinh trùng" />
-                <div class="bs-bt-gestation-slider-scale"><span>Loãng ×0.25</span><span>Thường ×1</span><span>Cực vượng ×4</span></div>
-              </div>
-
-              <div id="bs-bt-sire-sword" class="settings_section bs-bt-gestation-slider" data-override-slider data-scale="offset" title="Kiếm = Thể hình + Độ lệch: lớn hoặc nhỏ hơn mấy bậc so với người cùng thể hình. Không chọn sẽ giao mô hình phán đoán theo thẻ nhân vật (thường là 0)">
-                <div class="bs-bt-gestation-slider-head">
-                  <span class="bs-bt-slider-title"><label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công độ lệch Kiếm</label> <a class="bs-bt-doc-link" href="https://github.com/ngothienyen-cloud/st_bs_biotracker-vi/blob/main/docs/mechanics/registration.md#hồ-sơ-tinh-phương" target="_blank" rel="noopener noreferrer" title="Giải thích độ lệch Kiếm" aria-label="Giải thích độ lệch Kiếm">?</a></span>
-                  <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
-                </div>
-                <input type="range" data-role="range" min="-2" max="2" step="0.5" value="0" disabled aria-label="Chỉ định thủ công độ lệch Kiếm" />
-                <div class="bs-bt-gestation-slider-scale"><span>Nhỏ −2</span><span>0</span><span>Lớn +2</span></div>
-              </div>
-
-              <div class="settings_section" title="Lượng xuất tinh mỗi lần gấp mấy lần người cùng thể hình (thể hình lớn vốn đã xuất nhiều hơn). Mô hình xuất lượng như thường, hệ thống sẽ nhân với bội số này; sau có thể sửa ở trang Biến số">
-                <label for="bs-bt-sire-volume">Lượng tinh</label>
-                <select id="bs-bt-sire-volume" class="text_pole">
-                  <option value="">Giao cho mô hình</option>
-                  <option value="0.5">Ít ×0.5</option>
-                  <option value="1">Thường ×1</option>
-                  <option value="2">Nhiều ×2</option>
-                  <option value="4">Rất nhiều ×4</option>
-                  <option value="8">Cực đại ×8</option>
-                </select>
-              </div>
-
-              <div id="bs-bt-sire-birthday" class="settings_section bs-bt-gestation-slider bs-bt-birthday-picker" data-birthday-picker hidden title="Sinh nhật (chỉ có khi đã đặt Lịch pháp hội thoại): không chọn sẽ theo thẻ nhân vật, nếu thẻ không ghi hệ thống tự chọn ngẫu nhiên một ngày; chọn sẽ điền sẵn một ngày tung ra, có thể tung lại hoặc tự sửa; sinh nhật của Futanari nằm bên hồ sơ Noãn phương">
-                  <div class="bs-bt-gestation-slider-head">
-                    <label class="bs-bt-gestation-slider-freeze"><input type="checkbox" data-role="manual" /> Chỉ định thủ công ngày sinh</label>
-                    <span data-role="value" class="bs-bt-slider-value">Giao cho mô hình</span>
-                  </div>
-                  <div class="bs-bt-birthday-row">
-                    <select data-role="month" class="text_pole" disabled aria-label="Tháng sinh"></select>
-                    <input data-role="day" class="text_pole" type="number" min="1" step="1" value="1" disabled aria-label="Ngày sinh" />
-                    <span>Ngày</span>
-                    <button data-role="roll" class="menu_button" type="button" disabled title="Tung lại sinh nhật" aria-label="Tung lại sinh nhật">⚄ Tung lại</button>
-                  </div>
-                </div>
-
-              <details class="settings_section bs-bt-register-fold">
-                <summary title="Quy tắc viết mặc định cho normalDescription khi đăng ký Tinh phương">Quy tắc mô tả Tinh phương</summary>
-                <textarea id="bs-bt-registry-sire-description" class="text_pole bs-bt-textarea" rows="5" aria-label="Quy tắc mô tả Tinh phương"></textarea>
-              </details>
-
-              <div class="settings_section bs-bt-action-row">
-                <button id="bs-bt-sire-register" class="menu_button" type="button">Đăng ký Tinh phương</button>
-                <button id="bs-bt-sire-delete" class="menu_button" type="button" disabled>Xóa Tinh phương</button>
-              </div>
-              <div id="bs-bt-sire-status" class="bs-bt-inline-status"></div>
             </div>
 
             <div class="bs-bt-register-page" data-register-page="outfit" hidden>
@@ -1060,10 +1154,6 @@
         <section id="bs-bt-view-track-list" class="bs-bt-view" data-view="track-list">
           <div class="bs-bt-panel">
             <div class="settings_section">
-              <div class="bs-bt-track-tabs bs-bt-track-kind-tabs" id="bs-bt-track-kind-tabs">
-                <button type="button" class="bs-bt-track-tab is-active" data-track-kind="female">Noãn phương</button>
-                <button type="button" class="bs-bt-track-tab" data-track-kind="sire">Tinh phương</button>
-              </div>
               <div id="bs-bt-track-character-list" class="bs-bt-track-character-list"></div>
             </div>
 
@@ -1081,6 +1171,11 @@
               </div>
               <small>Sau khi tắt, tạo lại phản hồi sẽ không tự động phân tích nữa, muốn phân tích hãy bấm nút bên trên; phần chèn trạng thái vẫn hoạt động bình thường.</small>
               <div class="bs-bt-setting-toggle-row">
+                <input type="checkbox" id="bs-bt-retrack-edit" />
+                <label for="bs-bt-retrack-edit">Theo dõi lại sau khi sửa tầng mới nhất</label>
+              </div>
+              <small>Tắt thì sửa tay hoặc tiện ích chèn nhãn ảnh đều giữ kết quả lần trước, không gửi yêu cầu quyết định hay theo dõi. Nếu sửa cốt truyện, hãy phân tích thủ công. Câu trả lời mới, tạo lại và viết tiếp vẫn xử lý như thường.</small>
+              <div class="bs-bt-setting-toggle-row">
                 <input type="checkbox" id="bs-bt-time-flow" />
                 <label for="bs-bt-time-flow">Đẩy thời gian</label>
               </div>
@@ -1092,7 +1187,7 @@
               <small>Tạm chưa theo dõi phản hồi AI mới nhất, đợi tin tiếp theo mới theo dõi, nhờ đó tạo lại hay sửa bằng bút chì đều không tốn lượt gọi. Đánh đổi là trạng thái ở tuyến chính chậm 1 tầng. Bật mục này sẽ không cần Phán đoán theo dõi lại bên dưới; phân tích thủ công vẫn đuổi tới tầng mới nhất.</small>
               <div class="bs-bt-setting-toggle-row">
                 <input type="checkbox" id="bs-bt-edit-gate-enabled" />
-                <label for="bs-bt-edit-gate-enabled">Phán đoán theo dõi lại sau khi sửa</label>
+                <label for="bs-bt-edit-gate-enabled">Dùng mô hình quyết định để phán đoán nội dung sửa</label>
               </div>
               <small>Sau khi sửa phản hồi AI mới nhất, để mô hình phán đoán xem phần sửa có đụng đến tình dục, thời gian, trang phục hay thể trạng không; nếu không thì giữ kết quả cũ, không phán đoán được thì theo dõi lại như thường.</small>
               <div id="bs-bt-edit-gate-entry" class="bs-bt-action-row" hidden>
@@ -1127,7 +1222,7 @@
             </div>
 
             <div class="settings_section">
-              <small>API phán đoán (URL, Key, tên mô hình) cài đặt ở trang Hệ thống, dùng chung cho mọi tính năng cần mô hình phán đoán.</small>
+              <small>Chọn nguồn quyết định ở trang Hệ thống. Mô hình trò chuyện chỉ trả về điểm ước lượng.</small>
               <div class="bs-bt-action-row">
                 <button class="menu_button" type="button" data-nav-view="system">Đến trang Hệ thống cài đặt API phán đoán</button>
               </div>
@@ -1247,15 +1342,6 @@
                 <textarea id="bs-bt-global-worldbook-filter-input" class="text_pole bs-bt-textarea" rows="6" placeholder="Mỗi dòng một “Tên sách :: Tên mục”. Ở chế độ thường, các mục toàn cục này sẽ bị loại khỏi gói truyền worldbook."></textarea>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section id="bs-bt-view-track-sire" class="bs-bt-view" data-view="track-sire">
-          <div class="bs-bt-panel">
-            <div class="settings_section bs-bt-action-row">
-              <button id="bs-bt-track-sire-back" class="menu_button" type="button">Quay lại danh sách nhân vật</button>
-            </div>
-            <div id="bs-bt-track-sire-content" class="settings_section bs-bt-track-content"></div>
           </div>
         </section>
 

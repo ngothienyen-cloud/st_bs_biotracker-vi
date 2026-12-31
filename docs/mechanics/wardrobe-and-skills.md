@@ -4,6 +4,8 @@
 
 ## Tủ đồ và đồ đang mặc là hai phần dữ liệu
 
+Từ 1.8.3, thuần Tinh phương cũng có tủ đồ và đồ đang mặc của riêng mình, công cụ trang phục chỉ định bằng `male`; hai thân phận chỉ có một phần.
+
 `profile.wardrobe.items` lưu quần áo sở hữu lâu dài; `profile.outfit` lưu đồ chính lúc này, ID phụ kiện, đồ tạm thời, trạng thái mặc và đánh giá độ vừa vặn khi mang thai. Tủ đồ mặc định có mục `id=0` “Khỏa thân” không xóa được, nhưng đồ chính hiện tại `mainItemId=null` nghĩa là **chưa ghi nhận đồ mặc**, còn `mainItemId=0` mới là **khỏa thân rõ ràng**. Đồ tạm thời chỉ tồn tại trong bộ đang mặc, cởi ra là bị gỡ khỏi `transientItems`; muốn giữ lại thì dùng `bsAddWardrobeItem` tham chiếu nó (hoặc bấm “cất vào tủ” ở trang tủ đồ), nó sẽ chuyển thành đồ lâu dài, id và cách mặc không đổi. [Giá trị mặc định](../../scripts/state.js), [phần cài đặt thay đồ](../../scripts/tools.js).
 
 ### Chỉ số quần áo
@@ -37,7 +39,7 @@ Ngoài thai kỳ cũng tính, không lưu vào quần áo. [describeClothing](..
 
 Từ 1.3.1 có một toán tử chỉ đổi `gap` (không đổi độ lớn bụng bầu, không đổi cơ thể, không vào hình pixel; không mặc quần áo thì không có tác dụng):
 
-- **Hệ số lộ bụng** chỉ nhân vào phần giấu bụng: `gap.masking = tổng giấu bụng − độ lớn bụng bầu × lerp(hệ số, 1, độ hội tụ)`. Hệ số = 1 − 0.06 × σ chiều cao − 0.05 × (cấp sinh lực − 4) + phần cân nặng (tỷ lệ cân nặng < 40 cộng tối đa +0.10, > 60 trừ tối đa −0.20) + 0.10 × số lần sinh (tối đa +0.25) + phần ngực (từ cúp D trở lên mỗi cúp thêm −0.03, tối đa −0.20), kẹp trong 0.6～1.4; độ hội tụ tăng êm lên 1 trong khoảng 60%→100% tiến trình thai, đủ tháng thì ai cũng không giấu nổi; hậu sản không áp dụng. Người cao, rắn chắc, đầy đặn, ngực lớn thì muộn mới không giấu được, người gầy nhỏ, đã từng sinh thì sớm hơn.
+- **Hệ số lộ bụng** chỉ nhân vào phần giấu bụng: `gap.masking = tổng giấu bụng − độ lớn bụng bầu × lerp(hệ số, 1, độ hội tụ)`. Hệ số = 1 − 0.06 × σ chiều cao − 0.003 × (lượng cơ − 50) + phần cân nặng (tỷ lệ cân nặng < 40 cộng tối đa +0.10, > 60 trừ tối đa −0.20) + 0.10 × số lần sinh (tối đa +0.25) + phần ngực (từ cúp D trở lên mỗi cúp thêm −0.03, tối đa −0.20), kẹp trong 0.6～1.4; độ hội tụ tăng êm lên 1 trong khoảng 60%→100% tiến trình thai, đủ tháng thì ai cũng không giấu nổi; hậu sản không áp dụng. Người cao, nhiều cơ, đầy đặn, ngực lớn thì muộn mới không giấu được, người gầy nhỏ, đã từng sinh thì sớm hơn.
 
 `pregFit` còn lưu `totals` (tổng hai chiều) và `cap` (giới hạn của bộ đồ này, 10 hoặc 15 với đồ đặc chế) để thang đo vẽ đúng thực tế: đầy thang là `cap`, vạch của mỗi chiều là “tổng − phần dư”, tức lượng nó thực sự phải chịu, nên vạch của hai thanh không nhất thiết thẳng hàng. Thang đo xuất hiện ở trang tủ đồ và vùng “đồ mặc” trong tab “Mô tả” của trang theo dõi. Giữ ấm và dễ cởi hiện thành nhãn trạng thái.
 
@@ -62,7 +64,7 @@ Thêm bớt quần áo, thay đồ, đẩy thời gian hoặc trạng thái thai
 
 ### Cơ thể áp dụng (1.4.2)
 
-Định nghĩa kỹ năng có thêm cơ thể áp dụng: riêng Noãn phương (phải có âm đạo, tử cung), riêng Tinh phương (phải có dương vật), dùng chung. Preset dựng sẵn chỉ có hai nhóm: “khai phá bộ phận” (khoang miệng, ngực, âm hộ, tử cung, dương vật, bìu, hậu đình, niệu đạo) và “hành vi và khuynh hướng”. Khai phá âm hộ, khai phá tử cung là riêng Noãn phương; khai phá dương vật, khai phá bìu là riêng Tinh phương; còn lại dùng chung. Từ 1.5.2, “khai phá tính khí” đổi tên thành “khai phá âm hộ”, “khai phá tính khí” trong cuộc trò chuyện cũ vẫn được nhận là riêng Noãn phương, không tự đổi tên. Xét cơ thể chứ không xét thân phận: futanari (cùng tên cũng là Tinh phương) có được cả hai phía; Noãn phương thuần túy dùng `bsTrainSkill` luyện kỹ năng riêng Tinh phương sẽ bị từ chối, khi đăng ký thì kỹ năng không hợp cơ thể bị bỏ qua. Thiên phú không phân biệt cơ thể. Tinh phương cũng có thể có kỹ năng: do mô hình phán đoán khi đăng ký, hoặc đặt tay ở trang kỹ năng; Tinh phương không được theo dõi nên kỹ năng không tự phát triển. [Phán đoán](../../scripts/skill_config.js).
+Định nghĩa kỹ năng có thêm cơ thể áp dụng: riêng Noãn phương (phải có âm đạo, tử cung), riêng Tinh phương (phải có dương vật), dùng chung. Preset dựng sẵn chỉ có hai nhóm: “khai phá bộ phận” (khoang miệng, ngực, âm hộ, tử cung, dương vật, bìu, hậu đình, niệu đạo) và “hành vi và khuynh hướng”. Khai phá âm hộ, khai phá tử cung là riêng Noãn phương; khai phá dương vật, khai phá bìu là riêng Tinh phương; còn lại dùng chung. Từ 1.5.2, “khai phá tính khí” đổi tên thành “khai phá âm hộ”, “khai phá tính khí” trong cuộc trò chuyện cũ vẫn được nhận là riêng Noãn phương, không tự đổi tên. Xét cơ thể chứ không xét thân phận: futanari (cùng tên cũng là Tinh phương) có được cả hai phía; Noãn phương thuần túy dùng `bsTrainSkill` luyện kỹ năng riêng Tinh phương sẽ bị từ chối, khi đăng ký thì kỹ năng không hợp cơ thể bị bỏ qua. Thiên phú không phân biệt cơ thể. Tinh phương cũng có thể có kỹ năng: do mô hình phán đoán khi đăng ký, hoặc đặt tay ở trang kỹ năng; Từ 1.8.3, thuần Tinh phương cũng luyện ra kỹ năng mới và lên cấp theo truyện, `bsTrainSkill` chỉ định bằng `male`, không luyện được kỹ năng riêng Noãn phương. [Phán đoán](../../scripts/skill_config.js).
 
 ### Hạt giống kỹ năng trên thẻ nhân vật
 

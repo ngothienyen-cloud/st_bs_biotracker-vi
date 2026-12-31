@@ -26,6 +26,12 @@ Mỗi thẻ trứng có ba nút “Tự ấp”, “Giao cho người khác”, 
 
 Từ 1.8.1, hàng triệu chứng ở trang trạng thái Noãn phương có thể hiện nhãn nhỏ “Trĩ”, “Sa hậu môn”, “Nứt hậu môn”. Hình âm hộ vẽ thay đổi của hậu môn theo phân cấp sa hậu môn (độ I～IV) và nứt hậu môn, đi theo hoạt ảnh của nhu cầu đại tiện và giãn mở; cơ thể dùng chung lỗ mở thì không vẽ riêng sa hậu môn. Thẻ Tinh phương liệt kê trải nghiệm ở “Kinh nghiệm & quan hệ”, đoạn Tinh phương của futanari có thêm “Lần đầu bên đưa vào”, trang trải nghiệm Noãn phương khi bật chi tiết và có hậu môn độc lập thì hiển thị “Lần đầu hậu môn”. [Trang theo dõi và biểu mẫu gỡ lỗi](../../index.js).
 
+Từ 1.8.3, trang Theo dõi chỉ có một danh sách, thuần Tinh phương và Noãn phương dùng cùng một khung ngoài. Thuần Tinh phương có bốn thẻ Tổng quan, Mô tả, Trải nghiệm, Tâm trạng; hai thân phận thì trang Noãn phương có thêm một đoạn dữ liệu Tinh phương. [Trang Theo dõi](../../index.js)
+
+Cận cảnh thân thể mang thai đổi đường viền theo khung cơ sở vóc nam hay vóc nữ, khung xương và lượng cơ; đường cơ đổi theo lượng cơ và cân nặng, bụng bầu căng ra thì cơ bụng mờ đi. Biên độ và nhịp rung của ngực xét cỡ cúp và lượng cơ hiện tại, bằng 0 thì không rung, có áo ngực hoặc được bụng bầu đỡ thì nhỏ hơn. [Hình vẽ vóc dáng](../../scripts/belly_physique.js), [hoạt ảnh](../../scripts/belly_anim.js)
+
+Phía trên thẻ Tâm trạng là biểu đồ radar của tâm trạng thường trực, phía dưới mỗi lần hiện một nhóm tâm trạng thai này hoặc tâm trạng làm cha mẹ, chuyển bằng menu. Trục chưa biết thì ghi là chưa rõ, không vẽ thành 0. [Màn hình tâm trạng](../../scripts/ui_v183_mood.js)
+
 ## Chỉ mục module
 
 | Module | Trách nhiệm |
@@ -48,8 +54,22 @@ Từ 1.8.1, hàng triệu chứng ở trang trạng thái Noãn phương có th�
 | [worldbook_match.js](../../scripts/worldbook_match.js) | So khớp từ khóa dự phòng khi host không tính thử được. |
 | [character_library.js](../../scripts/character_library.js) | Kho nhân vật toàn cục: lưu, mang vào và xóa tư liệu cơ bản của Noãn phương và Tinh phương. |
 | [record_notes.js](../../scripts/record_notes.js) | Yêu cầu chỉnh lý điểm chính khi theo dõi kết thúc, sau khi đống sự kiện thai nhi và ghi nhận nhận thức bị nén. |
-| [registry.js](../../scripts/registry.js) | Yêu cầu và áp dụng kết quả cho việc khởi tạo nhân vật cùng các suy luận về tâm lý, tủ đồ, nhật ký, kỹ năng. |
-| [registry_psy_config.js](../../scripts/registry_psy_config.js) | Trường tâm lý, giai đoạn và diễn giải. |
+| [registry.js](../../scripts/registry.js) | Yêu cầu và áp dụng kết quả cho việc khởi tạo nhân vật cùng tủ đồ, nhật ký, kỹ năng. Từ 1.8.3, ba thân phận dùng chung `runPersonRegistry`. |
+| [registry_psy_config.js](../../scripts/registry_psy_config.js) | Tên và định nghĩa của các trục tâm lý cũ, để hiển thị ghi chép nhận thức có từ trước khi nâng cấp. |
+| [person.js](../../scripts/person.js) | Đọc ghi theo từng người: Noãn phương, thuần Tinh phương, hai thân phận đi cùng một lối vào. |
+| [sire_profile.js](../../scripts/sire_profile.js) | Mặc định, chuẩn hóa và gộp dữ liệu hằng ngày của thuần Tinh phương. |
+| [mood_axes.js](../../scripts/mood_axes.js) | Trục tâm trạng sinh sản, chữ phân cấp, mặc định của công tắc, thay đổi, lưu trữ và quy đổi hồ sơ cũ. |
+| [mood.js](../../scripts/mood.js) | Giao tiếp để trang Tâm trạng và trang Gỡ lỗi đọc ghi tâm trạng. |
+| [appearance.js](../../scripts/appearance.js) | Bản nháp, xem trước và áp dụng của thẻ Ngoại hình. |
+| [growth_season.js](../../scripts/growth_season.js) | Phán theo mùa cho thay đổi dáng người dài hạn. |
+| [level_caps.js](../../scripts/level_caps.js) | Giới hạn ứng với cấp sinh lực và cấp áp lực tinh thần. |
+| [maternal_body.js](../../scripts/maternal_body.js) | Trị số và chữ của vóc dáng, phần tăng dáng người trong thai kỳ, hệ số lộ bụng. |
+| [pace_panel.js](../../scripts/pace_panel.js) | Đọc ghi biến tốc nhu cầu, thai kỳ và sinh nở. |
+| [edit_gate.js](../../scripts/edit_gate.js) | Phán đoán theo dõi lại sau khi sửa tầng mới nhất và nguồn quyết định. |
+| [ui_v183_adapter.js](../../scripts/ui_v183_adapter.js) | Giao tiếp dùng chung để giao diện đọc ghi ba thân phận. |
+| [ui_v183_register.js](../../scripts/ui_v183_register.js) | Bản nháp, kiểm tra và bổ sung thân phận của trang Đăng ký dùng chung. |
+| [ui_v183_appearance.js](../../scripts/ui_v183_appearance.js) | Thẻ Ngoại hình và xem trước tức thời. |
+| [ui_v183_mood.js](../../scripts/ui_v183_mood.js) | Biểu đồ radar và công tắc của tâm trạng sinh sản. |
 | [tools.js](../../scripts/tools.js) | Phân phối công cụ, chuyển trạng thái sinh lý, thời gian, trao đổi chất và sinh nở. |
 | [nourishment.js](../../scripts/nourishment.js) | Cơ quan nuôi dưỡng, vị trí làm tổ, gom nhóm cùng trứng, chuyển cơ quan, hệ số cung cấp và tóm tắt cơ quan. |
 | [womb_space.js](../../scripts/womb_space.js) | Ô ba chiều, liền kề và đổi chỗ, bù chỗ khi thai ra, tranh vào khung chậu. |
@@ -63,7 +83,7 @@ Từ 1.8.1, hàng triệu chứng ở trang trạng thái Noãn phương có th�
 | [race_config.js](../../scripts/race_config.js) | Tổng hợp sinh lý chủng tộc, di truyền, kiểu phôi thai và noãn kèm. |
 | [skill_config.js](../../scripts/skill_config.js) | Định nghĩa, cấp, kinh nghiệm, thiên phú và lịch sử kỹ năng. |
 | [wardrobe_config.js](../../scripts/wardrobe_config.js) | Trường, kích thước, phụ kiện của quần áo và chuẩn hóa. |
-| [prompts/rules.js](../../scripts/prompts/rules.js) | Quy tắc viết và chữ prompt gửi mô hình: prompt hệ thống theo dõi và giải thích biến, prompt trạng thái luồng chính, thiết lập chủng tộc và phôi thai, đăng ký và suy diễn tâm trạng, tủ đồ, mặc định cho mẫu mô tả và cách viết nhật ký, chỉnh lý tóm tắt ghi chép. |
+| [prompts/rules.js](../../scripts/prompts/rules.js) | Quy tắc viết và chữ prompt gửi mô hình: prompt hệ thống theo dõi và giải thích biến, prompt trạng thái luồng chính, thiết lập chủng tộc và phôi thai, đăng ký, tủ đồ, mặc định cho mẫu mô tả và cách viết nhật ký, chỉnh lý tóm tắt ghi chép. |
 | [prompts/tool_definitions.js](../../scripts/prompts/tool_definitions.js) | Giải thích công cụ gửi mô hình: công cụ theo dõi, cùng danh sách kiểm tra, công cụ nộp chuẩn bị trang phục và đồ mặc khởi đầu khi gọi công cụ nguyên bản. |
 | [fetus_tags.js](../../scripts/fetus_tags.js) | Dấu đặc biệt và nhãn của thai nhi. |
 | [fetus_sprite.js](../../scripts/fetus_sprite.js) | Lưới điểm pixel của thai nhi. |
@@ -74,6 +94,8 @@ Từ 1.8.1, hàng triệu chứng ở trang trạng thái Noãn phương có th�
 | [belly_layout.js](../../scripts/belly_layout.js) | Lấy hình và dựng ảnh của cận cảnh cơ thể mang thai: hòa trộn giữa thể hình, cúp ngực, độ lớn bụng bầu, quy tắc vá và các điểm sửa tay. |
 | [belly_render.js](../../scripts/belly_render.js) | Bảng màu (đơn sắc, nửa màu, đủ màu của từng chủ đề) và tô màu của cận cảnh cơ thể mang thai. |
 | [belly_anim.js](../../scripts/belly_anim.js) | Hoạt ảnh của cận cảnh cơ thể mang thai: dời điểm ảnh của hình tĩnh, thai máy, co thắt tử cung, hiệu ứng loại nhu cầu và sự kiện. |
+| [belly_physique.js](../../scripts/belly_physique.js) | Vóc dáng, khung xương và đường cơ của cận cảnh thân thể mang thai. |
+| [belly_reference.js](../../scripts/belly_reference.js) | Dữ liệu đường viền của khung cơ sở vóc dáng, do `tools/build-physique.mjs` tạo ra. |
 | [belly_state.js](../../scripts/belly_state.js) | Đổi trạng thái của trình theo dõi thành trạng thái của cận cảnh cơ thể mang thai. |
 | [lineage.js](../../scripts/lineage.js) | Đồ thị dữ liệu gia phả. |
 | [lineage_view.js](../../scripts/lineage_view.js) | Góc nhìn tập trung của gia phả và phán định chặng đời của thế giới tả thực. |
