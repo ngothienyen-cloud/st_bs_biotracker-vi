@@ -4,7 +4,7 @@
 // bản gốc dựa vào đó. Chỉ ba chỗ gửi đi (api.js, edit_gate.js, phần chèn vào cuộc trò chuyện chính) đi qua đây.
 // Chữ của người dùng và của truyện (tin nhắn, thẻ nhân vật, sách thế giới, tên riêng, nhật ký, ghi chú) giữ nguyên.
 import { VI_EXACT, VI_TEMPLATES } from '../i18n_vi_data.js';
-import { usePromptTranslator, viTextBase as viText } from '../i18n_vi.js';
+import { translateEarlier, usePromptTranslator, viTextBase as viText } from '../i18n_vi.js';
 import { ALL_BUILTIN_RACES, DERIVED_TYPE_RACES } from '../race_config.js';
 import { GUIDE_NAMES, GUIDE_TEXTS, raceInputText, readGenderInput, readRaceInput } from '../vi_fields.js';
 import { PROMPT_TEMPLATES, PROMPT_TEXT } from './vi_prompt_data.js';
@@ -86,10 +86,15 @@ const templateRules = [...Object.entries(PROMPT_TEMPLATES), ...Object.entries(VI
       inner: /[。！？；]./.test(zh),
       slots: literals.length,
       open: !literals.at(-1),
+      leading: !literals[0],
       glued: literals.slice(1).map((next, index) => /[\u4e00-\u9fff]$/.test(literals[index]) || /^[\u4e00-\u9fff]/.test(next)),
       counts: literals.slice(1).map((text) => UNIT_NEXT.test(text)),
     };
   }).sort((a, b) => b.weight - a.weight || a.slots - b.slots);
+/** 「bsIncubateEgg applied: 」 đứng đầu dòng kết quả công cụ: là nhãn, không phải tên nhân vật */
+const TOOL_PREFIX = /^bs[A-Z]\w+ (?:[^:：]*: ?|[a-zA-Z ]*(?:applied|skipped|recorded|registered) )/;
+/** 「bsAssistFetalPosition sibling applied to A. A腹中…」: đầu dòng kết thúc bằng dấu chấm thay vì hai chấm */
+const TOOL_SENTENCE = /^(bs[A-Z]\w+ [a-zA-Z ]*(?:applied|skipped|recorded) (?:to|for) [^.:：，。；]{1,40}\. )(?=.*[\u4e00-\u9fff])/s;
 /** Mẫu có dấu ngắt câu ở giữa: khi nhiều câu nhắc được nối lại, phải ghép các vế rồi mới khớp được */
 const innerRules = templateRules.filter((rule) => rule.inner);
 const MAX_JOINED = 6;
@@ -132,10 +137,13 @@ function applyTemplates(core, strict, rules = templateRules) {
     if (!match) continue;
     if (rule.counts.some((count, index) => count && !COUNT.test(match[index + 1]))) continue;
     if (match.slice(1).some((slot) => !isBalanced(slot))) continue;
+    if (rule.leading && (TOOL_PREFIX.test(core) || (rule.weight < 10 && rule.glued[0] && !match[1].trim()))) continue;
     // Mẫu ngắn dễ khớp nhầm: chỗ chèn phải là một cụm gọn, không phải cả đoạn văn
     if (strict && match.slice(1).some((slot, index) => /[。；]/.test(slot) && (index < rule.slots - 2 || !rule.open || rule.weight < 12))) continue;
     if (rule.weight < 6 && !rule.anchored && match.slice(1).some((slot) => slot.length > 40 || /[。；{}\n]/.test(slot) || (rule.weight < 4 && /[，：]/.test(slot)))) continue;
     if (match.slice(1).some((slot) => CUE_PREFIX.test(slot.trim()))) continue;
+    // 「由凯随身带着 → 山洞」: hai đầu mũi tên là hai nhãn riêng
+    if (rule.weight < 8 && !rule.probe.includes('→') && !rule.vi.includes('→') && match.slice(1).some((slot) => slot.includes(' → '))) continue;
     const values = {};
     rule.order.forEach((id, index) => { values[id] = translateSlot(match[index + 1]); });
     // 「{0}腹中{1}」: khuôn chỉ có vài chữ, chỗ chèn dính liền chữ mà không dịch được thì đó là câu của người dùng, không xáo trộn
@@ -162,7 +170,9 @@ function translateSlot(raw) {
   const whole = translateLine(core);
   if (!CJK.test(whole)) return raw.slice(0, start) + whole + raw.slice(start + core.length);
   const [, before, body, after] = (isBalanced(core) ? EDGES : CUT_EDGES).exec(raw);
-  return westernPunctuation(before) + translateLine(body) + westernPunctuation(after);
+  const inner = westernPunctuation(before) + translateLine(body) + westernPunctuation(after);
+  // Tên riêng chữ Hán được giữ lại thì cả câu vẫn có thể khớp mẫu kèm dấu chấm: lấy bản còn ít chữ Hán hơn
+  return countCjk(whole) < countCjk(inner) ? raw.slice(0, start) + whole + raw.slice(start + core.length) : inner;
 }
 
 /** Thay các đoạn đã có bản dịch nằm lẫn trong câu; không gặp đoạn nào thì null */
@@ -193,7 +203,7 @@ function replaceChunks(core) {
 const OUTSIDE = '(?![^（）]*）)';
 const SPLITTERS = [
   new RegExp(`([。！？；;]\\s*)${OUTSIDE}`), /([。！？；;]\s*)/,
-  new RegExp(`([，,]\\s*)${OUTSIDE}`), new RegExp(`(：\\s*|\\s*[／/]\\s*|、|\\s*·\\s*|\\s+\\+\\s+)${OUTSIDE}`), /([，,]\s*)/,
+  new RegExp(`([，,]\\s*)${OUTSIDE}`), new RegExp(`(：\\s*|\\s*[／/]\\s*|、|\\s*·\\s*|\\s+\\+\\s+|\\s+→\\s+)${OUTSIDE}`), /([，,]\s*)/,
   /(：\s*|【|】|\s*（|）|「|」|\s*[／/]\s*|、|\s*·\s*|\s+\+\s+)/,
 ];
 const LIST_MARKS = /([、·()（）／/；;，,：:\s]+)/;
@@ -215,7 +225,7 @@ function applyUnits(core) {
 }
 
 /** Ngày trong truyện: 「帝国历 312年 霜月9日 周一 08:00」 → “ngày 9 霜月 năm 312 帝国历, Thứ Hai, 08:00”; tên tháng, tên kỷ nguyên tự đặt giữ nguyên */
-const DATE = /^(?:(?!今天是|\d+年)(\S+) )?(?:(\d+)年\s*)?(?:第?(\d+)月|(?!第)([^\s\d年月日]{1,7}月?))(\d+)日(?: ([^\s\d]+))?(?: (\d{1,2}:\d{2}))?$/;
+const DATE = /^(?:((?!今天是|\d+年|\S*\d+年 )\S+ |[^\s\d第约年月日，。：；、]{1,6}(?=\d+年)))?(?:(\d+)年\s*)?(?:第?(\d+)月|(?!第)([^\s\d年月日]{1,7}月?)(?<!第))(\d+)日(?: ([^\s\d]+))?(?: (\d{1,2}:\d{2}))?$/;
 const MONTHS = new Map(['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'].map((name, index) => [`${name}月`, index + 1]));
 const monthLabel = (name) => (MONTHS.has(name) ? `tháng ${MONTHS.get(name)}` : name.replace(/^第?(\d+)月$/, 'tháng $1'));
 const CALENDAR = /本聊天的历法：(?:([^，。；]+)，)??([^，。；]+天|公历（[^）]*）)，一年约 (\S+) 天(?:；一周 (\d+) 天（([^）]*)）)?(?:；季节：([^。]*?))?(?:。|$)/;
@@ -234,15 +244,76 @@ function translateDate(core) {
   if (!match) return null;
   const [, era, year, month, name, day, weekday, clock] = match;
   return [
-    `ngày ${day} ${month ? `tháng ${month}` : monthLabel(name)}${year ? ` năm ${year}` : ''}${era ? ` ${era}` : ''}`,
+    `ngày ${day} ${month ? `tháng ${month}` : monthLabel(name)}${year ? ` năm ${year}` : ''}${era ? ` ${era.trim()}` : ''}`,
     weekday && (exact(weekday) ?? viText(weekday)), clock,
   ].filter(Boolean).join(', ');
+}
+
+/** Kết quả công cụ nối nhiều câu bằng dấu chấm Latinh: 「…: penetrationState=idle. 锁已消退，顺利拔出。」 */
+function translateToolLine(marker, rest) {
+  const head = marker.replace(/（([^（）]*)）(?=: $)/, (_, label) => ` (${translateLine(label)})`);
+  const out = head + rest.split(/((?<=[a-z\d）」\u4e00-\u9fff])\.\s+)/).map((part, index) => (index % 2 === 1 ? part : translateSlot(part))).join('');
+  return /\s$/.test(rest) ? out : out.trimEnd();
+}
+
+const NOTED = /^([^，。；：（）]+)（([^（）]*(?:（[^（）]*）[^（）]*)*)）$/;
+/** 「4 颗（与身体最熟悉的 凯 交合，更容易排卵）」: lời chú trong ngoặc ở cuối là một câu riêng, không cắt theo dấu phẩy bên trong */
+function translateNoted(core) {
+  const match = NOTED.exec(core);
+  if (!match || !/[，。；]/.test(match[2])) return null;
+  const note = `（${match[2]}）`;
+  return tidy(`${translateSlot(match[1])} ${(exact(note) ?? applyTemplates(note, true) ?? `(${translateLine(match[2])})`).trim()}`);
+}
+
+/** 「第1、2、3胎」: dấu 、 bên trong được thay tạm để câu không bị cắt giữa danh sách */
+const FETUS_COMMA = '\uE002';
+const MANY_FETUSES = /第\d+(?:、\d+)+胎/g;
+const joinFetusNumbers = (text) => text.replace(MANY_FETUSES, (hit) => hit.replaceAll('、', FETUS_COMMA));
+const openFetusNumbers = (text) => text.replaceAll(FETUS_COMMA, ', ');
+
+const ONE_FETUS = `第\\d+(?:${FETUS_COMMA}\\d+)*胎`;
+const FETUS_LIST = new RegExp(`^([^，。；：:、（）了]{0,60}?)(腹中的?|的)?(${ONE_FETUS}(?:、${ONE_FETUS})*)$`);
+/** 「凛第1胎、第2、3胎」「凛腹中第2胎」: nhiều thai cùng lúc, kèm tên người mang */
+function translateFetusList(core) {
+  const match = FETUS_LIST.exec(core);
+  if (!match) return null;
+  const owner = match[1].trim() && translateSlot(match[1]).trim();
+  const list = match[3].split('、').map((item) => `thai thứ ${item.slice(1, -1)}`).join(', ');
+  return owner ? `${list} ${match[2]?.startsWith('腹中') ? 'trong bụng' : 'của'} ${owner}` : list;
+}
+
+const OWNED = /^([^\u4e00-\u9fff，。；：、（）「」→·]{1,60})的(?!.*(?:第\d|自己|还没|已|被|了|正在))([\u4e00-\u9fff][^，。；：·]*)$/;
+/** 「Trần Thị Hoa的胎盘」: tên người viết bằng chữ Latinh, phần sau là nhãn đã biết */
+function translateOwned(core) {
+  const match = OWNED.exec(core);
+  if (!match || !/\p{L}/u.test(match[1])) return null;
+  const owned = translateLine(match[2]);
+  return CJK.test(owned) ? null : `${owned} của ${match[1].trim()}`;
+}
+
+const CHILD = /^([^，。；：:、（）]{1,40})的孩子（(女|男|未定|未知)）$/;
+/** 「凯的孩子（男）」: con của ai, giới tính gì; tên cha giữ nguyên chữ Hán cũng được */
+function translateChild(core) {
+  const match = CHILD.exec(core);
+  return match && `con của ${translateSlot(match[1]).trim()} (${translateLine(match[2])})`;
+}
+
+const EGG_LINE = /^([^：，。；]{1,60}?)的 ([!-9;-~]+)：(.+)$/;
+const NEST_NAME = /^([^\u4e00-\u9fff，。；：（）→]{1,60})巢$/;
+/** 「凛的 egg-1：凯抱孵，约剩 3 天」 và tên tổ dựng sẵn 「凛巢」 */
+function translateEggLine(core) {
+  const egg = EGG_LINE.exec(core);
+  if (egg) return `${egg[2]} của ${translateSlot(egg[1]).trim()}: ${translateLine(egg[3])}`;
+  const nest = NEST_NAME.exec(core);
+  return nest ? `tổ của ${nest[1].trim()}` : null;
 }
 
 /** Danh sách nhãn (「·4级·人形」「精灵、人类」): chỉ nhận khi mọi mục đều là nhãn đã biết */
 function translateLabelList(core) {
   const parts = core.split(LIST_MARKS);
   if (parts.length < 2) return null;
+  // Khoảng trắng trong tên 「Trần Thị Hoa的胎盘」 không phải dấu ngăn cách nhãn
+  if (parts.some((part, index) => index % 2 === 1 && !part.trim() && /\p{Script=Latin}$/u.test(parts[index - 1]))) return null;
   const out = [];
   for (const [index, part] of parts.entries()) {
     if (index % 2 === 1) { out.push(westernPunctuation(part)); continue; }
@@ -324,33 +395,44 @@ function translateUncached(core) {
     return [before, after].map((part) => translateLine(part.trim())).join('\n').replace('\n', ` ${describeCalendar(calendar)} `).trim();
   }
   // Đầu dòng của danh sách và của câu trả lời công cụ giữ nguyên, phần sau dịch riêng
+  const sentence = TOOL_SENTENCE.exec(core)?.[1];
+  if (sentence) return translateToolLine(sentence, core.slice(sentence.length));
   const marker = /^(?:[-*•]\s+|\d+[.)]\s+|bs\w+(?: [^:：]*)?: )/.exec(core)?.[0];
   if (marker && !/^bs/.test(marker) && exact(core.slice(marker.length)) !== null) return marker + exact(core.slice(marker.length));
   const field = /^(\*?)([\u4e00-\u9fff]{2})\|(.*)$/.exec(core);
   if (field && GUIDE_NAMES[field[2]]) return `${field[1]}${GUIDE_NAMES[field[2]]}|${translateLine(field[3])}`;
-  const units = applyUnits(core) ?? translateDate(core);
+  const units = applyUnits(core) ?? translateDate(core) ?? translateEarlier(core, translateLine);
   if (units !== null) return units;
   const templated = applyTemplates(core, true);
   if (templated !== null) return templated;
+  if (marker?.startsWith('bs')) return translateToolLine(marker, core.slice(marker.length));
+  const composed = translateFetusList(core) ?? translateEggLine(core) ?? translateChild(core) ?? translateOwned(core);
+  if (composed !== null) return composed;
+  // Mã nguồn nối thêm dấu chấm Latinh vào sau câu chữ Trung: 「约剩 45 天.」
+  if (/[\u4e00-\u9fff）」]\.$/.test(core)) return `${translateLine(core.slice(0, -1))}.`;
+  const noted = translateNoted(core);
+  if (noted !== null && !CJK.test(noted)) return noted;
   const split = translateParts(core);
   if (split !== null && !CJK.test(split)) return split;
   const loose = applyTemplates(core, false);
   if (loose !== null && (split === null || countCjk(loose) < countCjk(split))) return loose;
+  if (noted !== null && (split === null || countCjk(noted) < countCjk(split))) return noted;
   const code = /^[\x20-\x7e\uE000-\uF8FF]*[.:;,] (?=[\u4e00-\u9fff])/.exec(core)?.[0];
   if (code && !marker) return code + translateLine(core.slice(code.length));
   const cue = CUE_PREFIX.exec(core);
   if (cue) return `${CUE_NAMES[cue[1]]}: ${translateLine(core.slice(cue[0].length).trim())}`;
-  if (marker?.startsWith('bs')) return marker + translateLine(core.slice(marker.length));
   if (marker) return marker + translateLine(core.slice(marker.length));
   const listed = translateLabelList(core);
   if (listed !== null) return listed;
   const replaced = replaceChunks(core);
-  if (replaced !== null) return replaced;
+  if (replaced !== null) return split !== null && countCjk(split) < countCjk(replaced) ? split : replaced;
   if (/^\[[^\]]+\][^\s]|[x×%-]/.test(core) && core.length <= 80) {
     const race = raceLabel(core);
     if (race !== null) return race;
   }
-  const label = viText(core);
+  const tool = /^bs[A-Z]\w+ registered #\d+ /.exec(core)?.[0];
+  if (tool) return tool + translateLine(core.slice(tool.length));
+  const label = /^bs[A-Z]/.test(core) ? core : viText(core);
   if (!CJK.test(label)) return label;
   return split ?? core;
 }
@@ -407,7 +489,8 @@ function translateBlock(text, context) {
         if (parsed && typeof parsed === 'object') return JSON.stringify(translateValue(parsed, '', context)).replace(/<\//g, '<\\/');
       } catch { /* không phải JSON thì dịch như câu thường */ }
     }
-    return line.slice(0, line.indexOf(core)) + translateWithNames(core, context.names) + line.slice(line.indexOf(core) + core.length);
+    const vi = exact(core) ?? openFetusNumbers(translateWithNames(joinFetusNumbers(core), context.names));
+    return line.slice(0, line.indexOf(core)) + vi + line.slice(line.indexOf(core) + core.length);
   }).join('\n');
 }
 

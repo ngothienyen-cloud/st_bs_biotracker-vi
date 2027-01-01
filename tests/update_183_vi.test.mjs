@@ -53,3 +53,52 @@ test('lời truyện chữ Trung không bị dịch nửa vời', () => {
   const story = '认领月衡腹中的孩子并细心照顾。';
   assert.equal(viText(story), story);
 });
+
+const COMPOSED = [
+  // tên có khoảng trắng không bị xé đôi, phần sở hữu đứng trước tên
+  ['Trần Thị Hoa的胎盘', 'Nhau thai của Trần Thị Hoa'],
+  ['Trần Thị Hoa的胎盘还没出来', 'nhau thai của Trần Thị Hoa còn chưa ra'],
+  ['Lan的第2胎自己钻下入盆，分娩正式开始', 'thai thứ 2 của Lan tự chui xuống vào khung chậu, chuyển dạ chính thức bắt đầu'],
+  ['Lan正处于第一产程的活跃期', 'Lan đang ở kỳ hoạt động của Giai đoạn chuyển dạ 1'],
+  ['Lan腹中第3胎的健康已到危急', 'sức khỏe của thai thứ 3 trong bụng Lan đã tới mức nguy cấp'],
+  // tên chữ Hán giữ nguyên, phần còn lại của câu vẫn phải dịch
+  ['远坂凛进入了排卵期', '远坂凛 đã vào Kỳ rụng trứng'],
+  ['由岳随身带着 → 由澄随身带着', '岳 mang theo người → 澄 mang theo người'],
+  // nhiều câu nối bằng ； không nuốt lẫn nhau
+  ['Lan腹中第8胎下降到子宫低位；Lan的痔疮加重到I 度·肛内坠胀', 'Trong bụng Lan, thai thứ 8 xuống tới phần thấp tử cung; Trĩ của Lan nặng lên Độ I · trĩu trong hậu môn'],
+];
+
+test('câu ghép lúc chạy: lời nhắc và giao diện cho cùng một bản dịch trọn câu', () => {
+  for (const [source, expected] of COMPOSED) {
+    assert.equal(toVietnamesePrompt(source), expected, source);
+    assert.equal(viText(source), expected, source);
+  }
+  assert.match(toVietnamesePrompt('士郎的孩子（女）'), /^con của 士郎 \(Nữ\)$/i);
+});
+
+test('kết quả công cụ: tên công cụ không bị coi là tên nhân vật, số thai không bị cắt', () => {
+  const cases = [
+    ['bsIncubateEgg applied: An的 a：Lan抱孵，约剩 28 天.', 'bsIncubateEgg applied: a của An: Lan ấp ôm, còn khoảng 28 ngày.'],
+    ['bsFetalEvent applied to A: fluid_decrease significant_decrease（第1、2胎 -323.3 mL）.', 'bsFetalEvent applied to A: fluid_decrease significant_decrease (thai thứ 1, 2 -323.3 mL).'],
+    ['bsAssistFetalPosition sibling applied to A. A腹中第1胎踢了第2胎一脚，第2胎被踢得偏转了一些', 'bsAssistFetalPosition sibling applied to A. thai thứ 1 trong bụng A đạp thai thứ 2 một cái, thai thứ 2 bị đạp lệch đi một chút'],
+    ['bsReproductiveIntervention applied to Lan（增重药）: 增重（30 天）.', 'bsReproductiveIntervention applied to Lan (Thuốc tăng cân): Tăng cân (30 ngày).'],
+    ['bsAddSperm skipped for A: 蛇 的双剑正占着产道与肛门，先 withdraw。', 'bsAddSperm skipped for A: song kiếm của 蛇 đang chiếm cả đường sinh dục và hậu môn, hãy withdraw trước.'],
+  ];
+  for (const [source, expected] of cases) assert.equal(toVietnamesePrompt(source), expected);
+});
+
+test('chữ người chơi hoặc AI viết không bị dịch nửa vời', () => {
+  for (const text of ['她在雨中等了很久，很冷。', '昨晚和凯在温泉共浴，很开心', '只有我知道', '旅途第3日']) assert.equal(viText(text), text);
+});
+
+test('giao diện: các câu chỉ hiện trong vài tình huống cũng đã có bản dịch', () => {
+  const han = /[\u3400-\u9fff]/;
+  for (const text of ['[衍生] 血族（名录外）', '良好（这一轮偏弱）', '已完成轻修修壳', '存量 80% · 恢复 ×1.50（半衰期 12.0h） · 上次射精约 7 天前', '正在注册 Hoa（含着衣、日记、技能）...', '推进方向：父方（负轴）（这一方没有衍生，越线就是不遗传）', '提前破壳（发育约 92%，虚弱期 5 天）', 'Lan离开了追踪名单，袋里的2名幼体没有人能接手，不再留在育儿袋里', 'Kiếm thuật（擅长 Lv2，隐性）']) assert.doesNotMatch(viText(text), han, text);
+});
+
+test('dòng tóm tắt ghi chép cũ: nhãn và khoảng ngày được dịch, lời đã ghi giữ nguyên', () => {
+  const line = '更早 3 条：猜测／自算1、过劳或剧烈运动2（新历9年 一月5日～新历9年 一月20日）。要点：月事迟了十来天';
+  assert.equal(viText(line), '3 mục cũ hơn: Suy đoán / Tự tính 1, Quá sức hoặc vận động mạnh 2 (5 tháng 1 năm 9 新历 – 20 tháng 1 năm 9 新历). Điểm chính: 月事迟了十来天');
+  assert.equal(toVietnamesePrompt(line), '3 mục cũ hơn: Suy đoán / Tự tính 1, Quá sức hoặc vận động mạnh 2 (ngày 5 tháng 1 năm 9 新历 – ngày 20 tháng 1 năm 9 新历). Điểm chính: 月事迟了十来天');
+  assert.equal(viText('新历9年 一月5日 20:00'), '5 tháng 1 năm 9 新历, 20:00');
+});

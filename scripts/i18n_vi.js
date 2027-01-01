@@ -335,10 +335,13 @@ const TEMPLATE_RULES = Object.entries(VI_TEMPLATES).map(([zh, vi]) => {
   return {
     re: new RegExp(`^${source}$`),
     order,
+    zh,
     vi,
     probe: literals.reduce((a, b) => (b.length > a.length ? b : a), ''),
     weight: countCjk(literals.join('')),
     length: literals.join('').length,
+    lists: order.map((_, i) => /[：:（\n]\s*$/.test(literals[i])),
+    glued: order.some((_, i) => /[\u4e00-\u9fff]$/.test(literals[i]) && i < order.length - 1) || /^[\u4e00-\u9fff]/.test(literals[1] || ''),
   };
 }).sort((a, b) => b.weight - a.weight || b.length - a.length);
 
@@ -348,6 +351,14 @@ function applyTemplates(text, minWeight = 0) {
     if (!text.includes(rule.probe)) continue;
     const match = rule.re.exec(text);
     if (!match) continue;
+    // 「A的…；A的痔疮加重到…」: nhiều câu nối bằng ； thì từng câu khớp riêng, không để một chỗ chèn nuốt cả câu bên cạnh
+    // （「2号保育中，…；3号待决定」 mở đầu bằng số thứ tự thì phần sau được phép dài)
+    const numbered = /^\d+$/.test(match[1]);
+    if (match.slice(1).some((slot, i) => slot.includes('；') && !rule.lists[i] && ((rule.weight < 4 && !numbered) || i < rule.order.length - 1))) continue;
+    // 「{0}的孩子{1}」: mẫu vài chữ chỉ dành cho một vế
+    if (rule.weight < 4 && rule.glued && !numbered && match.slice(1).some((slot) => slot.includes('，'))) continue;
+    // Tên công cụ ở đầu dòng không phải tên nhân vật
+    if (rule.order.length > 1 && /^\{/.test(rule.zh) && /^bs[A-Z]\w+ /.test(match[1])) continue;
     const values = {};
     rule.order.forEach((id, i) => { values[id] = viText(match[i + 1]); });
     // Short templates are ambiguous: accept them only when nothing long stays untranslated.
@@ -471,7 +482,8 @@ function cacheSet(k, v) {
  * Chuỗi gốc dùng chung với prompt nên chỉ đổi lúc hiển thị; tên niên hiệu, tháng, thứ do người dùng đặt thì giữ nguyên.
  */
 const DATE_NAME = '[^\\n：:，,。；;（）()「」、]+?';
-const DATE_YEAR_RE = new RegExp(`^(?:(${DATE_NAME}) )?(\\d+)年 ?(${DATE_NAME})(\\d+)日(?: (${DATE_NAME}))??(?: (\\d{1,2}:\\d{2}))?$`);
+// 「新历 9年」 hoặc viết liền 「新历9年」
+const DATE_YEAR_RE = new RegExp(`^(?:(${DATE_NAME}) |([\\u4e00-\\u9fff]{1,6})(?=\\d+年))?(\\d+)年 ?(${DATE_NAME})(\\d+)日(?: (?![·・])(${DATE_NAME}))??(?: (\\d{1,2}:\\d{2}))?$`);
 const DATE_DAY_RE = new RegExp(`^([^\\s・·](?:[^\\n：:，,。；;（）()「」、・·]*?))(\\d+)日$`);
 const DATE_MONTH_RE = new RegExp(`^(?:(${DATE_NAME}) )?(\\d+)年 (${DATE_NAME})$`);
 
@@ -483,7 +495,8 @@ function translateCalendarDate(text) {
   const yearOf = (year, era) => ` năm ${year}${era ? ` ${viText(era)}` : ''}`;
   let match = text.match(DATE_YEAR_RE);
   if (match) {
-    const [, era, year, month, day, weekday, time] = match;
+    const [, spaced, glued, year, month, day, weekday, time] = match;
+    const era = spaced || glued;
     const tail = [weekday && viText(weekday), time].filter(Boolean).join(' ');
     return `${day} ${viMonthName(month)}${yearOf(year, era)}${tail ? `, ${tail}` : ''}`;
   }
@@ -503,9 +516,20 @@ function translateMonthDay(text) {
   return `${match[2]} ${viMonthName(match[1])}`;
 }
 
+const EARLIER_RE = /^更早 (\d+) 条：([^（）。]+?)(?:（([^（）]*)）)?(?:。要点：([^]*))?$/;
+/** 「更早 5 条：有害物质2、检测1（3月2日～3月20日）。要点：…」: dòng tóm tắt do hệ thống đếm, riêng phần 要点 là lời đã ghi nên dịch tách ra */
+export function translateEarlier(text, translate) {
+  const match = EARLIER_RE.exec(text);
+  if (!match) return null;
+  const counts = match[2].split('、').map((item) => item.replace(/^(.*?)(\d+)$/, (_, label, count) => `${translate(label)} ${count}`)).join(', ');
+  const span = match[3] ? ` (${match[3].split('～').map((time) => translate(time)).join(' – ')})` : '';
+  return `${match[1]} mục cũ hơn: ${counts}${span}${match[4] ? `. Điểm chính: ${translate(match[4])}` : ''}`;
+}
+
 const needsVi = (text) => CJK_RE.test(text) || TOOL_MESSAGE_RE.test(text);
 
 const MAX_LINE_LENGTH = 1000;
+const OWNED_RE = /^([^\u4e00-\u9fff，。；：、（）「」→·]*\p{L}[^\u4e00-\u9fff，。；：、（）「」→·]*)的(?!.*(?:第\d|自己|还没|已|被|了|正在))([\u4e00-\u9fff][^，。；：·]*)$/u;
 /** Chỉ tra bảng của giao diện; vi_prompt.js dùng bản này để hai bên không gọi vòng lẫn nhau */
 export function viTextBase(raw) {
   if (typeof raw !== 'string' || !raw || !needsVi(raw)) return raw;
@@ -542,6 +566,9 @@ export function viTextBase(raw) {
   const date = /[年日]/.test(body) ? translateCalendarDate(body) : null;
   if (date !== null) return cacheSet(raw, leading + prefix + date + trailing);
 
+  const earlier = translateEarlier(body, viText);
+  if (earlier !== null) return cacheSet(raw, leading + prefix + earlier + trailing);
+
   const sentences = translateSentences(body);
   if (sentences !== null) return cacheSet(raw, leading + prefix + sentences + trailing);
 
@@ -570,6 +597,11 @@ export function viTextBase(raw) {
   // 3b. Remaining short templates
   const templated = applyTemplates(body);
   if (templated !== null) return cacheSet(raw, leading + prefix + templated + trailing);
+
+  // 「Trần Thị Hoa的胎盘」 → “Nhau thai của Trần Thị Hoa”
+  const owned = OWNED_RE.exec(body);
+  const ownedLabel = owned && viTextBase(owned[2]);
+  if (ownedLabel && !CJK_RE.test(ownedLabel)) return cacheSet(raw, `${leading}${prefix}${ownedLabel} của ${owned[1].trim()}${trailing}`);
 
   const monthDay = translateMonthDay(body);
   if (monthDay !== null) return cacheSet(raw, leading + prefix + monthDay + trailing);
@@ -652,6 +684,15 @@ export function usePromptTranslator(translate) {
 const MAX_COMPOSED_LENGTH = 4000;
 const TOOL_LINE_RE = /^(?:\[BS BioTracker\] )?bs[A-Z]\w+(?: \w+)? (?:skipped|applied)\b/;
 const COMPOSED = new Map();
+/** 「远坂凛进入了排卵期」: câu đã dịch, chỉ còn một hai cụm ngắn giữ nguyên chữ Trung là tên riêng */
+function onlyNamesLeft(raw, composed) {
+  const names = composed.match(/[\u4e00-\u9fff]+(?:[·・][\u4e00-\u9fff]+)*/g) || [];
+  const left = countCjk(composed);
+  const done = countCjk(raw) - left;
+  return names.every((name) => name.length <= 6 && raw.includes(name) && !/[我你他她它的是了不]/.test(name))
+    && done >= Math.max(4, left * (new Set(names).size <= 2 ? 1 : 3));
+}
+
 /** Dịch chữ hiện trên giao diện. Kho của lời nhắc chỉ được dùng khi dịch trọn cả câu, nên lời truyện không bị dịch nửa vời */
 export function viText(raw) {
   const text = viTextBase(raw);
@@ -660,7 +701,7 @@ export function viText(raw) {
   if (cached !== undefined) return cached;
   const composed = promptTranslator(raw);
   // Dòng kết quả công cụ là câu của hệ thống, chữ Trung còn lại chỉ là tên nhân vật: nhận bản dịch dù chưa hết chữ Trung
-  const partial = TOOL_LINE_RE.test(raw) && countCjk(composed) < countCjk(text);
+  const partial = (TOOL_LINE_RE.test(raw) || onlyNamesLeft(raw, composed)) && countCjk(composed) < countCjk(text);
   const result = CJK_RE.test(composed) && !partial ? text : composed;
   if (COMPOSED.size >= 2000) COMPOSED.clear();
   COMPOSED.set(raw, result);
