@@ -98,7 +98,7 @@ test('gỡ lỗi: cả hai nơi có nút dùng chung một hàm, thông báo là
     '[BS BioTracker] 已强制将 Aila 切換至 排卵期',
     '[BS BioTracker] Aila 的种族没有乏情期，已改为 卵泡期',
   ]) assert.doesNotMatch(viText(text), /[\u4e00-\u9fff]/, viText(text));
-  assert.equal(viText('[BS BioTracker] 已强制将 Aila 切換至 排卵期'), '[BS BioTracker] Đã cưỡng chế chuyển Aila sang Kỳ rụng trứng');
+  assert.equal(viText('[BS BioTracker] 已强制将 Aila 切換至 排卵期'), '[BS BioTracker] Đã cưỡng chế chuyển Aila sang kỳ rụng trứng');
   assert.equal(viText('[BS BioTracker] Aila 的种族没有乏情期，已改为 卵泡期'),
-    `[BS BioTracker] Chủng tộc của Aila không có ${viText('乏情期')}, đã chuyển sang ${viText('卵泡期')}`);
+    '[BS BioTracker] Chủng tộc của Aila không có kỳ nghỉ tình, đã chuyển sang giai đoạn nang noãn');
 });

@@ -109,7 +109,7 @@ test('tên riêng, lời truyện và ghi chú của người dùng giữ nguyê
   assert.equal(sent.existing_state.飞棍.profile.base.race, raceInputText('飞棍'));
   assert.ok(collectPromptNames(payload).includes('艾拉'));
   const cue = toVietnamesePrompt('艾拉的反应比贝丝本人还严重（偶尔带一笔两人的反差即可，不必展开）', { names: ['艾拉', '贝丝'] });
-  assert.match(cue, /^phản ứng của 艾拉 còn nặng hơn chính 贝丝 /);
+  assert.match(cue, /^Phản ứng của 艾拉 còn nặng hơn chính 贝丝 /);
 });
 
 test('lịch tự đặt: tháng, mùa, sinh nhật sang tiếng Việt; tên tháng và tên thứ tự đặt giữ nguyên', () => {
@@ -119,7 +119,7 @@ test('lịch tự đặt: tháng, mùa, sinh nhật sang tiếng Việt; tên th
   assert.ok(text.includes('新历, tháng 1 có 30 ngày, tháng 2 có 28 ngày'), text);
   assert.ok(text.includes('một tuần 2 ngày (日曜, 月曜)'), text);
   assert.ok(text.includes('Xuân (từ ngày 1 tháng 1, '), text);
-  assert.ok(toVietnamesePrompt('今天是 新历 9年 一月5日 月曜 20:00，春。').startsWith('Hôm nay là ngày 5 tháng 1 năm 9 新历, 月曜, 20:00, Xuân'));
+  assert.ok(toVietnamesePrompt('今天是 新历 9年 一月5日 月曜 20:00，春。').startsWith('Hôm nay là ngày 5 tháng 1 năm 9 新历, 月曜, 20:00, xuân'));
   assert.equal(toVietnamesePayload({ birthday: '五月5日' }).birthday, 'ngày 5 tháng 5');
   assert.equal(toVietnamesePayload({ birthday: '霜月3日' }).birthday, 'ngày 3 霜月');
 });
@@ -143,7 +143,7 @@ test('câu AI tự viết giữ đúng thứ tự chữ; phần hệ thống gh�
     events: [{ content: '母体血脉由血族转为修炼，腹中开始血脉排斥' }, { content: '夜里第一次清楚感觉到胎动，像小鱼在肚子里翻身。' }],
   });
   assert.ok(sent.symptoms.startsWith('体内魔力被腹中往里牵，闻到甜味就反胃'), sent.symptoms);
-  assert.ok(sent.symptoms.includes('Ốm nghén'), sent.symptoms);
+  assert.ok(sent.symptoms.includes('(ốm nghén'), sent.symptoms);
   assert.equal(sent.spermStore.replace(/凯|泽塔/g, '').match(CJK), null, sent.spermStore);
   assert.doesNotMatch(sent.drugs[0].description, CJK);
   assert.doesNotMatch(sent.events[0].content, CJK);

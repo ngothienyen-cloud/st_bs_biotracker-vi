@@ -166,9 +166,9 @@ Kết quả của mẫu hiệu chuẩn Nhân tộc đại thể không đổi. �
 
 Trên đây là giá trị hiệu chuẩn, ngưỡng phân cấp lấy `PREGNANCY_BURDEN_TIERS` làm chuẩn. [Hằng số phân cấp](../../scripts/maternal_body.js).
 
-### Bảo hộ thai nhi (gian lận của Tinh phương)
+### Bảo hộ thai nhi (gian lận của tinh phương)
 
-Khi Tinh phương bật “Bảo hộ thai nhi” (`fetalGuard`, chuyển ở thẻ công cụ gỡ lỗi của Tinh phương này trong trang Biến, xem [đăng ký Tinh phương](registration.md)), trong lúc Tinh phương này có mặt, người mẹ cũng có mặt, thai có cha gồm người đó cứ qua một giờ thì hồi 2% giới hạn, tới một nửa (ổn định) thì dừng; cao hơn một nửa thì không động, nên chỉ giữ mạng, không nuôi ra thai khổng lồ. Nguồn cha của thai thể khảm có một người có mặt là tính; thai của người khác trong cùng thân mẹ không bị ảnh hưởng. Futanari thì xét chính Noãn phương đó có mặt không. Việc hồi diễn ra trước kết toán tuần của mỗi lần đẩy thời gian, thai đang cảnh báo cạn đáy chỉ cần trụ qua đoạn này là lần kết toán sau gỡ cảnh báo. Tổn hại và lơ là vẫn trừ, sự kiện vẫn ghi. [Hồi phục](../../scripts/fetal_health.js), [ai đang bảo hộ](../../scripts/sires.js).
+Khi tinh phương bật “Bảo hộ thai nhi” (`fetalGuard`, chuyển ở thẻ công cụ gỡ lỗi của tinh phương này trong trang Biến, xem [đăng ký tinh phương](registration.md)), trong lúc tinh phương này có mặt, người mẹ cũng có mặt, thai có cha gồm người đó cứ qua một giờ thì hồi 2% giới hạn, tới một nửa (ổn định) thì dừng; cao hơn một nửa thì không động, nên chỉ giữ mạng, không nuôi ra thai khổng lồ. Nguồn cha của thai thể khảm có một người có mặt là tính; thai của người khác trong cùng thân mẹ không bị ảnh hưởng. Futanari thì xét chính noãn phương đó có mặt không. Việc hồi diễn ra trước kết toán tuần của mỗi lần đẩy thời gian, thai đang cảnh báo cạn đáy chỉ cần trụ qua đoạn này là lần kết toán sau gỡ cảnh báo. Tổn hại và lơ là vẫn trừ, sự kiện vẫn ghi. [Hồi phục](../../scripts/fetal_health.js), [ai đang bảo hộ](../../scripts/sires.js).
 
 Góc nhìn theo dõi thì thai đó mang `guarded: 父方某某在场庇护` (người cha X có mặt che chở), prompt yêu cầu mô hình vẫn ghi tổn hại như thường, có thể viết thai ở cạnh cha thì đặc biệt yên ổn, bị thương xong nhanh dịu lại; gợi ý khi dừng chuột ở thanh sức khỏe nhỏ của trang Theo dõi cũng ghi rõ đang được bảo hộ.
 
@@ -303,7 +303,7 @@ Cùng tộc, đòi hỏi mỗi thai là 1, khuynh hướng về mẹ là 0 thì 
 
 | Trường | Phạm vi | Mặc định khi đăng ký |
 |---|---|---|
-| `base.physique` khung cơ sở của vóc dáng | `male` / `female`, không liên quan thân phận sinh sản (1.8.3) | Hồ sơ Noãn phương cũ là `female` |
+| `base.physique` khung cơ sở của vóc dáng | `male` / `female`, không liên quan thân phận sinh sản (1.8.3) | Hồ sơ noãn phương cũ là `female` |
 | `base.frame` khung xương | 0–100 (1.8.3) | 50 |
 | `base.muscle` lượng cơ | 0–100 (1.8.3) | 50 |
 | `base.build` tỷ lệ thể trọng | 0–100 (50 cân đối) | 50 |
@@ -331,7 +331,7 @@ mông = 10 × khuynh hướng mông × B × p^1.2 + 0.4 × lượng tăng cân n
 - **Thay đổi dài hạn** `bsGrowBody`: thay đổi lâu dài như dậy thì, ăn kiêng, tập luyện, phát tướng. Từ 1.8.3, mỗi người mỗi mùa của lịch thành công tối đa một lần, không xét sinh nhật nữa.
   - Mùa theo [lịch pháp hội thoại](settings-and-encyclopedia.md#lịch-pháp-hội-thoại) hiện tại. Lịch không có mùa thì một năm chia bốn phần đều, không có lịch thì cứ 90 ngày truyện là một mùa.
   - Lượt chưa dùng không cộng dồn, sang mùa cũng không tự thay đổi. Không mục nào đổi, hoặc có một mục không hợp lệ, thì không tính là đã dùng. Thời gian thành công lần trước lưu ở `base.bodyChangedAtMinute`.
-  - Trường dùng chung là khung xương, thể hình, cân nặng, cơ bắp, ngực, mông, cấp sinh lực và cấp áp lực tinh thần, đều cho lượng thay đổi. Noãn phương có thêm phẩm chất trứng, Tinh phương có thêm phẩm chất tinh trùng và độ lệch Kiếm. Biên độ không đặt trần, chỉ kẹp trong phạm vi trường, đang mang thai cũng dùng được.
+  - Trường dùng chung là khung xương, thể hình, cân nặng, cơ bắp, ngực, mông, cấp sinh lực và cấp áp lực tinh thần, đều cho lượng thay đổi. Noãn phương có thêm phẩm chất trứng, tinh phương có thêm phẩm chất tinh trùng và độ lệch kiếm. Biên độ không đặt trần, chỉ kẹp trong phạm vi trường, đang mang thai cũng dùng được.
   - Hai thân phận là cùng một cơ thể, vào từ `female` hay `male` đều tính là cùng một lần. Thành công thì ghi một nhận thức loại trải nghiệm “Thay đổi dáng người: …”.
   - Hiệu chỉnh tay ở thẻ “Ngoại hình” và chuyển hóa cơ thể của `bsPhysiology` không chiếm lượt này. [Phán mùa](../../scripts/growth_season.js)
 - **Gửi mô hình**: chỉ gửi chữ `base.figure` (vóc nam hoặc vóc nữ, khung xương, cân nặng × lượng cơ thành săn chắc / vạm vỡ / mảnh yếu / đẫy đà, cúp và “lớn hơn trước khi mang thai khoảng mấy cúp”, mông), trị số và khuynh hướng không lộ ra; mùa này còn dùng được `bsGrowBody` hay không thì viết thành `bodyGrowth`, chỉ cho mô hình theo dõi. Sinh lực không còn ảnh hưởng chữ dáng người. Cỡ ngực không liên quan lượng sữa.
@@ -412,7 +412,7 @@ Trứng không có ai ấp có thể để nguyên chỗ, đặt vào tổ có t
 - **Thiết bị**: tổ có thể bật thiết bị sưởi hoặc làm lạnh, trứng nào không chỉ định nóng lạnh riêng đều theo thiết bị đó. Tổ bị xóa thì trứng bên trong ở lại chỗ cũ.
 - **Lén chuyển**: có thể giấu chủ trứng mà chuyển trứng đi, hoặc đổi với trứng ở tổ khác, huyết thống không đổi. Khi chủ trứng chưa biết, tuyến chính theo góc nhìn nhân vật không nhắc tới tung tích, đứa con nở ra cũng tạm chưa liệt kê; trang theo dõi và góc nhìn toàn tri thì thấy được. Nhật ký của chính người biết chuyện vẫn có thể viết tới, và ghi rõ là chỉ thuộc về người đó.
 
-Ấp ôm, ấp túi đều giao được cho nhân vật hoặc Tinh phương đã đăng ký, người ấp túi phải có túi. Chỉ rời cảnh thì vẫn ấp thay được. Khi người ấp không còn trong danh sách theo dõi, đã thai quy vào cơ thể người khác, hoặc người ấp túi mất túi ấp, trứng quay về ấp môi trường, lại theo mùa, tiến độ đã ấp thì giữ. Đổi người, bị thương hoặc quyết định bảo dưỡng mới cần dùng [`bsIncubateEgg`](tool-reference.md#ấp-trứng-ngoài-cơ-thể).
+Ấp ôm, ấp túi đều giao được cho nhân vật hoặc tinh phương đã đăng ký, người ấp túi phải có túi. Chỉ rời cảnh thì vẫn ấp thay được. Khi người ấp không còn trong danh sách theo dõi, đã thai quy vào cơ thể người khác, hoặc người ấp túi mất túi ấp, trứng quay về ấp môi trường, lại theo mùa, tiến độ đã ấp thì giữ. Đổi người, bị thương hoặc quyết định bảo dưỡng mới cần dùng [`bsIncubateEgg`](tool-reference.md#ấp-trứng-ngoài-cơ-thể).
 
 #### Nuôi con trong túi
 
@@ -420,7 +420,7 @@ Từ 1.8.2, con non thai sinh, noãn thai sinh, bất định hình và thai chu
 
 - **Số ngày**: lấy 56 × hệ số hồi phục của chủng tộc (con lai tính chung theo tỷ lệ huyết thống) làm số ngày cơ bản. Trong 168 ngày thì dùng nguyên, phần vượt quá giảm một nửa, cuối cùng làm tròn. Bất định hình là 28 × hệ số, không giảm một nửa. Đại Thú tộc 168 ngày, Kỳ Lân 308 ngày, Slime 7 ngày.
 - **Tính từ đâu**: từ đúng phút thật sự ra đời, sinh non không kéo dài thêm. Đổi người, cơ thể mẹ hồi phục, mang thai lại, nóng lạnh và chủng tộc của người chăm đều không đổi ngày rời túi. Tới hạn là rời túi ngay, không có cách rời túi sớm; bế ra ngoài chốc lát thì không ảnh hưởng.
-- **Nuôi hộ**: giao được cho bất kỳ nhân vật hoặc Tinh phương đã đăng ký nào có túi ấp, cũng nhận lại được. Mẹ sinh không có túi thì trước thời hạn lúc nào cũng nhờ được, những ngày trước đó không tính vào ghi chép chăm. Ví dụ mẹ Đại Thú tộc chăm 60 ngày, nuôi hộ 80 ngày, nhận lại 28 ngày thì đứa con ghi mẹ sinh 88 ngày, người nuôi hộ 80 ngày.
+- **Nuôi hộ**: giao được cho bất kỳ nhân vật hoặc tinh phương đã đăng ký nào có túi ấp, cũng nhận lại được. Mẹ sinh không có túi thì trước thời hạn lúc nào cũng nhờ được, những ngày trước đó không tính vào ghi chép chăm. Ví dụ mẹ Đại Thú tộc chăm 60 ngày, nuôi hộ 80 ngày, nhận lại 28 ngày thì đứa con ghi mẹ sinh 88 ngày, người nuôi hộ 80 ngày.
 - **Người chăm không còn**: nhân vật chết hoặc không xuất hiện nữa thì người chơi tự hủy đăng ký. Khi bị hủy đăng ký, mất túi ấp hoặc bị thu vào cơ thể người khác, con non được trả lại mẹ sinh có túi; mẹ sinh không nhận được thì kết thúc nuôi trong túi, sau đó không vào túi nữa. Chỉ rời cảnh thì vẫn nuôi như thường. Hủy đăng ký mẹ sinh sẽ xóa cả những đứa con đứng tên người đó, cửa sổ xác nhận có ghi số lượng. Trùng đúng phút tới hạn thì chỉ tính là rời túi bình thường.
 - **Chung một túi**: con non, khối con non và trứng chờ nở có thể cùng ở trong túi, mỗi thứ tính riêng, không đặt giới hạn số lượng. Đặc tả thân thể mang thai vẽ đúng những gì có trong túi.
 - **Huyết thống**: nuôi hộ không đổi cha mẹ, gia phả hay ghi chép lúc sinh.
@@ -450,7 +450,7 @@ Thông thường giới hạn trong 5%～95%, vốn đã vượt ranh giới th�
 | Bunyip | −15 | 0 |
 | Bảo Thạch Nhân (bất định hình) | +15 | −15 |
 
-**Nóng lạnh quanh nhân vật** do `envHeat` của `bsUpdateCharacterStatus` hoặc trang theo dõi đặt, Noãn phương và Tinh phương mỗi bên ghi một phần, hết hiệu lực lúc nửa đêm hôm đó trong truyện. Trước khi đổi thì kết toán theo nóng lạnh cũ. [Môi trường cục bộ](../../scripts/environment.js)
+**Nóng lạnh quanh nhân vật** do `envHeat` của `bsUpdateCharacterStatus` hoặc trang theo dõi đặt, noãn phương và tinh phương mỗi bên ghi một phần, hết hiệu lực lúc nửa đêm hôm đó trong truyện. Trước khi đổi thì kết toán theo nóng lạnh cũ. [Môi trường cục bộ](../../scripts/environment.js)
 
 #### Bị thương, ấp sớm và bảo dưỡng
 
@@ -544,7 +544,7 @@ Trải nghiệm của chính thai nhi do hệ thống ghi vào `memories`, mỗi
 
 1.7.2 thêm nhường ăn, giành ăn, bảo vệ và các trải nghiệm bị động tương ứng, cũng ghi xin ăn bị từ chối, cùng vỏ, được cứu và gõ thành tử cung.
 
-Sau làm tổ tới hết thai kỳ đầu thì chỉ ghi thiếu dưỡng chất và bị tổn thương. `familiar` phải đợi tuổi thai hữu hiệu của thai đó đủ 20 tuần. Khi mẹ có mặt, nhân vật ở cùng một chỗ hoặc Tinh phương có mặt rõ ràng cứ cộng dồn 12 giờ truyện thì lấy mẫu một lần, không tính chính người mẹ. Ghi chép quen thuộc không phân biệt giác quan; việc mẹ xoa bụng, trò chuyện và thai giáo vẫn đi theo sự kiện thai nhi, sinh ra thì vào ghi chép thai kỳ. `memories` trong thai kỳ được chuyển thành lời thường gửi mô hình theo dõi tham khảo. Khi sinh thì ghi vào `fetalMemories` của con, ghi chép thai kỳ gộp thêm hai ba mục nổi bật nhất, để sau này đăng ký thì tham khảo. [Ký ức thai nhi và ghi chép sinh](../../scripts/tools.js), [bản chiếu theo dõi](tracking-and-state.md#trạng-thái-sinh-sản-và-bản-chiếu-prompt), [tư liệu đăng ký con cái](registration.md#đăng-ký-từ-hồ-sơ-con).
+Sau làm tổ tới hết thai kỳ đầu thì chỉ ghi thiếu dưỡng chất và bị tổn thương. `familiar` phải đợi tuổi thai hữu hiệu của thai đó đủ 20 tuần. Khi mẹ có mặt, nhân vật ở cùng một chỗ hoặc tinh phương có mặt rõ ràng cứ cộng dồn 12 giờ truyện thì lấy mẫu một lần, không tính chính người mẹ. Ghi chép quen thuộc không phân biệt giác quan; việc mẹ xoa bụng, trò chuyện và thai giáo vẫn đi theo sự kiện thai nhi, sinh ra thì vào ghi chép thai kỳ. `memories` trong thai kỳ được chuyển thành lời thường gửi mô hình theo dõi tham khảo. Khi sinh thì ghi vào `fetalMemories` của con, ghi chép thai kỳ gộp thêm hai ba mục nổi bật nhất, để sau này đăng ký thì tham khảo. [Ký ức thai nhi và ghi chép sinh](../../scripts/tools.js), [bản chiếu theo dõi](tracking-and-state.md#trạng-thái-sinh-sản-và-bản-chiếu-prompt), [tư liệu đăng ký con cái](registration.md#đăng-ký-từ-hồ-sơ-con).
 
 ### Nhãn theo dõi
 
@@ -631,7 +631,7 @@ Tắc nghẽn cứng do ngôi ngang của chế độ sinh nở chân thực đ�
 
 Hạ xuống, sinh ra và sổ nhau thai mô phỏng mỗi bước 5 phút, tới ngưỡng giai đoạn thì dừng, thời gian còn lại giao cho giai đoạn sau; điểm chuyển của luân phiên tự động tính tới đúng thời khắc, độ dài bước đẩy không ảnh hưởng kết quả; giai đoạn phí sức thì chỉ tính mệt. Trong chế độ sinh nở chân thực, lúc đình trệ do cơn co yếu và khó sinh cứng (bị cản ở lối vào, kẹt vai) thì tiến độ không động, chỉ định rõ là rặn mới tích mệt, còn lại đều là nghỉ và tan mệt. Khi chỉ định rõ là rặn, rặn tới 60 thì thông báo “rặn không nổi nữa” (rặn phí sức thì là “phí sức tới kiệt”), nghỉ xuống từ 20 thì thông báo “đã hồi lại”; luân phiên tự động thì đổi dùng lời kể kiểu “mệt thì nghỉ, hồi lại rồi rặn tiếp”. Đau: lúc hạ xuống và sinh ra thì xét cân nặng thai và độ lệch ngôi thai, nghỉ thì trừ một; giai đoạn nào rặn tới kiệt sức đều đau hơn. Giai đoạn 3 thai đã sinh hết thì `bsAssistFetalPosition` vẫn được gửi cho mô hình. Đơn thai Nhân tộc ngôi đầu, áp lực tử cung hơi cao, luân phiên tự động ở cân nặng bình thường gần như không phải nghỉ, cân nặng 1.5 lần thì nghỉ khoảng 3 lần, 2 lần thì khoảng 8 lần, 3 lần thì khoảng 24 lần. Quy tắc cũ “cân nặng thai từ 1.5, sinh lực không đủ thì hạ xuống chậm lại” được rặn / nghỉ thay thế. Khối giai đoạn ở trang Theo dõi hiển thị “đang rặn / đang nghỉ”, độ sáng biểu thị mệt (năm mức), rặn tới từ 80 thì nhấp nháy chậm, chữ gợi ý có con số chính xác. [Rặn / nghỉ](../../scripts/tools.js).
 
-**Rặn và sa tử cung (1.8.0)**: phần nặng thêm của giai đoạn chuyển dạ 2 chỉ tính số giờ thực sự rặn, mỗi giờ `0.05 × tỷ lệ áp lực tử cung × (1 + mệt / 100)`, áp lực tử cung chưa đạt 66% giới hạn thì không tính, rồi nhân độ lệch ngôi thai và hệ số dễ sa lúc đó. Lúc nghỉ, lúc kẹt mà tự nghỉ, trước khi vào chuyển dạ và sau khi sinh xong đều không tính, vẫn hồi phục tự nhiên như thường. Trước đây là xét giai đoạn lúc đẩy xong, coi cả quãng thời gian là rặn, hoặc cả quãng đều không tính. Các trị số khi sinh qua âm đạo, giật mạnh khi đang khóa (0.3) và ghi theo truyện thì không đổi. Phần nặng thêm do tình dục xem [sa tử cung do Kiếm lớn hơn Vỏ](reproductive-tracking.md#sa-tử-cung-do-kiếm-lớn-hơn-vỏ). [Sa tử cung](../../scripts/prolapse.js).
+**Rặn và sa tử cung (1.8.0)**: phần nặng thêm của giai đoạn chuyển dạ 2 chỉ tính số giờ thực sự rặn, mỗi giờ `0.05 × tỷ lệ áp lực tử cung × (1 + mệt / 100)`, áp lực tử cung chưa đạt 66% giới hạn thì không tính, rồi nhân độ lệch ngôi thai và hệ số dễ sa lúc đó. Lúc nghỉ, lúc kẹt mà tự nghỉ, trước khi vào chuyển dạ và sau khi sinh xong đều không tính, vẫn hồi phục tự nhiên như thường. Trước đây là xét giai đoạn lúc đẩy xong, coi cả quãng thời gian là rặn, hoặc cả quãng đều không tính. Các trị số khi sinh qua âm đạo, giật mạnh khi đang khóa (0.3) và ghi theo truyện thì không đổi. Phần nặng thêm do tình dục xem [sa tử cung do kiếm lớn hơn vỏ](reproductive-tracking.md#sa-tử-cung-do-kiếm-lớn-hơn-vỏ). [Sa tử cung](../../scripts/prolapse.js).
 
 Từ 1.8.1, khi hậu môn độc lập, rặn ở giai đoạn chuyển dạ 2 lấy thêm một nửa lượng nền nặng thêm của sa tử cung, rồi nhân hệ số dễ sa của hậu môn. Phần sa tử cung vốn phải chịu vẫn tính đủ.
 

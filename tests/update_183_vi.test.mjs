@@ -10,10 +10,10 @@ import { EDIT_GATE_TOPIC_LABELS } from '../scripts/edit_gate.js';
 const CJK = /[\u4e00-\u9fff]/;
 
 test('chữ dáng người gửi mô hình giữ đúng thứ tự: vóc, khung xương, thể hình, ngực, mông', () => {
-  assert.equal(toVietnamesePrompt('女体格，骨架宽厚，健美，C罩杯，臀部适中'), 'Vóc nữ, khung xương Rộng dày, Khỏe đẹp, ngực cỡ C, mông Vừa phải');
-  assert.equal(toVietnamesePrompt('男体格，骨架标准，匀称，平胸，臀部适中'), 'Vóc nam, khung xương Tiêu chuẩn, Cân đối, ngực phẳng, mông Vừa phải');
+  assert.equal(toVietnamesePrompt('女体格，骨架宽厚，健美，C罩杯，臀部适中'), 'Vóc nữ, khung xương rộng dày, khỏe đẹp, ngực cỡ C, mông vừa phải');
+  assert.equal(toVietnamesePrompt('男体格，骨架标准，匀称，平胸，臀部适中'), 'Vóc nam, khung xương tiêu chuẩn, cân đối, ngực phẳng, mông vừa phải');
   assert.equal(toVietnamesePrompt('男体格，骨架标准，匀称，AA罩杯（比孕前大了约1个罩杯），臀部适中'),
-    'Vóc nam, khung xương Tiêu chuẩn, Cân đối, ngực cỡ AA (to hơn trước khi mang thai khoảng 1 cỡ), mông Vừa phải');
+    'Vóc nam, khung xương tiêu chuẩn, cân đối, ngực cỡ AA (to hơn trước khi mang thai khoảng 1 cỡ), mông vừa phải');
 });
 
 test('nhận thức về thay đổi dáng người do hệ thống ghi được dịch, lý do của người viết giữ nguyên', () => {
@@ -57,15 +57,15 @@ test('lời truyện chữ Trung không bị dịch nửa vời', () => {
 const COMPOSED = [
   // tên có khoảng trắng không bị xé đôi, phần sở hữu đứng trước tên
   ['Trần Thị Hoa的胎盘', 'Nhau thai của Trần Thị Hoa'],
-  ['Trần Thị Hoa的胎盘还没出来', 'nhau thai của Trần Thị Hoa còn chưa ra'],
-  ['Lan的第2胎自己钻下入盆，分娩正式开始', 'thai thứ 2 của Lan tự chui xuống vào khung chậu, chuyển dạ chính thức bắt đầu'],
-  ['Lan正处于第一产程的活跃期', 'Lan đang ở kỳ hoạt động của Giai đoạn chuyển dạ 1'],
-  ['Lan腹中第3胎的健康已到危急', 'sức khỏe của thai thứ 3 trong bụng Lan đã tới mức nguy cấp'],
+  ['Trần Thị Hoa的胎盘还没出来', 'Nhau thai của Trần Thị Hoa còn chưa ra'],
+  ['Lan的第2胎自己钻下入盆，分娩正式开始', 'Thai thứ 2 của Lan tự chui xuống vào khung chậu, chuyển dạ chính thức bắt đầu'],
+  ['Lan正处于第一产程的活跃期', 'Lan đang ở kỳ hoạt động của giai đoạn chuyển dạ 1'],
+  ['Lan腹中第3胎的健康已到危急', 'Sức khỏe của thai thứ 3 trong bụng Lan đã tới mức nguy cấp'],
   // tên chữ Hán giữ nguyên, phần còn lại của câu vẫn phải dịch
-  ['远坂凛进入了排卵期', '远坂凛 đã vào Kỳ rụng trứng'],
+  ['远坂凛进入了排卵期', '远坂凛 đã vào kỳ rụng trứng'],
   ['由岳随身带着 → 由澄随身带着', '岳 mang theo người → 澄 mang theo người'],
   // nhiều câu nối bằng ； không nuốt lẫn nhau
-  ['Lan腹中第8胎下降到子宫低位；Lan的痔疮加重到I 度·肛内坠胀', 'Trong bụng Lan, thai thứ 8 xuống tới phần thấp tử cung; Trĩ của Lan nặng lên Độ I · trĩu trong hậu môn'],
+  ['Lan腹中第8胎下降到子宫低位；Lan的痔疮加重到I 度·肛内坠胀', 'Trong bụng Lan, thai thứ 8 xuống tới phần thấp tử cung; trĩ của Lan nặng lên độ I · trĩu trong hậu môn'],
 ];
 
 test('câu ghép lúc chạy: lời nhắc và giao diện cho cùng một bản dịch trọn câu', () => {
@@ -80,9 +80,9 @@ test('kết quả công cụ: tên công cụ không bị coi là tên nhân v�
   const cases = [
     ['bsIncubateEgg applied: An的 a：Lan抱孵，约剩 28 天.', 'bsIncubateEgg applied: a của An: Lan ấp ôm, còn khoảng 28 ngày.'],
     ['bsFetalEvent applied to A: fluid_decrease significant_decrease（第1、2胎 -323.3 mL）.', 'bsFetalEvent applied to A: fluid_decrease significant_decrease (thai thứ 1, 2 -323.3 mL).'],
-    ['bsAssistFetalPosition sibling applied to A. A腹中第1胎踢了第2胎一脚，第2胎被踢得偏转了一些', 'bsAssistFetalPosition sibling applied to A. thai thứ 1 trong bụng A đạp thai thứ 2 một cái, thai thứ 2 bị đạp lệch đi một chút'],
-    ['bsReproductiveIntervention applied to Lan（增重药）: 增重（30 天）.', 'bsReproductiveIntervention applied to Lan (Thuốc tăng cân): Tăng cân (30 ngày).'],
-    ['bsAddSperm skipped for A: 蛇 的双剑正占着产道与肛门，先 withdraw。', 'bsAddSperm skipped for A: song kiếm của 蛇 đang chiếm cả đường sinh dục và hậu môn, hãy withdraw trước.'],
+    ['bsAssistFetalPosition sibling applied to A. A腹中第1胎踢了第2胎一脚，第2胎被踢得偏转了一些', 'bsAssistFetalPosition sibling applied to A. Thai thứ 1 trong bụng A đạp thai thứ 2 một cái, thai thứ 2 bị đạp lệch đi một chút'],
+    ['bsReproductiveIntervention applied to Lan（增重药）: 增重（30 天）.', 'bsReproductiveIntervention applied to Lan (thuốc tăng cân): Tăng cân (30 ngày).'],
+    ['bsAddSperm skipped for A: 蛇 的双剑正占着产道与肛门，先 withdraw。', 'bsAddSperm skipped for A: Song kiếm của 蛇 đang chiếm cả đường sinh dục và hậu môn, hãy withdraw trước.'],
   ];
   for (const [source, expected] of cases) assert.equal(toVietnamesePrompt(source), expected);
 });
@@ -98,7 +98,7 @@ test('giao diện: các câu chỉ hiện trong vài tình huống cũng đã c�
 
 test('dòng tóm tắt ghi chép cũ: nhãn và khoảng ngày được dịch, lời đã ghi giữ nguyên', () => {
   const line = '更早 3 条：猜测／自算1、过劳或剧烈运动2（新历9年 一月5日～新历9年 一月20日）。要点：月事迟了十来天';
-  assert.equal(viText(line), '3 mục cũ hơn: Suy đoán / Tự tính 1, Quá sức hoặc vận động mạnh 2 (5 tháng 1 năm 9 新历 – 20 tháng 1 năm 9 新历). Điểm chính: 月事迟了十来天');
-  assert.equal(toVietnamesePrompt(line), '3 mục cũ hơn: Suy đoán / Tự tính 1, Quá sức hoặc vận động mạnh 2 (ngày 5 tháng 1 năm 9 新历 – ngày 20 tháng 1 năm 9 新历). Điểm chính: 月事迟了十来天');
+  assert.equal(viText(line), '3 mục cũ hơn: Suy đoán / tự tính 1, quá sức hoặc vận động mạnh 2 (5 tháng 1 năm 9 新历 – 20 tháng 1 năm 9 新历). Điểm chính: 月事迟了十来天');
+  assert.equal(toVietnamesePrompt(line), '3 mục cũ hơn: Suy đoán / tự tính 1, quá sức hoặc vận động mạnh 2 (ngày 5 tháng 1 năm 9 新历 – ngày 20 tháng 1 năm 9 新历). Điểm chính: 月事迟了十来天');
   assert.equal(viText('新历9年 一月5日 20:00'), '5 tháng 1 năm 9 新历, 20:00');
 });

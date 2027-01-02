@@ -3,6 +3,8 @@
  * Bản gốc viết các câu này bằng tiếng Anh cho mô hình đọc (「bsAddWardrobeItem applied to Ada: …」),
  * nên chỉ đổi lúc hiện ra thông báo; mô hình vẫn nhận nguyên văn.
  */
+import { fitCase } from './vi_case.js';
+
 const TOOL_LABELS = Object.freeze({
   bsAddWardrobeItem: 'Thêm y phục',
   bsRemoveWardrobeItem: 'Xóa y phục',
@@ -111,7 +113,7 @@ export function translateToolMessage(raw, vi = (text) => text) {
   };
   const listOf = (text) => {
     const whole = reasonOf(text);
-    return CJK.test(whole) && /[；、]/.test(text) ? fewest([whole, text.split(/[；、]/).map(reasonOf).join('; ')]) : whole;
+    return CJK.test(whole) && /[；、]/.test(text) ? fewest([whole, text.split(/[；、]/).reduce((done, part) => (done ? `${done}; ${fitCase(`${done}; `, part, reasonOf(part))}` : reasonOf(part)), '')]) : whole;
   };
   let match;
   if (head[3] === 'applied' && /^: /.test(raw.slice(head[0].length))) return `${prefix}${label}: ${listOf(rest.replace(/^:\s*/, ''))}.`;
@@ -134,7 +136,7 @@ export function translateToolMessage(raw, vi = (text) => text) {
   if (!match) return null;
   const [, target, , detail] = match;
   const labelled = target.match(/^(.+?)（(.+)）$/);
-  const name = labelled ? `${labelled[1]} (${vi(labelled[2])})` : target;
+  const name = labelled ? `${labelled[1]} (${fitCase('(', labelled[2], vi(labelled[2]))})` : target;
   if (!detail) return `${prefix}${label} cho ${name}: xong.`;
   const presence = detail.match(/^isHere=(true|false)(?:\.\s*([\s\S]+))?$/);
   if (presence) return `${prefix}${name} ${presence[1] === 'true' ? 'đang có mặt' : 'đã rời cảnh'}.${presence[2] ? ` ${vi(`${presence[2]}。`)}` : ''}`;

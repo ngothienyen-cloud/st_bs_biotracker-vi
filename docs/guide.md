@@ -31,14 +31,14 @@ Có ba loại thân phận sinh sản:
 | Thân phận | Dùng cho |
 | --- | --- |
 | `Noãn phương` | Người có thể thụ thai, có chu kỳ, thai kỳ và áp lực tử cung. |
-| `Tinh phương` | Người có thể làm người khác thụ thai. Trạng thái hằng ngày giống Noãn phương, không có chu kỳ và thai kỳ. |
+| `Tinh phương` | Người có thể làm người khác thụ thai. Trạng thái hằng ngày giống noãn phương, không có chu kỳ và thai kỳ. |
 | `Hai thân phận` | Có cả hai, ví dụ futanari. Hai bên dùng chung một cơ thể và dữ liệu hằng ngày. |
 
 Nhân vật đã đăng ký một thân phận, điền cùng tên và chọn thân phận kia thì nút đổi thành `Bổ sung thân phận Tinh phương` hoặc `Bổ sung thân phận Noãn phương`; tủ đồ, nhật ký và tâm trạng sẵn có đều giữ.
 
 Vóc nam hay vóc nữ không liên quan thân phận, phối tự do được. Vóc dáng, khung xương, lượng cơ, cân nặng, ngực, mông và tâm trạng sinh sản đều có thể không điền, giao cho mô hình phán theo thẻ nhân vật. Muốn tự quyết thì đánh dấu `Chỉ định thủ công` rồi kéo, 0 cũng là giá trị hợp lệ. `Bội số nhu cầu` dùng được cho cả ba thân phận, để trống thì như cũ, điền 0 thì nhu cầu ngừng tích lũy.
 
-Noãn phương hoặc nhân vật hai thân phận đã đăng ký mà chỉ muốn phán lại dáng người thì dùng `Chỉ bổ sung vóc dáng`, dữ liệu khác không động. Thuần Tinh phương thì chỉnh ở `Ngoại hình` trong Biến đầy đủ.
+Noãn phương hoặc nhân vật hai thân phận đã đăng ký mà chỉ muốn phán lại dáng người thì dùng `Chỉ bổ sung vóc dáng`, dữ liệu khác không động. Thuần tinh phương thì chỉnh ở `Ngoại hình` trong Biến đầy đủ.
 
 Các công tắc `Hệ thống trang phục` và `Hệ thống kỹ năng` ở trang Hệ thống có thể tắt trọn chức năng tương ứng: lối vào và trang con bị ẩn, mô hình theo dõi cũng không thấy công cụ và trạng thái liên quan, dữ liệu đã có vẫn giữ.
 
@@ -54,7 +54,7 @@ Quy tắc về cấp sinh lực / áp lực tinh thần, trị số khởi đầ
 
 Vào `Theo dõi`, bấm `Phân tích hội thoại hiện tại ngay` để thử một lần. Tiện ích sẽ phân tích hội thoại gần đây và cập nhật trạng thái các nhân vật đã đăng ký; sau đó mỗi lần AI phản hồi sẽ tự chạy bất đồng bộ. `Lần gọi công cụ mới nhất` giúp xác nhận kết quả của lần phân tích gần nhất.
 
-Noãn phương và Tinh phương nằm chung một danh sách. Chọn một nhân vật rồi xem tư liệu ở các tab sau, thuần Tinh phương không có `Thai kỳ`:
+Noãn phương và tinh phương nằm chung một danh sách. Chọn một nhân vật rồi xem tư liệu ở các tab sau, thuần tinh phương không có `Thai kỳ`:
 
 | Tab | Công dụng |
 | --- | --- |
@@ -111,7 +111,7 @@ Khi truyện viết rõ nhân vật vào kho đông lạnh, suối nước nóng
 2. **Cập nhật tiện ích**, tải lại trang. Nếu đang mở nhiều thẻ trình duyệt cùng lúc thì đóng hết rồi mở lại.
 3. **Mở cuộc trò chuyện**: bản lưu và bản chụp tầng tự nâng cấp, không phải đăng ký lại. Xem trạng thái một nhân vật có đúng không rồi mới chơi tiếp.
 
-Khi lên từ 1.8.2 sang 1.8.3, nhân vật cũ được bù giá trị mặc định cho vóc dáng, khung xương và lượng cơ; cân nặng, ngực và mông sẵn có không đổi. Noãn phương mặc định vóc nữ, thuần Tinh phương mặc định vóc nam, không đúng thì sửa ở `Ngoại hình`; Noãn phương cũng dùng được `Chỉ bổ sung vóc dáng` để phán lại. Nhu cầu trao đổi chất của Tinh phương cũ mặc định miễn nhiễm, muốn theo dõi thì gỡ ở `Gỡ lỗi`.
+Khi lên từ 1.8.2 sang 1.8.3, nhân vật cũ được bù giá trị mặc định cho vóc dáng, khung xương và lượng cơ; cân nặng, ngực và mông sẵn có không đổi. Noãn phương mặc định vóc nữ, thuần tinh phương mặc định vóc nam, không đúng thì sửa ở `Ngoại hình`; noãn phương cũng dùng được `Chỉ bổ sung vóc dáng` để phán lại. Nhu cầu trao đổi chất của tinh phương cũ mặc định miễn nhiễm, muốn theo dõi thì gỡ ở `Gỡ lỗi`.
 
 Nâng cấp là một chiều. Cuộc trò chuyện đã nâng cấp đừng mở lại bằng bản cũ; muốn quay về bản cũ thì khôi phục kèm bản sao lưu. [Chuyển đổi bản lưu](mechanics/tracking-and-state.md#bản-chụp-và-lưu-trữ-của-host)
 
@@ -135,5 +135,5 @@ Bốn chỉ số của tủ đồ, thay trang phục, nâng cấp kỹ năng và
 - **Cứ báo mô hình trả về chuỗi rỗng**: thông báo lỗi sẽ ghi tiếp `finish_reason`, đã xuất bao nhiêu token, có nội dung suy nghĩ hay không, cùng gợi ý theo tình huống: hạn mức đầu ra bị phần suy nghĩ dùng hết (tăng đầu ra tối đa, giảm cường độ suy luận hoặc đổi sang mô hình không suy nghĩ), bị kiểm duyệt nội dung của kênh chặn, hoặc thượng nguồn trả về vỏ rỗng (proxy ngược không kham nổi yêu cầu dài hoặc không hỗ trợ một số tham số; cũng có thể vào trang `Preset`, đổi `Preset riêng cho Tracker` thành `Yêu cầu trần (không áp dụng Preset)` rồi thử lại). Playground bình thường không có nghĩa là theo dõi cũng bình thường: mỗi lượt theo dõi gửi đi khoảng ba vạn token quy tắc và dữ liệu. Muốn xem mô hình thực sự trả về gì, bấm vào thông báo lỗi (hoặc “Nhật ký API” ở trang Hệ thống) để mở nhật ký API, trong đó có phản hồi gốc của từng yêu cầu, có thể xuất thành JSON gửi cho tác giả.
 - **Trạng thái không cập nhật**: xác nhận đã đăng ký nhân vật, đã bật `Bật BioTracker` và `Tự động theo dõi sau khi AI phản hồi`; tự động theo dõi chỉ chạy sau phản hồi của AI, tin nhắn người dùng vừa gửi phải chờ AI phản hồi rồi mới được phân tích cùng; cũng có thể bấm `Phân tích hội thoại hiện tại ngay` để thử thủ công trước.
 - **Không thấy thẻ “Suy diễn”**: 1.8.3 đã bỏ, nay đặt tâm trạng sinh sản ở trang Đăng ký, hoặc giao cho mô hình phán.
-- **Nhu cầu của Tinh phương mãi không động**: trao đổi chất của thuần Tinh phương mặc định miễn nhiễm, gỡ ở `Gỡ lỗi` trong Biến đầy đủ.
+- **Nhu cầu của Tinh phương mãi không động**: trao đổi chất của thuần tinh phương mặc định miễn nhiễm, gỡ ở `Gỡ lỗi` trong Biến đầy đủ.
 - **Nâng cấp từ 0.x xong không thấy trạng thái cũ**: v1.0.0 không còn đọc hoặc chuyển đổi bản lưu cũ, hãy mở cuộc trò chuyện mới. Chi tiết thay đổi xem [Changelog](../Changelog.md).

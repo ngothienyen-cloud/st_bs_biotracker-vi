@@ -7,7 +7,7 @@ export const SKILL_HISTORY_LIMIT = 100;
  * 看身体不看身分：扶她同时有两边，两边的技能都能有。天赋不分，因为会隔代遗传。
  */
 export const SKILL_BODIES = Object.freeze(['any', 'womb', 'sword']);
-export const SKILL_BODY_LABELS = Object.freeze({ any: 'Thông dụng', womb: 'Riêng Noãn phương', sword: 'Riêng Tinh phương' });
+export const SKILL_BODY_LABELS = Object.freeze({ any: 'Thông dụng', womb: 'Riêng noãn phương', sword: 'Riêng tinh phương' });
 
 export function normalizeSkillBody(value) {
   const body = String(value || '').trim();

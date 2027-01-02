@@ -14,7 +14,7 @@
 
 BS BioTracker là tiện ích theo dõi trạng thái sinh lý dùng cho nhập vai, phiên bản phát triển hiện tại là **v1.8.3**. Nó cập nhật trạng thái nhân vật theo hội thoại, để chu kỳ sinh lý, thai kỳ, nhu cầu và dòng thời gian của nhân vật liên tục ảnh hưởng đến câu chuyện.
 
-Bản này theo dõi Tinh phương như một nhân vật đầy đủ. Nam chính cũng có sinh lực, nhu cầu, trang phục, nhật ký và tâm trạng của riêng mình; đăng ký gộp thành một trang, chọn được Noãn phương, Tinh phương hoặc hai thân phận. Vóc dáng chia thành khung cơ sở nam và nữ, khung xương và lượng cơ chỉnh riêng, hình vẽ thay đổi theo. Suy diễn sinh sản được thay bằng tâm trạng sinh sản, bật tắt cho từng người. Chi tiết xem [nhật ký cập nhật](Changelog.md#v183).
+Bản này theo dõi tinh phương như một nhân vật đầy đủ. Nam chính cũng có sinh lực, nhu cầu, trang phục, nhật ký và tâm trạng của riêng mình; đăng ký gộp thành một trang, chọn được noãn phương, tinh phương hoặc hai thân phận. Vóc dáng chia thành khung cơ sở nam và nữ, khung xương và lượng cơ chỉnh riêng, hình vẽ thay đổi theo. Suy diễn sinh sản được thay bằng tâm trạng sinh sản, bật tắt cho từng người. Chi tiết xem [nhật ký cập nhật](Changelog.md#v183).
 
 Hỗ trợ SillyTavern, TauriTavern, Luker; các phiên bản đã được tác giả gốc kiểm thử là SillyTavern `1.19.0`, TauriTavern `2.5.1`, Luker `2.10.0`.
 
@@ -32,7 +32,7 @@ Tiện ích còn có xem trạng thái nhân vật, đẩy thời gian, tư li�
 
 Khi nâng cấp từ 1.8.2, tiện ích tự chuyển bản lưu cuộc trò chuyện và bản chụp tầng từ `v28` sang `v29`, cuộc trò chuyện cũ vẫn dùng tiếp được. Việc chuyển là một chiều, bản lưu sau khi nâng cấp đừng mở lại bằng 1.8.2 hoặc bản cũ hơn; muốn quay về bản cũ, hãy khôi phục bản sao lưu trước khi nâng cấp.
 
-- Nhân vật cũ được bù giá trị mặc định cho vóc dáng, khung xương và lượng cơ; dáng người sẵn có như cân nặng, ngực, mông không đổi. Noãn phương và nhân vật hai thân phận muốn điền lại theo thẻ nhân vật thì bấm `Chỉ bổ sung vóc dáng` ở trang Đăng ký; thuần Tinh phương thì chỉnh ở `Ngoại hình` trong Biến đầy đủ.
+- Nhân vật cũ được bù giá trị mặc định cho vóc dáng, khung xương và lượng cơ; dáng người sẵn có như cân nặng, ngực, mông không đổi. Noãn phương và nhân vật hai thân phận muốn điền lại theo thẻ nhân vật thì bấm `Chỉ bổ sung vóc dáng` ở trang Đăng ký; thuần tinh phương thì chỉnh ở `Ngoại hình` trong Biến đầy đủ.
 - Tinh phương cũ được bù trạng thái của riêng mình, nhu cầu trao đổi chất mặc định miễn nhiễm; muốn theo dõi thì gỡ ở `Gỡ lỗi` trong Biến đầy đủ.
 - Tâm lý sinh sản cũ, trị số nào ứng được thì dùng tiếp, còn lại hiện là chưa rõ. Chữ sáu giai đoạn do suy diễn sinh ra chỉ còn nằm trong bản lưu, không hiển thị và không gửi mô hình nữa.
 

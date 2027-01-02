@@ -135,7 +135,7 @@ export const WORLD_PRESETS = Object.freeze([
   }),
   definePreset({
     id: 'eastern_xianxia',
-    label: 'Đông phương Tiên hiệp / Yêu quái',
+    label: 'Đông phương tiên hiệp / Yêu quái',
     summary: 'Tông môn tu chân, Bách Quỷ Dạ Hành và thần thú Sơn Hải, kèm đan dược, phù thủy và bí phương linh quả.',
     reproductiveSettings: { condomCapacity: 35, condomReliability: 0.6, ovulationExtraEggsMax: 3, twinningMaxMultiplier: 4, chimeraMaxMultiplier: 5, selfTestLevel: 1 },
     races: [
@@ -162,7 +162,7 @@ export const WORLD_PRESETS = Object.freeze([
   }),
   definePreset({
     id: 'furry_beastfolk',
-    label: 'Furry / Thế giới Thú nhân',
+    label: 'Furry / Thế giới thú nhân',
     summary: 'Hệ sinh thái á nhân động vật và văn hóa động dục theo mùa, kèm thảo dược ức chế, kích thích động dục và đa thai.',
     reproductiveSettings: { condomCapacity: 55, condomReliability: 0.75, ovulationExtraEggsMax: 3, twinningMaxMultiplier: 3, chimeraMaxMultiplier: 3, selfTestLevel: 1 },
     races: [

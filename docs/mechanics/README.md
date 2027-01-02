@@ -41,8 +41,8 @@ Mô hình theo dõi chịu trách nhiệm phán đoán chuyện gì đã xảy r
 
 | Trường | Ý nghĩa |
 | --- | --- |
-| `characters[tên].profile` | Bản chính dữ liệu của Noãn phương và nhân vật hai thân phận. |
-| `sires[tên].profile` | Bản chính dữ liệu hằng ngày của thuần Tinh phương (1.8.3). Hai thân phận không có phần này, hồ sơ Tinh phương chỉ giữ trường riêng của Tinh phương. |
+| `characters[tên].profile` | Bản chính dữ liệu của noãn phương và nhân vật hai thân phận. |
+| `sires[tên].profile` | Bản chính dữ liệu hằng ngày của thuần tinh phương (1.8.3). Hai thân phận không có phần này, hồ sơ tinh phương chỉ giữ trường riêng của tinh phương. |
 | `base.days` | Số ngày đã trôi qua của giai đoạn sinh lý hiện tại. |
 | `pregnant.pregnantDays` | Ngày thai thực tế; mỗi lần tăng theo số ngày trôi qua trong truyện. |
 | `pregnant.effectivePregnantDays` | Ngày thai hữu hiệu; tăng theo tốc độ thai kỳ, dùng để phán định giai đoạn thai kỳ. |

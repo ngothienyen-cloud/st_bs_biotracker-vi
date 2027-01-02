@@ -6,6 +6,7 @@
 import { VI_EXACT, VI_TEMPLATES } from '../i18n_vi_data.js';
 import { translateEarlier, usePromptTranslator, viTextBase as viText } from '../i18n_vi.js';
 import { ALL_BUILTIN_RACES, DERIVED_TYPE_RACES } from '../race_config.js';
+import { fitCase, registerProperNames } from '../vi_case.js';
 import { GUIDE_NAMES, GUIDE_TEXTS, raceInputText, readGenderInput, readRaceInput } from '../vi_fields.js';
 import { PROMPT_TEMPLATES, PROMPT_TEXT } from './vi_prompt_data.js';
 
@@ -31,6 +32,8 @@ const LABELS = new Map([
   ['未定', 'Chưa định'], ['未知', 'Chưa rõ'], ['不明', 'Không rõ'], ['童贞', 'Trai tân'],
   ...[...ALL_BUILTIN_RACES, ...DERIVED_TYPE_RACES].map((name) => [name, raceInputText(name)]).filter(([, label]) => !CJK.test(label)),
 ]);
+
+registerProperNames([...ALL_BUILTIN_RACES, ...DERIVED_TYPE_RACES, '甲', '乙', '丙'].map((name) => viText(name)));
 
 // ─── Bảng tra ───────────────────────────────────────────────────
 
@@ -145,15 +148,21 @@ function applyTemplates(core, strict, rules = templateRules) {
     // 「由凯随身带着 → 山洞」: hai đầu mũi tên là hai nhãn riêng
     if (rule.weight < 8 && !rule.probe.includes('→') && !rule.vi.includes('→') && match.slice(1).some((slot) => slot.includes(' → '))) continue;
     const values = {};
-    rule.order.forEach((id, index) => { values[id] = translateSlot(match[index + 1]); });
+    const sources = {};
+    rule.order.forEach((id, index) => { sources[id] = match[index + 1]; values[id] = translateSlot(match[index + 1]); });
     // 「{0}腹中{1}」: khuôn chỉ có vài chữ, chỗ chèn dính liền chữ mà không dịch được thì đó là câu của người dùng, không xáo trộn
     if (rule.weight < 4 && rule.order.some((id, index) => rule.glued[index] && CJK.test(values[id]))) continue;
-    return tidy(rule.vi.replace(/\{(\d+)\}/g, (whole, id, at) => {
-      const value = values[id] ?? whole;
+    let out = '';
+    let from = 0;
+    for (const { 0: whole, 1: id, index: at } of rule.vi.matchAll(/\{(\d+)\}/g)) {
+      out += rule.vi.slice(from, at);
+      from = at + whole.length;
+      const value = values[id] === undefined ? whole : fitCase(out, sources[id], values[id]);
       const before = /[\p{L}}]/u.test(rule.vi[at - 1] || '') && /^[\p{L}\uE000-\uF8FF]/u.test(value) ? ' ' : '';
-      const after = /[\p{L};,:.\uE000-\uF8FF]$/u.test(value) && /\p{L}/u.test(rule.vi[at + whole.length] || '') ? ' ' : '';
-      return before + value + after;
-    }));
+      const after = /[\p{L};,:.\uE000-\uF8FF]$/u.test(value) && /\p{L}/u.test(rule.vi[from] || '') ? ' ' : '';
+      out += before + value + after;
+    }
+    return tidy(out + rule.vi.slice(from));
   }
   return null;
 }
@@ -183,13 +192,13 @@ function replaceChunks(core) {
   const flush = (end) => {
     if (end <= start) return;
     const gap = core.slice(start, end);
-    out = join(out, CJK.test(gap) ? translateSlot(gap) : westernPunctuation(gap));
+    out = join(out, CJK.test(gap) ? fitCase(out, gap, translateSlot(gap)) : westernPunctuation(gap));
   };
   for (let index = 0; index < core.length;) {
     const hit = chunksByHead.get(core.slice(index, index + HEAD))?.find(([zh]) => core.startsWith(zh, index));
     if (!hit) { index += 1; continue; }
     flush(index);
-    out = join(out, hit[1]);
+    out = join(out, fitCase(out, hit[0], hit[1]));
     index += hit[0].length;
     start = index;
     found = true;
@@ -251,8 +260,8 @@ function translateDate(core) {
 
 /** Kết quả công cụ nối nhiều câu bằng dấu chấm Latinh: 「…: penetrationState=idle. 锁已消退，顺利拔出。」 */
 function translateToolLine(marker, rest) {
-  const head = marker.replace(/（([^（）]*)）(?=: $)/, (_, label) => ` (${translateLine(label)})`);
-  const out = head + rest.split(/((?<=[a-z\d）」\u4e00-\u9fff])\.\s+)/).map((part, index) => (index % 2 === 1 ? part : translateSlot(part))).join('');
+  const head = marker.replace(/（([^（）]*)）(?=: $)/, (_, label) => ` (${fitCase('(', label, translateLine(label))})`);
+  const out = rest.split(/((?<=[a-z\d）」\u4e00-\u9fff])\.\s+)/).reduce((done, part, index) => done + (index % 2 === 1 ? part : fitCase(done, part, translateSlot(part))), head);
   return /\s$/.test(rest) ? out : out.trimEnd();
 }
 
@@ -262,7 +271,8 @@ function translateNoted(core) {
   const match = NOTED.exec(core);
   if (!match || !/[，。；]/.test(match[2])) return null;
   const note = `（${match[2]}）`;
-  return tidy(`${translateSlot(match[1])} ${(exact(note) ?? applyTemplates(note, true) ?? `(${translateLine(match[2])})`).trim()}`);
+  const head = `${translateSlot(match[1])} `;
+  return tidy(`${head}${fitCase(head, note, (exact(note) ?? applyTemplates(note, true) ?? `(${translateLine(match[2])})`).trim())}`);
 }
 
 /** 「第1、2、3胎」: dấu 、 bên trong được thay tạm để câu không bị cắt giữa danh sách */
@@ -295,7 +305,7 @@ const CHILD = /^([^，。；：:、（）]{1,40})的孩子（(女|男|未定|未
 /** 「凯的孩子（男）」: con của ai, giới tính gì; tên cha giữ nguyên chữ Hán cũng được */
 function translateChild(core) {
   const match = CHILD.exec(core);
-  return match && `con của ${translateSlot(match[1]).trim()} (${translateLine(match[2])})`;
+  return match && `con của ${translateSlot(match[1]).trim()} (${fitCase('(', match[2], translateLine(match[2]))})`;
 }
 
 const EGG_LINE = /^([^：，。；]{1,60}?)的 ([!-9;-~]+)：(.+)$/;
@@ -321,7 +331,7 @@ function translateLabelList(core) {
     if (CJK.test(label)) return null;
     out.push(label);
   }
-  return out.reduce(join, '');
+  return out.reduce((done, label, index) => join(done, fitCase(done, parts[index], label)), '');
 }
 
 /** Từ vế index trở đi, ghép dài nhất có thể thành một câu có sẵn; trả về bản dịch và vế cuối đã dùng */
@@ -346,7 +356,9 @@ function translateParts(core, level = 0) {
     let changed = false;
     let closed = false;
     let used = -1;
-    const out = parts.map((part, index) => {
+    const out = parts.reduce((done, part, index) => join(done, fitCase(done, part, translatePart(part, index))), '');
+    if (changed) return tidy(out);
+    function translatePart(part, index) {
       if (index <= used) return '';
       if (index % 2 === 1) return closed ? part.slice(1) : westernPunctuation(part);
       closed = false;
@@ -359,8 +371,7 @@ function translateParts(core, level = 0) {
       const vi = translateSlot(part);
       if (vi !== part) changed = true;
       return vi;
-    });
-    if (changed) return tidy(out.reduce(join, ''));
+    }
   }
   return null;
 }
